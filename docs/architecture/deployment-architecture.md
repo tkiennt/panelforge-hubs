@@ -125,11 +125,15 @@ sudo docker compose exec -T postgres-main pg_dump -U panelforge -Fc panelforge >
 
 - Project `panelforge-dx3`: nhánh `main` → production (`panelforge-dx3.pages.dev`), nhánh khác → preview `<nhánh>.panelforge-dx3.pages.dev`.
 - URL backend được **nhúng lúc build** từ `VITE_API_URL` / `VITE_APP_URL`. Thiếu biến thì code rơi về `http://localhost:5044` và site không gọi được API.
+- **Biến build lấy từ `wrangler.toml` trong repo FE, không lấy từ dashboard.** Repo có `wrangler.toml` thì Cloudflare bỏ qua biến đặt trong dashboard lúc build. Mỗi nhánh build bằng `wrangler.toml` của chính nhánh đó:
 
-| Môi trường Cloudflare | `VITE_API_URL` | `VITE_APP_URL` |
+| Khối trong `wrangler.toml` | Áp cho | `VITE_API_URL` |
 |---|---|---|
-| Production | `https://panelforge.koreacentral.cloudapp.azure.com/api` | `https://panelforge.koreacentral.cloudapp.azure.com` |
-| Preview | `https://panelforge.koreacentral.cloudapp.azure.com:8443/api` | `https://panelforge.koreacentral.cloudapp.azure.com:8443` |
+| `[vars]` | Production (nhánh `main`) | `https://panelforge.koreacentral.cloudapp.azure.com/api` |
+| `[env.preview.vars]` | Preview (mọi nhánh khác: `deploy`, `dev`…) | `https://panelforge.koreacentral.cloudapp.azure.com:8443/api` |
+
+- `VITE_APP_URL` giống `VITE_API_URL` nhưng bỏ `/api`.
+- `wrangler.toml` có khối `[vars]` từ commit `18969761` (2026-11-27). Nhánh `main` của FE chưa có commit này, nên FE production đang gọi `localhost:5044` cho tới khi promote FE vào `main`.
 
 - Caddy đổi `/api/hubs/*` thành `/hubs/*` nên SignalR dùng chung `VITE_API_URL`.
 - `public/_redirects` (`/* /index.html 200`) cho SPA routing; `public/_headers` đặt COOP `same-origin-allow-popups` cho đăng nhập Google.
@@ -142,7 +146,7 @@ sudo docker compose exec -T postgres-main pg_dump -U panelforge -Fc panelforge >
 1. Bản test (`deploy`) chạy ổn: API `:8443` trả 200, FE `deploy.panelforge-dx3.pages.dev` đăng nhập và gọi API được.
 2. `dotnet build` Release và `npm run typecheck` xanh.
 3. Liệt kê migration mới so với `main` (`git diff --name-only origin/main..origin/deploy -- src/PanelForge.Infrastructure/Persistence/Migrations`); có xoá cột/bảng thì backup `pg_main`.
-4. Biến Production trên Cloudflare Pages đã đặt (mục 5).
+4. `wrangler.toml` của nhánh sắp lên `main` có khối `[vars]` trỏ đúng API bản chính thức (mục 5).
 5. Promote theo quy trình nhóm (`dev` → `main` qua `promote_branch.ps1`), theo dõi `journalctl -fu panelforge-deploy`.
 
 ---
