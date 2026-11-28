@@ -12,7 +12,7 @@
 2. [Flow 1: Tiền Kỳ, Kịch Bản & Gate 1 Pre-Production Gate](#2-flow-1-tiền-kỳ-kịch-bản--gate-1-pre-production-gate)
 3. [Flow 2: Sản Xuất Song Song (Pencil, Ink, Color) & Đặt Thoại (Lettering)](#3-flow-2-sản-xuất-song-song-pencil-ink-color--đặt-thoại-lettering)
 4. [Flow 3: Kiểm Định Chất Lượng Gate 2 & Cô Lập Lỗi Cấp Panel](#4-flow-3-kiểm-định-chất-lượng-gate-2--cô-lập-lỗi-cấp-panel)
-5. [Flow 4: Sửa Kịch Bản Muộn Trong Sản Xuất (Late Script Refreeze & Impact Review)](#5-flow-4-sửa-kịch-bản-muộn-trong-sản-xuất-late-script-refreeze--impact-review)
+5. [Flow 4: Kịch Bản Khoá Cứng Tại Gate 1 (Hard Script Freeze - Q32)](#5-flow-4-kịch-bản-khoá-cứng-tại-gate-1-hard-script-freeze---huỷ-sửa-kịch-bản-muộn-theo-q32)
 6. [Flow 5: Gate 3 Release Gate, Bàn Giao Publisher & Xuất Bản](#6-flow-5-gate-3-release-gate-bàn-giao-publisher--xuất-bản)
 7. [Flow 6: Quản Lý Ấn Bản Ngôn Ngữ, Cấu Hình Giá & Xuất Bản Độc Quyền](#7-flow-6-quản-lý-ấn-bản-ngôn-ngữ-cấu-hình-giá--xuất-bản-độc-quyền)
 8. [Flow 7: Thanh Toán Ví VNĐ (SePay), Bảo Vệ Paywall & Mua Ấn Bản](#8-flow-7-thanh-toán-ví-vnđ-sepay-bảo-vệ-paywall--mua-ấn-bản)
@@ -141,6 +141,24 @@ sequenceDiagram
 * **Nguyên nhân:** Kịch bản kế thừa một phiên bản Bible cũ đã bị thay đổi cấu trúc cốt lõi.
 * **Hướng xử lý:** Hệ thống kích hoạt quy trình đồng bộ Manifest: Yêu cầu Editor xác nhận "Chấp nhận phiên bản Bible hiện tại cho Chapter này" (Re-sync Manifest), backend tính toán lại Manifest Snapshot và đóng dấu phiên bản.
 
+#### Case 1.4: Kịch Bản Bị Cập Nhật Mới Trong Khi Chờ Bắt Đầu Sản Xuất (Q26 / SCR-41 Script Version Outdated)
+* **Mã lỗi:** `409 Conflict` (`SCRIPT_VERSION_OUTDATED` / `ERR_SCRIPT_VERSION_OUTDATED`).
+* **Payload chi tiết:** `ScriptVersionOutdatedDto` gồm `expectedVersionId`, `currentSubmittedVersionId`, `versionNumber`.
+* **Nguyên nhân:** Producer đang xem xét một phiên bản kịch bản nộp duyệt cũ, trong khi Writer vừa gửi tiếp một phiên bản mới hơn. Nếu Producer bấm "Bắt đầu sản xuất", hệ thống không được âm thầm khoá cứng phiên bản mới mà Producer chưa từng đọc qua.
+* **Hướng xử lý:**
+  1. Backend so khớp `ExpectedSubmittedVersionId` trong request với `Chapter.LastSubmittedVersionId`. Nếu khác nhau, từ chối với mã 409.
+  2. Frontend hiển thị thông báo: "Kịch bản đã có bản nộp duyệt mới hơn (vX.X). Vui lòng tải lại trang để xem xét nội dung mới nhất trước khi bấm Bắt đầu sản xuất".
+  3. Producer đọc bản mới và xác nhận lại.
+
+### 2.3 Luồng Khôi Phục Kịch Bản Lịch Sử (SCR-23 Script Version Restore Flow)
+* **Nguyên tắc SSOT:** `ScriptVersion` là nguồn sự thật duy nhất về lịch sử kịch bản (Q25/Q29). Mọi thao tác khôi phục tuân thủ nguyên tắc **Append-only** (BR-08) – không xóa hay sửa đè phiên bản cũ.
+* **Endpoint:** `POST /api/chapters/{chapterId}/script-versions/{versionId}/restore` (Body: `{ expectedRevisionId }`).
+* **Cơ chế thực thi:**
+  1. Tải snapshot cấu trúc Page -> Panel -> Line từ `ScriptVersion` được chọn.
+  2. Lưu qua `ChapterScriptSaver`: Các panel/dòng thoại còn tồn tại giữ nguyên ID; các phần tử bị xóa trong bản hiện tại được tái tạo lại; phân vai nhân vật (panel cast) được khôi phục chính xác theo bản cũ.
+  3. Kiểm tra quyền hạn Writer, kiểm tra trạng thái kịch bản chưa bị đóng băng (`Frozen`).
+  4. Hệ thống tự động ghi nhận một `ScriptVersion` mới với số thứ tự tăng dần (`version = max + 1`) và đánh dấu vết `RestoredFromVersionNumber`.
+
 ---
 
 ## 3. Flow 2: Sản Xuất Song Song (Pencil, Ink, Color) & Đặt Thoại (Lettering)
@@ -212,6 +230,15 @@ sequenceDiagram
 * **Mã lỗi nếu thất bại:** `409 Conflict` (`ERR_CANNOT_ROLLBACK_UNDER_REVIEW`).
 * **Hướng xử lý:** Nếu đã có Reviewer mở bài xem xét, hệ thống khóa nút Self-Rollback và hướng dẫn Artist sử dụng khung Chat trao đổi nội bộ để báo cho Reviewer từ chối (Request Changes).
 
+### 3.3 Khôi Phục Phiên Bản Artwork Cũ Không Cần Tải Lại (ART-16 Non-Destructive Artwork Restore)
+* **Nghiệp vụ:** Artist có thể tái sử dụng một phiên bản vẽ cũ của một Page/Panel/Stage mà không cần tốn băng thông và lưu trữ tải lại file lên Cloudflare R2 (0 byte R2 bổ sung).
+* **Quy tắc bất biến:** Không bao giờ sửa đè hoặc xóa phiên bản cũ (BR-01, Immutability Invariant). Bản ghi `AssetReference` mới được tạo với `VersionNumber = max + 1` trỏ thẳng tới `AssetId` đã lưu trữ trước đó.
+* **Endpoint:** `POST /api/chapters/{chapterId}/artwork/{assetReferenceId}/restore`.
+* **Kiểm tra quyền hạn (`ArtworkWriteRules`):**
+  - Người thực hiện phải là người giữ ô task trên Grid V3 (hoặc phân công V2 hợp lệ).
+  - Trạng thái ô Task: Nếu đã ở trạng thái `Approved`, backend trả về `409 Conflict` (bắt buộc Editor phải mở lại ô task qua `REV-09` trước khi khôi phục ảnh).
+  - Bản vẽ được khôi phục chỉ trở thành bản duyệt chính thức sau lần thẩm định Gate 2 tiếp theo.
+
 ---
 
 ## 4. Flow 3: Kiểm Định Chất Lượng Gate 2 & Cô Lập Lỗi Cấp Panel
@@ -227,23 +254,16 @@ sequenceDiagram
     participant API as Backend API
     participant DB as PostgreSQL 16
 
-    Reviewer->>FE: Bật chế độ QC Layer -> Kéo vùng chọn Annotation
+    Reviewer->>FE: Bấm chọn Panel đích hoặc khoanh vùng lỗi trên Canvas + nhận xét
     FE->>API: POST /api/pages/{pageId}/change-requests
-    Note over API: Thuật toán giao cắt khung tranh D8:<br/>OverlapRatio = Area(Error ∩ Panel) / min(Area(Error), Area(Panel)) >= 0.15
-    API->>API: Tính toán diện tích giao cắt với tất cả Panels trên trang
-    
-    alt Không giao cắt panel nào hoặc < 15% diện tích
-        API->>DB: Tạo ChangeRequest ở cấp Toàn Trang (Page-level)
-    else Giao cắt >= 2 Panels
-        API->>DB: Tự động tách thành nhiều ChangeRequest riêng lẻ
-        API->>DB: Gán chung GroupId để liên kết nghiệp vụ (Q2)
-        API->>DB: Chỉ chuyển các Panel bị giao cắt sang "ReworkRequired"
-        API->>DB: Các Panel khác giữ nguyên "Approved"
-    end
+    Note over API: Thuật toán D8 (cập nhật mẫu số min-area):<br/>OverlapRatio = Area(Error ∩ Panel) / min(Area(Error), Area(Panel)) >= 15%<br/>Tự động phát hiện đúng Panel kể cả khi vùng khoanh lỗi lớn trùm qua Panel nhỏ.
+    API->>DB: Tạo ChangeRequest cho từng Panel phát hiện/chọn (chung GroupId, Q2)
+    API->>DB: Cập nhật StageTask.FlaggedPanelIds = [các PanelId lỗi]
+    API->>DB: Chuyển ô Task hoặc Panel liên quan sang "ReworkRequired" (các Panel khác giữ Approved)
     API-->>FE: 201 Created (ChangeRequest created)
     
     %% Artist sửa lỗi
-    Artist->>FE: Mở Canvas xem vị trí cắm cờ
+    Artist->>FE: Mở Canvas xem ChangeRequestRegionOverlay (vùng khoanh lỗi & cờ panel)
     Artist->>FE: Sửa layer và bấm "Nộp bản vá" (Resolve CR)
     FE->>API: POST /api/change-requests/{id}/resolve
     API->>DB: Chuyển ChangeRequest: Open -> Resolved
@@ -253,7 +273,7 @@ sequenceDiagram
     Reviewer->>FE: Kiểm tra bản vá -> Nhấn "Duyệt lỗi" (Verify CR)
     FE->>API: POST /api/change-requests/{id}/verify
     API->>DB: Chuyển ChangeRequest: Resolved -> Closed
-    API->>DB: Chuyển Panel: ReworkRequired -> Approved
+    API->>DB: Chuyển Panel: ReworkRequired -> Approved (Xóa cờ FlaggedPanelIds khi hoàn tất)
     API-->>FE: 200 OK (Panel Approved)
 ```
 
@@ -272,66 +292,20 @@ sequenceDiagram
   3. Hệ thống gửi thông báo Notification tới Producer/Lead Editor để làm trung gian phân giải.
   4. Producer có thẩm quyền tối cao: Chọn "Ép sửa" (Force Rework) hoặc "Hủy yêu cầu sửa" (Dismiss CR).
 
+#### Case 3.3: Cô Lập Lỗi Cấp Panel Trên TaskGrid V3 (Q27 / REV-09 FlaggedPanelIds)
+* **Nghiệp vụ:** Trước đây, lỗi ở một panel kéo toàn bộ trang (page-level cell) về trạng thái làm lại. Với cơ chế `FlaggedPanelIds` (`uuid[] NOT NULL DEFAULT '{}'`), ô task vẫn là đơn vị công việc cấp trang nhưng chỉ ghi nhận các panel cụ thể cần kiểm tra/vẽ lại:
+  - Cột `stage_tasks.flagged_panel_ids` lưu danh sách ID các khung tranh bị lỗi. Nếu rỗng (`{}`), nghĩa là áp dụng cho toàn bộ trang.
+  - Được kích hoạt bởi: Editor mở lại ô task (`ReopenStageTaskCommand`), chuyển comment thành yêu cầu sửa (`ConvertPageCommentToReworkCommand`), hoặc tạo `ChangeRequest` qua vùng khoanh lỗi D8.
+  - Phân quyền Reopen: Cho phép cả **Editor** và **Producer** thực hiện (Editor là người duyệt chính, Producer là dự phòng). Nếu chương đã qua Gate 3 (`ChapterApproved`), lệnh Reopen trả về `409 Conflict`.
+  - Khi Artist nộp lại bài hoặc Editor duyệt đạt (`Verify`), cờ `FlaggedPanelIds` tự động được dọn sạch.
+
 ---
 
-## 5. Flow 4: Sửa Kịch Bản Muộn Trong Sản Xuất (Late Script Refreeze & Impact Review)
+## 5. Flow 4: Kịch Bản Khoá Cứng Tại Gate 1 (Hard Script Freeze - Q32)
 
-### 5.1 Sơ Đồ Tuần Tự (Sequence Diagram)
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Producer as Nhà sản xuất (Producer)
-    actor Writer as Biên kịch (Writer)
-    actor Reviewer as Kiểm duyệt viên
-    participant FE as Management UI
-    participant API as Backend API
-    participant DB as PostgreSQL 16
-
-    Producer->>FE: Yêu cầu mở kịch bản (Unfreeze Script)
-    FE->>API: POST /api/chapters/{chapterId}/script/unfreeze (Lý do bắt buộc)
-    API->>DB: Script: Frozen -> Draft; Chapter ghi nhận cờ "RefreezeInProgress"
-    API-->>FE: 200 OK (Script Unlocked for Editing)
-
-    Writer->>FE: Sửa thoại hoặc cấu trúc khung tranh
-    Writer->>FE: Bấm "Nộp duyệt bản sửa đổi kịch bản"
-    FE->>API: POST /api/chapters/{chapterId}/script/refreeze
-    
-    %% Phân tách phân loại tác động (Impact Analysis)
-    Note over API: Phân tách tác động (BR-10, BR-14):<br/>1. Text Impact: Chỉ sửa thoại/narration.<br/>2. Visual Impact: Thêm/xóa panel, sửa mô tả hình ảnh.
-    
-    API->>API: So khớp AST Kịch Bản cũ và mới
-    alt Chỉ có Text Impact (Sửa lời thoại)
-        API->>DB: Đánh dấu các bóng thoại liên quan: IsStale = true
-        API->>DB: Giữ nguyên 100% các Layer vẽ của Artist (Không Rework)
-        API->>DB: Tạo Task Rework riêng cho Letterer
-    else Có Visual Impact (Đổi hành động / Đổi góc máy)
-        API->>DB: Đánh dấu Panel bị tác động cờ cảnh báo ⚑
-        API->>DB: Chuyển Task của Panel đó: Approved -> ReworkRequired
-    end
-    
-    alt Writer cố gắng xóa Khung tranh đã hoàn thiện tranh vẽ
-        API-->>FE: 409 Conflict (ERR_CANNOT_DELETE_PANEL_WITH_ARTWORK)
-        FE-->>Writer: Chặn: "Không thể xóa khung tranh P03 vì đã vẽ xong nét mực!"
-    else Hợp lệ
-        API->>DB: Cập nhật Hash kịch bản mới, Script: Draft -> Frozen
-        API-->>FE: 200 OK (Impact Manifest Generated)
-    end
-```
-
-### 5.2 Các Hướng Xử Lý Lỗi Điển Hình
-
-#### Case 5.1: Chặn Xóa Khung Tranh Đang Có Tác Phẩm Nghệ Thuật (Panel Deletion Guard)
-* **Mã lỗi:** `409 Conflict` (`ERR_CANNOT_DELETE_ACTIVE_ARTWORK_PANEL`).
-* **Nguyên nhân:** Bản sửa đổi kịch bản của Writer đã xóa bỏ hoàn toàn một Panel (ví dụ: Panel 04) trong khi Artist đã hoàn thành xong bản vẽ nét (Ink) hoặc lên màu (Color).
-* **Hướng xử lý:**
-  1. Backend từ chối phê duyệt bản kịch bản sửa đổi.
-  2. Trả về mã lỗi kèm danh sách các tác phẩm nghệ thuật sẽ bị phá hủy nếu xóa panel.
-  3. Producer phải vào can thiệp: Chọn phương án di dời bản vẽ sang mục "Lưu trữ phế phẩm" (Archive Scrap Artwork) và ký duyệt xác nhận hủy công sức (Producer Override Sign-off).
-
-#### Case 5.2: Tồn Tại Cờ Tác Động Chưa Xử Lý Khi Khóa Sản Xuất (Unresolved Impact Flag `⚑`)
-* **Mã lỗi:** `409 Conflict` (`ERR_UNRESOLVED_IMPACT_FLAGS`).
-* **Hướng xử lý:** Producer/Editor phải duyệt qua từng cờ `⚑`: Bấm chọn "Chấp nhận bản vẽ cũ không cần sửa" (Dismiss Impact) hoặc "Yêu cầu vẽ lại theo kịch bản mới" (Trigger Rework). Không được để sót bất kỳ cờ nào trước khi đóng lại Gate 2.
+> **Quyết định Q32 (Chốt 2026-11-28):** Kịch bản khoá cứng tại Gate 1, `Frozen` vĩnh viễn và chỉ đọc. `ScriptStatus` chỉ còn `Draft ↔ InReview → Frozen`. Bỏ hoàn toàn luồng Unfreeze / Refreeze kịch bản (`unfreeze-script`, `refreeze-script`, `refreeze-preview`) cùng cơ chế cờ ảnh hưởng do sửa kịch bản khi đang sản xuất (`ScriptImpactClassifier`, cờ ⚑ kịch bản thay đổi, bóng thoại `isStale` do sửa kịch bản). Mọi sửa đổi kịch bản dồn về trước Gate 1: Writer có nút *Rút về bản thảo* (`recall-script`) khi cần, Producer thấy số góp ý còn mở trước khi bấm *Bắt đầu sản xuất*. Nếu cần đổi kịch bản sau Gate 1, các thay đổi phải làm ở chương sau.
+> 
+> *Lưu ý:* Cờ `ImpactFlags` / `InputOutdated` khi Producer mở lại ô tranh đã duyệt (BR-27, BR-12) vẫn được giữ nguyên.
 
 ---
 
@@ -547,11 +521,15 @@ Dưới đây là bảng tổng hợp đầy đủ các mã lỗi nghiệp vụ 
 | `ERR_CAS_CHECKSUM_MISMATCH` | 400 | Asset / Cloud Storage | SHA-256 thực tế khi tải lên khác với Ticket khai báo. | Kiểm tra tính ổn định mạng, đọc lại file từ đĩa cục bộ và upload lại. |
 | `ERR_GEOMETRY_TEXT_OVERFLOW` | 400 | Lettering / Canvas | Text trong bóng thoại tràn ra ngoài ranh giới hình học. | Giảm cỡ chữ (Font size), kéo rộng bóng thoại hoặc ngắt bớt dòng. |
 | `ERR_OVERLAPS_KEY_ARTWORK` | 422 | Lettering / Canvas | Bóng thoại đặt đè lên khuôn mặt nhân vật quan trọng. | Kéo bóng thoại sang vị trí thoáng hơn theo hướng dẫn của hệ thống gợi ý. |
-| `ERR_CANNOT_DELETE_ACTIVE_ARTWORK` | 409 | Script Refreeze / Gate 2 | Xóa khung tranh khi đã có layer vẽ nét hoặc màu. | Producer phải xác nhận hủy công sức (Override) hoặc Writer giữ lại khung tranh. |
-| `ERR_UNRESOLVED_IMPACT_FLAGS` | 409 | Script Refreeze / Production | Còn cờ tác động `⚑` chưa được Producer/Editor giải quyết. | Mở danh sách cờ tác động và chọn "Chấp thuận bản cũ" hoặc "Yêu cầu vẽ lại". |
+| `ERR_CANNOT_DELETE_ACTIVE_ARTWORK` | 409 | Script / Gate 2 (Đã bỏ theo Q32) | Xóa khung tranh khi đã có layer vẽ nét hoặc màu. | Đã bỏ theo Q32: kịch bản khoá cứng sau Gate 1. |
+| `ERR_UNRESOLVED_IMPACT_FLAGS` | 409 | Gate 3 / Producer Reopen (BR-27) | Còn cờ tác động do Producer mở lại ô đã duyệt chưa giải quyết. | Đã bỏ phần kịch bản (Q32); chỉ áp dụng cho cờ mở lại ô tranh (BR-27). |
 | `ERR_GATE3_UNAPPROVED_TASKS` | 409 | Post-Production / Gate 3 | Còn ô Task trong TaskGrid chưa đạt `Approved` (BR-12). | Kiểm tra lại tiến độ các khâu (Pencil, Ink, Color, Lettering) để duyệt nốt. |
 | `ERR_GATE3_OPEN_CHANGE_REQUESTS`| 409 | Post-Production / Gate 3 | Còn yêu cầu sửa lỗi chưa được đóng hoàn toàn. | Hoàn thành sửa lỗi và Reviewer phải xác nhận `Verify` đóng Change Request. |
 | `ERR_PRICING_MODEL_REQUIRED` | 409 | Publishing / Edition | Xuất bản khi chưa cấu hình Free hoặc Paid (D4). | Vào phần Cấu hình giá thiết lập loại truy cập và giá tiền trước khi xuất bản. |
+| `ERR_SCRIPT_VERSION_OUTDATED` | 409 | Pre-Production / Gate 1 | Kịch bản có bản nộp mới hơn bản Producer đang duyệt (Q26/SCR-41). | Tải lại trang để Producer kiểm tra phiên bản kịch bản mới nhất trước khi bấm Bắt đầu sản xuất. |
+| `ERR_CANNOT_RESTORE_APPROVED_ARTWORK` | 409 | Production / Artwork | Khôi phục bản vẽ cũ khi ô task hoặc trang đã đạt `Approved`. | Editor phải thực hiện Reopen ô task (REV-09) trước khi cho phép khôi phục bản vẽ cũ. |
+| `ERR_AI_STREAM_UNAUTHORIZED` | 401/403 | AI Copilot / Realtime | Kết nối SignalR `AiStreamHub` không có token hợp lệ hoặc không thuộc Series. | Gửi kèm cookie `pf_access` và header `X-Requested-With`; tài khoản phải là thành viên trong Series. |
+| `ERR_IMMUTABLE_HISTORY_VIOLATION` | 500 | Core / Persistence Guard | Cố ý thực hiện UPDATE hoặc DELETE trên bảng lịch sử bất biến. | Vi phạm AppendOnlyHistoryGuard. Chỉ được phép INSERT bản ghi mới, tuyệt đối không sửa lịch sử. |
 | `ERR_EDITION_NOT_PUBLISHED` | 404 | Reader / Paywall | Yêu cầu đọc ngôn ngữ chưa được phát hành chính thức. | Trả về 404 Not Found cách ly, hướng dẫn độc giả chọn ngôn ngữ đã phát hành. |
 | `ERR_INSUFFICIENT_FUNDS` | 402 | Reader / Wallet | Số dư ví tiền VNĐ của độc giả nhỏ hơn giá ấn bản. | Điều hướng độc giả sang màn hình Nạp tiền qua mã VietQR SePay. |
 | `ERR_PAYMENT_TRANSACTION_EXPIRED`| 400 | Payment / SePay | Chuyển tiền vào đơn hàng nạp đã quá thời hạn 15 phút. | Hệ thống chuyển vào mục Suspense; Admin sẽ kiểm tra và cộng tiền thủ công. |

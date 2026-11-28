@@ -53,7 +53,7 @@ flowchart TD
    - ❌ **CẤM** tự chế ra các vai trò mới, đổi tên vai trò hoặc thay đổi đường dẫn mặc định (`getRoleDefaultPath`) mà không có yêu cầu từ Master Spec V2.6.
 2. **Quy trình & Máy trạng thái (State Machines & Gates):**
    - Vòng đời sản xuất chương (`PreProduction` $\rightarrow$ `InProduction` $\rightarrow$ `ChapterApproved` $\rightarrow$ `ChapterPublished` / `ChapterHandedOff`).
-   - 4 Cổng kiểm soát chất lượng (Gates 1–4) và luồng phê duyệt Bible Revisions, Concept Art, Script Refreeze.
+   - 4 Cổng kiểm soát chất lượng (Gates 1–4) và luồng phê duyệt Bible Revisions, Concept Art (kịch bản khoá cứng sau Gate 1, Q32).
    - ❌ **CẤM** bỏ qua các điều kiện kiểm tra (gate checks), không tự ý đổi tên enum hoặc bỏ qua các bước trong state transition.
 3. **Hợp đồng Dữ liệu (DTOs & API Contracts):**
    - Không được tự ý xóa, đổi kiểu dữ liệu các trường DTO dùng chung giữa Backend, Frontend và Mobile.
@@ -115,6 +115,21 @@ Khi AI Agent thực hiện bất kỳ nhiệm vụ nào (sửa lỗi, thêm tín
    └── Xác thực Build không lỗi, commit cục bộ trên {work-branch}.
    └── CHỈ push khi hoàn thành trọn vẹn 1 module lớn hoặc khi có lệnh trực tiếp từ Người dùng.
 ```
+
+---
+
+### 🔹 Điều 5: Bất Biến Bảng Kiểm Toán & Lịch Sử (Audit Immutability & Append-Only Guard)
+1. **Các bảng lịch sử kiểm toán bất biến:**
+   - `bible_revision_events`: Nhật ký duyệt và sửa đổi Bible, gắn hash SHA-256 tính toán từ server.
+   - `script_versions`: Lịch sử các phiên bản kịch bản được nộp hoặc tạo bởi AI (`AiProposal`).
+   - `stage_task_history`: Lịch sử chuyển trạng thái của các ô task trên TaskGrid.
+   - `asset_references`: Các phiên bản ảnh layer / artwork đã được commit.
+   - `export_jobs`: Nhật ký các tác vụ kết xuất bản in / bản đọc kỹ thuật số.
+2. **Cơ chế bảo vệ tầng hạ tầng (`AppendOnlyHistoryGuard`):**
+   - Được kích hoạt trực tiếp trong `PanelForgeDbContext.SaveChangesAsync()`.
+   - ❌ **TUYỆT ĐỐI CẤM** chạy câu lệnh `UPDATE` hoặc `DELETE` đối với các bảng được bảo vệ. Bất kỳ cố ý sửa đổi hoặc xóa hàng lịch sử đều ném ngoại lệ `InvalidOperationException` tại tầng Persistence.
+3. **Quy tắc Khôi phục Phiên bản Không Phá Hủy (Non-destructive Version Restore):**
+   - Khi khôi phục kịch bản (SCR-23) hoặc khôi phục artwork (ART-16): Hệ thống tạo bản ghi mới với `VersionNumber = max + 1` trỏ đến cùng nội dung/tài nguyên cũ. Không sửa trạng thái hoặc ghi đè bản ghi cũ, bảo toàn tính toàn vẹn 100% của chuỗi sự kiện.
 
 ---
 

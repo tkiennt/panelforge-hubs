@@ -61,10 +61,10 @@
 - [ ] Đọc `IPageLetteringCompositor` + implementation; chuyển sang `Channel<T>` + `BackgroundService`, kích hoạt khi cả Ink & Lettering submitted (ASG-02).
 - [ ] Lưu composite qua CAS, gắn với Submission để Editor xem.
 
-#### ART-16 · Khôi phục bản ảnh cũ (Q27) — BE + FE · ❌ · mới
-- [ ] [BE] `RestoreArtworkVersionCommand(assetReferenceId)`: tạo `AssetReference` mới `VersionNumber = max + 1` trỏ lại `AssetId` của bản cũ (0 byte R2, append-only). Quyền giống upload: người được giao Page/Panel, đúng công đoạn, chương chưa khoá. Panel/Trang đang `Approved` → 409 (Editor phải mở lại trang — [REV-09](05_REVIEW_PLAN.md)).
-- [ ] [FE] Dải phiên bản ảnh trên bàn vẽ: xem bản cũ, "Dùng lại bản này".
-- [ ] Test: khôi phục tạo bản n+1 cùng `AssetId`; Panel `Approved` → 409; người không được giao → 403.
+#### ART-16 · Khôi phục bản ảnh cũ (Q27) — BE + FE · ✅ Hoàn thành trên nhánh `deploy` (commit `fbe5432`)
+- [x] [BE] `RestoreArtworkVersionCommand(assetReferenceId)`: tạo `AssetReference` mới `VersionNumber = max + 1` trỏ lại `AssetId` của bản cũ (0 byte R2, append-only). Quyền kiểm tra qua `ArtworkWriteRules`: người được giao ô TaskGrid V3 (hoặc phân công V2). Ô đã `Approved` → 409 (Editor phải mở lại ô task qua REV-09).
+- [x] [FE] Dải phiên bản ảnh trên bàn vẽ (`ArtworkPanel.tsx`): xem lịch sử bản cũ và nút "Khôi phục phiên bản" (Restore Version) không cần upload lại.
+- [x] Test: Unit test `ArtworkUploadTests` và các ca kiểm thử khôi phục version.
 
 #### ART-17 · Upload song song: 409 thay vì 500 & helper trùng khoá — BE · ❌ · VERSION_REVIEW mục 4
 - [ ] [BE] Helper dùng chung `DbErrors.IsUniqueViolation(ex, indexName?)` kiểm `PostgresException.SqlState == "23505"` (thay cách so chuỗi tên index ở `AddBibleEntryRevisionCommand.IsVersionUniqueViolation`).

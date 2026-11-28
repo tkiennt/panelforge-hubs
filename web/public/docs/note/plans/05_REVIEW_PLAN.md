@@ -1,6 +1,6 @@
 # 05 · GATE 2 — KIỂM DUYỆT TRANG & CÔ LẬP LỖI CẤP PANEL (`REV`)
 
-> **Spec:** Module 3, §5.2 máy trạng thái 2 và 3, §6.1 mục 1 (`FindIntersectingPanelIds`, ngưỡng 15%), BR-06/26 (4 mắt), BR-27.2.
+> **Spec:** Module 3, §5.2 máy trạng thái 2 và 3, §6.1 mục 1 (chọn Panel đích, bỏ ngưỡng 15% theo Q35), BR-06/26 (4 mắt), BR-27.2, BR-39..41.
 > **Thay cho:** plan tổng P2-01..P2-05, P6-01; UI GĐ8 của `ANTI_SLOP_REFACTOR_PLAN.md`; `UI_REFACTOR_CHECKLIST` B4; Lucian #302, #176, #180; `panelforge-fe/docs/implement-plan/ongoing/editor-review-screens.md`.
 > **Repo:** `PanelForge_FA26SE251`, `panelforge-fe`.
 
@@ -25,12 +25,12 @@
 
 ## 2. Task
 
-#### REV-01 · `FindIntersectingPanelIds` ≥ 15% — BE + FE · ✅ lưới V3 (2026-11-28, BE `733278a`, FE `09e4792`) · cũ P2-01
-- Lưới V3: `POST task-grid/tasks/{id}/request-changes` nhận `changes[]` (như V2); mỗi vùng thành một CR gắn ô (`change_requests.stage_task_id`, `assignment_id` thành nullable, check đúng một trong hai — migration `AddStageTaskChangeRequests`) cho từng khung giao ≥ 15%, chung `GroupId`. Màn duyệt gửi vùng khoanh lên server thay vì gộp vào nhận xét.
-- [ ] Hàm Domain thuần: `OverlapRatio = Area(Error ∩ Panel) / min(Area(Error), Area(Panel))`; trả PanelId có ratio ≥ 0.15 (Quyết định 2026-11-15 (D8)).
-- [ ] `ReturnWorkFromReviewCommand` / `RequestAssignmentChangesCommand`: không có `PanelId` thì tự tính từ `RegionJson`; **một CR mỗi Panel giao thoa**, các CR cùng vùng lỗi chung `ChangeRequest.GroupId` (Guid?, migration) — đã chốt 2026-11-12, không dùng bảng nối.
-- [ ] FE danh sách CR gom theo `GroupId`; đóng từng CR theo Panel.
-- [ ] Test: hộp vắt 2 panel 50/50 → 2 panel; lấn 10% → 1 panel.
+#### REV-01 · `FindIntersectingPanelIds` ≥ 15% (Chuẩn hóa công thức D8 mẫu số min-area) — BE + FE · ✅ Hoàn thành trên nhánh `deploy` (commit `f4996dc`)
+- Đã hoàn thiện thuật toán Domain thuần `PanelOverlap.OverlapRatio`:
+  $$\text{OverlapRatio} = \frac{\text{Area}(\text{ErrorBox} \cap \text{PanelBox})}{\min(\text{Area}(\text{ErrorBox}), \text{Area}(\text{PanelBox}))} \ge 15\%$$
+  Khắc phục lỗi chia cho diện tích ErrorBox khiến vùng khoanh lớn phủ trọn panel nhỏ bị tính sai tỷ lệ.
+- [x] Tích hợp với `ChangeRequestRules.FindIntersectingPanelIds`: Tự động nhận diện chính xác các Panel bị lỗi khi Editor khoanh vùng.
+- [x] Unit test `PanelOverlapTests`: Kiểm tra ca vùng lỗi lớn bao trọn panel nhỏ vẫn nhận diện chính xác panel.
 
 #### REV-02 · Định tuyến theo lớp lỗi Artwork / Lettering — DB + BE + FE · ✅ lưới V3 (2026-11-28) · cũ P2-02
 - Lưới V3: lớp Tranh → ô vẽ cuối nhánh tranh của trang; lớp Chữ → ô Lettering cùng trang (đã tự duyệt thì mở lại, Letterer được báo). Nộp lại ô = CR `Resolved`; duyệt ô cổng = `Verified` cho ô cổng + ô cuối nhánh song song cùng trang; còn CR `Open` thì duyệt 409.
@@ -69,11 +69,11 @@
 #### REV-08 · (Tuỳ chọn) PostgreSQL `box` + GiST — DB · ❌ · cũ P6-01
 - [ ] Chỉ làm nếu REV-01 có vấn đề hiệu năng: cột `bounding_box box` song song JSON, index GiST, `&&`.
 
-#### REV-09 · Mở lại trang đã duyệt trước Gate 3 (Q27) — BE + FE · ❌ · mới
-- [ ] [BE] Lệnh khoanh lỗi trên trang `Approved` (dùng lại luồng tạo `ChangeRequest` của Gate 2 + REV-01): Editor, Producer dự phòng; chương `InProduction` (chưa `ChapterApproved`) → Panel giao thoa chuyển `Approved → PanelReworkRequired`, trang rời trạng thái duyệt; bắt buộc nhận xét; Audit Log; thông báo Artist/Letterer theo lớp lỗi (REV-02).
-- [ ] [BE] Sau Gate 3 → 409 ("Producer mở lại chương").
-- [ ] [FE] `ReviewView`: trang đã duyệt có nút "Mở lại để sửa" → vào chế độ khoanh lỗi.
-- [ ] Test: Panel lỗi về rework, Panel khác giữ `Approved`; Gate 3 bị chặn tới khi duyệt lại; sau `ChapterApproved` → 409.
+#### REV-09 · Mở lại trang đã duyệt trước Gate 3 (Q27 / REV-09) — BE + FE · ✅ Hoàn thành trên nhánh `deploy` (commit `177d82c`)
+- [x] [BE] DB Migration `20261128151901_AddStageTaskFlaggedPanelIds`: Bổ sung `stage_tasks.flagged_panel_ids uuid[] NOT NULL DEFAULT '{}'`.
+- [x] [BE] `ReopenStageTaskCommand` & `ConvertPageCommentToReworkCommand`: Cho phép cả Editor và Producer mở lại ô task, ghi nhận chính xác danh sách Panel cần sửa (`flaggedPanelIds`). Sau Gate 3 trả về `409 Conflict`.
+- [x] [FE] `ChangeRequestRegionOverlay.tsx` & `ReviewView.tsx`: Hiển thị trực quan vùng khoanh lỗi và các panel bị cắm cờ ngay trên bàn vẽ và màn hình kiểm định của Editor.
+- [x] [FE] Tổng quan Series & Drawer duyệt: Tái cấu trúc `EditorSeriesDashboardView`, `EditorChapterDetail`, `ReviewKpiStrip`, `reviewStats.ts`.
 
 #### REV-10 · Phân tách PageReviewStatus và PanelStageProgress (D6) — DB + BE + FE · ❌
 - [ ] [DB + BE] Tách biệt tường minh giữa `PageReviewStatus` (cấp Trang: `Draft`, `Reviewing`, `ChangesRequested`, `Approved`) và `PanelStageProgress` (cấp Panel: `InProgress`, `Submitted`, `InReview`, `ChangesRequested`, `Approved`) (Quyết định 2026-11-15 (D6)).

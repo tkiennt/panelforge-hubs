@@ -96,8 +96,8 @@
 | M3-01 | Hàng đợi review của Editor | ✅ | `GetEditorReviewQueueQuery`, FE `roles/editor/views/ReviewView.tsx`, `EditorDeskView.tsx` |
 | M3-02 | Luật 4 mắt BR-06 (Reviewer ≠ Assignee ≠ Submitter → 403) | ✅ | `ReviewRules.cs:25-30` chặn cả Assignee và người từng nộp; P0-04 bổ sung cùng luật cho `ReturnWorkFromReviewCommand` (đường trả việc từ màn duyệt cả chương) |
 | M3-03 | Rework bắt buộc vùng khoanh + nhận xét | ✅ 🔍 | `ReturnWorkFromReviewCommand` + `ChangeRequest.ValidateRegion` |
-| M3-04 | **`FindIntersectingPanelIds()` – OverlapRatio ≥ 15%** | ❌ (Huỷ theo Q35) | Đã huỷ theo Q35 — Editor chọn Panel đích |
-| M3-05 | Chỉ Panel lỗi về `ReworkRequired`, Panel khác giữ Approved | 🟡 | `StageProgress` theo Panel có `ReopenForRework/RequestChanges`; cần nối với M3-04 và đảm bảo Assignment cấp Page không kéo cả trang về rework |
+| M3-04 | **`FindIntersectingPanelIds()` – OverlapRatio ≥ 15%** | ✅ | Quyết định D8: mẫu số $\min(\text{Area})$, `PanelOverlap.OverlapRatio` commit `f4996dc` |
+| M3-05 | Chỉ Panel lỗi về `ReworkRequired`, Panel khác giữ Approved | ✅ | TaskGrid V3 `StageTask.FlaggedPanelIds` cô lập panel lỗi, commit `177d82c` (REV-09/Q27) |
 | M3-06 | **Định tuyến theo lớp lỗi (Artwork vs Lettering)** | ❌ | `ChangeRequest` không có trường Layer; `ResponsibleUserId` lấy từ assignment đích |
 | M3-07 | Cờ `is_artwork_updated_alert` (⚠️ Check Balloon Fit) khi Panel bị sửa nét | ❌ | Liên quan M2-13 |
 | M3-08 | Vòng đời CR `Open → Resolved → Verified` (+Reopen/Reject) | ✅ | `ChangeRequest.Resolve/Verify/Reopen/Reject`, commands tương ứng |
