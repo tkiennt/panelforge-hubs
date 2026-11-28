@@ -242,6 +242,23 @@ Hợp đồng API:
 | `PUT /api/admin/studio-resources/price` | Admin | `{ pricePerGbVnd, pricePerMillionTokensVnd }`, append-only, Audit |
 | `GET /api/publisher/revenue` | Publisher, Admin (đọc) | `summary` thêm `studioPackageRevenueVnd`, `studioResourcesRevenueVnd` |
 
+#### OPS-42 · Danh mục gói Studio (D13) và trang Bảng giá — DB + BE + FE ✅ (28/11, nhánh `deploy-b2b`, BE `82daa9c`, FE `159aec4` + `a827de8` + `98aac4f`)
+User chốt 28/11: thay **một giá** gói mở Studio (OPS-40) bằng **danh mục nhiều gói** do Admin cấu hình. Mua lần đầu → `CanCreateStudio` + tài nguyên của gói vào kho (OPS-41); mua tiếp → chỉ cộng tài nguyên. Admin, Publisher không mua được. Admin chỉ đặt giá và nội dung gói (C1, C7 giữ nguyên).
+- [x] [DB] Bảng `studio_plans` (`name` ≤ 80, `description` ≤ 500, `price_vnd` 1.000–50.000.000, `storage_bytes`, `ai_tokens` (ít nhất một > 0), `is_highlighted`, `sort_order`, `is_active`, `changed_by_user_id`), cột `payment_transactions.studio_plan_id`. Migration `AddStudioPlans` tạo sẵn "Gói Khởi đầu" từ giá cũ `studio_package_prices` (bảng cũ giữ làm lịch sử).
+- [x] [BE] Admin tạo/sửa/ẩn gói, Audit `STUDIO_PLAN_CREATED` / `STUDIO_PLAN_UPDATED` (trước → sau). Mua: Audit `STUDIO_PLAN_PURCHASED`, giao dịch `StudioPackage` gắn `studioPlanId`. Bỏ endpoint `studio-package` cũ.
+- [x] [FE] Xoá hẳn mock mode (`?mock=1`, token `mock-*`, dữ liệu mẫu).
+- [x] [FE] `/catalog/pricing` (`ReaderPricingView`): thẻ gói, gói nổi bật, xác nhận mua, thiếu tiền → nạp Ví đúng số còn thiếu, giá đổi → tải lại; mua lần đầu mở `/workspaces?create=1`. `/catalog/open-studio` chuyển hướng về đây. Trang chủ đọc truyện có banner "Bạn muốn làm truyện?" kèm giá gói rẻ nhất.
+- [x] [FE] Thẻ "Danh mục gói Studio" ở tab Người dùng & quyền của Admin (`StudioPlansCard`).
+
+Hợp đồng API:
+
+| Endpoint | Ai gọi | Request / Response |
+|---|---|---|
+| `GET /api/catalog/studio-plans` | Công khai | `StudioPlanDto[] { id, name, description, priceVnd, storageBytes, aiTokens, isHighlighted, sortOrder }` (chỉ gói đang bán, theo `sortOrder` rồi giá) |
+| `GET /api/admin/studio-plans` | Admin | `{ plans: AdminStudioPlanDto[] (+ isActive, purchaseCount, updatedAt, changedByName), minPriceVnd, maxPriceVnd, nameMaxLength, descriptionMaxLength }` |
+| `POST /api/admin/studio-plans` · `PUT /api/admin/studio-plans/{id}` | Admin | `SaveStudioPlanRequest { name, description, priceVnd, storageBytes, aiTokens, isHighlighted, sortOrder, isActive }` → `AdminStudioPlansDto`; 400 sai giới hạn |
+| `POST /api/wallet/studio-plans/{id}/purchase` | User (không phải Admin/Publisher) | `{ expectedPriceVnd }` → `{ planId, planName, priceVnd, storageBytesAdded, aiTokensAdded, remainingBalanceVnd, orderCode, openedStudio, canCreateStudio }`; 400 thiếu tiền, 403 sai vai trò, 404 gói ẩn, 409 `PRICE_CHANGED` |
+
 ### GĐ3 · Để sau
 Tách dung lượng sản xuất và phát hành; link R2 ký trực tiếp, CDN (thuộc `RDR`). Gói thuê bao, nhiều Publisher, chia doanh thu: ngoài phạm vi (gói mở Studio một lần làm ở OPS-40).
 
