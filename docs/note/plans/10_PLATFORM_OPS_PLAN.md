@@ -219,6 +219,29 @@ Hợp đồng API:
 | `GET /api/admin/studio-package` | Admin | `AdminStudioPackageDto { priceVnd?, changedAt?, changedByName?, purchaseCount }` |
 | `PUT /api/admin/studio-package/price` | Admin | `{ priceVnd }` → `AdminStudioPackageDto`; 400 ngoài khoảng |
 
+#### OPS-41 · Kho tài nguyên Producer (D12): mua dung lượng và token AI bằng Ví — DB + BE + FE ✅ (28/11, nhánh `deploy-b2b`, BE `04b3001` + `b2b76b4`, FE `5f8fd19` + `c77f956`)
+Producer có một **kho** dung lượng và token AI (token mua một lần, không reset đầu tháng) rồi tự chia cho các Studio mình sở hữu. Tổng phần đã chia không vượt kho.
+- [x] [DB] `studio_resource_pools` (một kho mỗi `owner_id`, `storage_bytes`, `tokens`, `xmin`), bảng giá append-only `studio_resource_prices` (`price_per_gb_vnd`, `price_per_million_tokens_vnd`), cột `workspace_ai_configs.is_prepaid_token_budget`, enum `PaymentTransactionType.StudioResources = 6`. Migration `AddStudioResourcePools`.
+- [x] [BE] Mua gói Mở Studio (OPS-40) kèm kho đủ cho **1 Studio** theo chính sách hạn mức mặc định (OPS-20). Gói cho tạo nhiều Studio; muốn thêm thì mua tài nguyên.
+- [x] [BE] Tạo Studio khi có kho: client chọn phần chia (mặc định = chính sách), kho không đủ → 409 `INSUFFICIENT_STUDIO_RESOURCES`. Producer cấp quyền trước D12 (chưa có kho) giữ cách cũ.
+- [x] [BE] Chủ Studio chia lại tài nguyên: không thấp hơn phần đã dùng, không vượt kho, chỉ chủ sở hữu (Producer được mời thì không).
+- [x] [BE] Mua thêm bằng Ví: giá do server tính theo đơn giá Admin đặt, `expectedTotalVnd` khác → 409 `PRICE_CHANGED`; giao dịch `StudioResources` (Approved, không gắn Workspace, là doanh thu nền tảng), Audit `STUDIO_RESOURCES_PURCHASED`.
+- [x] [BE] **Admin không cộng tài nguyên miễn phí** (user chốt 28/11, C7): bỏ `POST /api/admin/users/{id}/studio-resources`. Màn Tài nguyên, duyệt yêu cầu tăng hạn mức (OPS-21) và `PUT /api/admin/workspaces/{id}/quota` trên Studio có kho: mức mới phải > 0 và nằm trong kho, vượt → 409 `INSUFFICIENT_STUDIO_RESOURCES` (yêu cầu tăng giữ trạng thái Chờ duyệt).
+- [x] [BE+FE] Báo cáo doanh thu Publisher có thêm `studioPackageRevenueVnd`, `studioResourcesRevenueVnd` (cộng vào tổng; chỉ có khi không lọc theo Studio / tên truyện) và thẻ "Bán gói & tài nguyên Studio".
+- [x] [FE] Màn Tài nguyên Studio cho Producer (kho, phần đã chia, chia lại, mua thêm); Admin chỉ còn ô đặt đơn giá.
+
+Hợp đồng API:
+
+| Endpoint | Ai gọi | Request / Response |
+|---|---|---|
+| `GET /api/workspaces/resources` | Đăng nhập | `StudioResourcesDto { hasPool, storage?, tokens? ({ total, allocated, remaining }), studios[{ workspaceId, name, storageQuotaBytes, usedStorageBytes, tokenQuota, usedTokens }], suggestedStorageBytes, suggestedTokens, pricePerGbVnd?, pricePerMillionTokensVnd? }` |
+| `PUT /api/workspaces/{id}/resources` | Chủ Studio | `{ storageQuotaBytes, tokenQuota }` → `StudioResourcesDto`; 403 không phải chủ, 409 `INSUFFICIENT_STUDIO_RESOURCES` |
+| `POST /api/workspaces` | User có `CanCreateStudio` | thêm `storageQuotaBytes?`, `tokenQuota?` (chỉ dùng khi có kho); 409 `INSUFFICIENT_STUDIO_RESOURCES` |
+| `POST /api/wallet/studio-resources` | Producer | `{ storageGb, tokenMillions, expectedTotalVnd }` (0..1.000 mỗi loại) → `{ totalVnd, remainingBalanceVnd, orderCode, resources }`; 400 thiếu tiền, 403 chưa mua gói, 404 chưa bán, 409 `PRICE_CHANGED` |
+| `GET /api/admin/studio-resources/price` | Admin | `{ pricePerGbVnd?, pricePerMillionTokensVnd?, changedAt?, changedByName?, minPriceVnd, maxPriceVnd }` |
+| `PUT /api/admin/studio-resources/price` | Admin | `{ pricePerGbVnd, pricePerMillionTokensVnd }`, append-only, Audit |
+| `GET /api/publisher/revenue` | Publisher, Admin (đọc) | `summary` thêm `studioPackageRevenueVnd`, `studioResourcesRevenueVnd` |
+
 ### GĐ3 · Để sau
 Tách dung lượng sản xuất và phát hành; link R2 ký trực tiếp, CDN (thuộc `RDR`). Gói thuê bao, nhiều Publisher, chia doanh thu: ngoài phạm vi (gói mở Studio một lần làm ở OPS-40).
 
@@ -242,6 +265,7 @@ OPS-22 độc lập sau OPS-02
 |---|---|---|---|
 | C0 | Nhánh tên "admin-b2b" có nghĩa là muốn làm B2B (bán gói cho Studio) không? | Toàn plan, OPS-40 | ✅ Đổi 28/11 (spec D11): bán **gói mở Studio** cho độc giả, mua một lần vĩnh viễn bằng Ví, Admin đặt giá. Thuê bao, nhiều Publisher, chia doanh thu vẫn ngoài phạm vi |
 | C1 | Ai nắm tài khoản ngân hàng và duyệt VietQR: 2A (đúng V2.6) hay 2B (Admin nắm hết, sửa spec)? | OPS-10 | ✅ Chốt 28/11: Publisher cấu hình và duyệt (đúng BR-32 V2.6), Admin chỉ đọc |
+| C7 | Admin có được cộng dung lượng / token vào kho Producer mà không thu tiền không? | OPS-41 | ✅ Chốt 28/11: **Không**, Producer chỉ có thêm tài nguyên bằng cách mua bằng Ví. Admin vẫn đặt đơn giá (như giá gói OPS-40) |
 | C2 | Gỡ VIP khỏi Backend, giữ lịch sử giao dịch? | OPS-11 | Gỡ |
 | C3 | Gói export và ảnh `webp` dẫn xuất có tính vào dung lượng Studio không? | OPS-02 | Export: có, vì Studio tạo ra; `webp` cache: không |
 | C4 | Danh sách màn/endpoint Admin được đọc trong Studio | OPS-05 | Lập danh sách ở OPS-05 rồi chốt |
