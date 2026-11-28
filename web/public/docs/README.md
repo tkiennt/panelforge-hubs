@@ -29,7 +29,7 @@
 - **[workflow-sequence-diagrams.md](./architecture/workflow-sequence-diagrams.md)**: Sơ đồ tuần tự (Sequence Diagrams) mô tả chi tiết tương tác đa thành phần cho các Workflow cốt lõi của nền tảng V2.6.
 - **[PANELFORGE_CORE_FLOWS_AND_EXCEPTION_HANDLING_GUIDE.md](./architecture/PANELFORGE_CORE_FLOWS_AND_EXCEPTION_HANDLING_GUIDE.md)**: Đặc tả chi tiết các luồng hệ thống, điểm kiểm tra an toàn (Quality Gates), chế độ thất bại và chiến lược xử lý lỗi tập trung RFC 7807 (ProblemDetails).
 - **[storage-architecture.md](./architecture/storage-architecture.md)** & **[storage-strategy.md](./architecture/storage-strategy.md)**: Kiến trúc lưu trữ ảnh (Cloudflare R2, CAS SHA-256, biến thể ảnh) và chiến lược lưu trữ theo loại dữ liệu; `storage-strategy.md` ghi các điểm chỉnh so với `storage-architecture.md`.
-- **[deployment-architecture.md](./architecture/deployment-architecture.md)**: Kiến trúc triển khai hạ tầng đám mây (Cloudflare Pages, Cloudflare Tunnel, Cloudflare R2, Oracle Cloud VM) và quy trình vận hành CI/CD cho môi trường Staging & Production.
+- **[deployment-architecture.md](./architecture/deployment-architecture.md)**: Hạ tầng đang chạy: FE trên Cloudflare Pages, BE + Postgres trên 1 VM Azure (Docker Compose, Caddy), bản test theo nhánh `deploy`, bản chính thức theo `main`; cách DB được tạo, migrate và backup.
 - Máy trạng thái chuẩn nằm trong Master Spec §5.2 (Mermaid); không giữ sơ đồ PlantUML riêng.
 
 ### 4. Kế hoạch & Điều phối Triển khai (`docs/note/` & `docs/tracking/`)
