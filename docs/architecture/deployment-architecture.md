@@ -13,7 +13,7 @@
 flowchart TB
     U["Người dùng (Browser / Mobile)"]
 
-    subgraph CF ["Cloudflare Pages (project panelforge-dx3)"]
+    subgraph CF ["Cloudflare Pages (project panelforge, domain panelforge-dx3.pages.dev)"]
         FEMain["panelforge-dx3.pages.dev<br/>(FE nhánh main)"]
         FETest["deploy.panelforge-dx3.pages.dev<br/>(FE nhánh deploy, preview)"]
     end
@@ -123,21 +123,23 @@ sudo docker compose exec -T postgres-main pg_dump -U panelforge -Fc panelforge >
 
 ## 5. Frontend: Cloudflare Pages
 
-- Project `panelforge-dx3`: nhánh `main` → production (`panelforge-dx3.pages.dev`), nhánh khác → preview `<nhánh>.panelforge-dx3.pages.dev`.
+- Project Pages tên `panelforge` (domain `panelforge-dx3.pages.dev`), nối Git với `tkiennt/panelforge-fe`, build `npm run build`, output `dist`: nhánh `main` → production (`panelforge-dx3.pages.dev`), nhánh khác → preview `<nhánh>.panelforge-dx3.pages.dev`.
 - URL backend được **nhúng lúc build** từ `VITE_API_URL` / `VITE_APP_URL`. Thiếu biến thì code rơi về `http://localhost:5044` và site không gọi được API.
-- **Biến build lấy từ `wrangler.toml` trong repo FE, không lấy từ dashboard.** Repo có `wrangler.toml` thì Cloudflare bỏ qua biến đặt trong dashboard lúc build. Mỗi nhánh build bằng `wrangler.toml` của chính nhánh đó:
+- **Biến build đặt trong dashboard** (**Settings → Variables and Secrets**), mỗi tab một bộ. Repo FE **không** được có `wrangler.toml`: có file đó thì Cloudflare bỏ qua biến trong dashboard (nguyên nhân FE production từng gọi `localhost`).
 
-| Khối trong `wrangler.toml` | Áp cho | `VITE_API_URL` |
-|---|---|---|
-| `[vars]` | Production (nhánh `main`) | `https://panelforge.koreacentral.cloudapp.azure.com/api` |
-| `[env.preview.vars]` | Preview (mọi nhánh khác: `deploy`, `dev`…) | `https://panelforge.koreacentral.cloudapp.azure.com:8443/api` |
+| Tab Cloudflare | Áp cho | Copy từ | `VITE_API_URL` |
+|---|---|---|---|
+| Production | nhánh `main` | `panelforge-fe/.env.production.example` | `https://panelforge.koreacentral.cloudapp.azure.com/api` |
+| Preview | `deploy`, `dev`, nhánh khác | `panelforge-fe/.env.staging.example` | `https://panelforge.koreacentral.cloudapp.azure.com:8443/api` |
 
-- `VITE_APP_URL` giống `VITE_API_URL` nhưng bỏ `/api`.
-- `wrangler.toml` có khối `[vars]` từ commit `18969761` (2026-11-27). Nhánh `main` của FE chưa có commit này, nên FE production đang gọi `localhost:5044` cho tới khi promote FE vào `main`.
+- `VITE_APP_URL` giống `VITE_API_URL` nhưng bỏ `/api`; 6 biến `VITE_FIREBASE_*` của project `panel-forge-f84db` có sẵn trong 2 file trên.
+- Biến được nhúng lúc build: đổi biến xong phải **Retry deployment** bản mới nhất của tab đó.
+- `wrangler.toml` đã xoá trên nhánh `deploy` (commit `1c666591`). Nhánh `main` của FE vẫn còn file này nên biến Production trong dashboard chỉ có hiệu lực sau khi promote FE vào `main`.
 
 - Caddy đổi `/api/hubs/*` thành `/hubs/*` nên SignalR dùng chung `VITE_API_URL`.
 - `public/_redirects` (`/* /index.html 200`) cho SPA routing; `public/_headers` đặt COOP `same-origin-allow-popups` cho đăng nhập Google.
-- Workflow `deploy-cloudflare.yml` (chạy sau "Frontend CI" xanh) đang ghi `--project-name=panelforge-fe`, khác project thật `panelforge-dx3`. Nếu nhóm deploy bằng Git integration của Cloudflare thì workflow này không phải đường chính; cần thống nhất một cách.
+- Chỉ deploy qua Git integration. Workflow `deploy-cloudflare.yml` (trỏ nhầm project `panelforge-fe`) đã xoá trên nhánh `deploy`.
+- Môi trường biến chọn ở ô `production` / `preview` trong menu Settings của project, rồi dùng **Import .env** với 2 file mẫu.
 
 ---
 
@@ -146,7 +148,7 @@ sudo docker compose exec -T postgres-main pg_dump -U panelforge -Fc panelforge >
 1. Bản test (`deploy`) chạy ổn: API `:8443` trả 200, FE `deploy.panelforge-dx3.pages.dev` đăng nhập và gọi API được.
 2. `dotnet build` Release và `npm run typecheck` xanh.
 3. Liệt kê migration mới so với `main` (`git diff --name-only origin/main..origin/deploy -- src/PanelForge.Infrastructure/Persistence/Migrations`); có xoá cột/bảng thì backup `pg_main`.
-4. `wrangler.toml` của nhánh sắp lên `main` có khối `[vars]` trỏ đúng API bản chính thức (mục 5).
+4. Biến tab Production trên Cloudflare đã đặt và nhánh sắp lên `main` không còn `wrangler.toml` (mục 5).
 5. Promote theo quy trình nhóm (`dev` → `main` qua `promote_branch.ps1`), theo dõi `journalctl -fu panelforge-deploy`.
 
 ---
