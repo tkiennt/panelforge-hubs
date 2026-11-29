@@ -25,6 +25,7 @@
 
 | Người | Repo | Việc | Spec (BR / Module / Q) | Nhánh | File chính | Bắt đầu |
 |---|---|---|---|---|---|---|
+| hoa03 (AI agent Claude) | BE + FE | Ấn bản ngôn ngữ rẽ nhánh từ bản gốc đã duyệt: Producer mở + giao Letterer/Writer/Artist, lớp bóng riêng theo ngôn ngữ, màn dịch tối giản. BE xong `5708a945` (đã push, chưa PR); FE chờ TASK-391..393. **Migration** `AddLanguageEditionBranch` (`chapter_editions`: `opened_at`, `opened_by_id`, `assignee_user_id`, `base_snapshot_id`, `is_source_outdated`, `last_review_comment`). **API mới** `POST /api/chapters/{chapterId}/editions/{lang}/open`, `PUT .../assignee`, `GET .../workspace`, `GET /api/me/edition-tasks`, `POST/PUT/DELETE /api/pages/{pageId}/translations/{lang}/elements[/{elementId}]`. **BREAKING** gỡ `PUT /api/pages/{pageId}/elements/{elementId}/translations/{lang}` | BR-34, BR-06, BR-20, BR-11 | `feature/language-edition-branch` (từ `origin/trungkien`) | BE `Features/Chapters/Commands/Editions/*`, `EditionWorkGuard.cs`, `Page.cs`, `ChapterEdition.cs` | 2026-11-29 |
 | DontPassAway | BE + FE | Series Bible: refactor màn hình, quyền thẩm định theo §5.1 (Writer/Editor endorse, Producer khoá, Admin không khoá), khoá Canon cho Nhân vật/Bối cảnh/Đạo cụ | Module 1, §5.1, §5.2, BR-01, BR-15 | `feature/series-bible-spec-v26` | `src/shared/features/series-bible/*`, `roles/editor/views/BibleReviewView.tsx`; BE `BibleController.cs` | 2026-11-12 |
 
 ---
