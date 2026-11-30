@@ -148,7 +148,7 @@ Google Fonts đã **chia font CJK thành khoảng 90–125 lát `unicode-range`*
 ### Giai đoạn B — SFX trong bản dịch (gắn TRN + lt-05)
 
 #### SFX-05 · Chế độ SFX theo ấn bản: Thay thế / Giữ gốc + chú thích / Không áp dụng — BE + DB + FE + QA · ❌
-**Phụ thuộc:** TASK-10.3 (`TranslationDisposition` trên bóng dịch), TASK-11.6 (lt-05). Cần Kiên chốt Q1, Q2.
+**Phụ thuộc:** TASK-10.3 (`TranslationDisposition` trên bóng dịch), TASK-11.6 (lt-05). Q1, Q2 đã chốt (§5).
 - [ ] [BE] Dùng `TranslationDisposition` của TASK-10.3 cho `SOUND_EFFECT`:
   - `Translated`: SFX thay bằng chữ ngôn ngữ đích, kiểu/góc riêng theo ngôn ngữ (đã có trên lớp dịch).
   - `KeepOriginal` + lý do: giữ SFX gốc. Tuỳ chọn **chú thích nhỏ** (gloss).
@@ -237,10 +237,21 @@ Google Fonts đã **chia font CJK thành khoảng 90–125 lát `unicode-range`*
 
 ---
 
-## 5. Câu hỏi cần Kiên chốt
+## 5. Quyết định đã chốt (Kiên, 2026-12-01)
 
-| # | Câu hỏi | Đề xuất mặc định |
+| # | Câu hỏi | Quyết định |
 |---|---|---|
+| Q1 | Lưu chú thích SFX "giữ gốc" ở đâu | Trường `Gloss` (≤ 40 ký tự) trên bóng dịch `KeepOriginal`; ảnh xuất vẽ chú thích nhỏ cạnh SFX gốc |
+| Q2 | Mặc định SFX trong ấn bản dịch | SFX chữ trên canvas mặc định **Thay thế**; SFX vẽ tay trên ảnh mặc định **Giữ gốc + chú thích**; chưa lấy theo Series Bible. Luôn cần người bấm |
+| Q3 | Góc nghiêng SFX | Kéo tự do −45°…45°, bước 5°, có nút về 0° |
+| Q4 | Bóng đổ / giãn chữ (SFX-08) | Không làm đợt này |
+| Q5 | Ấn bản CJK | Không cam kết trong đồ án; giữ `vi`/`en`, kiến trúc font theo ngôn ngữ chừa chỗ cho CJK (SFX-09 hoãn) |
+| Q6 | SFX vẽ tay | Quy định Artist vẽ SFX trên lớp riêng; bỏ hẳn xoá chữ bằng ML (SFX-10) |
+| Q7 | Dịch máy LibreTranslate | Dịch máy và AI đều thành gợi ý (`AiSuggestion`), người dịch chấp nhận mới ghi vào bóng — gộp vào TASK-10.7 |
+| Q8 | BR-34(2) lệch code | Sửa đặc tả theo code: mỗi ngôn ngữ có vị trí, góc, kiểu chữ riêng (ghi Q mới vào Nhật ký quyết định spec) |
+| Q9 | Vừa bóng chỉ ở FE | Chấp nhận lệch đo FE/BE ±1px; BE vẫn là nguồn chuẩn cảnh báo tràn khi nộp |
+
+---|---|---|
 | Q1 | SFX "giữ gốc + chú thích": lưu chú thích là trường `Gloss` trên bóng dịch, hay một element dẫn truyện nhỏ riêng? | Trường `Gloss` (giữ liên kết với SFX, tính trong disposition) |
 | Q2 | Mặc định cho SFX trong ấn bản dịch: thay thế hay giữ gốc + chú thích? Có lấy theo mục Phong cách của Series Bible không? | Theo Bible nếu có mục SFX, không có thì "Thay thế". Luôn cần người bấm |
 | Q3 | Góc nghiêng SFX: chỉ 4 mức −15°/−8°/0°/8° (mock) hay cho kéo tự do (giới hạn ±45°)? | 4 mức trước, kéo tự do sau |
@@ -272,4 +283,5 @@ Google Fonts đã **chia font CJK thành khoảng 90–125 lát `unicode-range`*
 
 | Ngày | Task | Repo | Ghi chú |
 |---|---|---|---|
-| 2026-12-01 | Lập plan | hub | Khảo sát công cụ, đối chiếu code `fe-letterer-screens` / `be-letterer-api`. Chưa sửa code, chưa commit |
+| 2026-12-01 | Lập plan | hub | Khảo sát công cụ, đối chiếu code `fe-letterer-screens` / `be-letterer-api` (d2fb858) |
+| 2026-12-01 | Chốt Q1–Q9 | hub | Kiên đồng ý cả 9 đề xuất (§5) |
