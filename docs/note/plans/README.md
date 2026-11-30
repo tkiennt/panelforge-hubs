@@ -20,6 +20,7 @@
 | 8 | [08_UI_QUALITY_PLAN.md](08_UI_QUALITY_PLAN.md) | `UIQ` | Chống AI-slop, token thiết kế, i18n, mobile, chốt chặn, thuật ngữ | AGENTS.md §7 · DESIGN_RULES | Đợt 1 xong; GĐ5–GĐ12 chưa làm |
 | 9 | [09_MODERN_WEB_PLAN.md](09_MODERN_WEB_PLAN.md) | `MWG` | Chuẩn nền tảng web: bộ gõ IME, focus bàn phím, overlay `<dialog>`/Popover API, tooltip, định dạng `Intl`, INP/ảnh, CSP | Modern Web Guidance (skill FE) · AGENTS.md §3.8 | Chưa làm; mốc đo 2026-11-17 |
 | 10 | [10_PLATFORM_OPS_PLAN.md](10_PLATFORM_OPS_PLAN.md) | `OPS` | Vận hành nền tảng (Admin): hạn mức dung lượng/AI do server cấp và giữ chỗ, xin tăng hạn mức, tài khoản ngân hàng nền tảng & VietQR (Q13), gỡ VIP, khoá route Admin (BR-07) | BR-07/22/32 · Q12/Q13 | Kế hoạch; chưa làm (nhánh `feature/admin-b2b`) |
+| 12 | [12_SFX_MULTILINGUAL_PLAN.md](12_SFX_MULTILINGUAL_PLAN.md) | `SFX` | SFX đa ngôn ngữ: góc nghiêng, màu/viền, vừa bóng, thay thế hay giữ gốc + chú thích theo từng SFX, AI gợi ý dịch SFX, font theo ngôn ngữ, chữ dọc CJK (khi mở CJK) | BR-34 · TASK-10.1 QĐ 5/6 · LETTERER_SPEC §4.2/§5.6 | Kế hoạch 2026-12-01; giai đoạn A gắn lượt Letterer lt-04; Q1–Q9 chờ chốt |
 
 Hạng mục đã xong và không còn việc (Workspace, Series, thành viên, audit transactional, CAS, optimistic concurrency, event store): xem bảng M0/M1 trong plan tổng, không có plan riêng.
 
