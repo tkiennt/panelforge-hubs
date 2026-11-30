@@ -251,16 +251,6 @@ Google Fonts đã **chia font CJK thành khoảng 90–125 lát `unicode-range`*
 | Q8 | BR-34(2) lệch code | Sửa đặc tả theo code: mỗi ngôn ngữ có vị trí, góc, kiểu chữ riêng (ghi Q mới vào Nhật ký quyết định spec) |
 | Q9 | Vừa bóng chỉ ở FE | Chấp nhận lệch đo FE/BE ±1px; BE vẫn là nguồn chuẩn cảnh báo tràn khi nộp |
 
----|---|---|
-| Q1 | SFX "giữ gốc + chú thích": lưu chú thích là trường `Gloss` trên bóng dịch, hay một element dẫn truyện nhỏ riêng? | Trường `Gloss` (giữ liên kết với SFX, tính trong disposition) |
-| Q2 | Mặc định cho SFX trong ấn bản dịch: thay thế hay giữ gốc + chú thích? Có lấy theo mục Phong cách của Series Bible không? | Theo Bible nếu có mục SFX, không có thì "Thay thế". Luôn cần người bấm |
-| Q3 | Góc nghiêng SFX: chỉ 4 mức −15°/−8°/0°/8° (mock) hay cho kéo tự do (giới hạn ±45°)? | 4 mức trước, kéo tự do sau |
-| Q4 | Có thêm bóng đổ/giãn chữ vào `TextStyle` (SFX-08) trong đợt này không? | Hoãn tới sau A, B |
-| Q5 | Đồ án có cam kết ấn bản Nhật/Hàn/Trung không? (quyết định có làm SFX-09 chữ dọc + font CJK) | Không. Giữ `vi`/`en` |
-| Q6 | SFX vẽ tay: có quy định Artist vẽ trên lớp riêng để ấn bản ẩn/hiện được không? Xác nhận bỏ inpainting ML (SFX-10)? | Có lớp riêng; bỏ ML |
-| Q7 | Dịch máy LibreTranslate hiện ghi thẳng vào ô nháp: có coi là "AI" phải qua `AiSuggestion` (BR-02/10) không? | Có, gộp vào TASK-10.7 |
-| Q8 | BR-34(2) ghi vị trí/kiểu chữ dùng chung giữa ngôn ngữ, nhưng code cho mỗi ngôn ngữ vị trí/góc/kiểu riêng. Cập nhật spec theo code? | Cập nhật spec theo code (ghi Q-n mới) |
-| Q9 | "Vừa bóng" làm bằng FE lưu `fontSize` (không thêm cờ BE `AutoFit`), chấp nhận lệch đo FE/BE ±1px? | Có; BE là nguồn chuẩn cảnh báo tràn |
 
 ---
 
