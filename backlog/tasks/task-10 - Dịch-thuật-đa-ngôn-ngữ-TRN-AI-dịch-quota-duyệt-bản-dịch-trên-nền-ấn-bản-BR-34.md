@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-11-30T06:40:08Z'
-updated_date: '2026-11-30T18:51:51Z'
+updated_date: '2026-12-01T05:52:07Z'
 labels:
   - translation
   - edition
@@ -19,7 +19,10 @@ references:
   - >-
     PanelForge_FA26SE251/src/PanelForge.API/Controllers/ChapterEditionsController.cs
   - panelforge-fe/src/shared/features/language-edition/TranslationDeskView.tsx
-priority: medium
+documentation:
+  - docs/audit/workflow-2026-12/IMPLEMENTATION_PLAN.md
+  - docs/audit/workflow-2026-12/WORKFLOW_AUDIT.md
+priority: high
 type: feature
 ordinal: 57000
 ---
@@ -88,4 +91,6 @@ Xung đột 1, 2, 3, 6 trong mô tả đã giải quyết. Đã cập nhật TAS
 Bảng ánh xạ TRN → task: TRN-01..04→10.3 · TRN-05..08→10.4 · TRN-09→10.5 · TRN-10→10.6 · TRN-11/13→10.7 · TRN-12/18 + Producer TRN-14→10.8 · Editor TRN-14→10.9 · TRN-17→10.10 · TRN-15/16→10.11 · TRN-19→10.12 · TRN-20→10.13.
 
 01/12 phân loại: CLAUDE làm 10.3/10.4/10.5/10.6/10.7/10.11/10.12 (BE, migration, luồng AI); GIAO AGY 10.8/10.9/10.10 (FE theo hợp đồng API, sau BE) và 10.13 (test theo danh sách case).
+
+Điều phối với TASK-16. Ưu tiên IMP-0.3 / TASK-10.5 để khóa truy cập dịch tự động sai phạm vi; triển khai provider/quota theo DAG TRN hiện tại, sau đó nối UI và QA. Không đảo dependency TASK-10.3 → TASK-10.4 → TASK-10.5 vì mô hình ledger/config là đầu vào; guard IMP-0.3 có thể giao trước trong cùng TASK-10.5. Quyết định hiện hành ở TASK-10.1; BC-01 tại TASK-16.1, BC-07..09 tại TASK-16.2, BC-10/11 tại TASK-16.3.
 <!-- SECTION:NOTES:END -->

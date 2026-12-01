@@ -6,15 +6,17 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-11-30T06:40:46Z'
-updated_date: '2026-11-30T06:50:09Z'
+updated_date: '2026-12-01T05:52:45Z'
 labels:
   - translation
   - backend
   - db
 dependencies:
   - TASK-10.2
+documentation:
+  - docs/audit/workflow-2026-12/IMPLEMENTATION_PLAN.md
 parent_task_id: TASK-10
-priority: medium
+priority: high
 type: feature
 ordinal: 60000
 ---
@@ -55,3 +57,9 @@ Theo quyết định TASK-10.1 (1, 2, 3, 5, 8):
 - Options provider (Azure key/region, Libre base URL, Gemini), Azure F0 + LT_LOAD_ONLY trong compose.
 - Viết plan module hub `docs/note/plans/11_TRANSLATION_PLAN.md` từ quyết định TASK-10.1 + cập nhật BR-34 / Nhật ký quyết định spec (rolling page review, Letterer-only).
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+IMP-5.2. Ledger/reservation theo baseline TASK-10.1; BC-07..09 tại TASK-16.2 quyết định phí lỗi/fallback, Test Providers và package. Hết quota phải giữ nguyên bản dịch và luồng Original.
+<!-- SECTION:NOTES:END -->

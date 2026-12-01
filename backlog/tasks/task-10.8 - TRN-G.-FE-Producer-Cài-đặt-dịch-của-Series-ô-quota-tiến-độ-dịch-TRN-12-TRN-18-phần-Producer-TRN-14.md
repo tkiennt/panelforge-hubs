@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-11-30T06:41:38Z'
-updated_date: '2026-11-30T06:50:43Z'
+updated_date: '2026-12-01T05:52:51Z'
 labels:
   - translation
   - frontend
@@ -16,8 +16,10 @@ dependencies:
   - TASK-10.6
   - TASK-8.10
   - TASK-8.8
+documentation:
+  - docs/audit/workflow-2026-12/IMPLEMENTATION_PLAN.md
 parent_task_id: TASK-10
-priority: medium
+priority: high
 type: feature
 ordinal: 65000
 ---
@@ -50,3 +52,9 @@ Theo TASK-10.1 (2, 3, 7, 9):
 - Nút Duyệt ấn bản chỉ bật khi 100% trang Approved và chương gốc đã duyệt; nút Bàn giao cho Publisher. Producer KHÔNG có nút Phát hành.
 - Producer không chạy dịch hàng loạt; chỉ Kiểm tra provider ở Cài đặt dịch.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+IMP-8.3/8.8. Producer xem quota từ API thật, refresh tiến độ theo edition sau mutation. Phối hợp cache với TASK-16.6. Test Providers chờ TASK-16.2.
+<!-- SECTION:NOTES:END -->

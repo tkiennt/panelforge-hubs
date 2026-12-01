@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-11-30T06:51:06Z'
+updated_date: '2026-12-01T05:52:56Z'
 labels:
   - translation
   - qa
@@ -13,6 +14,8 @@ dependencies:
   - TASK-10.3
   - TASK-10.5
   - TASK-10.6
+documentation:
+  - docs/audit/workflow-2026-12/IMPLEMENTATION_PLAN.md
 parent_task_id: TASK-10
 priority: medium
 type: task
@@ -37,3 +40,9 @@ Theo TASK-10.1 (2, 3, 5, 6). Test BE theo module (run_module_tests.ps1, không c
 - [ ] #1 Có test cho từng trường hợp trên và đều xanh
 - [ ] #2 Chạy bằng run_module_tests.ps1 theo module liên quan
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+IMP-5.2/5.4/9.1. Thay kỳ vọng stale 30/11 bằng baseline 01/12: nguồn đổi chỉ cảnh báo; sửa lớp dịch đã duyệt làm hạ duyệt. Đổi kỳ vọng chỉ sau TASK-16.1; ca tính phí/lỗi theo TASK-16.2.
+<!-- SECTION:NOTES:END -->

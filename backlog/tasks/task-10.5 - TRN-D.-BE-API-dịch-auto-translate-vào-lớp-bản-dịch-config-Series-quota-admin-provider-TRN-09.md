@@ -6,14 +6,16 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-11-30T06:41:18Z'
-updated_date: '2026-11-30T06:53:28Z'
+updated_date: '2026-12-01T05:52:47Z'
 labels:
   - translation
   - backend
 dependencies:
   - TASK-10.4
+documentation:
+  - docs/audit/workflow-2026-12/IMPLEMENTATION_PLAN.md
 parent_task_id: TASK-10
-priority: medium
+priority: high
 type: feature
 ordinal: 62000
 ---
@@ -34,7 +36,7 @@ Route theo controller hiện có, không mở route song song:
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 Auto-translate chỉ Letterer được giao gọi được; Writer/Producer nhận 403
-- [ ] #2 Auto-translate ghi đúng lớp bản dịch, bóng gốc không đổi, 409 khi lệch version
+- [ ] #2 Dịch tự động tạo gợi ý đúng ấn bản/trang; Letterer chấp nhận mới ghi lớp dịch; bóng gốc giữ nguyên và xung đột phiên bản trả 409.
 - [ ] #3 Quota trừ đúng meter theo provider, khớp Usage Ledger
 - [ ] #4 Producer đọc quota được, PUT quota bị 403
 - [ ] #5 Không còn endpoint dịch nào bỏ qua quota/RBAC
@@ -57,3 +59,9 @@ Theo quyết định TASK-10.1 (3, 4, 5, 6):
 
 Kien chốt 2026-11-30: người được giao ấn bản (AssigneeUserId) BẮT BUỘC là Letterer của Series. Sửa `EditionWorkGuard` (kiểm tra D10 hiện cho Letterer/Writer/Artist) + Open/Assign edition chỉ nhận Letterer; FE `ChapterLanguageEditions` chỉ liệt kê Letterer. Ấn bản đang giao cho Writer/Artist cần giao lại (ghi trong migration note).
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+IMP-0.3/5.1/5.3. Ưu tiên quyền server theo Letterer được giao, giới hạn tần suất, nhật ký và xử lý đường gọi cũ. QĐ 16: dịch máy/AI tạo gợi ý, chỉ ghi bóng khi chấp nhận. Dùng mốc Pencil 01/12 và page.canEdit TASK-10.14. Admin chỉ quản lý provider/quota.
+<!-- SECTION:NOTES:END -->

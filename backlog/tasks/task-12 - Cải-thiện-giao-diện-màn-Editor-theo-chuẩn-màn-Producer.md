@@ -4,7 +4,7 @@ title: Cải thiện giao diện màn Editor theo chuẩn màn Producer
 status: In Progress
 assignee: []
 created_date: '2026-11-30T17:39:33Z'
-updated_date: '2026-12-01T01:58:43Z'
+updated_date: '2026-12-01T05:52:43Z'
 labels:
   - editor
   - fe
@@ -14,6 +14,8 @@ references:
   - layout-html/editor.html
   - .agy-runs/editor-ref/EDITOR_SCREENS_DETAIL.md
   - .agy-runs/editor-ref/PRODUCER_SPEC.md
+documentation:
+  - docs/audit/workflow-2026-12/IMPLEMENTATION_PLAN.md
 priority: high
 ordinal: 82000
 ---
@@ -42,4 +44,6 @@ Kiên 01/12: giao diện Editor (E01–E12, đã merge vào trungkien) còn sơ 
 01/12 — Kiên chốt mở quyền đọc tiến độ series cho Editor: BE trungkien 4fbf4ac3 (`GET api/series/{id}/progress` = Producer + Editor; test SeriesProgressEndpointPermissionTests). Build 0 lỗi, 8/8 test liên quan. FE nhánh trungkien-editor-improve giữ xử lý 403 (vẫn đúng với user chỉ là Editor cấp workspace không có vai Editor trong series).
 
 01/12 05:2x — Kiên: mọi vai xem được bảng phân công → BE trungkien f03c1e80 (progress + task-grid/active mở cho 5 vai, plan-template giữ Producer). Lượt 6 FE: tab "Phân công" chỉ xem cho Editor (GridTab dời sang shared/features/production, prop readOnly; taskGridSelection sang shared/lib) 121fb853, e0b85352; Pipeline Editor xuống dòng không cuộn ngang bda42ba1. tsc/eslint 0, 4 file test 55/55. Nhánh trungkien-editor-improve HEAD bda42ba1, chờ Kiên kiểm thử.
+
+IMP-8.5/8.7 phối hợp task review thuộc TASK-16 cho hàng chờ Pencil và vùng yêu cầu sửa. TASK-12 giữ phạm vi nghiệm thu Editor hiện tại; TASK-10.9 sở hữu E12.
 <!-- SECTION:NOTES:END -->

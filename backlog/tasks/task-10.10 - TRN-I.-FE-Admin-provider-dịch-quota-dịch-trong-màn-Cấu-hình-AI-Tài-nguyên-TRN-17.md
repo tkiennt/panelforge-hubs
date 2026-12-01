@@ -6,15 +6,17 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-11-30T06:41:55Z'
-updated_date: '2026-11-30T06:50:46Z'
+updated_date: '2026-12-01T05:52:53Z'
 labels:
   - translation
   - frontend
   - admin
 dependencies:
   - TASK-10.5
+documentation:
+  - docs/audit/workflow-2026-12/IMPLEMENTATION_PLAN.md
 parent_task_id: TASK-10
-priority: medium
+priority: high
 type: feature
 ordinal: 67000
 ---
@@ -41,3 +43,9 @@ Không tạo route /admin/translation-providers riêng nếu nhét gọn đượ
 <!-- SECTION:PLAN:BEGIN -->
 Theo TASK-10.1 (1, 2, 3, 8): quota dịch nằm trong màn Tài nguyên hiện có (cùng storage, token AI, request) — 2 meter Ký tự dịch và Token; quota mặc định cho Workspace mới (đổi mặc định không đổi Workspace cũ); giảm dưới usage hiển thị Exhausted, không cho nhập số âm; lịch sử thay đổi qua audit có lý do.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+IMP-5.1. Admin bật/tắt và quản lý provider/quota, bảo vệ key và chỉ hiển thị trạng thái cấu hình. Admin không mở, phân công hoặc sửa ấn bản.
+<!-- SECTION:NOTES:END -->

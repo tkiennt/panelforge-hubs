@@ -7,14 +7,16 @@ status: In Progress
 assignee:
   - '@agy'
 created_date: '2026-11-30T06:41:19Z'
-updated_date: '2026-12-01T03:47:31Z'
+updated_date: '2026-12-01T05:52:48Z'
 labels:
   - translation
   - backend
 dependencies:
   - TASK-10.3
+documentation:
+  - docs/audit/workflow-2026-12/IMPLEMENTATION_PLAN.md
 parent_task_id: TASK-10
-priority: medium
+priority: high
 type: feature
 ordinal: 63000
 ---
@@ -27,11 +29,11 @@ ordinal: 63000
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Trang qua Gate 2 bản gốc dịch và nộp được khi chương gốc chưa duyệt
-- [ ] #2 Nộp trang bị chặn khi còn element Pending, Stale hoặc hard overflow
+- [ ] #1 Trang đủ điều kiện Pencil và quyền ghi có thể dịch và nộp trước khi chương gốc được duyệt.
+- [ ] #2 Pending hoặc tràn chữ cứng chặn nộp; nguồn đổi chỉ cảnh báo trong lúc chờ BC-01.
 - [ ] #3 Editor không tự duyệt trang mình nộp (403); trả sửa bắt buộc note
 - [ ] #4 Producer không Approve Edition khi còn trang chưa Approved hoặc chương gốc chưa ChapterApproved (409)
-- [ ] #5 Nguồn đổi làm trang Approved mất trạng thái Approved
+- [ ] #5 Sửa lớp dịch đã duyệt làm mất duyệt và gửi thông báo; riêng nguồn đổi không tự hạ duyệt.
 - [ ] #6 Test API 200/403/409 cho submit/review/approve
 <!-- AC:END -->
 
@@ -66,4 +68,6 @@ ordinal: 63000
 30/11 23:5x: agy hết hạn mức giữa lượt trn-e-fix4 (Kiên báo). Claude dừng hàng đợi, sao lưu code dở (.agy-runs/trn-e-fix4-paused-20261130) rồi tự làm (Claude tự code, agy hết hạn mức): commit 1e490922 — id lớp ảo = id bóng gốc + Page.FindTranslationElement (một chỗ), GetManyAsync thành extension tuần tự (bỏ nhánh null), mở ấn bản dùng TaskGridRules.LoadStagesAsync (bỏ dò slug, bỏ fallback mọi workspace), gỡ code Gate 2 chết, ScriptLineRules nạp trang theo lô. Build 0 lỗi, 180/180 test (thêm 2 test). Hợp đồng API cuối: .agy-out/trn-e-fix4.md. Còn chờ Kiên: Admin mở/đổi người làm; chỉ đổi khi Draft. AC còn lại theo TASK-10.3 (disposition) chưa làm.
 
 01/12 06:1x: Kiên chốt: Admin nền tảng KHÔNG được tác động lên ấn bản (Admin là bên bán dịch vụ cho Producer/Studio). BE trungkien cfedd6d6: bỏ quyền Admin ở mở ấn bản và đổi người dịch (IsProducerOrAdminAsync → IsSeriesProducerAsync), thêm test PlatformAdmin_CannotOpenEdition_OrChangeAssignee; 67/67 test edition đạt. Còn chờ: chỉ đổi người dịch khi ấn bản Draft (code hiện đang áp dụng).
+
+IMP-4.2 phối hợp TASK-16.8. Quyết định 01/12 thay mốc Gate 2 cũ bằng mốc Pencil và quyền ghi theo trang TASK-10.14. Nguồn đổi chỉ cảnh báo; sửa chính lớp dịch vẫn hạ duyệt và thông báo theo QĐ 12. Chờ BC-01 tại TASK-16.1 trước khi đổi chính sách stale.
 <!-- SECTION:NOTES:END -->

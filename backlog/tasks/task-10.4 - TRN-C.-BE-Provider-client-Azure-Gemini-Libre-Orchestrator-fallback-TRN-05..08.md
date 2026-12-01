@@ -6,13 +6,16 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-11-30T06:40:47Z'
+updated_date: '2026-12-01T05:52:46Z'
 labels:
   - translation
   - backend
 dependencies:
   - TASK-10.3
+documentation:
+  - docs/audit/workflow-2026-12/IMPLEMENTATION_PLAN.md
 parent_task_id: TASK-10
-priority: medium
+priority: high
 type: feature
 ordinal: 61000
 ---
@@ -33,3 +36,9 @@ ordinal: 61000
 - [ ] #2 Kết quả thiếu/thừa/trùng elementId bị từ chối, không lưu
 - [ ] #3 attempt_chain ghi đúng thứ tự provider
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+IMP-5.1/5.4. Provider và fallback; lỗi rõ, kết quả batch một phần, retry chống tính trùng, dịch tay tiếp tục. Phí lỗi/fallback chờ TASK-16.2.
+<!-- SECTION:NOTES:END -->
