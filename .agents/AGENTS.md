@@ -187,6 +187,15 @@ flowchart LR
 - Quy tắc phối hợp ở `note/plans/README.md` §2: nhận task ở §2 "Đang làm" của `docs/tracking/TEAM_WORKBOARD.md` trước khi code (commit + push hub ngay), worktree riêng theo ID task, mỗi agent chỉ làm sub-task có tiền tố repo của mình (`[BE]`/`[FE]`/`[MO]`/`[DB]`/`[QA]`), BE ghi Hợp đồng API vào task trước khi FE/MO nối API, merge từng repo vào `{work-branch}` của repo đó.
 - Lead giao task cho sub-agent bằng ID task (vd `RDR-07 [BE]`) kèm đường dẫn sandbox.
 
+## 3C. BACKLOG SSOT DÙNG CHUNG (BẮT BUỘC)
+
+- **Nguồn duy nhất:** Toàn bộ Backlog.md của PanelForge nằm tại `panelforge-hub/backlog/`. Cấm tạo hoặc duy trì bản sao tại `SEP490/backlog/`, trong các repo code, hoặc trong worktree agent.
+- **Đầu mỗi phiên:** Liệt kê resource của Backlog và đọc resource đầu tiên `backlog://workflow/overview`. Nếu client không đọc được resource, gọi `backlog.get_backlog_instructions()` với `instruction: overview`.
+- **Trước khi thao tác task:** Tìm task hiện có trước. Đọc đúng guide `task-creation`, `task-execution` hoặc `task-finalization` trước khi tạo, thực thi hay hoàn tất task.
+- **Cách thao tác:** Chỉ dùng Backlog MCP/CLI; không sửa trực tiếp các file Markdown trong `backlog/`. MCP/CLI phải chạy với project root/cwd là `panelforge-hub`, kể cả khi IDE được mở tại thư mục cha `SEP490`.
+- **Git và đồng bộ nhóm:** Task, draft, document, milestone và `backlog/config.yml` là dữ liệu dùng chung, phải được commit trong repo `panelforge-hub`. Không commit `backlog/.locks/`. Chỉ push theo quy tắc Git Push hiện hành; khi user yêu cầu push backlog thì push nhánh làm việc của hub, tuyệt đối không push trực tiếp lên `main`, `stg`.
+- **Hướng dẫn thiết lập:** Xem `docs/note/BACKLOG_WORKFLOW.md` để cấu hình MCP khi mở workspace cha hoặc mở riêng repo hub.
+
 ## 4. QUY CHUẨN TỐI ƯU CONTEXT & ĐỊNH VỊ 1-CHẠM (ZERO-EXPLORATION PROTOCOL)
 
 Để AI Agent đọc và hiểu source code nhanh nhất, tránh hao tốn token và nhầm lẫn:

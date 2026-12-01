@@ -15,6 +15,9 @@ dist-ssr
 web/node_modules/
 web/dist/
 
+# Backlog.md runtime locks (task data remains tracked)
+backlog/.locks/
+
 # Editor directories and files
 .idea
 *.suo
