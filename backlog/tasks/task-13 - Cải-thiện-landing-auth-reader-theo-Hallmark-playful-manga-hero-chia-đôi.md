@@ -3,9 +3,10 @@ id: TASK-13
 title: >-
   Cải thiện landing / + auth + reader theo Hallmark (playful manga, hero chia
   đôi)
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-30T17:56:37Z'
+updated_date: '2026-12-01T06:34:34Z'
 labels:
   - fe
   - landing

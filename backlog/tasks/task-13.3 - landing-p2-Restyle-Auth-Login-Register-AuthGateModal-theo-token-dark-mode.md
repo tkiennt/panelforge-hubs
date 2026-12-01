@@ -1,9 +1,10 @@
 ---
 id: TASK-13.3
 title: 'landing-p2: Restyle Auth (Login/Register/AuthGateModal) theo token, dark mode'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-30T17:57:02Z'
+updated_date: '2026-12-01T06:34:26Z'
 labels:
   - fe
   - auth

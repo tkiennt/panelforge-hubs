@@ -3,10 +3,10 @@ id: TASK-13.2
 title: >-
   landing-p1: Redesign landing / — hero chia đôi, Studio bằng ảnh thật, tone
   playful manga
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-11-30T17:57:01Z'
-updated_date: '2026-11-30T18:23:05Z'
+updated_date: '2026-12-01T06:32:44Z'
 labels:
   - fe
   - landing
