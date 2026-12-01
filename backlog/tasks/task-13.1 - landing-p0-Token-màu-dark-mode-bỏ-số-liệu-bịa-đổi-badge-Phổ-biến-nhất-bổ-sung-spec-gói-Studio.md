@@ -3,10 +3,10 @@ id: TASK-13.1
 title: >-
   landing-p0: Token màu + dark mode, bỏ số liệu bịa, đổi badge Phổ biến nhất, bổ
   sung spec gói Studio
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-11-30T17:57:00Z'
-updated_date: '2026-11-30T18:11:27Z'
+updated_date: '2026-12-01T06:34:10Z'
 labels:
   - fe
   - landing
