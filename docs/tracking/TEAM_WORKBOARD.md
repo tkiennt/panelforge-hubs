@@ -26,6 +26,7 @@
 | Người | Repo | Việc | Spec (BR / Module / Q) | Nhánh | File chính | Bắt đầu |
 |---|---|---|---|---|---|---|
 | DontPassAway | BE + FE | Series Bible: refactor màn hình, quyền thẩm định theo §5.1 (Writer/Editor endorse, Producer khoá, Admin không khoá), khoá Canon cho Nhân vật/Bối cảnh/Đạo cụ | Module 1, §5.1, §5.2, BR-01, BR-15 | `feature/series-bible-spec-v26` | `src/shared/features/series-bible/*`, `roles/editor/views/BibleReviewView.tsx`; BE `BibleController.cs` | 2026-11-12 |
+| Shin (Claude) | BE | REL-12 xuất bản đa ngôn ngữ: GAP-01 hẹn giờ bản dịch, GAP-03 tên/giới thiệu theo ngôn ngữ, GAP-05 `?lang=` catalog, GAP-06 doanh thu theo ngôn ngữ, GAP-07 `isOriginal` (PR #45 vào `deploy`). API mới: `POST/DELETE /api/chapters/{id}/editions/{lang}/schedule`, `GET/PUT /api/publisher/series/{id}/editions/{lang}/metadata`; DTO thêm `scheduledPublishAt`, `isOriginal`, `localizedTitle`, `availableLanguages`, `originalLanguage`, `byLanguage`. DB: migration `AddEditionLocalizedMetadata` (bảng `series_localizations`, cột `chapter_editions.localized_title`) | REL-12, BR-34 | `claude/project-thread-y4m4se` | `Features/Chapters/Commands/Editions/*`, `Features/Publisher/Localization/EditionMetadata.cs`, `Features/Catalog/PublicCatalogQueries.cs` | 2026-11-30 |
 
 ---
 
