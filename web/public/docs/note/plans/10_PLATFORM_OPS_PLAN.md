@@ -3,13 +3,32 @@
 > **Nguồn:** `VAN_HANH_PHAT_HANH_DOC_TRUYEN.html` (27/11/2026, brainstorm team + báo cáo agy + Claude kiểm code), Master Spec V2.6 (Q12, Q13, BR-07, BR-22, BR-32, BR-33, D1, D4).
 > **Nhánh:** `feature/admin-b2b` (hub: plan này; BE `PanelForge_FA26SE251` tách từ `dev` @ `35fb6f6`). FE/MO tạo nhánh cùng tên khi tới task có `[FE]`/`[MO]`.
 > **Repo:** `PanelForge_FA26SE251`, `panelforge-fe`, `panelforge-mobile`.
-> **Trạng thái:** chỉ là kế hoạch, **chưa code**. Bắt đầu khi người phụ trách duyệt.
+> **Trạng thái:** đã làm gần hết, xem §0 (đối chiếu 30/11/2026).
 
 **Phạm vi.** Tên nhánh có chữ "b2b" nhưng tài liệu nguồn (mục 4.1) ghi rõ B2B, gói thuê bao, nhiều Publisher và chia doanh thu là **ngoài phạm vi**. Plan này theo đúng hướng đó: Admin **cấp tài nguyên và vận hành**, không bán gói. Nếu team muốn làm B2B thật thì phải sửa spec trước (xem §5, câu C0).
 
 **Ranh giới với plan khác.** Vòng đời ấn bản (5A) thuộc `06_RELEASE_PLAN.md` (`REL`); link ảnh ký ngắn hạn và Flutter đọc trả phí (6A) thuộc `07_READER_PLAN.md` (`RDR`). Plan này chỉ ghi các việc đó ở dạng phụ thuộc, không nhân đôi task.
 
 ---
+
+## 0. Trạng thái trên `deploy` (đối chiếu code 30/11/2026)
+
+Phần lớn plan đã được làm trên `feature/admin-b2b` và nhánh kho tài nguyên D12, rồi gộp vào `deploy` (BE `28d11fb`, FE `8db6010`). Các checkbox ở §3 bên dưới là bản gốc 28/11; bảng này là trạng thái thật.
+
+| Task | Trạng thái | Bằng chứng |
+|---|---|---|
+| OPS-01 server đặt hạn mức khi tạo Studio | ✅ Lấy từ chính sách Admin; có kho D12 thì Producer chia từ kho (thiếu → 409 `INSUFFICIENT_STUDIO_RESOURCES`) | BE `5ea5994`, `04b3001` · `CreateWorkspaceCommand.cs` |
+| OPS-02 giữ chỗ dung lượng mọi luồng ghi | ✅ Bible, bìa chương/Series/Studio, ảnh Series dùng `StorageQuota.TryReserveAsync`; AI thumbnail kiểm trước khi gọi AI, giữ chỗ thật khi lưu. C3 đã chốt theo code: file export và `thumbs/*.webp` là dữ liệu dẫn xuất, **không** tính vào dung lượng Studio (`StorageScan`) | `Assets/Common/StorageQuota.cs` |
+| OPS-03 trừ token AI nguyên tử | ✅ Giữ chỗ token trước khi gọi, chốt theo `usage`, trả phần thừa, retry khi đụng `xmin` | BE `64d6a16` · `AiUsageService.cs` |
+| OPS-04 thanh hạn mức cho Producer | ✅ `StudioGovernanceBar` đã render trong `StudioOverviewView` | FE `StudioOverviewView.tsx` |
+| OPS-05 khoá route Studio với Admin | ✅ `isRoleAllowed` chỉ cho Admin khi route khai báo rõ Admin (BR-07), có test | FE `workspaceRoleGuard.ts`, `RequireWorkspaceRole.test.tsx` |
+| OPS-06 loại giao dịch Hoàn tiền | ✅ BE `PaymentTransactionType.Refund` + migration chuyển dữ liệu cũ; FE bảng giao dịch nền tảng hiện đúng nhãn Hoàn tiền / gói Studio / tài nguyên Studio (30/11) | BE `03b62bd` · FE `4580254` |
+| OPS-11 gỡ VIP | ✅ BE từ chối tạo đơn VIP, bỏ nhánh VIP ở quyền đọc; giữ enum `VipSubscription` và bản ghi cũ (hiện "đã ngừng"). FE bỏ `vipRevenueVnd` | BE `1438dff` · FE `4580254` |
+| OPS-20 chính sách hạn mức mặc định | ✅ Bảng chính sách append-only, Admin sửa | BE `80b6a7a` |
+| OPS-21 Producer xin tăng hạn mức | ✅ Gửi/duyệt/từ chối, thông báo, audit; FE nút xin thêm | BE `80b6a7a`, `a8f36a4` · FE `929c653` |
+| OPS-22 reset AI và file mồ côi | ✅ Token mua một lần (D12) **không** reset; Studio cũ (cấp theo chính sách) vẫn reset token theo tháng. Ảnh AI và lượt gọi AI/tháng vẫn reset đầu tháng cho mọi Studio (giới hạn chống lạm dụng, không phải tài nguyên bán). Admin chạy đối soát dung lượng và xoá file mồ côi (không có job tự chạy) | BE `ec91d21`, `e1110f5` · `WorkspaceAiConfig.ResetMonthlyUsage` |
+| OPS-23 màn Admin Resources | ✅ | FE `a0358ae`, `76e221f` |
+| OPS-10, OPS-12 | Ngoài phạm vi đợt này (Q13 đã có tài khoản ngân hàng nền tảng `PlatformBank`) | — |
 
 ## 1. Đối chiếu tài liệu nguồn với `dev` (28/11/2026)
 
