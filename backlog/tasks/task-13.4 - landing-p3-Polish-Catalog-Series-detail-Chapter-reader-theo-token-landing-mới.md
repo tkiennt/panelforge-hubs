@@ -3,9 +3,10 @@ id: TASK-13.4
 title: >-
   landing-p3: Polish Catalog / Series detail / Chapter reader theo token landing
   mới
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-30T17:57:03Z'
+updated_date: '2026-12-01T06:34:30Z'
 labels:
   - fe
   - reader
