@@ -1,11 +1,11 @@
 ---
 id: TASK-15
 title: Đưa Backlog thành SSOT trong panelforge-hub
-status: In Progress
+status: Done
 assignee:
   - Codex
 created_date: '2026-12-01T05:32:16Z'
-updated_date: '2026-12-01T05:36:31Z'
+updated_date: '2026-12-01T05:37:19Z'
 labels: []
 dependencies: []
 documentation:
@@ -35,7 +35,7 @@ Backlog hiện nằm ngoài các repository được chia sẻ nên team và AI 
 - [x] #1 Toàn bộ task, draft, document và cấu hình Backlog hiện có được lưu trong repository panelforge-hub mà không mất dữ liệu
 - [x] #2 Quy tắc Agent chỉ rõ panelforge-hub/backlog là nguồn Backlog duy nhất và yêu cầu đọc hướng dẫn Backlog đầu phiên
 - [x] #3 Cấu hình và tài liệu thiết lập cho phép team mở workspace SEP490 nhưng thao tác Backlog trên panelforge-hub
-- [ ] #4 Các thay đổi Backlog và rule được commit và push lên GitHub mà không đưa các thay đổi không liên quan vào commit
+- [x] #4 Các thay đổi Backlog và rule được commit và push lên GitHub mà không đưa các thay đổi không liên quan vào commit
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -48,4 +48,12 @@ Backlog hiện nằm ngoài các repository được chia sẻ nên team và AI 
 
 <!-- SECTION:NOTES:BEGIN -->
 Đã di chuyển 90 task, 1 draft, 5 document và config vào hub; Backlog CLI overview đọc được 90 task từ vị trí mới. Đã thêm entrypoint/rule Agent, cấu hình MCP và hướng dẫn team; root workspace MCP cục bộ đã trỏ sang panelforge-hub.
+
+Commit ae1a557 đã push thành công lên origin/codex/backlog-hub-ssot; staging được giới hạn theo đường dẫn và không chứa docs/audit hay thay đổi người dùng khác.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Đã chuyển Backlog.md từ root workspace vào panelforge-hub để team dùng chung qua GitHub; thêm rule Agent, entrypoint AGENTS.md, cấu hình MCP, ignore runtime locks và tài liệu thiết lập. Xác minh Backlog CLI đọc đủ 90 task, 1 draft, 5 document; doctor không phát hiện ID trùng, dependency tự tham chiếu hoặc chu kỳ. Đã push nhánh codex/backlog-hub-ssot; cần merge nhánh này theo quy trình bảo vệ để Backlog xuất hiện trên main.
+<!-- SECTION:FINAL_SUMMARY:END -->
