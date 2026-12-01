@@ -40,6 +40,10 @@
 4. **Zero-Backend & Zero-Firebase:**
    - Ứng dụng tĩnh hoàn toàn (React 19 + TypeScript + Tailwind CSS + Vite), không cần backend hay Firebase riêng, đóng gói sẵn dữ liệu qua `scripts/build-docs-data.mjs`.
 
+5. **Backlog dùng chung qua Git:**
+   - `backlog/` là nguồn Backlog.md duy nhất của toàn workspace, bao gồm task, draft, tài liệu và cấu hình.
+   - AI Agent và thành viên luôn chạy Backlog MCP/CLI với cwd là repo `panelforge-hub`; hướng dẫn tại [`docs/note/BACKLOG_WORKFLOW.md`](docs/note/BACKLOG_WORKFLOW.md).
+
 ---
 
 ## 🛠️ Chạy ở máy cục bộ (Local Development)
@@ -66,6 +70,7 @@ npm run build
 ```text
 panelforge-hub/
 ├── .github/workflows/deploy.yml   # Pipeline tự động build & deploy GitHub Pages
+├── backlog/                       # Backlog.md SSOT dùng chung qua GitHub
 ├── docs/                          # Nguồn tài liệu SSOT duy nhất (V2.6 Final)
 │   ├── V2.6/                      # Master Specification V2.6 Final
 │   ├── spec/                      # Đặc tả phân hệ & quy chuẩn thiết kế

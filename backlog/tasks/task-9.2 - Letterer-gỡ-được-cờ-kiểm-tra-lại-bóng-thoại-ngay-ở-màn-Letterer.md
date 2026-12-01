@@ -1,0 +1,31 @@
+---
+id: TASK-9.2
+title: Letterer gỡ được cờ kiểm tra lại bóng thoại ngay ở màn Letterer
+status: To Do
+assignee: []
+created_date: '2026-11-29T14:37:01Z'
+updated_date: '2026-11-29T14:45:11Z'
+labels:
+  - lettering
+  - letterer
+dependencies: []
+parent_task_id: TASK-9
+priority: high
+type: enhancement
+ordinal: 55000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Hiện cách gỡ cờ kiểm tra lại bóng thoại là để Colorist hoặc Producer xác nhận trong Artist Desk. Màn Letterer, nơi làm việc với bóng thoại, chưa có nút gỡ cờ. Làm trên trungkien. Khi thực hiện, cần kiểm tra quyền gỡ cờ ở backend và đặc tả; nếu phải đổi quyền thì hỏi Kiên trước.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Màn Letterer hiện nút xác nhận đã kiểm tra bóng thoại khi trang đang có cờ
+- [ ] #2 Xác nhận xong thì cờ được gỡ và nút biến mất mà không cần tải lại trang
+- [ ] #3 Trang không có cờ thì không hiện nút
+- [ ] #4 Người không có quyền gỡ cờ bị backend từ chối
+- [ ] #5 Chuỗi giao diện có đủ bản vi và en, có test cho hiện nút và gỡ cờ
+<!-- AC:END -->
