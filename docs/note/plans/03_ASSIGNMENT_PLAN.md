@@ -61,9 +61,73 @@
 - [ ] [BE] Test: chương `PreProduction` → tạo việc Artist 409; sau Bắt đầu sản xuất → 201.
 - [ ] [FE] `CreateAssignmentModal` / Kanban: chương `PreProduction` ẩn nút giao việc sản xuất, hiện gợi ý "Chờ Producer bắt đầu sản xuất".
 - **DoD:** không thể có việc sản xuất nào trên chương chưa qua Gate 1. Khi ASG-01 xong, việc Page được tạo ngay trong Gate 1.
+- **Chốt 2026-12-03 (A10):** chặn cả đường lưới V3 (`AssignStageTaskLotsCommand`, bảng Phân công, `TaskGridBoard`): chương chưa qua Gate 1 thì lưới chỉ xem, không giao. **Không có kế hoạch nháp.**
+
+#### ASG-08 · Sửa lỗi chọn người và giữ yêu cầu sửa khi đổi người — BE + FE · ❌ · rà soát 2026-12-03
+- [ ] [FE] Danh sách người nhận lấy theo vai trò Series (người giữ vai trò của Series + Producer của studio), không theo vai trò Workspace: `StartProductionModal`, `TaskGridBoard` (chọn nhiều cột khác vai trò, dropdown đổi người). Bảng Phân công đã đúng (`seriesAssignableMembers`).
+- [ ] [FE] Bảng Phân công (`TaskAssignForm`) hỏi xác nhận khi đổi người cho ô đang làm hoặc đang sửa, thay vì gửi `confirmStartedWork: true` không hỏi.
+- [ ] [BE] Đổi người cho ô `ReworkRequired`: chuyển ChangeRequest còn mở sang người mới (`ChangeRequest.TransferTo`), giữ `FlaggedPanelIds` và trạng thái Cần sửa (hiện `StageTask.AssignTo` xoá danh sách panel và đưa ô về Assigned; người mới bấm "Đã sửa" bị 403).
+- **DoD:** người không thuộc Series không hiện trong mọi ô chọn; người mới nhận ô đang sửa thấy đúng panel cần sửa và đóng được yêu cầu sửa.
+
+#### ASG-09 · Gate 1 chia việc theo mode — BE + FE · ❌ · chốt 2026-12-03
+- [ ] Mode: **Theo trang** (các công đoạn Artist dùng chung người và cách chia), **Theo công đoạn** (mỗi công đoạn một người, cả chương), **Kết hợp** (từng công đoạn tự chọn danh sách người).
+- [ ] Chia đều tự động theo **số trang**, dải trang **liền nhau**, không đều thì lệch tối đa 1 trang (10 trang / 3 người = 4/3/3); vẫn cho sửa dải tay.
+- [ ] Xem trước bảng trang × công đoạn × người, số trang và số việc đang mở của từng người; trang chưa có người chỉ **cảnh báo**, không chặn.
+- [ ] Letter mặc định giao Letterer của Series; Artist được chọn nhận Letter nhưng **không bao giờ nhận việc dịch**.
+- [ ] Hạn gợi ý theo ngày phát hành, sửa được; mọi lô tạo ở Gate 1 có hạn (hiện `dueDate = null`).
+- [ ] Cho chọn giao hết các công đoạn hay chỉ công đoạn đầu (phần sau R1 tự giao); mặc định giao hết.
+- [ ] Gate 1 chỉ chạy khi kịch bản đã khoá; sau Gate 1 không thêm/xoá trang (kịch bản không đổi nên không có trang mới phải chia lại).
+- [ ] [BE] `StartChapterProductionCommand` nhận danh sách giao theo từng công đoạn thay cho `PageAssignments` chung.
+
+#### ASG-10 · Lưu kế hoạch chia việc và cho R1 theo kế hoạch — BE + FE · ❌ · chốt 2026-12-03
+- [ ] Mode và cách chia đặt mặc định ở Series, từng chương được đổi khi qua Gate 1; lưu lại cùng chương.
+- [ ] R1 (`TaskGridAutomation.AssignNextStagesAsync`) giao công đoạn sau theo kế hoạch của chương; thêm chế độ "giữ người của công đoạn" cho mode Theo công đoạn (hiện chỉ có KeepPageOwner / BalanceOnly theo cài đặt Studio).
+
+#### ASG-11 · Lưới cho biết việc nào đổi được và quy trình bàn giao — BE + FE · ❌ · chốt 2026-12-03
+- [ ] Ba nhóm ô trên lưới: **chưa làm** (Chưa giao / Đã giao chưa bắt đầu: đổi tự do), **đang làm** (Đang làm / Cần sửa: đổi qua bàn giao), **khoá** (Đã nộp, Đang duyệt, Đã duyệt, Đầu vào đã đổi: rê chuột thấy lý do và việc cần làm). Lọc "Chỉ ô chưa bắt đầu"; tích cả cột tự bỏ ô khoá và báo số ô bỏ qua.
+- [ ] Ô đang làm hiện: người, ngày bắt đầu, **hoạt động gần nhất** (sự kiện trang của người đó ở lớp công đoạn), số panel đã có ảnh / tổng, hạn, vòng sửa và số yêu cầu sửa mở. Màu: xanh có hoạt động trong 24 giờ, vàng 2–3 ngày không động, đỏ quá 3 ngày hoặc quá hạn.
+- [ ] Ngăn chi tiết ô: bản đang làm (chưa nộp), bản nộp gần nhất kèm góp ý, yêu cầu sửa còn mở.
+- [ ] Hộp **Chuyển giao**: người mới (đúng vai trò Series, kèm số việc đang gánh), lý do bắt buộc (nghỉ / chậm / chất lượng / khác), cách tiếp nhận (**mặc định làm tiếp bản hiện tại**, hoặc làm lại từ bản đã duyệt của công đoạn trước, bản cũ vẫn giữ trong lịch sử), hạn mới, ghi chú bàn giao.
+- [ ] Sau chuyển giao: người cũ mất quyền ghi ngay (lần lưu canvas kế tiếp bị chặn, báo đã chuyển), cả hai nhận thông báo, ô tách sang lô mới, ghi lịch sử ai chuyển, từ ai sang ai, lý do.
+- [ ] "Chuyển cả lô": ô chưa bắt đầu chuyển thẳng, ô đang làm xác nhận một lần, ô đã nộp bỏ qua và báo lại.
+- [ ] Quyền: Producer chuyển mọi ô; **Editor chuyển ô ở công đoạn mình duyệt**, Producer được báo.
+- [ ] [BE] `dryRun` trả kết quả theo từng ô (đổi / cần xác nhận / khoá + lý do).
+
+#### ASG-12 · Cải thiện luồng sửa bài — BE + FE · ❌ · chốt 2026-12-03
+- [ ] Người trả sửa **chọn hạn sửa** khi gửi yêu cầu sửa (gợi ý +2 ngày), lưu vào hạn của ChangeRequest, không đổi hạn lô.
+- [ ] Từ vòng sửa thứ 3 (`ReworkRound` ≥ 3) báo Producer.
+- [ ] Impact Review: Editor quyết Giữ / Làm lại ở công đoạn mình duyệt; Producer vẫn quyết mọi ô; lưu ai quyết.
+- [ ] Thẻ trên bảng hiện "Sửa lần N · số yêu cầu mở · hạn sửa".
+- [ ] (Sau) Mở lại vài panel thì chỉ gắn cờ đầu vào đã đổi cho ô sau có chứa các panel đó, không cả trang.
+
+## 2B. Quyết định chia việc (chốt 2026-12-03)
+
+| # | Câu hỏi | Chốt |
+|---|---|---|
+| A1 | Mode lưu ở đâu | Series đặt mặc định, từng chương được đổi |
+| A2 | Chia đều theo gì | Số trang; không đều thì lệch tối đa 1 trang |
+| A3 | Kiểu dải trang | Liền nhau |
+| A4 | Mode Kết hợp | Có |
+| A5 | Sót trang ở Gate 1 | Chỉ cảnh báo |
+| A6 | Letter | Mặc định Letterer; Artist được nhận Letter, không được nhận việc dịch |
+| A7 | Gate 1 giao gì | Cho chọn hết / công đoạn đầu; mặc định hết |
+| A8 | Hạn ở Gate 1 | Gợi ý theo ngày phát hành, sửa được |
+| A9 | Trang thêm sau khi chia | Không xảy ra: chia sau khi khoá kịch bản, không đổi kịch bản |
+| A10 | Giao trước Gate 1 | Chặn, không có nháp |
+| B1 | Đổi người khi đang làm | Được, qua quy trình bàn giao (ASG-11) |
+| B2 | Ai được đổi | Producer; Editor ở công đoạn mình duyệt |
+| B3 | Bài dở dang | Mặc định làm tiếp; cho chọn làm lại từ đầu |
+| C1 | Yêu cầu sửa khi đổi người | Chuyển sang người mới, giữ panel cần sửa |
+| C2 | Hạn sửa | Người trả sửa chọn, gợi ý +2 ngày |
+| C3 | Sửa nhiều lần | Báo Producer từ vòng 3 |
+| C4 | Impact Review | Editor quyết ở công đoạn mình duyệt; Producer quyết tất cả |
+| C5 | Phạm vi cờ ảnh hưởng | Theo panel, làm sau |
+
+Đã có sẵn, không cần làm: ô công đoạn sau chỉ bắt đầu được khi ô công đoạn trước cùng trang đã duyệt (`TaskGridRules.PrerequisitesApproved`).
 
 ## 3. Changelog
 
 | Ngày | Task | Trạng thái | Nhánh / Commit | Ghi chú |
 |---|---|---|---|---|
 | 2026-11-12 | — | Lập kế hoạch | — | Từ plan tổng P1-02/P1-03/P5-01 và V2.5 Phase 3 |
+| 2026-12-03 | ASG-07..12 | Lập kế hoạch | — | Kiên chốt mode chia việc, bàn giao, sửa bài (mục 2B); backlog TASK-22 (.1 ASG-08, .2 ASG-07, .3 ASG-09, .4 ASG-10, .5 ASG-11, .6 ASG-12) |
