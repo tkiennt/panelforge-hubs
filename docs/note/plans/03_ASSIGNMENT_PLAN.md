@@ -80,9 +80,10 @@
 - [x] [BE] `StartChapterProductionCommand` nhận `StageAssignments` (công đoạn, người, dải trang, hạn) thay cho `PageAssignments` chung; đường cũ vẫn chạy. Công đoạn cấp chương bị từ chối.
 - **Ghi chú:** FE bắt buộc công đoạn Artist đầu có ít nhất một người; trang khác còn trống chỉ cảnh báo. Hạn gợi ý: cộng dồn số ngày ước tính của công đoạn (mặc định 3), co giãn để công đoạn cuối xong đúng ngày phát hành. Mode chưa lưu vào Series/chương (ASG-10).
 
-#### ASG-10 · Lưu kế hoạch chia việc và cho R1 theo kế hoạch — BE + FE · ❌ · chốt 2026-12-03
-- [ ] Mode và cách chia đặt mặc định ở Series, từng chương được đổi khi qua Gate 1; lưu lại cùng chương.
-- [ ] R1 (`TaskGridAutomation.AssignNextStagesAsync`) giao công đoạn sau theo kế hoạch của chương; thêm chế độ "giữ người của công đoạn" cho mode Theo công đoạn (hiện chỉ có KeepPageOwner / BalanceOnly theo cài đặt Studio).
+#### ASG-10 · Lưu kế hoạch chia việc và cho R1 theo kế hoạch — BE + FE · ✅ · BE 77a28f1c, FE 145af4da
+- [x] Mode và cách chia đặt mặc định ở Series, từng chương được đổi khi qua Gate 1; lưu lại cùng chương.
+- [x] R1 (`TaskGridAutomation.AssignNextStagesAsync`) giao công đoạn sau theo kế hoạch của chương; thêm chế độ "giữ người của công đoạn" cho mode Theo công đoạn (hiện chỉ có KeepPageOwner / BalanceOnly theo cài đặt Studio).
+- **Ghi chú:** cột mới `series.default_split_mode`, `chapters.split_mode`, `chapters.split_plan` (jsonb), migration `20261203130000_AddChapterSplitPlan` (chưa áp vào DB dev). Mode mặc định của Series lưu từ hộp Gate 1 (tích "Lưu làm mặc định"), không có màn cài đặt riêng. R1 đi theo kế hoạch trước, người trong kế hoạch rời Series thì về chế độ Studio. Chế độ Studio mới `KeepStageHolder`.
 
 #### ASG-11 · Lưới cho biết việc nào đổi được và quy trình bàn giao — BE + FE · ❌ · chốt 2026-12-03
 - [ ] Ba nhóm ô trên lưới: **chưa làm** (Chưa giao / Đã giao chưa bắt đầu: đổi tự do), **đang làm** (Đang làm / Cần sửa: đổi qua bàn giao), **khoá** (Đã nộp, Đang duyệt, Đã duyệt, Đầu vào đã đổi: rê chuột thấy lý do và việc cần làm). Lọc "Chỉ ô chưa bắt đầu"; tích cả cột tự bỏ ô khoá và báo số ô bỏ qua.
@@ -135,3 +136,4 @@
 | 2026-12-03 | ASG-08 | ✅ | trungkien · BE `bb13f51a`, FE `666c80fe` | Người nhận theo vai trò Series; xác nhận đổi người việc đang làm; yêu cầu sửa và panel cần sửa đi theo người mới |
 | 2026-12-03 | ASG-07 | 🟡 | trungkien · BE `218bc8b6`, FE `dc4ada53` | Lưới V3 chặn giao lô trước Gate 1 (409, kể cả dryRun), lưới chỉ xem; đường V2 (`CreateAssignment`…) chưa chặn |
 | 2026-12-03 | ASG-09 | ✅ | trungkien · BE `2b140c5e`, FE `eefca18f` | Gate 1 nhận `StageAssignments`; modal 3 mode (Theo trang / Theo công đoạn / Kết hợp), chia đều dải liền nhau, hạn theo ngày phát hành, xem trước và cảnh báo trang trống; TASK-22.3 |
+| 2026-12-03 | ASG-10 | ✅ | trungkien · BE `77a28f1c`, FE `145af4da` | Lưu mode + kế hoạch ở chương, mặc định ở Series; R1 theo kế hoạch kèm hạn; chế độ Giữ người của công đoạn; TASK-22.4 |
