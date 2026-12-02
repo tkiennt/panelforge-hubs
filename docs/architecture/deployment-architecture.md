@@ -153,6 +153,16 @@ sudo docker compose exec -T postgres-main pg_dump -U panelforge -Fc panelforge >
 
 ---
 
+## 6B. Dự phòng (backup ngoài VM + host dự phòng)
+
+Mọi thứ của BE nằm trên 1 VM, nên có 3 lớp dự phòng (chi tiết và các bước: `PanelForge_FA26SE251/deploy/standby/README.md`):
+
+| Lớp | Cách làm | Khi nào dùng |
+|---|---|---|
+| A. Backup ngoài VM | `deploy/staging/backup-offsite.sh`, timer `panelforge-backup` 02:00 giờ VN: dump `pg_main` → R2 `panelforge-backup/db/`, khoá Data Protection → `dp/`, ảnh → bucket `panelforge-assets-standby` (cùng khoá object với AssetStorage R2). Giữ 14 ngày. | Luôn chạy; cần biến `R2_*` trong `.env` |
+| B. BE dự phòng | Render Blueprint `deploy/standby/render.yaml` (API + AI + Postgres 17, build từ `main`, ảnh đọc từ bucket R2); `deploy/standby/restore.sh db <url>` nạp dump mới nhất | Chỉ tạo khi VM sập |
+| C. FE dự phòng | Netlify build `main` theo `panelforge-fe/netlify.toml`, cùng biến `VITE_*`; domain thêm vào Firebase Authorized domains và `MAIN_FE_ORIGIN_2` (CORS) | Khi Cloudflare Pages lỗi, hoặc trỏ sang BE dự phòng |
+
 ## 7. Giới hạn đã biết
 
 - VM 4 GB chạy 2 môi trường khá sát RAM; thiếu thì nâng cỡ VM hoặc tạm dừng bản test (`sudo docker compose stop api-dev ai-dev postgres-dev`).
