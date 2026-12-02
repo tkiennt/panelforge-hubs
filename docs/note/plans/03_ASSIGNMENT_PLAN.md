@@ -69,15 +69,16 @@
 - [x] [BE] Đổi người cho ô `ReworkRequired`: chuyển ChangeRequest còn mở sang người mới (`ChangeRequest.TransferTo`), giữ `FlaggedPanelIds` và trạng thái Cần sửa (hiện `StageTask.AssignTo` xoá danh sách panel và đưa ô về Assigned; người mới bấm "Đã sửa" bị 403).
 - **DoD:** người không thuộc Series không hiện trong mọi ô chọn; người mới nhận ô đang sửa thấy đúng panel cần sửa và đóng được yêu cầu sửa.
 
-#### ASG-09 · Gate 1 chia việc theo mode — BE + FE · ❌ · chốt 2026-12-03
-- [ ] Mode: **Theo trang** (các công đoạn Artist dùng chung người và cách chia), **Theo công đoạn** (mỗi công đoạn một người, cả chương), **Kết hợp** (từng công đoạn tự chọn danh sách người).
-- [ ] Chia đều tự động theo **số trang**, dải trang **liền nhau**, không đều thì lệch tối đa 1 trang (10 trang / 3 người = 4/3/3); vẫn cho sửa dải tay.
-- [ ] Xem trước bảng trang × công đoạn × người, số trang và số việc đang mở của từng người; trang chưa có người chỉ **cảnh báo**, không chặn.
-- [ ] Letter mặc định giao Letterer của Series; Artist được chọn nhận Letter nhưng **không bao giờ nhận việc dịch**.
-- [ ] Hạn gợi ý theo ngày phát hành, sửa được; mọi lô tạo ở Gate 1 có hạn (hiện `dueDate = null`).
-- [ ] Cho chọn giao hết các công đoạn hay chỉ công đoạn đầu (phần sau R1 tự giao); mặc định giao hết.
-- [ ] Gate 1 chỉ chạy khi kịch bản đã khoá; sau Gate 1 không thêm/xoá trang (kịch bản không đổi nên không có trang mới phải chia lại).
-- [ ] [BE] `StartChapterProductionCommand` nhận danh sách giao theo từng công đoạn thay cho `PageAssignments` chung.
+#### ASG-09 · Gate 1 chia việc theo mode — BE + FE · ✅ · BE 2b140c5e, FE eefca18f
+- [x] Mode: **Theo trang** (các công đoạn Artist dùng chung người và cách chia), **Theo công đoạn** (mỗi công đoạn một người, cả chương), **Kết hợp** (từng công đoạn tự chọn danh sách người).
+- [x] Chia đều tự động theo **số trang**, dải trang **liền nhau**, không đều thì lệch tối đa 1 trang (10 trang / 3 người = 4/3/3); vẫn cho sửa dải tay.
+- [x] Xem trước bảng trang × công đoạn × người, số trang và số việc đang mở của từng người; trang chưa có người chỉ **cảnh báo**, không chặn.
+- [x] Letter mặc định giao Letterer của Series; Artist được chọn nhận Letter nhưng **không bao giờ nhận việc dịch** (dịch không phải công đoạn lưới, Gate 1 không giao).
+- [x] Hạn gợi ý theo ngày phát hành, sửa được; mọi lô tạo ở Gate 1 có hạn.
+- [x] Cho chọn giao hết các công đoạn hay chỉ công đoạn đầu (phần sau R1 tự giao); mặc định giao hết.
+- [x] Gate 1 chỉ chạy khi kịch bản đã khoá; sau Gate 1 không thêm/xoá trang (kịch bản không đổi nên không có trang mới phải chia lại).
+- [x] [BE] `StartChapterProductionCommand` nhận `StageAssignments` (công đoạn, người, dải trang, hạn) thay cho `PageAssignments` chung; đường cũ vẫn chạy. Công đoạn cấp chương bị từ chối.
+- **Ghi chú:** FE bắt buộc công đoạn Artist đầu có ít nhất một người; trang khác còn trống chỉ cảnh báo. Hạn gợi ý: cộng dồn số ngày ước tính của công đoạn (mặc định 3), co giãn để công đoạn cuối xong đúng ngày phát hành. Mode chưa lưu vào Series/chương (ASG-10).
 
 #### ASG-10 · Lưu kế hoạch chia việc và cho R1 theo kế hoạch — BE + FE · ❌ · chốt 2026-12-03
 - [ ] Mode và cách chia đặt mặc định ở Series, từng chương được đổi khi qua Gate 1; lưu lại cùng chương.
@@ -133,3 +134,4 @@
 | 2026-12-03 | ASG-07..12 | Lập kế hoạch | — | Kiên chốt mode chia việc, bàn giao, sửa bài (mục 2B); backlog TASK-22 (.1 ASG-08, .2 ASG-07, .3 ASG-09, .4 ASG-10, .5 ASG-11, .6 ASG-12) |
 | 2026-12-03 | ASG-08 | ✅ | trungkien · BE `bb13f51a`, FE `666c80fe` | Người nhận theo vai trò Series; xác nhận đổi người việc đang làm; yêu cầu sửa và panel cần sửa đi theo người mới |
 | 2026-12-03 | ASG-07 | 🟡 | trungkien · BE `218bc8b6`, FE `dc4ada53` | Lưới V3 chặn giao lô trước Gate 1 (409, kể cả dryRun), lưới chỉ xem; đường V2 (`CreateAssignment`…) chưa chặn |
+| 2026-12-03 | ASG-09 | ✅ | trungkien · BE `2b140c5e`, FE `eefca18f` | Gate 1 nhận `StageAssignments`; modal 3 mode (Theo trang / Theo công đoạn / Kết hợp), chia đều dải liền nhau, hạn theo ngày phát hành, xem trước và cảnh báo trang trống; TASK-22.3 |
