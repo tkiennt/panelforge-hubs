@@ -1,0 +1,33 @@
+---
+id: TASK-21.2
+title: Thống nhất số việc được giao giữa Studio Hub, màn studio và Việc của tôi
+status: To Do
+assignee: []
+created_date: '2026-12-02T16:55:20Z'
+labels:
+  - writer
+  - artist
+  - letterer
+  - fe
+dependencies: []
+parent_task_id: TASK-21
+priority: high
+type: bug
+ordinal: 123000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Audit 02/12 (Toei Animation › Dragonball). Cùng một người, mỗi màn đếm việc một kiểu nên không tin được con số nào: Artist thấy "Việc của bạn 10 · 2 làm được" ở Studio Hub, "Việc được giao 0" ở thẻ Dragonball màn studio, KPI "36 Công việc được giao" và danh sách "Của tôi 24" ở /series/.../my-work. Letterer thấy 3 việc ở Hub và /my-work nhưng thẻ Dragonball ghi 0. Writer có Ch.2 đang viết nhưng thẻ series ghi "Việc được giao 0", KPI "0 Chương được giao" cạnh "1 Đang sáng tác", và /my-work (gộp nhiều studio) trống. Thẻ chương ở màn Sản xuất chương của Letterer ghi "Đang: Pencil" cho Ch.3 dù Trang 1 đã duyệt chữ. Studio Hub ghi "1 bài chờ duyệt" cho Writer và Letterer, là việc của Editor. Mỗi con số phải có một nguồn và một định nghĩa (việc chưa xong của tôi), giống cách KPI Producer đã làm.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Studio Hub, thẻ series ở màn studio, KPI và danh sách ở màn việc của vai hiện cùng một số việc chưa xong cho cùng người, cùng series
+- [ ] #2 Việc của Writer (kịch bản chương chưa chốt mà Writer được viết) được đếm ở cả Hub, thẻ series và /my-work
+- [ ] #3 Việc đã duyệt không tính vào số việc được giao; nếu cần hiện thì tách thành số riêng có nhãn
+- [ ] #4 Nhãn "bài chờ duyệt" chỉ hiện với vai có quyền duyệt; Writer, Artist, Letterer thấy số việc của mình
+- [ ] #5 Trạng thái "Đang: …" trên thẻ chương phản ánh công đoạn thật sự đang chạy, không dừng ở Pencil khi trang đã sang chữ
+- [ ] #6 Có test cho hàm/adapter đếm dùng chung với dữ liệu có việc đã duyệt lẫn việc chưa xong
+<!-- AC:END -->

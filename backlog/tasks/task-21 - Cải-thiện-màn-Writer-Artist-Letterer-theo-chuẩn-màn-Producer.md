@@ -1,0 +1,39 @@
+---
+id: TASK-21
+title: Cải thiện màn Writer, Artist, Letterer theo chuẩn màn Producer
+status: To Do
+assignee: []
+created_date: '2026-12-02T16:54:25Z'
+labels:
+  - writer
+  - artist
+  - letterer
+  - fe
+  - ui
+dependencies: []
+references:
+  - https://uxpilot.ai/blogs/dashboard-design-principles
+  - layout-html/writer.html
+  - layout-html/artist.html
+  - layout-html/letterer.html
+documentation:
+  - .agy-runs/editor-ref/ARTIST_WRITER_SPEC.md
+  - .agy-runs/editor-ref/LETTERER_SPEC.md
+  - panelforge-hub/docs/spec/DESIGN_RULES.md
+  - panelforge-hub/docs/V2.6/PANELFORGE_MASTER_SPECIFICATION_V2_6.md
+priority: high
+type: enhancement
+ordinal: 121000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Kiên 02/12: sau khi làm xong dashboard Producer (KPI, tiêu đề rõ, việc cần làm nổi lên đầu, điều hướng, chuyển động Lucian), cần cùng tiêu chí đó cho Writer, Artist và Letterer. Audit ngày 02/12 (đăng nhập writer/artist/letterer seed trên localhost:3000, studio Toei Animation › Dragonball, 1440x900) cho thấy ba vai còn: đường vào series sai vai (Letterer ra 403), số việc mỗi màn đếm một kiểu, sidebar mỗi màn một kiểu, tên công đoạn/vai còn tiếng Anh, việc cần làm bị chìm giữa việc đã xong, và một số lỗi dữ liệu ở bàn vẽ/bàn chữ. Task cha gom các subtask; mỗi subtask là một khoảng trống độc lập. Không đụng logic nghiệp vụ BE trừ khi subtask ghi rõ. Đặc tả nháp Artist/Writer: .agy-runs/editor-ref/ARTIST_WRITER_SPEC.md (DRAFT-1, 6 câu hỏi chờ Kiên ở §6); Letterer: .agy-runs/editor-ref/LETTERER_SPEC.md. Ảnh chụp lúc audit: side-session-notes của phiên audit (w-script, w-mywork, w-desk, a-mywork, a-desk, l-desk).
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Mọi subtask của task này ở trạng thái Done hoặc được Kiên chuyển sang task khác có ghi lý do
+- [ ] #2 Kiên kiểm thử lại ba vai (writer@, artist@, letterer@ seed) ở 1440x900 và xác nhận việc cần làm nằm trên cùng màn đầu tiên sau khi vào studio
+<!-- AC:END -->
