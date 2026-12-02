@@ -63,10 +63,10 @@
 - **DoD:** không thể có việc sản xuất nào trên chương chưa qua Gate 1. Khi ASG-01 xong, việc Page được tạo ngay trong Gate 1.
 - **Chốt 2026-12-03 (A10):** chặn cả đường lưới V3 (`AssignStageTaskLotsCommand`, bảng Phân công, `TaskGridBoard`): chương chưa qua Gate 1 thì lưới chỉ xem, không giao. **Không có kế hoạch nháp.**
 
-#### ASG-08 · Sửa lỗi chọn người và giữ yêu cầu sửa khi đổi người — BE + FE · ❌ · rà soát 2026-12-03
-- [ ] [FE] Danh sách người nhận lấy theo vai trò Series (người giữ vai trò của Series + Producer của studio), không theo vai trò Workspace: `StartProductionModal`, `TaskGridBoard` (chọn nhiều cột khác vai trò, dropdown đổi người). Bảng Phân công đã đúng (`seriesAssignableMembers`).
-- [ ] [FE] Bảng Phân công (`TaskAssignForm`) hỏi xác nhận khi đổi người cho ô đang làm hoặc đang sửa, thay vì gửi `confirmStartedWork: true` không hỏi.
-- [ ] [BE] Đổi người cho ô `ReworkRequired`: chuyển ChangeRequest còn mở sang người mới (`ChangeRequest.TransferTo`), giữ `FlaggedPanelIds` và trạng thái Cần sửa (hiện `StageTask.AssignTo` xoá danh sách panel và đưa ô về Assigned; người mới bấm "Đã sửa" bị 403).
+#### ASG-08 · Sửa lỗi chọn người và giữ yêu cầu sửa khi đổi người — BE + FE · ✅ · BE bb13f51a, FE 666c80fe
+- [x] [FE] Danh sách người nhận lấy theo vai trò Series (người giữ vai trò của Series + Producer của studio), không theo vai trò Workspace: `StartProductionModal`, `TaskGridBoard` (chọn nhiều cột khác vai trò, dropdown đổi người). Bảng Phân công đã đúng (`seriesAssignableMembers`).
+- [x] [FE] Bảng Phân công (`TaskAssignForm`) hỏi xác nhận khi đổi người cho ô đang làm hoặc đang sửa, thay vì gửi `confirmStartedWork: true` không hỏi.
+- [x] [BE] Đổi người cho ô `ReworkRequired`: chuyển ChangeRequest còn mở sang người mới (`ChangeRequest.TransferTo`), giữ `FlaggedPanelIds` và trạng thái Cần sửa (hiện `StageTask.AssignTo` xoá danh sách panel và đưa ô về Assigned; người mới bấm "Đã sửa" bị 403).
 - **DoD:** người không thuộc Series không hiện trong mọi ô chọn; người mới nhận ô đang sửa thấy đúng panel cần sửa và đóng được yêu cầu sửa.
 
 #### ASG-09 · Gate 1 chia việc theo mode — BE + FE · ❌ · chốt 2026-12-03
@@ -131,3 +131,4 @@
 |---|---|---|---|---|
 | 2026-11-12 | — | Lập kế hoạch | — | Từ plan tổng P1-02/P1-03/P5-01 và V2.5 Phase 3 |
 | 2026-12-03 | ASG-07..12 | Lập kế hoạch | — | Kiên chốt mode chia việc, bàn giao, sửa bài (mục 2B); backlog TASK-22 (.1 ASG-08, .2 ASG-07, .3 ASG-09, .4 ASG-10, .5 ASG-11, .6 ASG-12) |
+| 2026-12-03 | ASG-08 | ✅ | trungkien · BE `bb13f51a`, FE `666c80fe` | Người nhận theo vai trò Series; xác nhận đổi người việc đang làm; yêu cầu sửa và panel cần sửa đi theo người mới |
