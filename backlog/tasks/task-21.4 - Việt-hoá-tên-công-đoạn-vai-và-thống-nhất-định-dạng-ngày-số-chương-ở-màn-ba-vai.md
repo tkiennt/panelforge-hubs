@@ -3,11 +3,11 @@ id: TASK-21.4
 title: >-
   Việt hoá tên công đoạn, vai, và thống nhất định dạng ngày, số chương ở màn ba
   vai
-status: In Progress
+status: Done
 assignee:
   - Codex
 created_date: '2026-12-02T16:55:22Z'
-updated_date: '2026-12-02T18:33:29Z'
+updated_date: '2026-12-02T18:57:06Z'
 labels:
   - writer
   - artist
@@ -29,10 +29,10 @@ Audit 02/12 ở giao diện tiếng Việt. Chữ tiếng Anh và định dạng
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Tên công đoạn pipeline hiện bằng tiếng Việt ở chế độ VI và tiếng Anh ở chế độ EN trên mọi màn của ba vai
-- [ ] #2 Vai hiển thị bằng nhãn đã dịch, không hiện mã enum viết hoa
-- [ ] #3 Các nhãn còn tiếng Anh hoặc thuật ngữ nội bộ (Frozen, Gate 3, Lưới V3, Version, WORKSPACE) được thay bằng từ người dùng hiểu, có khoá vi và en
-- [ ] #4 Ngày dùng một định dạng theo ngôn ngữ giao diện trên cả ba vai; cùng một hạn hiện cùng ngày ở mọi màn (không lệch múi giờ)
+- [x] #1 Tên công đoạn pipeline hiện bằng tiếng Việt ở chế độ VI và tiếng Anh ở chế độ EN trên mọi màn của ba vai
+- [x] #2 Vai hiển thị bằng nhãn đã dịch, không hiện mã enum viết hoa
+- [x] #3 Các nhãn còn tiếng Anh hoặc thuật ngữ nội bộ (Frozen, Gate 3, Lưới V3, Version, WORKSPACE) được thay bằng từ người dùng hiểu, có khoá vi và en
+- [x] #4 Ngày dùng một định dạng theo ngôn ngữ giao diện trên cả ba vai; cùng một hạn hiện cùng ngày ở mọi màn (không lệch múi giờ)
 - [x] #5 Số chương nguyên hiện không có phần thập phân trong thông báo và thẻ việc (Chương 7, không phải 7.00)
 - [x] #6 Test định dạng ngày và số chương cho cả vi và en
 <!-- AC:END -->
@@ -40,7 +40,7 @@ Audit 02/12 ở giao diện tiếng Việt. Chữ tiếng Anh và định dạng
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-Dùng formatter công đoạn và hạn hiện có xuyên các màn việc. Chuẩn hóa số chương và tên vai trong danh sách và thông báo; thêm test vi/en.
+Rà hai locale trong danh sách chương, lịch hạn, bảng phân công, việc đời cũ, góp ý và bàn làm việc. Áp dụng formatter nhãn công đoạn, vai, ngày hạn ở lớp hiển thị; giữ nhãn tùy chỉnh. Kiểm tra bằng test DOM song ngữ, test theo module và typecheck.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -49,4 +49,12 @@ Dùng formatter công đoạn và hạn hiện có xuyên các màn việc. Chu�
 Đã chuẩn hóa nhãn công đoạn/vai và những nhãn kỹ thuật được audit, số chương nguyên trong thông báo, ngày hạn giữa Studio Hub, My Work và các bàn/phiên làm việc. Dùng múi giờ Asia/Ho_Chi_Minh cho hạn và test vi/en.
 
 133 test FE đích và typecheck đã qua. Giữ mở đối chiếu toàn bộ nhãn song ngữ ở các ngữ cảnh ít dùng.
+
+Đã rà và kiểm tra giao diện VI/EN cho danh sách chương Writer, hộp thoại trang Artist, lịch hạn Letterer, lưới phân công và các màn góp ý/tiến độ dùng chung. Đã đồng bộ nhãn công đoạn, vai và ngày hạn trong múi giờ Asia/Ho_Chi_Minh, giữ tên công đoạn tùy chỉnh của studio.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Hoàn tất trong commit FE c46c1260. Typecheck đạt. Module script đạt 143/143 test, các suite Artist, Letterer và thành phần dùng chung đạt 107/107 test. Đã kiểm tra khoá dịch VI/EN và tham số nội suy được thêm.
+<!-- SECTION:FINAL_SUMMARY:END -->
