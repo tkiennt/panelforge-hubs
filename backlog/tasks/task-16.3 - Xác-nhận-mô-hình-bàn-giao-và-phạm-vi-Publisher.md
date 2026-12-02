@@ -4,6 +4,7 @@ title: Xác nhận mô hình bàn giao và phạm vi Publisher
 status: To Do
 assignee: []
 created_date: '2026-12-01T05:51:01Z'
+updated_date: '2026-12-01T17:27:52Z'
 labels:
   - workflow-audit
   - needs-business-confirmation
@@ -27,3 +28,9 @@ BC-10, BC-11. Cần thống nhất bàn giao theo edition hay chương kèm read
 <!-- AC:BEGIN -->
 - [ ] #1 Ghi quyết định áp dụng cho từng ngôn ngữ, chuyển trả và quyền đặt giá/phát hành.
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Chốt 2026-12-02 · BC-10: bàn giao và trả lại theo từng ấn bản. Bản dịch cần mọi trang được duyệt, Producer chốt ấn bản và Original ChapterApproved; không yêu cầu Original đã bàn giao trước. Trả lại chỉ tác động ấn bản được chọn. BC-11: Publisher được cấp quyền ở cấp Studio, áp dụng cho mọi Series thuộc Studio đó; kiểm tra phạm vi Studio khi nhận/trả bàn giao, đặt giá và phát hành.
+<!-- SECTION:NOTES:END -->

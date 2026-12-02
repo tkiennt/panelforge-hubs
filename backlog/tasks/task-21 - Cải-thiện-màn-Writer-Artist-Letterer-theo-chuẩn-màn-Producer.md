@@ -4,6 +4,7 @@ title: Cải thiện màn Writer, Artist, Letterer theo chuẩn màn Producer
 status: To Do
 assignee: []
 created_date: '2026-12-02T16:54:25Z'
+updated_date: '2026-12-02T18:49:03Z'
 labels:
   - writer
   - artist
@@ -37,3 +38,9 @@ Kiên 02/12: sau khi làm xong dashboard Producer (KPI, tiêu đề rõ, việc 
 - [ ] #1 Mọi subtask của task này ở trạng thái Done hoặc được Kiên chuyển sang task khác có ghi lý do
 - [ ] #2 Kiên kiểm thử lại ba vai (writer@, artist@, letterer@ seed) ở 1440x900 và xác nhận việc cần làm nằm trên cùng màn đầu tiên sau khi vào studio
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+03/12 (Claude, phiên bảng việc vai sáng tác): Bảng việc của Producer mở cho Artist, Letterer, Editor, Writer (FE 14b96013, BE 31f9cd20 trên trungkien). Ô ngang = công đoạn, làn dọc = Đang làm / Chờ duyệt / Cần sửa / Hoàn thành / Chưa giao; lọc Của tôi / Người khác / Tất cả + chọn người, chip làn trạng thái, series/chương, cờ nhanh + 'Đang chờ công đoạn trước', tất cả nằm trên URL. Link sidebar 'Bảng việc' cho cả ba vai (studio và series). Liên quan: 21.3 (sidebar có thêm Bảng việc), 21.7 (Artist xem việc của mình theo trạng thái, mở thẳng bàn vẽ đúng chương/trang từ drawer; Việc của tôi chưa đổi). Chưa đánh dấu Done subtask nào vì phần còn lại do worktree codex/task-21-role-workflows làm. Làn Hoàn thành cần API khởi động lại để có includeApproved.
+<!-- SECTION:NOTES:END -->

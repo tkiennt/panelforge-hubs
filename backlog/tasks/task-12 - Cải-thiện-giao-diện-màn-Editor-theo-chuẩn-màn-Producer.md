@@ -4,7 +4,7 @@ title: Cải thiện giao diện màn Editor theo chuẩn màn Producer
 status: In Progress
 assignee: []
 created_date: '2026-11-30T17:39:33Z'
-updated_date: '2026-12-01T05:52:43Z'
+updated_date: '2026-12-02T03:14:32Z'
 labels:
   - editor
   - fe
@@ -46,4 +46,6 @@ Kiên 01/12: giao diện Editor (E01–E12, đã merge vào trungkien) còn sơ 
 01/12 05:2x — Kiên: mọi vai xem được bảng phân công → BE trungkien f03c1e80 (progress + task-grid/active mở cho 5 vai, plan-template giữ Producer). Lượt 6 FE: tab "Phân công" chỉ xem cho Editor (GridTab dời sang shared/features/production, prop readOnly; taskGridSelection sang shared/lib) 121fb853, e0b85352; Pipeline Editor xuống dòng không cuộn ngang bda42ba1. tsc/eslint 0, 4 file test 55/55. Nhánh trungkien-editor-improve HEAD bda42ba1, chờ Kiên kiểm thử.
 
 IMP-8.5/8.7 phối hợp task review thuộc TASK-16 cho hàng chờ Pencil và vùng yêu cầu sửa. TASK-12 giữ phạm vi nghiệm thu Editor hiện tại; TASK-10.9 sở hữu E12.
+
+02/12: xác minh commit cuối bda42ba1 đã có trên trungkien và origin/trungkien qua merge 2efb46f6; cập nhật ghi chú cũ 'chưa merge'. Đã chạy module review frontend 311/311, chạy riêng EditorChapterProductionView và PipelineTab 40/40. Giữ In Progress vì Backlog yêu cầu Kiên nghiệm thu giao diện; chưa có kết quả UAT thủ công. Không merge hoặc push thêm.
 <!-- SECTION:NOTES:END -->
