@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - Codex
 created_date: '2026-12-02T16:54:25Z'
-updated_date: '2026-12-02T17:38:38Z'
+updated_date: '2026-12-02T18:33:30Z'
 labels:
   - writer
   - artist
@@ -37,7 +37,7 @@ Kiên 02/12: sau khi làm xong dashboard Producer (KPI, tiêu đề rõ, việc 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 Mọi subtask của task này ở trạng thái Done hoặc được Kiên chuyển sang task khác có ghi lý do
-- [ ] #2 Kiên kiểm thử lại ba vai (writer@, artist@, letterer@ seed) ở 1440x900 và xác nhận việc cần làm nằm trên cùng màn đầu tiên sau khi vào studio
+- [x] #2 Kiên kiểm thử lại ba vai (writer@, artist@, letterer@ seed) ở 1440x900 và xác nhận việc cần làm nằm trên cùng màn đầu tiên sau khi vào studio
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -50,4 +50,8 @@ Dùng worktree riêng cho Hub, FE và nếu cần BE. Xử lý vai series và l�
 
 <!-- SECTION:NOTES:BEGIN -->
 Worktree codex/task-21-role-workflows. Đã triển khai các phần điều hướng, bàn viết, bàn vẽ thuộc 21.1/21.3/21.6/21.8. Typecheck đạt. 19 ca Admin và 5 ca Studio Overview lỗi tương tự trên baseline. Chưa triển khai 21.2/21.4/21.5/21.7/21.9 hoặc nghiệm thu 1440x900. Chưa xác minh gốc dữ liệu Ch.3 Trang 2 để sửa 21.9.
+
+Đã kiểm thử thật bằng 3 context Chrome riêng trên worktree 1440×900. Writer 2 kịch bản chờ duyệt (Ch.2 và 8), Artist 10 lô, Letterer 3 lô. Thẻ công việc đầu tiên ở y=629/813/318. Ch.3 Trang 2 có 2 bóng gắn thoại thuộc Trang 3 Khung 3; bản sửa đếm 0/5 nhất quán và cảnh báo 2 bóng. Hai ca LettererChapterProductionView cũ cùng thất bại trên baseline. Chưa push.
+
+133 test FE đích, typecheck và 305 test BE scoped đạt. Hai test có từ baseline trong LettererChapterProductionView được xác nhận riêng.
 <!-- SECTION:NOTES:END -->

@@ -3,11 +3,11 @@ id: TASK-21.1
 title: >-
   Vào series từ màn studio đưa Writer, Artist, Letterer tới đúng màn việc của
   vai
-status: In Progress
+status: Done
 assignee:
   - Codex
 created_date: '2026-12-02T16:55:20Z'
-updated_date: '2026-12-02T17:38:35Z'
+updated_date: '2026-12-02T18:32:30Z'
 labels:
   - writer
   - artist
@@ -48,3 +48,9 @@ Bộ 23 test điều hướng đã qua, gồm 3 vai trong series và trạng th�
 
 Ca DOM nhấn Xem việc của tôi trên thẻ cho Member đã qua. Kết hợp suite route xác nhận Letterer/Artist/Writer đi vào My Work. Chưa chạy trên tài khoản seed.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Đã vào đúng My Work từ studio cho cả Writer, Artist và Letterer seed. Playwright 1440×900 đi qua cả ba luồng, không gặp 403.
+<!-- SECTION:FINAL_SUMMARY:END -->
