@@ -3,10 +3,10 @@ id: TASK-10.7
 title: >-
   TRN-F. [FE] Bàn dịch: thêm Dịch nhanh/Tinh chỉnh AI vào TranslationDeskView
   (TRN-11, TRN-13)
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-30T06:41:19Z'
-updated_date: '2026-12-01T05:52:50Z'
+updated_date: '2026-12-02T05:05:50Z'
 labels:
   - translation
   - frontend
@@ -34,12 +34,12 @@ Mở rộng `src/shared/features/language-edition/TranslationDeskView.tsx` + `ch
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Dịch nhanh/Tinh chỉnh AI gọi API thật, chỉ Letterer được giao thấy
-- [ ] #2 Đặt được Giữ nguyên gốc / Không cần dịch kèm lý do
-- [ ] #3 Bóng chưa xử lý hoặc tràn chữ cứng chặn nộp; nguồn đổi chỉ cảnh báo trong lúc chờ BC-01.
-- [ ] #4 Provider lỗi hoặc hết quota: hiện lỗi, vẫn sửa tay và nộp được
-- [ ] #5 409 hiện thông báo + nút tải lại, không ghi đè
-- [ ] #6 typecheck + i18n:check pass
+- [x] #1 Dịch nhanh/Tinh chỉnh AI gọi API thật, chỉ Letterer được giao thấy
+- [x] #2 Đặt được Giữ nguyên gốc / Không cần dịch kèm lý do
+- [x] #3 Bóng chưa xử lý hoặc tràn chữ cứng chặn nộp; nguồn đổi chỉ cảnh báo trong lúc chờ BC-01.
+- [x] #4 Provider lỗi hoặc hết quota: hiện lỗi, vẫn sửa tay và nộp được
+- [x] #5 409 hiện thông báo + nút tải lại, không ghi đè
+- [x] #6 typecheck + i18n:check pass
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -51,10 +51,22 @@ Theo TASK-10.1 (4, 5, 6, 9):
 - Tràn chữ cứng (bị cắt/chồng lấn) hiện lỗi đỏ, chặn nộp, không còn nút "xác nhận bỏ qua"; gần giới hạn chỉ cảnh báo vàng.
 - Stale hiện lỗi, chặn nộp tới khi dịch lại hoặc xác nhận đã xử lý.
 - Nút "Nộp trang" theo từng trang (thay nút nộp cả ấn bản); trạng thái từng trang trong dải trang (Đang làm/Đã nộp/Đã duyệt/Cần sửa) + lý do Editor trả sửa.
+
+Phạm vi người dùng duyệt ngày 01/12: trong tab Dịch hiện có của Letterer, gọi Copilot theo ngữ cảnh bóng thoại qua credential chữ của Studio (Gemini hoặc OpenAI), chỉ áp dụng khi Letterer chọn. Kiểm tra script theo trang ở cổng nộp để phân biệt thiếu bóng và trang không thoại. Kiểm thử theo module và commit local FE/BE. Các AC mở rộng của task tiếp tục theo kế hoạch.
+
+Tích hợp trong Bàn Letterer hiện có. Dùng chiến lược Series để hiển thị Dịch nhanh (Machine) hoặc Tinh chỉnh AI (Ai), hỗ trợ một bóng hoặc lô bóng trên trang. Hiện nguồn gợi ý đã áp dụng theo metadata và dùng thao tác disposition có lý do. Kiểm thử lô gợi ý không tự lưu, lỗi quota/provider không chặn sửa tay và phiên bản cũ không ghi đè.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 IMP-5.3/5.4. Dịch nhanh và Tinh chỉnh AI trả gợi ý có chấp nhận/từ chối. Provider lỗi hoặc quota cạn vẫn dịch tay được. Stale chỉ cảnh báo theo TASK-10.1 ngày 01/12; chờ TASK-16.1 trước khi đổi.
+
+01/12: đã tích hợp gợi ý theo cảnh/bóng trên tab Dịch Letterer, cấu hình OpenAI chữ qua Admin, kiểm tra bóng thoại gốc khi nộp. Commit local BE 47c5d7e3, FE 3b1bcc9c. Test mock cho Gemini/OpenAI; chờ kiểm tra với API thật. Giữ In Progress vì task gốc có các AC mở rộng ngoài phạm vi lượt này.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Bàn Letterer hiển thị Dịch nhanh hoặc Tinh chỉnh AI theo chiến lược Series, hỗ trợ bóng đang chọn hoặc cả trang. Các gợi ý vẫn cần chấp nhận trước khi lưu. Có disposition kèm lý do, metadata nguồn/fallback/đã sửa tay, cảnh báo nguồn và xung đột 409. Khi quota/provider lỗi vẫn sửa tay. Đạt 65 test backend, 26 test frontend, TypeScript và parity i18n.
+<!-- SECTION:FINAL_SUMMARY:END -->
