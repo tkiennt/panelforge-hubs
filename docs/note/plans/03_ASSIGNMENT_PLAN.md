@@ -54,7 +54,7 @@
 - [ ] `WorkflowBoardView.tsx`: gỡ số viết cứng ("99.4% AI Continuity", "3.2 hrs / page", "1.4 hrs avg") và Sparkles không phải AI (phần chung ở UIQ-01).
 - [ ] (Tuỳ chọn) Thanh tải công việc Artist trong `CreateAssignmentModal` dùng số việc mở thật từ API.
 
-#### ASG-07 · Chặn việc sản xuất trước Gate 1 — BE + FE · ❌ · rà soát 2026-11-13
+#### ASG-07 · Chặn việc sản xuất trước Gate 1 — BE + FE · 🟡 · lưới V3 xong (BE 218bc8b6, FE dc4ada53); V2 chưa chặn
 - **Lỗi:** `Chapter.IsContentEditable` gồm cả `PreProduction`; `CreateAssignment`, `CreateAssignmentPlan`, `CreateBulkAssignment`, `StartAssignment` chỉ kiểm `AssignmentRules.ChapterNotEditableReason` (`AssignmentRules.cs:14`) → Producer giao được việc Artist/Letterer/Editor và Artist bắt đầu vẽ khi kịch bản còn `Draft`, bỏ qua Gate 1.
 - [ ] [BE] Thêm `AssignmentRules.ProductionNotStartedReason(chapter)`: việc vai Artist / Letterer / Editor (stage Layout, Pencil, Ink, Lettering, Review) chỉ tạo và bắt đầu được khi `Status == InProduction` → 409 "Chương chưa qua Gate 1 (Bắt đầu sản xuất)". Áp vào 4 handler trên và `SubmitChapterManuscriptCommand`.
 - [ ] [BE] Quyết định khi kịch bản bị mở lại (`InProduction` + `ScriptStatus.Draft`): việc đang làm vẫn tiếp tục (không chặn), chỉ cảnh báo; ghi rõ trong comment.
@@ -132,3 +132,4 @@
 | 2026-11-12 | — | Lập kế hoạch | — | Từ plan tổng P1-02/P1-03/P5-01 và V2.5 Phase 3 |
 | 2026-12-03 | ASG-07..12 | Lập kế hoạch | — | Kiên chốt mode chia việc, bàn giao, sửa bài (mục 2B); backlog TASK-22 (.1 ASG-08, .2 ASG-07, .3 ASG-09, .4 ASG-10, .5 ASG-11, .6 ASG-12) |
 | 2026-12-03 | ASG-08 | ✅ | trungkien · BE `bb13f51a`, FE `666c80fe` | Người nhận theo vai trò Series; xác nhận đổi người việc đang làm; yêu cầu sửa và panel cần sửa đi theo người mới |
+| 2026-12-03 | ASG-07 | 🟡 | trungkien · BE `218bc8b6`, FE `dc4ada53` | Lưới V3 chặn giao lô trước Gate 1 (409, kể cả dryRun), lưới chỉ xem; đường V2 (`CreateAssignment`…) chưa chặn |
