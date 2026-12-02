@@ -92,8 +92,8 @@ sudo ./deploy.sh --force                         # cả 2 môi trường
 File trong `deploy/staging` đổi (compose, Caddyfile, deploy.sh) thì VM **không tự nhận**. Phải chạy lại bootstrap với nhánh chứa bản mới:
 
 ```bash
-cd /opt/panelforge/src-main && sudo git fetch origin deploy \
-  && sudo git show FETCH_HEAD:deploy/staging/bootstrap.sh > /root/panelforge-bootstrap.sh \
+cd /opt/panelforge/src-main && sudo git fetch -q origin deploy \
+  && sudo git show origin/deploy:deploy/staging/bootstrap.sh | sudo tee /root/panelforge-bootstrap.sh > /dev/null \
   && sudo bash /root/panelforge-bootstrap.sh deploy
 ```
 
