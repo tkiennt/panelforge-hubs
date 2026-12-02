@@ -3,10 +3,10 @@ id: TASK-10.5
 title: >-
   TRN-D. [BE] API dịch: auto-translate vào lớp bản dịch, config Series, quota,
   admin provider (TRN-09)
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-11-30T06:41:18Z'
-updated_date: '2026-12-01T05:52:47Z'
+updated_date: '2026-12-02T04:20:19Z'
 labels:
   - translation
   - backend
@@ -35,13 +35,13 @@ Route theo controller hiện có, không mở route song song:
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Auto-translate chỉ Letterer được giao gọi được; Writer/Producer nhận 403
-- [ ] #2 Dịch tự động tạo gợi ý đúng ấn bản/trang; Letterer chấp nhận mới ghi lớp dịch; bóng gốc giữ nguyên và xung đột phiên bản trả 409.
-- [ ] #3 Quota trừ đúng meter theo provider, khớp Usage Ledger
+- [x] #1 Auto-translate chỉ Letterer được giao gọi được; Writer/Producer nhận 403
+- [x] #2 Dịch tự động tạo gợi ý đúng ấn bản/trang; Letterer chấp nhận mới ghi lớp dịch; bóng gốc giữ nguyên và xung đột phiên bản trả 409.
+- [x] #3 Quota trừ đúng meter theo provider, khớp Usage Ledger
 - [ ] #4 Producer đọc quota được, PUT quota bị 403
-- [ ] #5 Không còn endpoint dịch nào bỏ qua quota/RBAC
+- [x] #5 Không còn endpoint dịch nào bỏ qua quota/RBAC
 - [ ] #6 Admin không đọc được nội dung thoại qua API usage/log
-- [ ] #7 Hợp đồng API ghi trong plan module
+- [x] #7 Hợp đồng API ghi trong plan module
 - [ ] #8 Mở/giao ấn bản cho Writer hoặc Artist bị từ chối; chỉ Letterer của Series được giao
 <!-- AC:END -->
 
@@ -58,10 +58,14 @@ Theo quyết định TASK-10.1 (3, 4, 5, 6):
 - Khoá POST /api/translations/translate.
 
 Kien chốt 2026-11-30: người được giao ấn bản (AssigneeUserId) BẮT BUỘC là Letterer của Series. Sửa `EditionWorkGuard` (kiểm tra D10 hiện cho Letterer/Writer/Artist) + Open/Assign edition chỉ nhận Letterer; FE `ChapterLanguageEditions` chỉ liệt kê Letterer. Ấn bản đang giao cho Writer/Artist cần giao lại (ghi trong migration note).
+
+Phạm vi theo yêu cầu hiện tại: API Bàn Letterer. Nối POST auto-translate theo một trang và danh sách elementId vào TranslationOrchestrator; route gợi ý một bóng dùng chung lệnh để chặn đường né quota. Kiểm tra vai Letterer của Series, phân công thực tế từng trang và cổng nguồn hiện hành. Trả gợi ý kèm mã chấp nhận ngắn hạn được bảo vệ; tái sử dụng PUT lớp dịch, kiểm lại phân công, nguồn và phiên bản bóng trước ghi. Đồng bộ hành vi chấp nhận của Bàn Letterer và kiểm thử có mục tiêu. Chỉ đóng AC có bằng chứng; các API quản trị/Producer còn theo dõi riêng trong TASK-10.5.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 IMP-0.3/5.1/5.3. Ưu tiên quyền server theo Letterer được giao, giới hạn tần suất, nhật ký và xử lý đường gọi cũ. QĐ 16: dịch máy/AI tạo gợi ý, chỉ ghi bóng khi chấp nhận. Dùng mốc Pencil 01/12 và page.canEdit TASK-10.14. Admin chỉ quản lý provider/quota.
+
+Đã nối API batch theo trang và fallback theo Series. Cả route batch và route gợi ý một bóng đều qua quyền Letterer được giao, cổng Pencil/Original Letter và ledger. Gợi ý chưa ghi lớp dịch. PUT chỉ ghi gợi ý khi có mã chấp nhận hợp lệ, kiểm lại phân công và phiên bản, ghi provenance và giữ nguyên bóng gốc. Bàn Letterer dùng endpoint mới từ nút gợi ý hiện có. Hợp đồng tại docs/note/plans/11_TRANSLATION_PLAN.md. 96 test backend (gồm PostgreSQL) và 24 test frontend đạt. Giữ In Progress cho phần Producer/Admin, rà soát quyền quota/log và các tiêu chí còn lại.
 <!-- SECTION:NOTES:END -->
