@@ -248,10 +248,10 @@ $ModuleMatrix["admin"] = $ModuleMatrix["auth"]
 $ModuleMatrix["translation"] = @{
     Name = "11_TRANSLATION (Dich va phat hanh an ban)"
     Description = "Provider, quota, lop dich, tham dinh va phat hanh theo ngon ngu"
-    RelatedModules = @("review", "release", "reader")
+    RelatedModules = @("review", "release", "reader", "artwork")
     Backend = @{
         DirectFilter = "FullyQualifiedName~TranslationOrchestratorTests|FullyQualifiedName~TranslationProviderHttpTests|FullyQualifiedName~TranslationGovernance|FullyQualifiedName~TranslationPageReviewApiTests|FullyQualifiedName~TranslationsControllerTests|FullyQualifiedName~PageTranslationReviewTests|FullyQualifiedName~EditionBranchTests|FullyQualifiedName~ChapterEditionTests|FullyQualifiedName~MultilingualPublishingPostgresIntegrationTests"
-        RelatedFilter = "FullyQualifiedName~QuotaGovernanceTests|FullyQualifiedName~ChapterPublishFlowTests"
+        RelatedFilter = "FullyQualifiedName~QuotaGovernanceTests|FullyQualifiedName~ChapterPublishFlowTests|FullyQualifiedName~PublicCatalogQueryTests|FullyQualifiedName~ReadershipTests|FullyQualifiedName~LetteringGateAndSeriesProgressTests|FullyQualifiedName~LetteringWarningRulesTests"
     }
     Frontend = @{
         DirectPaths = @(
@@ -266,7 +266,11 @@ $ModuleMatrix["translation"] = @{
             "src/roles/publisher/views/PublisherChapterManageView.test.tsx",
             "src/roles/publisher/modals/PublishScheduleModal.test.tsx",
             "src/shared/features/language-edition/languageEdition.test.tsx")
-        RelatedPaths = @("src/roles/editor/views/ReviewView.test.tsx", "src/shared/features/language-edition/EditionPageAssignment.test.tsx")
+        RelatedPaths = @(
+            "src/roles/editor/views/ReviewView.test.tsx",
+            "src/shared/features/language-edition/EditionPageAssignment.test.tsx",
+            "src/roles/reader/views/ReaderChapterView.test.tsx",
+            "src/shared/features/series-reader/SeriesReaderView.test.tsx")
     }
     Mobile = @{ DirectFiles = @(); RelatedFiles = @() }
     DetectPatterns = @("translation", "chapteredition", "language-edition")
