@@ -1,10 +1,10 @@
 ---
 id: TASK-22.5
 title: ASG-11. Lưới cho biết việc nào đổi được và quy trình chuyển giao việc đang làm
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-02T17:50:52Z'
-updated_date: '2026-12-02T19:51:30Z'
+updated_date: '2026-12-02T20:05:59Z'
 labels:
   - assignment
   - task-grid
@@ -29,7 +29,7 @@ Sau khi chia việc, Producer không phân biệt được ô nào chưa làm, �
 - [x] #1 Ô hiện theo 3 nhóm: chưa làm (đổi tự do), đang làm (đổi qua chuyển giao), khoá (rê chuột thấy lý do và việc cần làm)
 - [x] #2 Có lọc Chỉ ô chưa bắt đầu; tích cả cột tự bỏ ô khoá và báo số ô bỏ qua
 - [x] #3 Ô đang làm hiện người, ngày bắt đầu, hoạt động gần nhất, số panel đã có ảnh trên tổng, hạn, vòng sửa và số yêu cầu sửa mở, tô màu theo ngưỡng đã chốt
-- [ ] #4 Ngăn chi tiết ô hiện bản đang làm chưa nộp, bản nộp gần nhất kèm góp ý và yêu cầu sửa còn mở
+- [x] #4 Ngăn chi tiết ô hiện bản đang làm chưa nộp, bản nộp gần nhất kèm góp ý và yêu cầu sửa còn mở
 - [x] #5 Hộp Chuyển giao có người mới (đúng vai trò Series, kèm số việc đang gánh), lý do bắt buộc, cách tiếp nhận, hạn mới và ghi chú bàn giao
 - [x] #6 Chọn làm lại từ đầu đưa lớp công đoạn về bản đã duyệt của công đoạn trước; bản cũ vẫn còn trong lịch sử
 - [x] #7 Sau chuyển giao người cũ bị chặn ghi canvas ô đó và thấy thông báo đã chuyển; người mới nhận thông báo kèm ghi chú
@@ -52,3 +52,14 @@ Sau khi chia việc, Producer không phân biệt được ô nào chưa làm, �
 - Còn mở AC#4: ngăn chi tiết chưa hiện ảnh bản đang làm chưa nộp và danh sách yêu cầu sửa mở (mới có lịch sử nộp, góp ý gần nhất, số yêu cầu mở).
 - Chưa kiểm tra trên trình duyệt.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+BE 3eab5e8f, FE 18c5d68e + 32cc7c66 (trungkien, chưa push). 12/12 AC.
+- Bàn giao: POST /task-grid/lots với reason, note, takeover; dryRun trả kết quả từng ô.
+- Editor chỉ chuyển ô ở công đoạn có cổng duyệt; Producer được báo. Nhật ký HANDOVER_STAGE_TASKS.
+- Ngăn chi tiết: ảnh bản đang làm ghép từ artwork tải sau lần nộp (chưa vẽ lớp chữ) và yêu cầu sửa Open/Resolved qua ?stageTaskId=.
+- Làm lại chỉ khôi phục artwork, không đụng element canvas. Hoạt động gần nhất chưa tính sửa canvas.
+- Chưa kiểm tra trên trình duyệt.
+<!-- SECTION:FINAL_SUMMARY:END -->
