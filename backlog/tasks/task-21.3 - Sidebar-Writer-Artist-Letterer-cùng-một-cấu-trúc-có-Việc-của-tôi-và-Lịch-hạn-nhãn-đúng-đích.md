@@ -3,9 +3,11 @@ id: TASK-21.3
 title: >-
   Sidebar Writer, Artist, Letterer: cùng một cấu trúc, có Việc của tôi và Lịch
   hạn, nhãn đúng đích
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - Codex
 created_date: '2026-12-02T16:55:21Z'
+updated_date: '2026-12-02T17:38:36Z'
 labels:
   - writer
   - artist
@@ -28,9 +30,21 @@ Audit 02/12. Điều hướng ba vai chưa theo khung 2 cấp như Producer: (1)
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 Writer, Artist, Letterer dùng cùng cấu trúc sidebar ở cấp studio, cấp series và trong bàn làm việc; chỉ khác mục riêng của vai
-- [ ] #2 Mục quay lại chỉ có một mũi tên và dẫn tới màn Việc của tôi đúng như nhãn
+- [x] #2 Mục quay lại chỉ có một mũi tên và dẫn tới màn Việc của tôi đúng như nhãn
 - [ ] #3 Có mục Lịch hạn mở /workspaces/{id}/schedule lọc theo series đang mở cho cả ba vai
 - [ ] #4 Mục Góp ý & Yêu cầu chỉnh sửa của Writer mở danh sách góp ý trên kịch bản (có trạng thái rỗng), hoặc đổi nhãn cho khớp nội dung
-- [ ] #5 Mục đang mở được tô sáng đúng (vd. danh sách kịch bản /script không tô sáng Sản xuất chương nếu đó là màn khác)
-- [ ] #6 Test điều hướng cập nhật cho 3 vai
+- [x] #5 Mục đang mở được tô sáng đúng (vd. danh sách kịch bản /script không tô sáng Sản xuất chương nếu đó là màn khác)
+- [x] #6 Test điều hướng cập nhật cho 3 vai
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Đồng bộ mục Việc của tôi và Lịch hạn theo series trong sidebar cấp series và Focus Workspace. Sửa liên kết quay lại và trạng thái active. Cấp studio hiển thị khung điều hướng cho thành viên, dùng nhãn đúng nội dung. Kiểm thử điều hướng cho ba vai.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AppShell, Focus Workspace và routes đã qua 62 test. Nhóm Việc của tôi và Lịch xuất hiện trong sidebar của các vai, link lịch có bộ lọc series. Mục góp ý trỏ sai đã gộp về Việc của tôi. Chờ kiểm tra luồng Lịch với dữ liệu seed của ba vai.
+<!-- SECTION:NOTES:END -->

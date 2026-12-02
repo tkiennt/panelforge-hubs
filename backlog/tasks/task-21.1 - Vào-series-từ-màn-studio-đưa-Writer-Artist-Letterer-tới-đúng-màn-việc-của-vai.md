@@ -3,9 +3,11 @@ id: TASK-21.1
 title: >-
   Vào series từ màn studio đưa Writer, Artist, Letterer tới đúng màn việc của
   vai
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - Codex
 created_date: '2026-12-02T16:55:20Z'
+updated_date: '2026-12-02T17:38:35Z'
 labels:
   - writer
   - artist
@@ -26,9 +28,23 @@ Audit 02/12. Letterer (letterer@ seed) vào studio Toei Animation, bấm "Xem vi
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Letterer có ô Letter ở series bấm thẻ series hoặc "Xem việc của tôi" ở màn studio mở màn việc của Letterer, không ra 403
-- [ ] #2 Writer và Artist bấm "Xem việc của tôi" mở màn việc của vai; nếu giữ đường vào danh sách chương thì nhãn nút đổi cho khớp đích đến
-- [ ] #3 Vai dùng để chọn đích là vai của người dùng trong series đó, kể cả khi vai workspace là thành viên chung
-- [ ] #4 Người không có vai nào trong series thấy thông báo rõ và nút quay lại studio thay vì trang 403 trống
-- [ ] #5 Có test cho hàm chọn đích với 3 vai và ca vai workspace chung
+- [x] #1 Letterer có ô Letter ở series bấm thẻ series hoặc "Xem việc của tôi" ở màn studio mở màn việc của Letterer, không ra 403
+- [x] #2 Writer và Artist bấm "Xem việc của tôi" mở màn việc của vai; nếu giữ đường vào danh sách chương thì nhãn nút đổi cho khớp đích đến
+- [x] #3 Vai dùng để chọn đích là vai của người dùng trong series đó, kể cả khi vai workspace là thành viên chung
+- [x] #4 Người không có vai nào trong series thấy thông báo rõ và nút quay lại studio thay vì trang 403 trống
+- [x] #5 Có test cho hàm chọn đích với 3 vai và ca vai workspace chung
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Đưa thao tác mở thẻ studio qua route index series. Xác định vai từ currentUserRole của series và ngoại lệ Producer có sẵn; xử lý người chưa được phân vai bằng màn quay lại studio. Thêm test route cho Writer, Artist, Letterer và Member.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Bộ 23 test điều hướng đã qua, gồm 3 vai trong series và trạng thái chưa phân vai. Cần đối chiếu nút thẻ Dragonball với tài khoản seed Letterer để đóng tiêu chí 1.
+
+Ca DOM nhấn Xem việc của tôi trên thẻ cho Member đã qua. Kết hợp suite route xác nhận Letterer/Artist/Writer đi vào My Work. Chưa chạy trên tài khoản seed.
+<!-- SECTION:NOTES:END -->

@@ -1,9 +1,11 @@
 ---
 id: TASK-21
 title: Cải thiện màn Writer, Artist, Letterer theo chuẩn màn Producer
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - Codex
 created_date: '2026-12-02T16:54:25Z'
+updated_date: '2026-12-02T17:38:38Z'
 labels:
   - writer
   - artist
@@ -37,3 +39,15 @@ Kiên 02/12: sau khi làm xong dashboard Producer (KPI, tiêu đề rõ, việc 
 - [ ] #1 Mọi subtask của task này ở trạng thái Done hoặc được Kiên chuyển sang task khác có ghi lý do
 - [ ] #2 Kiên kiểm thử lại ba vai (writer@, artist@, letterer@ seed) ở 1440x900 và xác nhận việc cần làm nằm trên cùng màn đầu tiên sau khi vào studio
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Dùng worktree riêng cho Hub, FE và nếu cần BE. Xử lý vai series và lối vào My Work trước; sau đó thống nhất số việc, điều hướng, định dạng và ưu tiên việc theo hạn. Kiểm tra từng bàn làm việc; xác minh dữ liệu Dragonball 3/2 trước khi sửa Letterer. Chạy test theo module, sau đó đối chiếu ba vai ở 1440x900.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Worktree codex/task-21-role-workflows. Đã triển khai các phần điều hướng, bàn viết, bàn vẽ thuộc 21.1/21.3/21.6/21.8. Typecheck đạt. 19 ca Admin và 5 ca Studio Overview lỗi tương tự trên baseline. Chưa triển khai 21.2/21.4/21.5/21.7/21.9 hoặc nghiệm thu 1440x900. Chưa xác minh gốc dữ liệu Ch.3 Trang 2 để sửa 21.9.
+<!-- SECTION:NOTES:END -->

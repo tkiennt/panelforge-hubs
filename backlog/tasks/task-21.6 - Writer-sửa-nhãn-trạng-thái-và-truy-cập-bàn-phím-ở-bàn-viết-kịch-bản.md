@@ -1,9 +1,11 @@
 ---
 id: TASK-21.6
 title: 'Writer: sửa nhãn, trạng thái và truy cập bàn phím ở bàn viết kịch bản'
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - Codex
 created_date: '2026-12-02T16:56:27Z'
+updated_date: '2026-12-02T17:38:37Z'
 labels:
   - writer
   - fe
@@ -31,3 +33,15 @@ Audit 02/12, bàn viết /series/{id}/script/editor?chapterId=… (Dragonball Ch
 - [ ] #5 Phân cảnh có dòng thuộc trang hiện đúng số trang thay vì Chưa gán trang
 - [ ] #6 Test cho nhãn chương và các nút theo trạng thái kịch bản
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Đồng bộ nhãn chương, trạng thái và hạn trong Focus Workspace, chỉ gắn hành động thu hồi khi đang chờ duyệt. Việt hóa lịch sử phiên bản, đặt tên cho nút thêm dòng, suy ra trang của phân cảnh từ cấu trúc kịch bản, thêm ca kiểm thử Writer.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Đã sửa label, metadata trạng thái/hạn, nút thu hồi theo trạng thái, nhãn phiên bản và tooltip. Danh sách cảnh dùng pageNumber của các dòng. Ca Writer xác nhận Draft có hạn và không có nút thu hồi. Cần xác nhận dữ liệu scene trên Dragonball.
+<!-- SECTION:NOTES:END -->
