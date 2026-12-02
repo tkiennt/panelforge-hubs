@@ -42,3 +42,10 @@ Chi tiết nghiệp vụ: [Target Workflow](../../audit/workflow-2026-12/TARGET_
 - Chấp nhận qua `PUT /api/pages/{pageId}/translations/{lang}/elements/{elementId}` với các trường bóng hiện hành, `expectedVersion` và `acceptanceToken`. Dùng ID bóng dịch nếu đã có, hoặc ID bóng gốc cho bóng dịch chưa tạo. Letterer có thể chỉnh `text` trước khi lưu. Event ghi provider, fallback và cờ người dịch đã sửa chữ. Mã chấp nhận được bảo vệ trong 30 phút và gắn với người gọi, ấn bản, trang, bóng nguồn và phiên bản bóng đích.
 - Hai thao tác đều kiểm tra Letterer được giao trang, cổng Pencil/Original Letter và khóa nộp trang. Sai quyền trả 403. Nguồn hoặc phiên bản đổi, mã hết hạn hay mã sai trả 409. Hết quota trả 429 với `QUOTA_EXCEEDED`. Provider lỗi hoặc trả kết quả sai trả 503.
 - Route gợi ý một bóng cũ chạy qua cùng bộ điều phối và quota. Route dịch máy cũ `POST /api/translations/translate` vẫn trả 503. Bàn Letterer gửi gợi ý từ nút trên từng bóng qua API batch.
+
+## Quota và quản trị provider
+
+- `GET /api/workspaces/{id}/usage` cho Producer trả `translationCharacters`, `translationTokens`, `translationNextResetAt` và `translationProviderUsage` từ cùng sổ với Admin. Cấp hạn mức vẫn qua `PUT /api/admin/workspaces/{id}/resources`.
+- `GET /api/admin/translation-providers` trả `provider`, `enabled`, `secretConfigured`, `available`, `meter`. `PUT /api/admin/translation-providers/{provider}` nhận `{ "enabled": true }`. Thuộc tính bật/tắt đã lưu ghi đè mặc định của máy chủ. Khóa API, model và cấu hình OpenAI vẫn khai báo ở máy chủ.
+- `POST /api/admin/translation-providers/{provider}/test` và `POST /api/series/{seriesId}/translation-config/test` dùng câu mẫu cố định. Producer gửi `{ "provider": "Azure" }` và chỉ kiểm tra nhà cung cấp đang khả dụng. API kiểm tra có giới hạn tần suất và trả trạng thái, độ trễ. Quota dịch Studio dùng cho các yêu cầu dịch nội dung.
+- `GET/PUT /api/series/{seriesId}/translation-config` trả `availableProviders` để màn Producer chỉ đưa ra lựa chọn đang khả dụng.
