@@ -4,7 +4,7 @@ title: Cải thiện màn Writer, Artist, Letterer theo chuẩn màn Producer
 status: To Do
 assignee: []
 created_date: '2026-12-02T16:54:25Z'
-updated_date: '2026-12-02T18:49:03Z'
+updated_date: '2026-12-02T20:07:26Z'
 labels:
   - writer
   - artist
@@ -43,4 +43,6 @@ Kiên 02/12: sau khi làm xong dashboard Producer (KPI, tiêu đề rõ, việc 
 
 <!-- SECTION:NOTES:BEGIN -->
 03/12 (Claude, phiên bảng việc vai sáng tác): Bảng việc của Producer mở cho Artist, Letterer, Editor, Writer (FE 14b96013, BE 31f9cd20 trên trungkien). Ô ngang = công đoạn, làn dọc = Đang làm / Chờ duyệt / Cần sửa / Hoàn thành / Chưa giao; lọc Của tôi / Người khác / Tất cả + chọn người, chip làn trạng thái, series/chương, cờ nhanh + 'Đang chờ công đoạn trước', tất cả nằm trên URL. Link sidebar 'Bảng việc' cho cả ba vai (studio và series). Liên quan: 21.3 (sidebar có thêm Bảng việc), 21.7 (Artist xem việc của mình theo trạng thái, mở thẳng bàn vẽ đúng chương/trang từ drawer; Việc của tôi chưa đổi). Chưa đánh dấu Done subtask nào vì phần còn lại do worktree codex/task-21-role-workflows làm. Làn Hoàn thành cần API khởi động lại để có includeApproved.
+
+03/12 merge vào trungkien (local, chưa push): FE a3f2a8bd (merge codex/task-21-role-workflows f1827e65), BE b120a07a (cb66ff53, chỉ GetMyWorkQuery). Xung đột FE: AppShell/AppShellSidebar/ChapterRail/TaskGridBoard giữ bản trungkien mới hơn, bỏ link Góp ý của Writer theo 21.3, đưa formatWorkDeadline và statusBadge i18n vào; test Letterer giữ kỳ vọng hiện mọi chương của a78ee54d. Đã xoá worktree FE/BE và nhánh task-21 ở FE/BE. Hub CHƯA merge (panelforge.workBranch của hub chưa đặt): nhánh hub codex/task-21-role-workflows (6c48a6a) và worktree panelforge-agent-task-21/panelforge-hub vẫn giữ. Test lỗi do nhánh mang vào: WorkspaceListView (Editor '4 bài chờ duyệt'), ChapterReviewArtworkOverview (tiến độ 1→7).
 <!-- SECTION:NOTES:END -->
