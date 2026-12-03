@@ -1,8 +1,19 @@
 {
-  "lastSyncedAt": "2026-12-03T06:27:31.201Z",
+  "lastSyncedAt": "2026-12-03T06:47:34.603Z",
   "diagrams": [],
   "tasks": [],
   "syncLogs": [
+    {
+      "id": "sync-FE-91d2f8c007fbb9afbc01f867bd100be92a04dcd6",
+      "timestamp": "2026-12-03T13:47:08+07:00",
+      "repo": "FE",
+      "author": "MinhTHB",
+      "commitHash": "91d2f8c007fbb9afbc01f867bd100be92a04dcd6",
+      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/91d2f8c007fbb9afbc01f867bd100be92a04dcd6",
+      "message": "feat(artist): fade dialogue layer, group my work by chapter, panel progress",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
     {
       "id": "sync-FE-09851b794dcb0479fcb26fbefd424010537f4146",
       "timestamp": "2026-12-03T13:27:16+07:00",
@@ -1639,17 +1650,6 @@
       "commitHash": "8390a2b6eb274a0c2fae4bfb72814dfe8fe08912",
       "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/8390a2b6eb274a0c2fae4bfb72814dfe8fe08912",
       "message": "fix(producer): redirect restricted view to studio workspace",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-FE-be002aff4214fe101af465c0931125168ddbb95e",
-      "timestamp": "2026-11-29T12:23:28+07:00",
-      "repo": "FE",
-      "author": "trung kien",
-      "commitHash": "be002aff4214fe101af465c0931125168ddbb95e",
-      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/be002aff4214fe101af465c0931125168ddbb95e",
-      "message": "fix(chapter): localize hardcoded strings in chapter overview and workboard",
       "affectedTaskIds": [],
       "affectedDiagramIds": []
     }
