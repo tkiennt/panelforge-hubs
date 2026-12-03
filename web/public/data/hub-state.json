@@ -1,8 +1,19 @@
 {
-  "lastSyncedAt": "2026-12-03T05:30:29.220Z",
+  "lastSyncedAt": "2026-12-03T05:38:01.855Z",
   "diagrams": [],
   "tasks": [],
   "syncLogs": [
+    {
+      "id": "sync-FE-956f1ff3a4d886f9a4c0528b67a715ac37a45914",
+      "timestamp": "2026-12-03T12:37:54+07:00",
+      "repo": "FE",
+      "author": "MinhTHB",
+      "commitHash": "956f1ff3a4d886f9a4c0528b67a715ac37a45914",
+      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/956f1ff3a4d886f9a4c0528b67a715ac37a45914",
+      "message": "feat(reader): put wallet balance first and link top-ups to plans",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
     {
       "id": "sync-FE-918b8361d4771d59b3ae8472283396c4a5cd57bb",
       "timestamp": "2026-12-03T12:30:22+07:00",
@@ -1639,17 +1650,6 @@
       "commitHash": "8e8dba97ce0773a852bfb130d8451a82df92206d",
       "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/8e8dba97ce0773a852bfb130d8451a82df92206d",
       "message": "feat(producer): restore chapter approval button on export view",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-FE-d9592d316548f293602504c66b43026afe5b0105",
-      "timestamp": "2026-11-29T12:58:24+07:00",
-      "repo": "FE",
-      "author": "trung kien",
-      "commitHash": "d9592d316548f293602504c66b43026afe5b0105",
-      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/d9592d316548f293602504c66b43026afe5b0105",
-      "message": "fix(artist): require real frame borders around obstacle gutter",
       "affectedTaskIds": [],
       "affectedDiagramIds": []
     }
