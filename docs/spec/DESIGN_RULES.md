@@ -341,6 +341,21 @@ All shared primitives below live in `src/shared/ui/`, consume only the token con
 4. Mỗi primitive có test trong `src/shared/ui/ui.test.tsx` và một dòng trong `src/shared/README.md`.
 5. Thư mục `src/shared/components/ui/` bị xoá; `src/shared/components/lucian/` chỉ giữ thành phần chưa có bản tương đương (minimap, ruler, layer order…).
 
+### 4.10. Lưới bìa & bìa screentone (màn chọn studio / series)
+
+> Các màn chọn studio, chọn series của thành viên và thư viện series của Producer trông như trang chọn truyện của Reader: chọn bằng bìa, không bằng bảng.
+
+- **Lưới bìa 3:4:** `grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 items-start`. Nhãn nổi trên bìa (trạng thái góc trái trên, menu ⋮ góc phải trên, tiến độ/chương ở đáy) nằm trên `.ws-tile-scrim`; tên, thể loại, số liệu ở dưới bìa.
+- **Mặc định lưới:** thư viện series của Producer (`SeriesCompactList variant='grid'`) mở dạng lưới; nút Danh sách/Lưới ở `SeriesFilterBar`, nhớ ở `localStorage['pf.studioSeriesView']` (chỉ lưu khi người dùng chọn). Dạng Danh sách co theo khung bằng container query (`@container` + `@3xl:`), không theo viewport, để cột tên không bị ép mất khi có sidebar.
+- **Ảnh bìa** luôn qua `AuthenticatedImage` (ảnh `/api/...` cần đăng nhập). Thiếu ảnh hoặc ảnh lỗi → `ScreentoneCover` (`src/shared/views/studio-overview/ScreentoneCover.tsx`): nền screentone + tên như logo tựa truyện. Ô vuông nhỏ của studio (menu chuyển studio) dùng `StudioToneThumb` (chữ cái đầu). Không dùng emoji, chữ viết tắt trên nền phẳng hay biểu tượng ảnh hỏng.
+- **Tông & hoa văn cố định:** 8 tông `.ws-tone-0..7` (cam, rêu, lam, tím, hồng, hổ phách, ngọc, đá), 4 hoa văn `.ws-pattern-0..3` (chấm halftone, speed lines, khung panel, focus burst) trong `src/shared/views/workspaceShelf.css`; hoa văn theo hash id (`h = h*31 + charCode`). Studio của một người chia tông theo thứ tự id (`studioToneMap` trong `studio-overview/studioTones.ts`) nên tối đa 8 studio không trùng màu; thẻ chọn studio và menu chuyển studio dùng cùng map nên cùng màu. Bìa series vẫn lấy tông theo hash id.
+- **Thẻ studio (`/workspaces`):** bìa 5:2; chân thẻ luôn có avatar thành viên + "Vào studio →" (không ẩn chờ hover); dung lượng là vạch 3px sát đáy bìa + số liệu cùng hàng series; huy hiệu Chủ Studio là chip trắng chữ cam (`.ws-role-owner`); nút đổi bìa chỉ hiện khi hover/focus (luôn hiện khi `hover: none`). Header: tiêu đề + số studio một dòng, không lặp số trong câu tóm tắt; ô tìm kiếm/sắp xếp là hàng dính không bọc card.
+- **Thẻ series (lưới Producer):** nhãn trạng thái trên bìa hiện đủ chữ, menu ⋮ chỉ hiện khi hover/focus (luôn hiện khi `hover: none`); dòng dưới tên theo trạng thái: hoàn thành → số chương, tiền kỳ → "Chưa có chương", đang sản xuất → số chương đang làm + hạn.
+- **Header trang series:** bìa 3:4 rộng 56px qua prop `media` của `PageHeader` (thiếu ảnh → `ScreentoneCover`), thông tin series dạng chip; trang tự có lề `px-4 md:px-8 xl:px-10 py-6` như Tổng quan studio. Series không còn chương đang làm: ô số liệu ưu tiên nội dung đã phát hành (Chương đã phát hành, Tổng lượt đọc) thay cho các ô "0", danh sách chương đã phát hành mở sẵn.
+- **Trang trống việc:** khi không có việc chờ và không series nào đang sản xuất, Tổng quan studio dùng một dòng tóm tắt (nền emerald nhạt) thay cho hai panel trống.
+- **Tên dài trên bìa screentone:** chữ thu nhỏ theo độ dài (`data-len` long > 16 ký tự, xlong > 28) thay vì bị cắt.
+- **Nhãn vai trò** dùng chung `.ws-role-badge .ws-role-{producer|editor|artist|writer|letterer|owner}` với nhãn dịch `workspace.shelf.role.*`.
+
 ---
 
 ## 5. ROLE-AWARE UI & NAVIGATION FLOW RULES
