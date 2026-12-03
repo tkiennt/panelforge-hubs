@@ -4,7 +4,7 @@ title: Đồng bộ điều hướng và phân tách bàn Artist và Letterer
 status: To Do
 assignee: []
 created_date: '2026-12-01T05:51:13Z'
-updated_date: '2026-12-02T16:56:37Z'
+updated_date: '2026-12-03T08:38:29Z'
 labels:
   - workflow-audit
 dependencies: []
@@ -27,6 +27,12 @@ IMP-8.1/8.6, phần tùy chọn 8.9. TASK-3 và TASK-11 đã có các desk riên
 <!-- AC:BEGIN -->
 - [ ] #1 Role lấy từ phiên đáng tin cậy; người có Letter cell vào bàn Letterer; thao tác edition không còn ở bàn Artist.
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+03/12 kiểm code: IMP-8.6 làm dở — ArtistDeskView hết code ấn bản, Letterer vào `letterer/desk`. Còn: route `artist/desk` vẫn cho EDITOR (routes.tsx:1441-1443), route `letterer` vẫn cho ARTIST/EDITOR (routes.tsx:1209-1210). IMP-8.1 chưa làm: `workspaceRoleGuard.ts:48-56` vẫn tin `localStorage.userRole` và mặc định PRODUCER; cổng admin `routes.tsx:485-489` dùng localStorage; fallback overview `routes.tsx:917-922` không chặn.
+<!-- SECTION:NOTES:END -->
 
 ## Comments
 

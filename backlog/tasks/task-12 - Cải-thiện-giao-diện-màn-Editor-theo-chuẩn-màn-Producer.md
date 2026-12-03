@@ -1,10 +1,10 @@
 ---
 id: TASK-12
 title: Cải thiện giao diện màn Editor theo chuẩn màn Producer
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-11-30T17:39:33Z'
-updated_date: '2026-12-02T03:14:32Z'
+updated_date: '2026-12-03T08:33:25Z'
 labels:
   - editor
   - fe
@@ -49,3 +49,9 @@ IMP-8.5/8.7 phối hợp task review thuộc TASK-16 cho hàng chờ Pencil và 
 
 02/12: xác minh commit cuối bda42ba1 đã có trên trungkien và origin/trungkien qua merge 2efb46f6; cập nhật ghi chú cũ 'chưa merge'. Đã chạy module review frontend 311/311, chạy riêng EditorChapterProductionView và PipelineTab 40/40. Giữ In Progress vì Backlog yêu cầu Kiên nghiệm thu giao diện; chưa có kết quả UAT thủ công. Không merge hoặc push thêm.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Đã làm 6 lượt cải thiện màn Editor E01–E12: số liệu thật cho hàng chờ, duyệt trang, Gantt, đọc chương, kịch bản, dark mode và tab Phân công chỉ xem. Tất cả đã merge vào trungkien (2efb46f6, HEAD bda42ba1). Test module review frontend đạt 311/311. Đóng khi dọn backlog ngày 03/12, vì việc cải thiện Editor tiếp theo và phần nghiệm thu UI đã chuyển sang TASK-19 (Editor UI v2).
+<!-- SECTION:FINAL_SUMMARY:END -->

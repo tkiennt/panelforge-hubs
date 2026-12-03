@@ -1,11 +1,11 @@
 ---
 id: TASK-18
 title: 'Producer UI v2: màn 2 cấp Studio/Series, biểu đồ, thu gọn'
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-02T06:33:38Z'
-updated_date: '2026-12-02T19:04:22Z'
+updated_date: '2026-12-03T08:33:26Z'
 labels:
   - producer
   - fe
@@ -33,3 +33,14 @@ Kiên 02/12: màn Producer 2 cấp, mỗi cấp thấy việc cần làm (Studio
 
 03/12: đợt dashboard và bảng việc Producer đã commit trên panelforge-fe trungkien (chưa push), ghi thành subtask Done: 18.1 KPI/tiêu đề/việc cần làm/Nhân sự/Doanh thu, 18.2 điều hướng tổng quan + deep link KPI, 18.3 chuyển động Lucian, 18.4 bảng việc Phân công (chọn thẻ, thanh giao việc). Phần giao việc theo luật ASG ở TASK-22.1–22.3, bản dịch trong Phân công ở TASK-23, bảng việc cho vai sáng tác ở TASK-21.10. Giữ In Progress: còn chờ Kiên nghiệm thu UI và các mục ở TASK-25 (test StudioScheduleView tab=grid, KPI Chờ duyệt có lọc).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Producer UI v2 đã merge vào trungkien:
+- Dashboard 2 cấp Studio/Series.
+- Bảng việc Kanban dùng chung (9163dccf).
+- Các subtask 18.1–18.4 đều Done.
+
+Các mục còn treo ở TASK-25 cũng đã Done. Đóng khi dọn backlog ngày 03/12; chỉ còn Kiên nghiệm thu giao diện bằng tay, lỗi nào phát hiện khi nghiệm thu sẽ ghi thành task mới.
+<!-- SECTION:FINAL_SUMMARY:END -->

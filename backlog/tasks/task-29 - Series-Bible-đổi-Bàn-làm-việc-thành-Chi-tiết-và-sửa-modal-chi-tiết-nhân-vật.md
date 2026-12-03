@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-03T07:59:32Z'
+updated_date: '2026-12-03T08:33:28Z'
 labels:
   - bible
   - fe
@@ -31,3 +32,9 @@ Nhãn "Bàn làm việc" trên mục Bible không nói rõ bấm vào sẽ ra g�
 - [ ] #3 Modal chi tiết nhân vật hiển thị đủ thông tin hiện có của thực thể, không có ô trống vô nghĩa
 - [ ] #4 Chuỗi giao diện có đủ vi/en; test liên quan được cập nhật
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+03/12: AC#1 đã có trên FE trungkien f4da9095 (nút ghi "Chi tiết"/Details trong `SeriesBibleView.tsx`). Phần modal chi tiết nhân vật (AC#3) chưa thấy commit.
+<!-- SECTION:NOTES:END -->
