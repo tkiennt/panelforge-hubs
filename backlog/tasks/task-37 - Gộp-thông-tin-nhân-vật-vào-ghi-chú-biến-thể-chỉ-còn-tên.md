@@ -1,10 +1,10 @@
 ---
 id: TASK-37
 title: Gộp thông tin nhân vật vào ghi chú, biến thể chỉ còn tên
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-03T08:00:23Z'
-updated_date: '2026-12-03T08:23:20Z'
+updated_date: '2026-12-03T13:56:49Z'
 labels:
   - bible
 dependencies: []
@@ -24,10 +24,10 @@ Hiện tại form nhân vật chỉ còn ghi chú (`bibleSpec.ts`), nhưng modal
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Modal tạo/sửa biến thể chỉ còn ô tên biến thể
-- [ ] #2 Các chỗ hiển thị biến thể không còn kèm tuổi
-- [ ] #3 Tuổi đã nhập ở biến thể cũ không mất (gộp vào ghi chú hoặc còn đọc được)
-- [ ] #4 Xoá key i18n chiều cao/tuổi không còn dùng ở cả vi và en
+- [x] #1 Modal tạo/sửa biến thể chỉ còn ô tên biến thể
+- [x] #2 Các chỗ hiển thị biến thể không còn kèm tuổi
+- [x] #3 Tuổi đã nhập ở biến thể cũ không mất (gộp vào ghi chú hoặc còn đọc được)
+- [x] #4 Xoá key i18n chiều cao/tuổi không còn dùng ở cả vi và en
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -37,3 +37,9 @@ Hiện tại form nhân vật chỉ còn ghi chú (`bibleSpec.ts`), nhưng modal
 
 03/12 Kiên chốt, chuyển từ Draft sang To Do.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+FE trungkien abf51293 (Codex, fixed by Claude): variant modal has only the variant name; an old age shows as a read-only line "Tuổi đã ghi trước đây: {age} — hãy chuyển vào ghi chú" and is sent back unchanged so nothing is lost. Removed unused bible.spec.fields.height (vi/en). The age label key stays because the character notes panel still shows an old age read-only. Bible tests 32/32, typecheck pass.
+<!-- SECTION:FINAL_SUMMARY:END -->

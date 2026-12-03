@@ -1,9 +1,10 @@
 ---
 id: TASK-35
 title: Writer, Artist, Letterer xem được thành viên series (chỉ đọc)
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-03T07:59:38Z'
+updated_date: '2026-12-03T13:56:51Z'
 labels:
   - fe
   - members
@@ -24,7 +25,13 @@ Chỉ Producer sửa thành viên, nhưng mọi vai cần biết ai làm cùng s
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Writer, Artist, Letterer có mục xem thành viên series, liệt kê tên và vai
-- [ ] #2 Ba vai này không thấy thao tác thêm, sửa, xoá thành viên và API từ chối nếu họ gọi trực tiếp
-- [ ] #3 Chuỗi giao diện có đủ vi/en; có test cho hiển thị chỉ đọc
+- [x] #1 Writer, Artist, Letterer có mục xem thành viên series, liệt kê tên và vai
+- [x] #2 Ba vai này không thấy thao tác thêm, sửa, xoá thành viên và API từ chối nếu họ gọi trực tiếp
+- [x] #3 Chuỗi giao diện có đủ vi/en; có test cho hiển thị chỉ đọc
 <!-- AC:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+FE trungkien 0f5b5a07 (agy + Claude): shared read-only SeriesCrewList (name + role, no edit buttons) used by the Editor crew view and a new SeriesMembersView; the series `crew` route now serves Writer/Artist/Letterer, with a "Thành viên"/"Members" nav entry. BE already lets series members read the list and only Owner/Producer add, update or remove members. Tests 6/6, typecheck pass.
+<!-- SECTION:FINAL_SUMMARY:END -->

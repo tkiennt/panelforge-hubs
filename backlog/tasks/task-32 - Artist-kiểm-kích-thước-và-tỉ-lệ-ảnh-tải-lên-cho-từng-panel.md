@@ -1,9 +1,10 @@
 ---
 id: TASK-32
 title: 'Artist: kiểm kích thước và tỉ lệ ảnh tải lên cho từng panel'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-03T07:59:35Z'
+updated_date: '2026-12-03T13:56:47Z'
 labels:
   - artist
   - fe
@@ -24,8 +25,14 @@ Khi tải ảnh, hệ thống mới kiểm tỉ lệ ảnh so với cả trang (
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Tải ảnh cho một panel có tỉ lệ lệch khung quá ngưỡng thì Artist thấy cảnh báo nêu panel và tỉ lệ kỳ vọng trước khi lưu
-- [ ] #2 Ảnh đúng tỉ lệ khung không bị hỏi thêm
-- [ ] #3 Artist vẫn chọn được giữ ảnh lệch sau khi đã thấy cảnh báo
-- [ ] #4 Chuỗi giao diện có đủ vi/en; có test cho ảnh đúng, rộng hơn và cao hơn khung
+- [x] #1 Tải ảnh cho một panel có tỉ lệ lệch khung quá ngưỡng thì Artist thấy cảnh báo nêu panel và tỉ lệ kỳ vọng trước khi lưu
+- [x] #2 Ảnh đúng tỉ lệ khung không bị hỏi thêm
+- [x] #3 Artist vẫn chọn được giữ ảnh lệch sau khi đã thấy cảnh báo
+- [x] #4 Chuỗi giao diện có đủ vi/en; có test cho ảnh đúng, rộng hơn và cao hơn khung
 <!-- AC:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+FE trungkien 7f81a17a (Codex, reviewed by Claude): before saving a panel image the desk compares the image ratio with the panel frame (same tolerance as the page check); a mismatch opens a warning naming the panel, expected and actual ratio, with keep/cancel. Pure helper isPanelImageAspectRatioMismatched in artistDeskSplit.ts with tests for equal/wider/taller. Same merge also lets the holder of a Submitted cell upload (TASK-38 follow-up). Artist tests 51/51, typecheck pass.
+<!-- SECTION:FINAL_SUMMARY:END -->
