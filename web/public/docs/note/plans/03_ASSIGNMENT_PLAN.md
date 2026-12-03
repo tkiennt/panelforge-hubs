@@ -67,3 +67,5 @@
 | Ngày | Task | Trạng thái | Nhánh / Commit | Ghi chú |
 |---|---|---|---|---|
 | 2026-11-12 | — | Lập kế hoạch | — | Từ plan tổng P1-02/P1-03/P5-01 và V2.5 Phase 3 |
+| 2026-12-03 | ASG-09/10/12 | 🔧 | trungkien · BE `efbcb767`, FE `e150e8bb` | Rà modal giao việc theo luồng: Gate 1 luôn gửi đủ kế hoạch mọi công đoạn kể cả khi "Chỉ giao công đoạn đầu" (trước đây kế hoạch các công đoạn sau bị mất) và bắt buộc có hạn từng dải (FE + BE 400); hạn gợi ý theo ngày địa phương; Tự giao trên Bảng việc theo kế hoạch của chương, luôn gợi ý hạn (mặc định 3 ngày/công đoạn, ảnh hưởng cả hạn R1), chặn xác nhận khi thiếu hạn, Artist nhận được Letter (A6); hạn sửa ở mọi chỗ trả sửa (duyệt chương, duyệt trang, thẻ việc); quyền lưới theo vai trò Series |
+| 2026-12-03 | ASG-07 | 🔧 | trungkien · FE `d15756fa` | `GridTab` chỉ còn xem (bỏ khung chọn ô + giao việc cũ, giao việc qua Bảng việc); xoá `AutoAssignScriptLinesModal` và `pageService.autoAssignScriptLines` không còn dùng; màn đọc chương của Writer gửi hạn sửa |
