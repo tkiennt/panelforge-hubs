@@ -1,8 +1,19 @@
 {
-  "lastSyncedAt": "2026-12-03T05:27:03.374Z",
+  "lastSyncedAt": "2026-12-03T05:30:29.220Z",
   "diagrams": [],
   "tasks": [],
   "syncLogs": [
+    {
+      "id": "sync-FE-918b8361d4771d59b3ae8472283396c4a5cd57bb",
+      "timestamp": "2026-12-03T12:30:22+07:00",
+      "repo": "FE",
+      "author": "MinhTHB",
+      "commitHash": "918b8361d4771d59b3ae8472283396c4a5cd57bb",
+      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/918b8361d4771d59b3ae8472283396c4a5cd57bb",
+      "message": "feat(reader): compare studio plans and add screentone pricing hero",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
     {
       "id": "sync-FE-1cc037acca28dceabcd641f6390937b5def9b431",
       "timestamp": "2026-12-03T12:26:48+07:00",
@@ -1639,17 +1650,6 @@
       "commitHash": "d9592d316548f293602504c66b43026afe5b0105",
       "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/d9592d316548f293602504c66b43026afe5b0105",
       "message": "fix(artist): require real frame borders around obstacle gutter",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-FE-d6f986904f45bb4905d1ea8d18fc036b9b127cf7",
-      "timestamp": "2026-11-29T12:58:34+07:00",
-      "repo": "FE",
-      "author": "trung kien",
-      "commitHash": "d6f986904f45bb4905d1ea8d18fc036b9b127cf7",
-      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/d6f986904f45bb4905d1ea8d18fc036b9b127cf7",
-      "message": "Merge branch 'trungkien-panel-split' into trungkien",
       "affectedTaskIds": [],
       "affectedDiagramIds": []
     }
