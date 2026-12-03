@@ -1,8 +1,19 @@
 {
-  "lastSyncedAt": "2026-12-03T03:07:02.785Z",
+  "lastSyncedAt": "2026-12-03T03:14:50.219Z",
   "diagrams": [],
   "tasks": [],
   "syncLogs": [
+    {
+      "id": "sync-FE-1da53130e95ddb667bbc26a0a1a2d2f85b90ef21",
+      "timestamp": "2026-12-03T10:14:35+07:00",
+      "repo": "FE",
+      "author": "MinhTHB",
+      "commitHash": "1da53130e95ddb667bbc26a0a1a2d2f85b90ef21",
+      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/1da53130e95ddb667bbc26a0a1a2d2f85b90ef21",
+      "message": "refactor(producer): remove unreachable series shelf from studio overview",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
     {
       "id": "sync-FE-3ed6a7b2013cbade689ad4e04723d77604117e80",
       "timestamp": "2026-12-02T12:47:00+07:00",
@@ -1639,17 +1650,6 @@
       "commitHash": "bd3a9a289ea0b6c64b302cf3dcf1302210101d5b",
       "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/bd3a9a289ea0b6c64b302cf3dcf1302210101d5b",
       "message": "Merge remote-tracking branch 'origin/feature/workflow-fix' into THBMinh",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-FE-d6b37247ef1a04433901f12a3912455aa6ccf7eb",
-      "timestamp": "2026-11-30T09:20:32+07:00",
-      "repo": "FE",
-      "author": "MinhTHB",
-      "commitHash": "d6b37247ef1a04433901f12a3912455aa6ccf7eb",
-      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/d6b37247ef1a04433901f12a3912455aa6ccf7eb",
-      "message": "Merge remote-tracking branch 'origin/feat/email-log-date-filter-and-health' into THBMinh",
       "affectedTaskIds": [],
       "affectedDiagramIds": []
     }
