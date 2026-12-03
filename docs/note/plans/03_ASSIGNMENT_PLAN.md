@@ -54,12 +54,12 @@
 - [ ] `WorkflowBoardView.tsx`: gỡ số viết cứng ("99.4% AI Continuity", "3.2 hrs / page", "1.4 hrs avg") và Sparkles không phải AI (phần chung ở UIQ-01).
 - [ ] (Tuỳ chọn) Thanh tải công việc Artist trong `CreateAssignmentModal` dùng số việc mở thật từ API.
 
-#### ASG-07 · Chặn việc sản xuất trước Gate 1 — BE + FE · 🟡 · lưới V3 xong (BE 218bc8b6, FE dc4ada53); V2 chưa chặn
+#### ASG-07 · Chặn việc sản xuất trước Gate 1 — BE + FE · ✅ · lưới V3 (BE 218bc8b6, FE dc4ada53), V2 (BE 830a61f8)
 - **Lỗi:** `Chapter.IsContentEditable` gồm cả `PreProduction`; `CreateAssignment`, `CreateAssignmentPlan`, `CreateBulkAssignment`, `StartAssignment` chỉ kiểm `AssignmentRules.ChapterNotEditableReason` (`AssignmentRules.cs:14`) → Producer giao được việc Artist/Letterer/Editor và Artist bắt đầu vẽ khi kịch bản còn `Draft`, bỏ qua Gate 1.
-- [ ] [BE] Thêm `AssignmentRules.ProductionNotStartedReason(chapter)`: việc vai Artist / Letterer / Editor (stage Layout, Pencil, Ink, Lettering, Review) chỉ tạo và bắt đầu được khi `Status == InProduction` → 409 "Chương chưa qua Gate 1 (Bắt đầu sản xuất)". Áp vào 4 handler trên và `SubmitChapterManuscriptCommand`.
-- [ ] [BE] Quyết định khi kịch bản bị mở lại (`InProduction` + `ScriptStatus.Draft`): việc đang làm vẫn tiếp tục (không chặn), chỉ cảnh báo; ghi rõ trong comment.
-- [ ] [BE] Test: chương `PreProduction` → tạo việc Artist 409; sau Bắt đầu sản xuất → 201.
-- [ ] [FE] `CreateAssignmentModal` / Kanban: chương `PreProduction` ẩn nút giao việc sản xuất, hiện gợi ý "Chờ Producer bắt đầu sản xuất".
+- [x] [BE] Thêm `AssignmentRules.ProductionNotStartedReason(chapter)`: việc vai Artist / Letterer / Editor (stage Layout, Pencil, Ink, Lettering, Review) chỉ tạo và bắt đầu được khi `Status == InProduction` → 409 "Chương chưa qua Gate 1 (Bắt đầu sản xuất)". Áp vào 4 handler trên và `SubmitChapterManuscriptCommand`.
+- [x] [BE] Quyết định khi kịch bản bị mở lại (`InProduction` + `ScriptStatus.Draft`): việc đang làm vẫn tiếp tục (không chặn), chỉ cảnh báo; ghi rõ trong comment.
+- [x] [BE] Test: chương `PreProduction` → tạo việc Artist 409; sau Bắt đầu sản xuất → 201.
+- [x] ~~[FE] `CreateAssignmentModal` / Kanban~~ (FE không còn màn tạo việc V2; nút Bắt đầu nhận 409 từ BE): chương `PreProduction` ẩn nút giao việc sản xuất, hiện gợi ý "Chờ Producer bắt đầu sản xuất".
 - **DoD:** không thể có việc sản xuất nào trên chương chưa qua Gate 1. Khi ASG-01 xong, việc Page được tạo ngay trong Gate 1.
 - **Chốt 2026-12-03 (A10):** chặn cả đường lưới V3 (`AssignStageTaskLotsCommand`, bảng Phân công, `TaskGridBoard`): chương chưa qua Gate 1 thì lưới chỉ xem, không giao. **Không có kế hoạch nháp.**
 
@@ -142,3 +142,4 @@
 | 2026-12-03 | ASG-11 | ✅ | trungkien · BE `3eab5e8f`, FE `18c5d68e`, `32cc7c66` | Bàn giao có lý do + cách tiếp nhận, Editor ở công đoạn có cổng duyệt, dryRun từng ô, chuyển cả lô, màu hoạt động, ngăn chi tiết hiện bản đang làm + yêu cầu sửa mở; TASK-22.5 |
 | 2026-12-03 | ASG-12 | ✅ | trungkien · BE `12d63966`, `22061964`, FE `547ce5ef` | Hạn sửa trên yêu cầu sửa, Editor xử lý Impact Review, thẻ bảng việc hiện vòng sửa · yêu cầu mở · hạn sửa; TASK-22.6 |
 | 2026-12-03 | ASG-07/11/12 | 🔧 | trungkien · BE `4159eda8`, FE `26955ddc`, `19b9568d` | Kiểm tra luồng trên trình duyệt: form giao việc ở Bảng việc hỏi lý do bàn giao và bỏ ô khoá; đổi hạn ô đang làm cùng người không còn bị coi là bàn giao và không mất trạng thái Đang làm; màn duyệt trang của Editor chọn hạn sửa, BE mặc định +2 ngày; mục Phân công trước Gate 1 không còn báo đủ công đoạn theo check trang |
+| 2026-12-03 | ASG-07 | ✅ | trungkien · BE `830a61f8` | Đường V2 chặn việc sản xuất trước Gate 1: `CreateAssignment`, `CreateAssignmentPlan`, `CreateBulkAssignment` (qua `AssignmentBatchPlanner`), `StartAssignment` trả 409 cho công đoạn Artist / Letterer / Editor khi chương còn `PreProduction`; `SubmitChapterManuscript` chặn luôn. Việc kịch bản của Writer không bị chặn. FE không cần đổi |
