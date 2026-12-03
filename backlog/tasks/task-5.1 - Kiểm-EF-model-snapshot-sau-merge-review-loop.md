@@ -1,10 +1,10 @@
 ---
 id: TASK-5.1
 title: Kiểm EF model snapshot sau merge review loop
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-29T06:47:45Z'
-updated_date: '2026-12-03T07:58:38Z'
+updated_date: '2026-12-03T12:42:29Z'
 labels:
   - review
   - be
@@ -33,4 +33,6 @@ Merge b57feecf gộp snapshot với migration AddStageTaskFlaggedPanelIds. Chạ
 
 <!-- SECTION:NOTES:BEGIN -->
 03/12 kiểm lại: sau b57feecf đã có thêm nhiều migration sinh lại snapshot (mới nhất c098f5fc, SFX hint); `appsettings.json` tạm không còn trong `src/PanelForge.API` (AC#2 đạt theo file). Chưa chạy `has-pending-model-changes` vì đang có session khác build BE; chạy một lần lệnh này là đóng được.
+
+03/12: `dotnet ef migrations has-pending-model-changes` trên BE trungkien: No changes have been made to the model since the last migration.
 <!-- SECTION:NOTES:END -->

@@ -1,10 +1,10 @@
 ---
 id: TASK-16.6
 title: Hợp nhất luồng sản xuất chương Producer
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-01T05:51:11Z'
-updated_date: '2026-12-03T08:38:28Z'
+updated_date: '2026-12-03T12:42:41Z'
 labels:
   - workflow-audit
 dependencies: []
@@ -32,4 +32,6 @@ IMP-8.2/8.8, phần tùy chọn 8.4/8.9. TASK-8.1/8.2/8.3/8.5 là nền đã xon
 
 <!-- SECTION:NOTES:BEGIN -->
 03/12 kiểm code: IMP-8.2 làm dở — `chapters`/`workspace` đã chuyển hướng về `production` (routes.tsx:1046-1056), đã bỏ ProducerChapterManagementView (3f7c3918). Còn: `PreProductionTab.tsx:208-209` tự tính khi server không trả `canStartProduction`; modal Bắt đầu sản xuất mở từ 3 nơi (PreProductionTab, WorkspaceView, ScriptReviewView). IMP-8.8 làm dở: duyệt và bàn giao ở `PostProductionTab.tsx:89-93` chưa làm mới `['chapter-editions',id]`, `['letterer-edition-tasks']`.
+
+03/12: đã merge vào FE trungkien (1b797a14).
 <!-- SECTION:NOTES:END -->

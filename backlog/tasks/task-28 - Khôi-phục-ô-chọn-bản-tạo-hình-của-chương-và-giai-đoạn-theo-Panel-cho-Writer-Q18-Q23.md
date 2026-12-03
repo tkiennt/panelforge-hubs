@@ -3,10 +3,10 @@ id: TASK-28
 title: >-
   Khôi phục ô chọn bản tạo hình của chương và giai đoạn theo Panel cho Writer
   (Q18, Q23)
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-03T07:59:31Z'
-updated_date: '2026-12-03T08:07:18Z'
+updated_date: '2026-12-03T12:42:54Z'
 labels:
   - writer
   - bible
@@ -41,3 +41,9 @@ Plan BIB-16 đánh dấu các mục này đã xong, nhưng FE commit 5388d2d4 (2
 - [ ] #5 Vai khác Writer và kịch bản Frozen chỉ xem, không đổi được
 - [ ] #6 Chuỗi giao diện có đủ vi/en; có test cho đổi bản chương, về bản kế thừa và giai đoạn theo Panel
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+03/12: đã merge FE trungkien; phần dry-run (AC3) FE 2e803c72 + BE 54324be9.
+<!-- SECTION:NOTES:END -->

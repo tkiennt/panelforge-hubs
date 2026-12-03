@@ -1,9 +1,10 @@
 ---
 id: TASK-27
 title: Dán kịch bản vào chương mới không đẩy nội dung sang trang 2
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-03T07:59:29Z'
+updated_date: '2026-12-03T12:42:36Z'
 labels:
   - writer
   - fe
@@ -29,3 +30,9 @@ Chương mới luôn có sẵn Trang 1 / Panel 1 rỗng. Writer dán kịch bả
 - [ ] #2 Chương đã có nội dung: nối thêm và chèn vẫn giữ nguyên nội dung cũ như hiện tại
 - [ ] #3 Có test cho chương rỗng và chương đã có nội dung
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+03/12: merged vào FE trungkien (applyImportToDoc lấp Page 1/Panel 1 mặc định; follow-up e56746bc giữ [] khác null ở panelCastUpdate).
+<!-- SECTION:NOTES:END -->

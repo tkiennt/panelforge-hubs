@@ -1,10 +1,10 @@
 ---
 id: TASK-30
 title: 'Artist: gợi ý template khung khớp số panel của trang trong kịch bản'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-03T07:59:33Z'
-updated_date: '2026-12-03T08:33:27Z'
+updated_date: '2026-12-03T12:42:57Z'
 labels:
   - artist
   - fe
@@ -36,4 +36,6 @@ Kịch bản đã khoá cho biết mỗi trang có bao nhiêu panel, nhưng tab 
 
 <!-- SECTION:NOTES:BEGIN -->
 03/12: đã có code trên FE trungkien b821108a (merge 89f4bc4f, sửa chuỗi dc444392): `ArtistCanvaSidebar.tsx` gợi ý template theo số panel của trang, có test và chuỗi vi/en. Chưa nghiệm thu tay.
+
+03/12: đã có trên FE trungkien (1b797a14).
 <!-- SECTION:NOTES:END -->
