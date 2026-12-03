@@ -341,6 +341,16 @@ All shared primitives below live in `src/shared/ui/`, consume only the token con
 4. Mỗi primitive có test trong `src/shared/ui/ui.test.tsx` và một dòng trong `src/shared/README.md`.
 5. Thư mục `src/shared/components/ui/` bị xoá; `src/shared/components/lucian/` chỉ giữ thành phần chưa có bản tương đương (minimap, ruler, layer order…).
 
+### 4.10. Lưới bìa & bìa screentone (màn chọn studio / series)
+
+> Các màn chọn studio, chọn series của thành viên và thư viện series của Producer trông như trang chọn truyện của Reader: chọn bằng bìa, không bằng bảng.
+
+- **Lưới bìa 3:4:** `grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 items-start`. Nhãn nổi trên bìa (trạng thái góc trái trên, menu ⋮ góc phải trên, tiến độ/chương ở đáy) nằm trên `.ws-tile-scrim`; tên, thể loại, số liệu ở dưới bìa.
+- **Mặc định lưới:** thư viện series của Producer (`SeriesCompactList variant='grid'`) mở dạng lưới; nút Danh sách/Lưới ở `SeriesFilterBar`, nhớ ở `localStorage['pf.studioSeriesView']` (chỉ lưu khi người dùng chọn). Dạng Danh sách co theo khung bằng container query (`@container` + `@3xl:`), không theo viewport, để cột tên không bị ép mất khi có sidebar.
+- **Ảnh bìa** luôn qua `AuthenticatedImage` (ảnh `/api/...` cần đăng nhập). Thiếu ảnh hoặc ảnh lỗi → `ScreentoneCover` (`src/shared/views/studio-overview/ScreentoneCover.tsx`): nền screentone + tên như logo tựa truyện. Ô vuông nhỏ của studio (menu chuyển studio) dùng `StudioToneThumb` (chữ cái đầu). Không dùng emoji, chữ viết tắt trên nền phẳng hay biểu tượng ảnh hỏng.
+- **Tông & hoa văn cố định theo id** (hash `h = h*31 + charCode`): 6 tông `.ws-tone-0..5`, 4 hoa văn `.ws-pattern-0..3` (chấm halftone, speed lines, khung panel, focus burst) trong `src/shared/views/workspaceShelf.css`. Cùng một studio có cùng tông ở thẻ chọn studio và menu chuyển studio.
+- **Nhãn vai trò** dùng chung `.ws-role-badge .ws-role-{producer|editor|artist|writer|letterer}` với nhãn dịch `workspace.shelf.role.*`.
+
 ---
 
 ## 5. ROLE-AWARE UI & NAVIGATION FLOW RULES
