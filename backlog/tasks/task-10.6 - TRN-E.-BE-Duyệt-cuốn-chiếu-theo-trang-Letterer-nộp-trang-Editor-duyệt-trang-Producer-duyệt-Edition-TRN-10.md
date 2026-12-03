@@ -7,7 +7,7 @@ status: Done
 assignee:
   - '@agy'
 created_date: '2026-11-30T06:41:19Z'
-updated_date: '2026-12-02T05:00:12Z'
+updated_date: '2026-12-03T08:23:59Z'
 labels:
   - translation
   - backend
@@ -18,7 +18,7 @@ documentation:
 parent_task_id: TASK-10
 priority: high
 type: feature
-ordinal: 63000
+ordinal: 260000
 ---
 
 ## Description
@@ -72,6 +72,8 @@ Chốt sau TASK-10.5 bằng kiểm thử API mã phản hồi và các test nghi
 01/12 06:1x: Kiên chốt: Admin nền tảng KHÔNG được tác động lên ấn bản (Admin là bên bán dịch vụ cho Producer/Studio). BE trungkien cfedd6d6: bỏ quyền Admin ở mở ấn bản và đổi người dịch (IsProducerOrAdminAsync → IsSeriesProducerAsync), thêm test PlatformAdmin_CannotOpenEdition_OrChangeAssignee; 67/67 test edition đạt. Còn chờ: chỉ đổi người dịch khi ấn bản Draft (code hiện đang áp dụng).
 
 IMP-4.2 phối hợp TASK-16.8. Quyết định 01/12 thay mốc Gate 2 cũ bằng mốc Pencil và quyền ghi theo trang TASK-10.14. Nguồn đổi chỉ cảnh báo; sửa chính lớp dịch vẫn hạ duyệt và thông báo theo QĐ 12. Chờ BC-01 tại TASK-16.1 trước khi đổi chính sách stale.
+
+03/12 đồng bộ theo TASK-16.1 (BC-01 đã chốt): AC#2 bỏ vế "trong lúc chờ BC-01", nguồn đổi chỉ cảnh báo là quyết định cuối. Dòng kế hoạch "Kịch bản/bóng gốc đổi → bóng dịch Stale, trang Approved chuyển về cần xử lý lại" đã bị thay: nguồn đổi không hạ trạng thái trang đã duyệt; chỉ ReopenChapter bắt soát lại trước bàn giao, và sửa nội dung bản dịch đã duyệt thì phải duyệt lại.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

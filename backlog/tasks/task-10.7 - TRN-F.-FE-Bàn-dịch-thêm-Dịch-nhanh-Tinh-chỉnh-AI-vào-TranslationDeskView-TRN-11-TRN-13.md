@@ -6,7 +6,7 @@ title: >-
 status: Done
 assignee: []
 created_date: '2026-11-30T06:41:19Z'
-updated_date: '2026-12-02T05:05:50Z'
+updated_date: '2026-12-03T08:24:01Z'
 labels:
   - translation
   - frontend
@@ -18,7 +18,7 @@ documentation:
 parent_task_id: TASK-10
 priority: high
 type: feature
-ordinal: 64000
+ordinal: 261000
 ---
 
 ## Description
@@ -63,6 +63,8 @@ Tích hợp trong Bàn Letterer hiện có. Dùng chiến lược Series để h
 IMP-5.3/5.4. Dịch nhanh và Tinh chỉnh AI trả gợi ý có chấp nhận/từ chối. Provider lỗi hoặc quota cạn vẫn dịch tay được. Stale chỉ cảnh báo theo TASK-10.1 ngày 01/12; chờ TASK-16.1 trước khi đổi.
 
 01/12: đã tích hợp gợi ý theo cảnh/bóng trên tab Dịch Letterer, cấu hình OpenAI chữ qua Admin, kiểm tra bóng thoại gốc khi nộp. Commit local BE 47c5d7e3, FE 3b1bcc9c. Test mock cho Gemini/OpenAI; chờ kiểm tra với API thật. Giữ In Progress vì task gốc có các AC mở rộng ngoài phạm vi lượt này.
+
+03/12 đồng bộ theo TASK-16.1 (BC-01 đã chốt): dòng kế hoạch "Stale hiện lỗi, chặn nộp" đã cũ; AC#3 (nguồn đổi chỉ cảnh báo) là quyết định cuối, code FE fd7eee02 đã bỏ chặn nộp stale.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

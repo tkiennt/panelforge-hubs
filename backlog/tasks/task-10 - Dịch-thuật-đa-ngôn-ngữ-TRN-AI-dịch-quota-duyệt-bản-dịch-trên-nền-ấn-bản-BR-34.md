@@ -6,7 +6,7 @@ title: >-
 status: Done
 assignee: []
 created_date: '2026-11-30T06:40:08Z'
-updated_date: '2026-12-02T05:42:44Z'
+updated_date: '2026-12-03T08:23:58Z'
 labels:
   - translation
   - edition
@@ -24,7 +24,7 @@ documentation:
   - docs/audit/workflow-2026-12/WORKFLOW_AUDIT.md
 priority: high
 type: feature
-ordinal: 57000
+ordinal: 267000
 ---
 
 ## Description
@@ -61,6 +61,8 @@ Bảng ánh xạ TRN → task: TRN-01..04→10.3 · TRN-05..08→10.4 · TRN-09�
 02/12: bắt đầu từ TASK-10.3, hoàn thành phần disposition backend và tài liệu module; quota/ledger/config, provider, UI và QA vẫn theo các task con.
 
 02/12: các đoạn ghi ngày 30/11 phản ánh kế hoạch cũ. Baseline hiện hành theo TASK-16.1/16.2/16.3 và quyết định mở quyền dịch theo Pencil đã duyệt + Lettering Original đã nộp. Azure tính ký tự, Gemini/OpenAI tính token và không còn LibreTranslate.
+
+03/12 đồng bộ theo TASK-16.1 (BC-01): dòng mô tả "Stale + tràn chữ cứng chặn nộp và duyệt" đã cũ. Hiện hành: nguồn Original đổi chỉ cảnh báo, không chặn nộp/duyệt/bàn giao; chỉ bóng chờ dịch và tràn chữ cứng chặn nộp. ReopenChapter đánh dấu ấn bản cần soát trước bàn giao. Code đã theo: BE 8332557d, FE fd7eee02. Ghi ở Master Spec khối "Chốt bổ sung 2026-12-03".
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

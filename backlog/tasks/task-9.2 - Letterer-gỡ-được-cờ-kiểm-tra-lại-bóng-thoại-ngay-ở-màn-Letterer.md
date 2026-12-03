@@ -4,7 +4,7 @@ title: Letterer gỡ được cờ kiểm tra lại bóng thoại ngay ở màn 
 status: To Do
 assignee: []
 created_date: '2026-11-29T14:37:01Z'
-updated_date: '2026-11-29T14:45:11Z'
+updated_date: '2026-12-03T07:58:36Z'
 labels:
   - lettering
   - letterer
@@ -29,3 +29,9 @@ Hiện cách gỡ cờ kiểm tra lại bóng thoại là để Colorist hoặc 
 - [ ] #4 Người không có quyền gỡ cờ bị backend từ chối
 - [ ] #5 Chuỗi giao diện có đủ bản vi và en, có test cho hiện nút và gỡ cờ
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+03/12 kiểm lại code (FE trungkien 1eac15d4): màn Letterer đã có banner và nút xác nhận kiểm tra bóng thoại (`roles/letterer/views/LettererDeskView.tsx:529-542`, gọi `desk.acknowledgeBalloonCheck`), có từ commit 8c141262 (01/12). Chưa chạy test hay thử tay nên chưa đánh dấu AC; nếu nghiệm thu đạt thì đóng task này.
+<!-- SECTION:NOTES:END -->
