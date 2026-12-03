@@ -3,11 +3,11 @@ id: TASK-10.6
 title: >-
   TRN-E. [BE] Duyệt cuốn chiếu theo trang: Letterer nộp trang, Editor duyệt
   trang, Producer duyệt Edition (TRN-10)
-status: In Progress
+status: Done
 assignee:
   - '@agy'
 created_date: '2026-11-30T06:41:19Z'
-updated_date: '2026-12-01T05:52:48Z'
+updated_date: '2026-12-03T08:23:59Z'
 labels:
   - translation
   - backend
@@ -18,7 +18,7 @@ documentation:
 parent_task_id: TASK-10
 priority: high
 type: feature
-ordinal: 63000
+ordinal: 260000
 ---
 
 ## Description
@@ -29,12 +29,12 @@ ordinal: 63000
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Trang đủ điều kiện Pencil và quyền ghi có thể dịch và nộp trước khi chương gốc được duyệt.
-- [ ] #2 Pending hoặc tràn chữ cứng chặn nộp; nguồn đổi chỉ cảnh báo trong lúc chờ BC-01.
-- [ ] #3 Editor không tự duyệt trang mình nộp (403); trả sửa bắt buộc note
-- [ ] #4 Producer không Approve Edition khi còn trang chưa Approved hoặc chương gốc chưa ChapterApproved (409)
-- [ ] #5 Sửa lớp dịch đã duyệt làm mất duyệt và gửi thông báo; riêng nguồn đổi không tự hạ duyệt.
-- [ ] #6 Test API 200/403/409 cho submit/review/approve
+- [x] #1 Trang đủ điều kiện Pencil và quyền ghi có thể dịch và nộp trước khi chương gốc được duyệt.
+- [x] #2 Pending hoặc tràn chữ cứng chặn nộp; nguồn đổi chỉ cảnh báo trong lúc chờ BC-01.
+- [x] #3 Editor không tự duyệt trang mình nộp (403); trả sửa bắt buộc note
+- [x] #4 Producer không Approve Edition khi còn trang chưa Approved hoặc chương gốc chưa ChapterApproved (409)
+- [x] #5 Sửa lớp dịch đã duyệt làm mất duyệt và gửi thông báo; riêng nguồn đổi không tự hạ duyệt.
+- [x] #6 Test API 200/403/409 cho submit/review/approve
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -50,6 +50,8 @@ ordinal: 63000
 - Kịch bản/bóng gốc đổi → bóng dịch liên quan Stale, trang Approved chuyển về cần xử lý lại (không giữ Approved).
 - Gỡ submit/review cả ấn bản cũ (hoặc giữ tạm cho FE cũ tới khi E12 xong).
 - Submit endpoint hiện mở cho Producer/Artist/Letterer/Writer → chỉ Letterer.
+
+Chốt sau TASK-10.5 bằng kiểm thử API mã phản hồi và các test nghiệp vụ đã có: cổng Pencil/Original Letter, duyệt cuốn chiếu, Producer nghiệm thu, nguồn đổi chỉ cảnh báo, sửa bản dịch hạ duyệt và gửi thông báo.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -70,4 +72,12 @@ ordinal: 63000
 01/12 06:1x: Kiên chốt: Admin nền tảng KHÔNG được tác động lên ấn bản (Admin là bên bán dịch vụ cho Producer/Studio). BE trungkien cfedd6d6: bỏ quyền Admin ở mở ấn bản và đổi người dịch (IsProducerOrAdminAsync → IsSeriesProducerAsync), thêm test PlatformAdmin_CannotOpenEdition_OrChangeAssignee; 67/67 test edition đạt. Còn chờ: chỉ đổi người dịch khi ấn bản Draft (code hiện đang áp dụng).
 
 IMP-4.2 phối hợp TASK-16.8. Quyết định 01/12 thay mốc Gate 2 cũ bằng mốc Pencil và quyền ghi theo trang TASK-10.14. Nguồn đổi chỉ cảnh báo; sửa chính lớp dịch vẫn hạ duyệt và thông báo theo QĐ 12. Chờ BC-01 tại TASK-16.1 trước khi đổi chính sách stale.
+
+03/12 đồng bộ theo TASK-16.1 (BC-01 đã chốt): AC#2 bỏ vế "trong lúc chờ BC-01", nguồn đổi chỉ cảnh báo là quyết định cuối. Dòng kế hoạch "Kịch bản/bóng gốc đổi → bóng dịch Stale, trang Approved chuyển về cần xử lý lại" đã bị thay: nguồn đổi không hạ trạng thái trang đã duyệt; chỉ ReopenChapter bắt soát lại trước bàn giao, và sửa nội dung bản dịch đã duyệt thì phải duyệt lại.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Duyệt cuốn chiếu theo trang. Mở dịch sau Pencil được Editor duyệt và Letterer Original nộp, độc lập với nghiệm thu chương gốc. Pending/tràn chữ cứng chặn nộp; nguồn đổi chỉ cảnh báo. Editor không tự duyệt, trả sửa cần lý do. Producer nghiệm thu khi đủ trang đạt và chương gốc đã duyệt. Sửa lớp dịch hạ trạng thái và thông báo đúng người. 42 test backend theo phạm vi đạt, gồm các phản hồi API 200, 403 và 409.
+<!-- SECTION:FINAL_SUMMARY:END -->

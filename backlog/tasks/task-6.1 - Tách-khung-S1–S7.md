@@ -12,7 +12,7 @@ dependencies: []
 references:
   - handoff/panel-split-agy-prompt.md
 parent_task_id: TASK-6
-ordinal: 32000
+ordinal: 288000
 ---
 
 ## Description

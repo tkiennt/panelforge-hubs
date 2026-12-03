@@ -4,7 +4,7 @@ title: 'TRN-0. Chốt quyết định: 8 câu hỏi mục 13 + xung đột với
 status: Done
 assignee: []
 created_date: '2026-11-30T06:40:23Z'
-updated_date: '2026-12-01T04:48:08Z'
+updated_date: '2026-12-01T17:38:34Z'
 labels:
   - translation
   - decision
@@ -12,7 +12,7 @@ dependencies: []
 parent_task_id: TASK-10
 priority: high
 type: spike
-ordinal: 58000
+ordinal: 266000
 ---
 
 ## Description
@@ -68,4 +68,8 @@ Chốt thêm 2026-11-30 22:1x (Kiên): (12) Letterer sửa bóng dịch của tr
 01/12: QĐ bổ sung (Kiên): Admin nền tảng không mở ấn bản, không đổi người dịch, không tác động nội dung bản dịch — Admin chỉ là bên bán dịch vụ cho Producer/Studio.
 
 01/12 Kiên chốt lại (sau review logic dịch/SFX, .agy-out/review-translation-sfx.md): (a) đã vào sản xuất thì Writer không sửa được thoại; (b) bản dịch làm độc lập với bản gốc: có chữ gốc thì bản dịch dùng làm mặc định và sửa vị trí được, gốc chưa làm thoại thì bản dịch bắt đầu được sau khi Pencil được duyệt (thay QĐ 14 cũ: đợi mọi công đoạn vẽ). Code trên trungkien, không push: BE 8332557d (bỏ EditionSourceInvalidation ở thêm/xoá/sửa bóng gốc và sửa kịch bản; bỏ chặn nộp Stale; mở ấn bản khi công đoạn Artist đầu tiên đã duyệt mọi trang; 210/210 test liên quan), FE fd7eee02 (bỏ chặn nộp 'stale', nút Mở ấn bản bật khi chương InProduction, reset khoá 403 khi đổi trang). Giữ nguyên: ReopenChapter vẫn đánh dấu ấn bản cần soát; chỉp 'câu gốc đã đổi' chỉ để thông tin. Chưa làm: phần B theo trang (page.canEdit) nằm trên nhánh trungkien-edition-pages, chưa có trên trungkien.
+
+Quyết định 2026-12-02 · Mở bản dịch theo từng trang (thay mốc cũ đợi Pencil toàn chương trong TASK-10.1). Producer có thể tạo/mở ấn bản ngôn ngữ và phân công Letterer từ đầu. Trang chỉ mở quyền làm bản dịch sau khi Pencil của chính trang đã hoàn tất, được Editor duyệt và trang đã có Letter Original. Letterer có thể lấy bóng thoại Original làm nền trong lớp bản dịch hoặc tạo bóng thoại riêng cho ngôn ngữ dịch; thay đổi bản dịch không sửa bóng Original. Chưa xác định ngưỡng 'đã có Letter Original' là có bản nháp hay Letterer Original đã nộp trang.
+
+Chốt bổ sung 2026-12-02 · Ngưỡng mở quyền dịch từng trang: Pencil của chính trang đã được Editor duyệt VÀ Letterer Original đã nộp trang. Không đợi Editor thực hiện Duyệt trang Original. Ghi chú này giải quyết mục còn mở về ngưỡng 'đã có Letter Original': có bản nháp Letter chưa đủ. Producer vẫn được tạo ấn bản và phân công từ đầu; người dịch có thể dùng bóng Original làm nền hoặc tạo bóng riêng trong lớp bản dịch.
 <!-- SECTION:NOTES:END -->

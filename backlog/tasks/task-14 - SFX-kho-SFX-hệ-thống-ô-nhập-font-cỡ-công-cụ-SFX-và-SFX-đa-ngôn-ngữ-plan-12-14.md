@@ -1,10 +1,12 @@
 ---
 id: TASK-14
-title: SFX đa ngôn ngữ (plan 12_SFX_MULTILINGUAL_PLAN, tiền tố SFX)
+title: >-
+  SFX: kho SFX hệ thống, ô nhập font/cỡ, công cụ SFX và SFX đa ngôn ngữ (plan
+  12, 14)
 status: To Do
 assignee: []
 created_date: '2026-11-30T18:30:30Z'
-updated_date: '2026-11-30T18:34:56Z'
+updated_date: '2026-12-03T04:30:18Z'
 labels:
   - letterer
   - translation
@@ -12,6 +14,7 @@ labels:
 dependencies: []
 references:
   - panelforge-hub/docs/note/plans/12_SFX_MULTILINGUAL_PLAN.md
+  - panelforge-hub/docs/note/plans/14_SFX_TOOL_PLAN.md
 ordinal: 88000
 ---
 
@@ -25,4 +28,8 @@ Kế hoạch ở panelforge-hub/docs/note/plans/12_SFX_MULTILINGUAL_PLAN.md (com
 
 <!-- SECTION:NOTES:BEGIN -->
 01/12: Kiên đồng ý cả 9 đề xuất (plan 12 §5, hub ee04a23 + f8a5d19, chưa push): Q1 trường Gloss ≤40 ký tự trên bóng dịch KeepOriginal; Q2 SFX chữ mặc định Thay thế, SFX vẽ tay mặc định Giữ gốc + chú thích, chưa theo Bible; Q3 góc kéo tự do −45°…45° bước 5° + nút về 0°; Q4 không làm bóng đổ/giãn chữ đợt này; Q5 không cam kết CJK; Q6 lớp SFX vẽ tay riêng, bỏ ML; Q7 dịch máy + AI đều qua AiSuggestion (TASK-10.7); Q8 sửa đặc tả BR-34(2) theo code; Q9 chấp nhận lệch ±1px.
+
+03/12: Đối chiếu code trungkien: giai đoạn A/B plan 12 phần lớn đã xong qua TASK-10/11 (nghiêng −45..45, 3 màu, viền, Vừa bóng, Disposition, đặt hàng loạt SFX). Còn thiếu Gloss (Q1). Lập plan 14_SFX_TOOL_PLAN.md (công cụ SFX: thư viện kiểu + từ điển, warp tham số, xem Gốc/Dịch/Song song, kiểm khi nộp, AI gợi ý SFX). Sub-task TASK-14.1..14.10, chờ Kiên chốt Q-T1..Q-T8 ở TASK-14.10.
+
+03/12 (sau): Kiên chốt kho SFX riêng, nhỏ, dùng chung cả hệ thống, trọng tâm ô nhập font và cỡ, rồi đồng ý cả Q-T3..Q-T15 (plan 14 §6): warp tham số, viền kép, rỗng ruột, giãn chữ; bỏ SFX dưới tranh, trang chú giải, phiên âm trên ảnh, tải font riêng; kho Studio/Series để sau; Reader có nút Xem bản gốc (plan 07 RDR-15). Bắt đầu từ TASK-14.4 ‖ TASK-14.11.
 <!-- SECTION:NOTES:END -->

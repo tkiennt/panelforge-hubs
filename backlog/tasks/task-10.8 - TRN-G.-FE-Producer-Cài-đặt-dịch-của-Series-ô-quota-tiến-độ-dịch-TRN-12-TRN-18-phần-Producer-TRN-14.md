@@ -3,10 +3,10 @@ id: TASK-10.8
 title: >-
   TRN-G. [FE] Producer: Cài đặt dịch của Series + ô quota + tiến độ dịch
   (TRN-12, TRN-18, phần Producer TRN-14)
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-30T06:41:38Z'
-updated_date: '2026-12-01T05:52:51Z'
+updated_date: '2026-12-02T05:14:48Z'
 labels:
   - translation
   - frontend
@@ -21,7 +21,7 @@ documentation:
 parent_task_id: TASK-10
 priority: high
 type: feature
-ordinal: 65000
+ordinal: 258000
 ---
 
 ## Description
@@ -36,11 +36,11 @@ Giữ đơn giản, gắn vào màn Producer mới của TASK-8, không tạo tr
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Lưu/đọc cấu hình dịch Series từ API thật, xử lý 409
-- [ ] #2 Chỉ chọn được provider Admin đang bật
-- [ ] #3 Ô quota chỉ đọc, số khớp Admin
-- [ ] #4 Tiến độ theo ngôn ngữ cập nhật sau mỗi lần duyệt
-- [ ] #5 typecheck + i18n:check pass
+- [x] #1 Lưu/đọc cấu hình dịch Series từ API thật, xử lý 409
+- [x] #2 Chỉ chọn được provider Admin đang bật
+- [x] #3 Ô quota chỉ đọc, số khớp Admin
+- [x] #4 Tiến độ theo ngôn ngữ cập nhật sau mỗi lần duyệt
+- [x] #5 typecheck + i18n:check pass
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -51,10 +51,20 @@ Theo TASK-10.1 (2, 3, 7, 9):
 - Tiến độ theo ngôn ngữ: số trang NotStarted/InProgress/Submitted/Approved/ReworkRequired/Stale + %.
 - Nút Duyệt ấn bản chỉ bật khi 100% trang Approved và chương gốc đã duyệt; nút Bàn giao cho Publisher. Producer KHÔNG có nút Phát hành.
 - Producer không chạy dịch hàng loạt; chỉ Kiểm tra provider ở Cài đặt dịch.
+
+Dùng API translation-config với version, provider khả dụng và probe câu mẫu. Thêm mục chỉnh chiến lược trong Cài đặt Series, hiển thị quota Studio chỉ đọc bằng cùng số liệu với Admin ở tổng quan, và tóm tắt tiến độ theo trạng thái trang trên ấn bản hiện có (làm mới khi quay lại/đổi trạng thái).
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 IMP-8.3/8.8. Producer xem quota từ API thật, refresh tiến độ theo edition sau mutation. Phối hợp cache với TASK-16.6. Test Providers chờ TASK-16.2.
+
+Ô quota chỉ đọc: dùng cùng số liệu với Admin. Tách số đã dùng và đang giữ theo provider và đơn vị, hiển thị hạn mức/số dư Studio một lần theo mỗi đơn vị dùng chung. OpenAI hiện chưa xác định đơn vị nếu chưa có số liệu từ sổ.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Cài đặt dịch Series dùng API versioned, xử lý 409 bằng tải lại, chỉ chọn provider khả dụng và kiểm tra bằng mẫu. Tổng quan Producer dùng chung quota Studio theo đơn vị, có chi tiết provider. Tiến độ trang theo ngôn ngữ dùng dữ liệu ấn bản và làm mới định kỳ. 26 test frontend, typecheck và i18n đạt.
+<!-- SECTION:FINAL_SUMMARY:END -->

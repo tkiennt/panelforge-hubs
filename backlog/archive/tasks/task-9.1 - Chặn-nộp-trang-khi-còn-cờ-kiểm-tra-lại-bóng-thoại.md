@@ -4,7 +4,7 @@ title: Chặn nộp trang khi còn cờ kiểm tra lại bóng thoại
 status: To Do
 assignee: []
 created_date: '2026-11-29T14:37:00Z'
-updated_date: '2026-11-29T16:48:19Z'
+updated_date: '2026-12-03T08:33:23Z'
 labels:
   - review
   - lettering
@@ -44,4 +44,6 @@ Giao agy (run id balloon-submit), chỉ backend. Worktree .worktrees/be-balloon-
 
 <!-- SECTION:NOTES:BEGIN -->
 29/11: Kiên yêu cầu không chạy task này. Đã dừng lượt agy balloon-submit ngay sau khi bắt đầu; lúc kiểm tra trước khi dừng chưa có file sửa hay commit. Không giao lại nếu Kiên chưa yêu cầu. Brief .agy-briefs/balloon-submit.md và kế hoạch chỉ giữ để tham khảo.
+
+03/12 dọn backlog: Kiên đã dặn không làm task này (29/11). Cách gỡ kẹt hiện hành là TASK-9.2 (Letterer xác nhận kiểm tra bóng thoại ngay ở bàn chữ, FE 8c141262). Archive; mở lại nếu sau nghiệm thu 9.2 vẫn còn trang kẹt.
 <!-- SECTION:NOTES:END -->

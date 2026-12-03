@@ -13,7 +13,7 @@ references:
   - handoff/producer-artist-agy-prompt.md
 parent_task_id: TASK-1
 priority: medium
-ordinal: 7000
+ordinal: 307000
 ---
 
 ## Description

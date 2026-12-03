@@ -123,6 +123,11 @@ Chưa có: số liệu đọc chi tiết (hoàn thành, thời gian, nền tản
   - Quản lý ấn bản ngôn ngữ nháp độc lập (`ChapterEdition` draft) cho từng thứ tiếng.
   - Per-language balloon overrides: cho phép căn chỉnh lại kích thước/tọa độ bong bóng thoại cho từng ngôn ngữ mà không ảnh hưởng tới layout gốc.
 
+#### RDR-15 · Nút "Xem bản gốc" khi đọc bản dịch — FE + MO · ❌ · mới (Q-T7 plan 14)
+- [ ] [FE] [MO] Khi đọc ấn bản dịch, có nút chuyển sang ảnh trang gốc (`lang=original`, ảnh đã có) để xem SFX nguyên bản, bấm lại thì về bản dịch. Giữ vị trí trang khi chuyển.
+- [ ] [BE] Quyền: chương bản dịch đã mở khoá thì xem được bản gốc của đúng chương đó, kể cả khi chưa mua bản gốc (đề xuất, chốt khi làm). Không tính lượt mở khoá mới.
+- Nguồn: `14_SFX_TOOL_PLAN.md` §3.6, §6 (Q-T7).
+
 ## 4. Changelog
 
 | Ngày | Task | Trạng thái | Nhánh / Commit | Ghi chú |
@@ -130,3 +135,4 @@ Chưa có: số liệu đọc chi tiết (hoàn thành, thời gian, nền tản
 | 2026-11-12 | — | Lập kế hoạch | — | Gom từ plan tổng P3, P4-05 |
 | 2026-11-12 | RDR-06, RDR-07 sửa; RDR-10, RDR-11 thêm | Đối chiếu spec Q7–Q11 | — (chỉ tài liệu) | Publisher đặt giá theo ấn bản ngôn ngữ; Producer xem số liệu; tiền thật VNĐ (bỏ token); mua ngôn ngữ nào đọc ngôn ngữ đó; chọn ngôn ngữ đọc |
 | 2026-11-12 | RDR-07, RDR-10 sửa; RDR-12 thêm | Đối chiếu spec Q12, Q13 | — (chỉ tài liệu) | Một Publisher duy nhất; tiền nạp về tài khoản nền tảng, Admin duyệt nạp |
+| 2026-12-03 | RDR-15 thêm | Kế hoạch | — (chỉ tài liệu) | Nút "Xem bản gốc" khi đọc bản dịch, từ Q-T7 của plan SFX 14 |

@@ -3,10 +3,10 @@ id: TASK-10
 title: >-
   Dịch thuật đa ngôn ngữ (TRN): AI dịch + quota + duyệt bản dịch trên nền ấn bản
   BR-34
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-30T06:40:08Z'
-updated_date: '2026-12-01T05:52:07Z'
+updated_date: '2026-12-03T08:23:58Z'
 labels:
   - translation
   - edition
@@ -24,56 +24,20 @@ documentation:
   - docs/audit/workflow-2026-12/WORKFLOW_AUDIT.md
 priority: high
 type: feature
-ordinal: 57000
+ordinal: 267000
 ---
 
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Đối chiếu plan "PanelForge Translation Module" (TRN-01..18, file Downloads) với code nhánh `trungkien` (BE + FE) ngày 2026-11-30. Plan được viết như làm mới từ đầu, nhưng phần lớn luồng ấn bản dịch đã có (BR-34). Kế hoạch này CHỈ làm phần còn thiếu, mở rộng code hiện có, không tạo bảng/route trùng.
-
-## Đã có trên trungkien
-- **ChapterEdition** (BR-34): Producer mở ấn bản rẽ nhánh từ snapshot chương gốc đã duyệt, giao người làm (Letterer/Writer/Artist, D10), Draft → InReview → EditorApproved → Approved → Published, reopen, IsSourceOutdated, LastReviewComment, Version (409).
-- **Lớp bản dịch theo trang** (Marten, `TranslationElementUpsertedEvent`): mỗi ngôn ngữ có bản sao bóng riêng (x/y/w/h, style), bóng gốc không đổi. Có SourceText + `IsSourceChanged` từng bóng, cảnh báo tràn chữ + OverflowAckReason, ExpectedVersion → 409.
-- **API** `ChapterEditionsController`: editions list/open/assignee/workspace/edition-art, me/edition-tasks, CRUD bóng dịch `api/pages/{pageId}/translations/{lang}/elements`, submit/review(Editor)/approve(Producer)/publish(Publisher)/reopen.
-- **Publish gate**: `EditionMonetizationGate` (IsMonetizationConfigured, Publisher đặt giá – D4). Publisher publish/schedule theo editionId.
-- **Dịch máy**: `ITranslationService` + `LibreTranslateService` (1 câu, en↔vi, IsFallback), `POST /api/translations/translate`; LibreTranslate có trong docker-compose dev + staging.
-- **Quota/Provider AI (không dành cho dịch)**: `WorkspaceAiConfig` (MonthlyTokenQuota, image quota, LastResetAt), `AiProviderCredential` + admin `/api/admin/ai-providers` (test, models), `AiUsageService`, admin `/workspaces/{id}/quota` (storage).
-- **FE**: `TranslationDeskView` (route `chapters/:chapterId/translate/:lang`: sửa tay, kéo bóng, tràn chữ, nút dịch LibreTranslate từng bóng), `ChapterLanguageEditions` (Producer mở/giao), `ReviewView` có duyệt ấn bản, Publisher đặt giá ấn bản. Konva đã có trong package.json.
-
-## Thiếu so với plan
-- Provider Azure + Gemini, batch, orchestrator fallback/retry, execution log.
-- Quota dịch (ký tự/token) theo Workspace + reserve/settle chống race.
-- SeriesTranslationConfig (strategy, primary/fallback, bible context, balloon-fit) + màn Producer.
-- Admin bật/tắt/health provider dịch + cấp quota dịch; widget quota cho Producer.
-- Duyệt bản dịch theo TRANG (hiện duyệt cả ấn bản), hàng đợi duyệt bản dịch cho Editor, tiến độ theo ngôn ngữ cho Producer.
-- Metadata provider/fallback/human-edited trên bóng dịch.
-
-## Xung đột plan ↔ code (cần Kien chốt ở TASK con "Chốt quyết định")
-1. **Rolling page-level** (plan: trang qua Gate 2 là dịch được) ↔ BR-34 (`EditionWorkGuard`: chương gốc phải ChapterApproved mới dịch).
-2. **Ai Publish**: plan cho Producer publish + `is_pricing_configured` ↔ code: Publisher publish, gate `IsMonetizationConfigured`. Đề xuất giữ code.
-3. **Người làm bản dịch**: plan chỉ Letterer ↔ D10 cho Letterer/Writer/Artist. Submit endpoint cũng mở cho Producer/Artist/Letterer/Writer.
-4. **Mô hình dữ liệu**: plan có bảng `element_translations` + boxOverride/fontSizeOverride ↔ code đã có lớp bản dịch đầy đủ trong Marten. Đề xuất giữ lớp bản dịch, chỉ thêm metadata; không tạo bảng mới.
-5. **Stale**: plan dùng `source_text_hash` ↔ code đã có `IsSourceChanged` (so SourceText) + `IsSourceOutdated`. Đề xuất giữ.
-6. **WorkspaceResourceGovernance** không tồn tại dưới tên này. Tương đương: `WorkspaceAiConfig` + hệ Quotas (`QuotaResourceType`, `StudioResourcePool`, `UpdateWorkspaceResources`) đang nằm ở `origin/deploy-b2b`, **chưa merge vào trungkien** (41 commit).
-7. `POST /api/translations/translate` mở cho mọi user đã đăng nhập, không RBAC/quota — phải khoá lại khi có quota.
-8. Plan ghi PostgreSQL 17 / Azure Container Apps; repo đang dùng Postgres 16 và VM docker-compose.
-
-## Câu hỏi mục 13 của plan (chưa trả lời)
-1. Quota: ký tự cho Azure/Libre, token cho Gemini — hay trừ cả hai?
-2. Chu kỳ quota: tháng lịch hay theo ngày bắt đầu gói; timezone/thời điểm reset?
-3. Giảm limit dưới usage: giữ usage, chuyển Exhausted?
-4. Quyền auto-translate: chỉ Letterer hay giữ Writer/Producer?
-5. Submit: bắt buộc mọi bóng có chữ hay cho đánh dấu Not Applicable?
-6. Approve: Stale/Overflow nào chặn Editor duyệt?
-7. Publish gate: is_pricing_configured = IsMonetizationConfigured do Publisher đặt?
-8. Quota mở rộng governance hiện có hay bảng riêng? (Đề xuất: thêm loại quota vào hệ Quotas của deploy-b2b.)
-
-## Liên quan
-- TASK-7.7 (editor-e5 Bản dịch E12): màn Editor cho bản dịch — phần UI duyệt bản dịch làm trong E12, không làm màn riêng.
-- TASK-8.10 (prod-10 P05/P10 Cài đặt): nơi đặt Cài đặt dịch của Series.
-- TASK-8.8 (P06 Tổng quan series / P01 Tổng quan studio): nơi đặt widget quota + tiến độ dịch.
+Dịch thuật đa ngôn ngữ trên nền BR-34. Admin quản lý nhà cung cấp Azure, Gemini, OpenAI và cấp quota ký tự/token cho Studio. Producer cấu hình dịch theo Series, mở ấn bản và phân công Letterer ngay từ đầu. Letterer bắt đầu dịch từng trang sau khi Editor duyệt Pencil và Letterer Original nộp trang, không cần chờ Editor duyệt Original. Trong Bàn Letterer, tab Dịch hiện từ lúc mở ấn bản và khóa sửa theo điều kiện trang. Chỉ Letterer được giao mới gọi dịch và gợi ý chỉ lưu khi được chấp nhận. Bản dịch dùng lớp riêng, có thể dựa trên bóng gốc hoặc thêm bóng riêng. Thay đổi bản gốc là cảnh báo, còn sửa lớp dịch đã duyệt phải duyệt lại. Editor duyệt từng trang, Producer nghiệm thu ấn bản và bàn giao, Publisher định giá VNĐ, đặt số trang đọc thử và phát hành theo ngôn ngữ. Reader và Catalog chỉ thấy ngôn ngữ đã phát hành.
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+02/12: tiếp tục nhóm TRN từ TASK-10.3. Xác minh các phần đã tích hợp; làm lần lượt disposition tương thích event cũ, resource quota/ledger và cấu hình, sau đó mới nối provider/API/UI theo dependency.
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
@@ -93,4 +57,16 @@ Bảng ánh xạ TRN → task: TRN-01..04→10.3 · TRN-05..08→10.4 · TRN-09�
 01/12 phân loại: CLAUDE làm 10.3/10.4/10.5/10.6/10.7/10.11/10.12 (BE, migration, luồng AI); GIAO AGY 10.8/10.9/10.10 (FE theo hợp đồng API, sau BE) và 10.13 (test theo danh sách case).
 
 Điều phối với TASK-16. Ưu tiên IMP-0.3 / TASK-10.5 để khóa truy cập dịch tự động sai phạm vi; triển khai provider/quota theo DAG TRN hiện tại, sau đó nối UI và QA. Không đảo dependency TASK-10.3 → TASK-10.4 → TASK-10.5 vì mô hình ledger/config là đầu vào; guard IMP-0.3 có thể giao trước trong cùng TASK-10.5. Quyết định hiện hành ở TASK-10.1; BC-01 tại TASK-16.1, BC-07..09 tại TASK-16.2, BC-10/11 tại TASK-16.3.
+
+02/12: bắt đầu từ TASK-10.3, hoàn thành phần disposition backend và tài liệu module; quota/ledger/config, provider, UI và QA vẫn theo các task con.
+
+02/12: các đoạn ghi ngày 30/11 phản ánh kế hoạch cũ. Baseline hiện hành theo TASK-16.1/16.2/16.3 và quyết định mở quyền dịch theo Pencil đã duyệt + Lettering Original đã nộp. Azure tính ký tự, Gemini/OpenAI tính token và không còn LibreTranslate.
+
+03/12 đồng bộ theo TASK-16.1 (BC-01): dòng mô tả "Stale + tràn chữ cứng chặn nộp và duyệt" đã cũ. Hiện hành: nguồn Original đổi chỉ cảnh báo, không chặn nộp/duyệt/bàn giao; chỉ bóng chờ dịch và tràn chữ cứng chặn nộp. ReopenChapter đánh dấu ấn bản cần soát trước bàn giao. Code đã theo: BE 8332557d, FE fd7eee02. Ghi ở Master Spec khối "Chốt bổ sung 2026-12-03".
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+14/14 task con trực tiếp và TASK-10.4.1 đều Done. Kiểm thử module và phạm vi liên quan đạt 225 backend trên fixture và PostgreSQL, 90 frontend module dịch và 11 frontend Reader/Series Reader. Xác minh API chỉ cho Letterer được giao dịch, không lưu trước khi chấp nhận, thu quota đúng meter, và luồng duyệt đến phát hành theo ngôn ngữ với provider giả lập. Các commit theo từng task trên nhánh làm việc.
+<!-- SECTION:FINAL_SUMMARY:END -->

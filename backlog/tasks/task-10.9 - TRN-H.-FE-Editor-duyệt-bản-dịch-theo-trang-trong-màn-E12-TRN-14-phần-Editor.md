@@ -3,10 +3,10 @@ id: TASK-10.9
 title: >-
   TRN-H. [FE] Editor duyệt bản dịch theo trang trong màn E12 (TRN-14 phần
   Editor)
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-30T06:41:38Z'
-updated_date: '2026-12-01T05:52:52Z'
+updated_date: '2026-12-02T05:22:54Z'
 labels:
   - translation
   - frontend
@@ -19,7 +19,7 @@ documentation:
 parent_task_id: TASK-10
 priority: high
 type: feature
-ordinal: 66000
+ordinal: 259000
 ---
 
 ## Description
@@ -34,15 +34,17 @@ TASK-7.7 (editor-e5 Bản dịch E12) dựng màn; task này chỉ nối luồng
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Editor duyệt/trả sửa được, trả sửa bắt buộc note
-- [ ] #2 Không có hai chỗ duyệt bản dịch song song
-- [ ] #3 typecheck + i18n:check pass
+- [x] #1 Editor duyệt/trả sửa được, trả sửa bắt buộc note
+- [x] #2 Không có hai chỗ duyệt bản dịch song song
+- [x] #3 typecheck + i18n:check pass
 <!-- AC:END -->
 
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
 Theo TASK-10.1 (6, 9): tách rõ duyệt TRANG (Editor, màn này) và duyệt EDITION (Producer, TASK-10.8). Hàng đợi theo trang đã nộp; Duyệt bị khoá khi trang còn Stale/tràn chữ cứng, hoặc Editor chính là người nộp. Trả sửa bắt buộc note. Hiện cảnh báo không chặn (gần giới hạn, fallback, sửa tay) dạng badge nhỏ.
+
+Dùng E12 hiện có, hiển thị trạng thái từng trang và chỉ gửi review của trang đang xem. Chặn tự duyệt và yêu cầu lý do khi trả sửa. Chuyển các đường dẫn Editor cũ về E12 và làm mới cùng query trang với Producer.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -50,3 +52,9 @@ Theo TASK-10.1 (6, 9): tách rõ duyệt TRANG (Editor, màn này) và duyệt E
 <!-- SECTION:NOTES:BEGIN -->
 IMP-8.5/8.8. Giữ E12 là nơi duyệt/trả sửa trang; phối hợp hợp đồng vùng đánh dấu với task review thuộc TASK-16. Cảnh báo stale chỉ thông tin theo TASK-10.1 ngày 01/12, thay dòng kế hoạch cũ; chờ TASK-16.1.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+E12 đối chiếu gốc/dịch và duyệt/trả sửa từng trang, bắt lý do, khóa tự duyệt và làm mới cache tiến độ. Đường duyệt Editor cũ mở E12. Test các màn liên quan, typecheck và i18n đạt.
+<!-- SECTION:FINAL_SUMMARY:END -->
