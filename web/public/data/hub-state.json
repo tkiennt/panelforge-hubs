@@ -1,8 +1,41 @@
 {
-  "lastSyncedAt": "2026-12-03T08:05:19.218Z",
+  "lastSyncedAt": "2026-12-03T10:52:34.235Z",
   "diagrams": [],
   "tasks": [],
   "syncLogs": [
+    {
+      "id": "sync-FE-5358a91bdce2d78d97517bc21ac9e58fa0b166af",
+      "timestamp": "2026-12-03T15:11:53+07:00",
+      "repo": "FE",
+      "author": "MinhTHB",
+      "commitHash": "5358a91bdce2d78d97517bc21ac9e58fa0b166af",
+      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/5358a91bdce2d78d97517bc21ac9e58fa0b166af",
+      "message": "fix(profile): make language field the interface language",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
+    {
+      "id": "sync-FE-90ed28407a3db60ca2f4962be3d9e0dd7be14fc8",
+      "timestamp": "2026-12-03T17:52:31+07:00",
+      "repo": "FE",
+      "author": "MinhTHB",
+      "commitHash": "90ed28407a3db60ca2f4962be3d9e0dd7be14fc8",
+      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/90ed28407a3db60ca2f4962be3d9e0dd7be14fc8",
+      "message": "feat(profile): colour page from cover and upload avatar",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
+    {
+      "id": "sync-BE-d3a3f9ab3710acfd3dcfd9ddeafbd585ecce1c5b",
+      "timestamp": "2026-12-03T17:52:30+07:00",
+      "repo": "BE",
+      "author": "MinhTHB",
+      "commitHash": "d3a3f9ab3710acfd3dcfd9ddeafbd585ecce1c5b",
+      "commitUrl": "https://github.com/DontPassAway/PanelForge_FA26SE251/commit/d3a3f9ab3710acfd3dcfd9ddeafbd585ecce1c5b",
+      "message": "feat(users): add avatar upload",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
     {
       "id": "sync-FE-c013613c1712a5907ebca6ff822060e50e2891cd",
       "timestamp": "2026-12-03T15:05:17+07:00",
@@ -1617,39 +1650,6 @@
       "commitHash": "ef4ad5ad91d3cc0b184cf33be6425086adbb51ee",
       "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/ef4ad5ad91d3cc0b184cf33be6425086adbb51ee",
       "message": "fix(artist): return polygon corners for skewed panels to clip cleanly",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-FE-484c2c8c14be7aa380a81de60ea3241aaa34dc89",
-      "timestamp": "2026-11-29T11:59:47+07:00",
-      "repo": "FE",
-      "author": "trung kien",
-      "commitHash": "484c2c8c14be7aa380a81de60ea3241aaa34dc89",
-      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/484c2c8c14be7aa380a81de60ea3241aaa34dc89",
-      "message": "fix(artist): warn on missing pencil panels or aspect ratio mismatch",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-FE-6bb47525a12ede57f885287e7d92d29ce4dc9d06",
-      "timestamp": "2026-11-29T12:03:05+07:00",
-      "repo": "FE",
-      "author": "trung kien",
-      "commitHash": "6bb47525a12ede57f885287e7d92d29ce4dc9d06",
-      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/6bb47525a12ede57f885287e7d92d29ce4dc9d06",
-      "message": "fix(producer): remove legacy static producer nav and dead links",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-FE-65e45552155c92e1071d274b89f7d02da4e616d0",
-      "timestamp": "2026-11-29T12:04:08+07:00",
-      "repo": "FE",
-      "author": "trung kien",
-      "commitHash": "65e45552155c92e1071d274b89f7d02da4e616d0",
-      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/65e45552155c92e1071d274b89f7d02da4e616d0",
-      "message": "feat(artist): warn when panel count changes on resplit",
       "affectedTaskIds": [],
       "affectedDiagramIds": []
     }
