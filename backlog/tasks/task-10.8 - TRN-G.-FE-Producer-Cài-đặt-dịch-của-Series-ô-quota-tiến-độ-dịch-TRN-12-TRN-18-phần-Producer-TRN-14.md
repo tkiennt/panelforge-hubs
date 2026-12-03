@@ -21,7 +21,7 @@ documentation:
 parent_task_id: TASK-10
 priority: high
 type: feature
-ordinal: 65000
+ordinal: 258000
 ---
 
 ## Description

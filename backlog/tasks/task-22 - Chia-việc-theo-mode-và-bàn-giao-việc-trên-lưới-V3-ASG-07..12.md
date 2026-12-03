@@ -15,7 +15,7 @@ documentation:
   - docs/note/proposals/ASSIGNMENT_GRID_V3_PROPOSAL.md
 priority: high
 type: feature
-ordinal: 131000
+ordinal: 200000
 ---
 
 ## Description

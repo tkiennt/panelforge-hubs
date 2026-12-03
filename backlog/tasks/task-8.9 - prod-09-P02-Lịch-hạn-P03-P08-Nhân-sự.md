@@ -11,7 +11,7 @@ dependencies: []
 references:
   - .agy-briefs/prod-09-schedule-people.md
 parent_task_id: TASK-8
-ordinal: 51000
+ordinal: 270000
 ---
 
 ## Implementation Notes

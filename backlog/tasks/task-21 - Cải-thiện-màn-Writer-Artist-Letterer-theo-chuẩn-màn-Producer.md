@@ -25,7 +25,7 @@ documentation:
   - panelforge-hub/docs/V2.6/PANELFORGE_MASTER_SPECIFICATION_V2_6.md
 priority: high
 type: enhancement
-ordinal: 121000
+ordinal: 210000
 ---
 
 ## Description

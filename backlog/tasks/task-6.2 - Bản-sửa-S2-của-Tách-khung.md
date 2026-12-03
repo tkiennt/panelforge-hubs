@@ -12,7 +12,7 @@ dependencies: []
 references:
   - handoff/panel-split-fix-prompt.md
 parent_task_id: TASK-6
-ordinal: 33000
+ordinal: 287000
 ---
 
 ## Description

@@ -13,7 +13,7 @@ references:
   - handoff/editor-phases-fix-prompt.md
 parent_task_id: TASK-4
 priority: medium
-ordinal: 24000
+ordinal: 294000
 ---
 
 ## Description

@@ -11,7 +11,7 @@ dependencies: []
 references:
   - .agy-briefs/prod-10-bible-revenue-settings.md
 parent_task_id: TASK-8
-ordinal: 52000
+ordinal: 268000
 ---
 
 ## Implementation Notes

@@ -12,7 +12,7 @@ labels:
   - editor
 dependencies:
   - TASK-18
-ordinal: 120000
+ordinal: 224000
 ---
 
 ## Description

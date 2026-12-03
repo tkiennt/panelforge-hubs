@@ -17,7 +17,7 @@ references:
   - panelforge-fe@a78ee54d
 priority: medium
 type: bug
-ordinal: 144000
+ordinal: 187000
 ---
 
 ## Description

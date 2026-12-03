@@ -20,7 +20,7 @@ documentation:
 parent_task_id: TASK-10
 priority: medium
 type: task
-ordinal: 68000
+ordinal: 257000
 ---
 
 ## Description
