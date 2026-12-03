@@ -1,8 +1,30 @@
 {
-  "lastSyncedAt": "2026-12-03T07:23:05.721Z",
+  "lastSyncedAt": "2026-12-03T08:05:19.218Z",
   "diagrams": [],
   "tasks": [],
   "syncLogs": [
+    {
+      "id": "sync-FE-c013613c1712a5907ebca6ff822060e50e2891cd",
+      "timestamp": "2026-12-03T15:05:17+07:00",
+      "repo": "FE",
+      "author": "MinhTHB",
+      "commitHash": "c013613c1712a5907ebca6ff822060e50e2891cd",
+      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/c013613c1712a5907ebca6ff822060e50e2891cd",
+      "message": "feat(profile): simplify profile page with inline editing",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
+    {
+      "id": "sync-BE-61a259725c99855323cc393ac56c223473e5ba97",
+      "timestamp": "2026-12-03T15:05:16+07:00",
+      "repo": "BE",
+      "author": "MinhTHB",
+      "commitHash": "61a259725c99855323cc393ac56c223473e5ba97",
+      "commitUrl": "https://github.com/DontPassAway/PanelForge_FA26SE251/commit/61a259725c99855323cc393ac56c223473e5ba97",
+      "message": "fix(users): restrict profile access and allow clearing phone",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
     {
       "id": "sync-FE-df0839db5c19e72b248ea42620146d55b47908bd",
       "timestamp": "2026-12-03T14:23:00+07:00",
@@ -1628,28 +1650,6 @@
       "commitHash": "65e45552155c92e1071d274b89f7d02da4e616d0",
       "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/65e45552155c92e1071d274b89f7d02da4e616d0",
       "message": "feat(artist): warn when panel count changes on resplit",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-FE-4c9fe37658d22e536c474dd0de6f83d6cace8dbc",
-      "timestamp": "2026-11-29T12:06:02+07:00",
-      "repo": "FE",
-      "author": "trung kien",
-      "commitHash": "4c9fe37658d22e536c474dd0de6f83d6cace8dbc",
-      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/4c9fe37658d22e536c474dd0de6f83d6cace8dbc",
-      "message": "fix(producer): consolidate duplicate studio routes to workspace root",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-FE-9015aa8cf8098b0959d070b0d14aa34771e77c67",
-      "timestamp": "2026-11-29T12:06:42+07:00",
-      "repo": "FE",
-      "author": "trung kien",
-      "commitHash": "9015aa8cf8098b0959d070b0d14aa34771e77c67",
-      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/9015aa8cf8098b0959d070b0d14aa34771e77c67",
-      "message": "chore(artist): update panel detection docs and header comments",
       "affectedTaskIds": [],
       "affectedDiagramIds": []
     }
