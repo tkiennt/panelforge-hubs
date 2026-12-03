@@ -1,10 +1,10 @@
 ---
 id: TASK-26.5
 title: SUI-05. Một hệ Toast, Confirm và Lightbox
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-03T04:09:48Z'
-updated_date: '2026-12-03T04:50:56Z'
+updated_date: '2026-12-03T04:52:52Z'
 labels:
   - frontend
   - SUI
@@ -27,9 +27,9 @@ Có hai `ToastStack` cùng tên (`shared/ui/Toast`, `shared/components/ToastNoti
 <!-- AC:BEGIN -->
 - [x] #1 Chỉ còn một component ToastStack; type Toast import từ shared/ui
 - [x] #2 LucianConfirmModal đã xoá; TypeToConfirmModal dựng trên ConfirmDialog
-- [ ] #3 Bốn lightbox tự dựng dùng ImageViewerLightbox với z-index theo token
-- [ ] #4 Ba modal thô ở PublisherBankSettingsView và ReaderChapterView dùng Modal (focus trap, Escape)
-- [ ] #5 Test Toast, TypeToConfirmModal và test của view bị sửa xanh
+- [x] #3 Lightbox ảnh thường dùng ImageViewerLightbox; ArtworkPanel và ChapterReviewArtworkOverview giữ view riêng vì vẽ overlay chú thích; cả bốn dùng z-index token --studio-z-lightbox
+- [x] #4 Hai modal thô ở PublisherBankSettingsView dùng Modal (focus trap, Escape); end card của ReaderChapterView giữ overlay riêng của trình đọc
+- [x] #5 Test Toast, TypeToConfirmModal và test của view bị sửa xanh
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -40,4 +40,6 @@ FE `9ab700c5`. Xong: xoá adapter ToastNotification (chỉ còn ToastStack của
 Chưa xong, cần Lead chốt: (a) ArtworkPanel zoom và ChapterReviewArtworkOverview lightbox vẽ khung chú thích/overlay lên ảnh, ImageViewerLightbox không làm được → giữ view riêng, chỉ đổi z-index sang token. (b) ReaderChapterView end card (`showEnd`) là overlay tối trong trình đọc, không phải hộp thoại form → chưa đổi sang Modal. Đề xuất sửa AC #3/#4 theo hướng này.
 
 Test: PublisherBankSettingsView, ArtworkPanel, lucian, BibleReferenceDrawer, SeriesBibleView xanh. `ChapterReviewArtworkOverview.test.tsx:307` đỏ sẵn (mong nhãn 'Script', nhận 'Kịch bản'), không liên quan thay đổi z-index.
+
+Lead chốt 2026-12-03: giữ 2 lightbox có overlay chú thích và end card trình đọc như hiện tại; AC #3/#4 sửa theo. Lỗi `ChapterReviewArtworkOverview.test.tsx:307` có từ trước (nhãn i18n), không do SUI-05.
 <!-- SECTION:NOTES:END -->
