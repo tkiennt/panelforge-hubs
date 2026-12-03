@@ -1,8 +1,19 @@
 {
-  "lastSyncedAt": "2026-12-03T05:03:03.295Z",
+  "lastSyncedAt": "2026-12-03T05:10:59.808Z",
   "diagrams": [],
   "tasks": [],
   "syncLogs": [
+    {
+      "id": "sync-FE-ad375ea8e82ad7914e5bfefa8ae0fd9e381d95d8",
+      "timestamp": "2026-12-03T12:10:44+07:00",
+      "repo": "FE",
+      "author": "MinhTHB",
+      "commitHash": "ad375ea8e82ad7914e5bfefa8ae0fd9e381d95d8",
+      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/ad375ea8e82ad7914e5bfefa8ae0fd9e381d95d8",
+      "message": "feat(producer): add series header cover and clearer series grid cards",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
     {
       "id": "sync-FE-549f9961cf44fe8bec587f62206e041fc592c231",
       "timestamp": "2026-12-03T12:02:41+07:00",
@@ -1639,17 +1650,6 @@
       "commitHash": "6aa71d2e6121a06f819ca422f5995ca2df835bfc",
       "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/6aa71d2e6121a06f819ca422f5995ca2df835bfc",
       "message": "fix(artist): auto update active stage index after task grid submission",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-FE-cd4ad3f0a163838947b09dc92949f226961186c1",
-      "timestamp": "2026-11-29T13:24:25+07:00",
-      "repo": "FE",
-      "author": "trung kien",
-      "commitHash": "cd4ad3f0a163838947b09dc92949f226961186c1",
-      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/cd4ad3f0a163838947b09dc92949f226961186c1",
-      "message": "feat(artist): enable viewing previous pipeline stage artwork in read only mode",
       "affectedTaskIds": [],
       "affectedDiagramIds": []
     }
