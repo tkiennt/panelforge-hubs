@@ -4,6 +4,7 @@ title: SUI-03. Hợp nhất Card/Panel, EmptyState, Skeleton
 status: To Do
 assignee: []
 created_date: '2026-12-03T04:09:46Z'
+updated_date: '2026-12-03T04:18:32Z'
 labels:
   - frontend
   - SUI
@@ -28,6 +29,6 @@ Card (Surface) và Panel (dashboard) cùng làm khung thẻ nhưng khác API; Em
 - [ ] #2 Panel dựng trên Card/CardHeader, props và giao diện không đổi
 - [ ] #3 EmptyState nhận được cả hai kiểu action; DashboardEmptyState là lớp mỏng gọi EmptyState
 - [ ] #4 SkeletonBone gọi Skeleton
-- [ ] #5 Card, CardHeader, Alert, Modal có dark mode
-- [ ] #6 `ui.test.tsx`, `dashboard.test.tsx`, `dashboardMotion.test.tsx` xanh
+- [ ] #5 `ui.test.tsx`, `dashboard.test.tsx`, `dashboardMotion.test.tsx` xanh
+- [ ] #6 Card, CardHeader, Alert, Modal, Drawer, Field, Tabs, Button lấy nền, chữ, viền từ token `--studio-*`, hiển thị đúng khi `data-theme='dark'` (QĐ-3)
 <!-- AC:END -->

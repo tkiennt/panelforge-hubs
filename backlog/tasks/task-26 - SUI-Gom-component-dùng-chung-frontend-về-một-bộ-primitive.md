@@ -4,6 +4,7 @@ title: 'SUI: Gom component dùng chung frontend về một bộ primitive'
 status: To Do
 assignee: []
 created_date: '2026-12-03T04:08:57Z'
+updated_date: '2026-12-03T04:18:46Z'
 labels:
   - frontend
   - ui
@@ -26,7 +27,14 @@ Kiểm định 2026-12-03 (fe `ab1915d7`) cho thấy FE có ba bộ primitive so
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Các sub-task SUI-01..SUI-08 đều Done
+- [ ] #1 Các sub-task SUI-01..SUI-09 đều Done
 - [ ] #2 Chỉ còn một bộ primitive (`src/shared/ui`) và một hệ tone trạng thái
-- [ ] #3 Plan 13 cập nhật trạng thái và changelog khi mỗi đợt xong
+- [ ] #3 Người dùng bật được dark mode và mọi màn hiển thị đúng (QĐ-3)
+- [ ] #4 Plan 13 cập nhật trạng thái và changelog khi mỗi đợt xong
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-03 Lead chốt QĐ-1..4 (plan 13 §4): xoá 9 Lucian chết; giữ Tabs + SegTabs theo luật dùng; cho phép dark mode (thêm SUI-09 = TASK-26.9); giữ charts/ cho thời gian/doanh thu và dashboard/ cho công đoạn, xoá dashboard/LineChart.
+<!-- SECTION:NOTES:END -->

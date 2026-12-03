@@ -93,20 +93,22 @@ Số liệu bằng regex, đã loại test. Cột "Primitive" là đích gom.
 #### SUI-01 · Dọn component chết và bộ C — FE · ❌ · ưu tiên 1 (rủi ro thấp)
 - [ ] [FE] Xoá `src/shared/components/ui/` (Button, Badge, Card, Input, Permission*, AtmosphericOrbBackground, index.ts) sau khi `rg` xác nhận lại 0 import.
 - [ ] [FE] Xoá `shared/ui/Metric.tsx`, `StatKpiCard.tsx`, `Avatar.tsx` (sau SUI-06 nếu muốn giữ `Avatar` làm tên chuẩn), `dashboard/ProgressRing.tsx`, `WaitChip.tsx`, `motion/border-trail.tsx`, `text-effect.tsx`, `transition-panel.tsx`; bỏ export trong barrel.
-- [ ] [FE] Bỏ import thừa `OfflineStatusBanner` (`ScriptEditorView.tsx:95`), `EmptyFolderState` (`SeriesBibleView.tsx:60`); quyết định giữ/xoá `IdentityBanner`, 9 component Lucian chết (cần hỏi Lead: có nằm trong lộ trình Lucian không).
+- [ ] [FE] Bỏ import thừa `OfflineStatusBanner` (`ScriptEditorView.tsx:95`), `EmptyFolderState` (`SeriesBibleView.tsx:60`); xoá `IdentityBanner` (0 dùng).
+- [ ] [FE] Xoá 9 component Lucian chết cùng test (QĐ-1): `CanvasMinimap`, `CollapsibleNavRail`, `GutterSpacingRuler`, `LayerStackingOrder`, `LucianConfirmModal`, `NotificationBellDropdown`, `PasswordStrengthMeter`, `TeamInviteAcceptance`, `UnsavedChangesBar`; bỏ export trong `lucian/index.ts`.
+- [ ] [FE] Xoá `dashboard/LineChart.tsx` (0 dùng; `<LineChart>` duy nhất trong code là của recharts) (QĐ-4). `SeriesOverviewView` đang dùng `dashboard/BarChart`: nếu không cần màu theo công đoạn thì chuyển sang `StatBarChart` và xoá `BarChart`.
 - **Không breaking:** chỉ xoá thứ 0 consumer. **Test:** `npm run typecheck`; xoá test đi kèm. **Ước lượng:** 0,5 ngày.
 
 #### SUI-02 · Một hệ tone trạng thái — FE · ❌ · ưu tiên 2
 - [ ] [FE] Chọn `dashboard/statusTokens.ts` làm nguồn; `shared/lib/statusTone.ts` và `SurfaceTone` map sang nó (giữ export cũ làm alias).
 - [ ] [FE] `Badge` thêm optional `appearance?: 'soft' | 'solid'` (default `soft`), `size?: 'sm' | 'md'` (default theo hiện tại), `dot?: boolean`; `StatusPill`/`PhasePill`/`StatusBadge` thành lớp mỏng gọi `Badge`.
-- [ ] [FE] Thêm `dark:` cho Badge.
+- [ ] [FE] Màu Badge lấy từ token CSS (`--studio-*`), có giá trị tối trong `[data-theme='dark']` (QĐ-3, xem SUI-09).
 - **Test:** `ui.test.tsx`, `dashboard.test.tsx`, typecheck. **Ước lượng:** 1 ngày.
 
 #### SUI-03 · Card ↔ Panel, EmptyState, Skeleton — FE · ❌ · ưu tiên 3
 - [ ] [FE] `Card` thêm optional `padding?: 'none'|'sm'|'md'|'lg'`, `radius?: 'lg'|'xl'|'2xl'` (default = class hiện tại); `Panel` dựng lại bằng `Card` + `CardHeader`, giữ nguyên props.
 - [ ] [FE] `EmptyState` nhận thêm `actionLabel`/`onAction`; `DashboardEmptyState` thành alias gọi `EmptyState`.
 - [ ] [FE] `SkeletonBone` gọi `Skeleton`.
-- [ ] [FE] Thêm `dark:` cho Card/CardHeader/Alert/Modal để khớp bộ B.
+- [ ] [FE] Card/CardHeader/Alert/Modal/Drawer/Field/Tabs/Button lấy nền, chữ, viền từ token `--studio-paper-*`, `--studio-ink-*` thay cho `bg-white`/hex cứng, để tự đổi khi `data-theme='dark'` (QĐ-3, xem SUI-09).
 - **Test:** `ui.test.tsx`, `dashboard.test.tsx`, `dashboardMotion.test.tsx`. **Ước lượng:** 1–1,5 ngày.
 
 #### SUI-04 · Primitive mới: Spinner, DataTable, MemberSelect — FE · ❌ · ưu tiên 4
@@ -137,7 +139,7 @@ Làm theo role, mỗi role một commit, mỗi commit ≤ 10 file.
 #### SUI-07 · Thay khung lớn: Card, PageHeader, Tabs, Table, Button — FE · ❌ · ưu tiên 7 · **Phụ thuộc:** SUI-03, SUI-04
 Rủi ro layout cao hơn; làm sau khi đã tách file lớn của UIQ-03/ART-12/REV-06 nếu đụng cùng file.
 - [ ] [FE] PageHeader: 28 `<h1>` + `AdminPageHeader`, `ProducerSharedHeader` (guest auth/legal giữ riêng).
-- [ ] [FE] Tabs: 33 tablist tự dựng → `Tabs`/`SegTabs`; quyết định một trong hai làm chuẩn (SegTabs có reduced-motion).
+- [ ] [FE] Tabs: 33 tablist tự dựng → `Tabs` nếu chia khu vực nội dung của trang, `SegTabs` nếu đổi chế độ xem/bộ lọc trên cùng dữ liệu (QĐ-2). Tách xử lý phím mũi tên đang chép ở cả hai file thành một hook dùng chung.
 - [ ] [FE] Table: 31 bảng ngoài admin → `DataTable`.
 - [ ] [FE] Card: ~220 card tự code, bắt đầu từ `SeriesPresetsModal`, `TaskGridBoard`, `BibleEntityDetailModal`.
 - [ ] [FE] Button: 1077 `<button>` thô, ưu tiên publisher (69/0), admin (15/0), artist (146/3).
@@ -146,8 +148,20 @@ Rủi ro layout cao hơn; làm sau khi đã tách file lớn của UIQ-03/ART-12
 #### SUI-08 · Chốt chặn — FE · ❌ · ưu tiên 8
 - [ ] [FE] ESLint `no-restricted-syntax`/`no-restricted-imports`: cấm import `shared/components/ui`, cảnh báo `<table>`, `Loader2` + `animate-spin` ngoài `Spinner`, `<h1>` ngoài PageHeader trong `roles/`.
 - [ ] [FE] Sửa 4 nhãn trục `text-[11px]` ở chart (dùng `text-xs`) và 2 chỗ ở `ReaderChapterView.tsx:723,824`.
-- [ ] [FE] Cập nhật `src/shared/ui/README.md` (bảng primitive, prop chuẩn, cách mở rộng OCP).
+- [ ] [FE] Cập nhật `src/shared/ui/README.md` (bảng primitive, prop chuẩn, cách mở rộng OCP, luật chọn `Tabs`/`SegTabs`, luật chọn bộ chart, luật màu theo token cho dark mode).
+- [ ] [FE] Lint cảnh báo `bg-white` và class màu hex cứng (`bg-[#…]`, `text-[#…]`, `border-[#…]`) trong file mới/sửa ở `roles/`, `shared/` (chỉ cảnh báo, không chặn build).
 - **Ước lượng:** 0,5 ngày.
+
+#### SUI-09 · Bật dark mode — FE · ❌ · ưu tiên 5 (QĐ-3)
+Hiện tại dark mode **không bật được**: `index.html` cố định `data-theme="light"`, không code nào đổi sang `dark`, nên ~1075 class `dark:` đang không có tác dụng. Token tối đã có sẵn ở `styles/tokens/studio-tokens.css` (`:root[data-theme='dark']`) và `@custom-variant dark` ở `styles/index.css`. Mốc đo: `bg-white` 1062 chỗ / 224 file; class màu hex cứng 3318 chỗ; chỉ 81/428 file `.tsx` có `dark:`.
+Hướng làm: **đi qua token**, không rải thêm `dark:` từng file. Primitive dùng token → màn hình dùng primitive tự có dark mode; phần còn lại đổi `bg-white`/hex sang token theo role.
+
+- [ ] **SUI-09a [FE] Hạ tầng:** lựa chọn Sáng / Tối / Theo hệ thống, lưu `localStorage` (cùng cách `app/sidebarTheme.ts`), đặt `data-theme` lên `<html>`; script nhỏ trong `index.html` đặt theme trước khi React chạy để không nháy trắng; "Theo hệ thống" nghe `prefers-color-scheme`. Đặt nút chọn trong menu người dùng cạnh bộ chọn theme sidebar, giữ nguyên `SIDEBAR_THEMES`/`onChangeTheme`. Chuỗi vi/en. Ẩn nút sau cờ cho tới khi SUI-09c xong các màn chính.
+- [ ] **SUI-09b [FE] Token và primitive:** bổ sung token còn thiếu cho dark (viền, nền hover, nền tone trạng thái, màu chart); kiểm tương phản chữ ≥ 4.5:1 ở cả hai chế độ; primitive `shared/ui` + `dashboard/` + `charts/` (recharts nhận màu qua CSS var) dùng token. Làm cùng SUI-02/03.
+- [ ] **SUI-09c [FE] Màn hình theo role:** đổi `bg-white`, `bg-[#FAF9F5]`, `text-[#1C1917]`, `border-[#E7E5E4]`… sang token, mỗi role một commit; thứ tự: shell (app, sidebar, header) → producer → editor → writer → artist/letterer (chừa vùng canvas: trang truyện luôn nền trắng) → publisher → admin → reader/guest. Theme sidebar `paper/ink/ocean/plum` giữ biến `--sb-*` riêng, không đè.
+- [ ] **SUI-09d [FE] Nghiệm thu:** chụp màn hình sáng/tối từng role; bỏ cờ ẩn nút.
+- **Không breaking:** chế độ mặc định vẫn là Sáng; token giữ đúng giá trị sáng hiện tại.
+- **Test:** test hạ tầng theme (đọc/ghi lựa chọn, đặt `data-theme`, theo hệ thống); test view bị sửa; typecheck. **Ước lượng:** 09a 0,5 ngày · 09b 1 ngày · 09c 5–8 ngày (chia theo role) · 09d 0,5 ngày.
 
 ### 3.1. Thứ tự và song song
 
@@ -157,19 +171,25 @@ SUI-02 ─┼─> SUI-06 (chia theo role)
 SUI-03 ─┤
 SUI-04 ─┴─> SUI-07 ─> SUI-08
 SUI-05 (độc lập)
+SUI-09a (độc lập) ; SUI-09b cùng SUI-02/03 ─> SUI-09c (làm chung file với SUI-06/07 theo role) ─> SUI-09d
 ```
+
+SUI-09c nên gộp với SUI-06/07 cùng role để mỗi file chỉ bị sửa một lần.
 
 SUI-01..05 làm song song được (file khác nhau, trừ SUI-02/03 cùng đụng `ui.test.tsx` — để một người làm hoặc nối tiếp).
 
-## 4. Việc cần Lead quyết
+## 4. Quyết định đã chốt (Lead, 2026-12-03)
 
-1. Giữ hay xoá 9 component Lucian chưa dùng (`lucian/`): có nằm trong lộ trình không?
-2. `Tabs` hay `SegTabs` là tab chuẩn.
-3. Dark mode có phải yêu cầu không; nếu không, bỏ `dark:` ở bộ B thay vì thêm vào bộ A.
-4. `charts/` (StatBarChart, StatLineChart) hay `dashboard/` (BarChart, LineChart) là bộ chart chuẩn.
+| QĐ | Nội dung | Áp vào |
+|---|---|---|
+| QĐ-1 | Xoá 9 component Lucian không dùng; cần lại thì lấy từ lịch sử git và viết lại trên primitive chuẩn | SUI-01 |
+| QĐ-2 | Giữ cả hai: `Tabs` (gạch chân) chia khu vực nội dung của trang; `SegTabs` (nút gộp) đổi chế độ xem/bộ lọc trên cùng dữ liệu | SUI-07, SUI-08 |
+| QĐ-3 | **Cho phép dark mode**: người dùng chọn Sáng/Tối/Theo hệ thống, mặc định Sáng; làm qua token CSS | SUI-02, SUI-03, SUI-09 |
+| QĐ-4 | Giữ cả hai bộ chart theo loại dữ liệu: `charts/` (recharts) cho doanh thu và số liệu theo thời gian; `dashboard/` (SVG) cho trạng thái sản xuất theo công đoạn. Xoá `dashboard/LineChart` | SUI-01, SUI-08 |
 
 ## 5. Changelog
 
 | Ngày | Nội dung |
 |---|---|
 | 2026-12-03 | Lập plan từ kiểm định đọc code (`ab1915d7`). |
+| 2026-12-03 | Chốt QĐ-1..4; thêm SUI-09 (bật dark mode qua token); SUI-01 thêm xoá Lucian chết và `dashboard/LineChart`. |

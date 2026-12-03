@@ -4,6 +4,7 @@ title: SUI-02. Một hệ tone trạng thái cho Badge và các pill
 status: To Do
 assignee: []
 created_date: '2026-12-03T04:09:45Z'
+updated_date: '2026-12-03T04:18:31Z'
 labels:
   - frontend
   - SUI
@@ -27,6 +28,6 @@ Màu trạng thái đang đến từ ba nguồn (`SurfaceTone`, `shared/lib/stat
 - [ ] #1 Một nguồn token trạng thái duy nhất; các export cũ vẫn hoạt động như alias
 - [ ] #2 Badge có optional prop cho dạng solid, kích thước và chấm, default giữ giao diện hiện tại
 - [ ] #3 StatusPill, PhasePill, StatusBadge hiển thị qua Badge, props không đổi
-- [ ] #4 Badge có dark mode khớp bộ dashboard
-- [ ] #5 `ui.test.tsx` và `dashboard.test.tsx` xanh
+- [ ] #4 `ui.test.tsx` và `dashboard.test.tsx` xanh
+- [ ] #5 Màu Badge lấy từ token CSS và hiển thị đúng khi `data-theme='dark'` (QĐ-3)
 <!-- AC:END -->
