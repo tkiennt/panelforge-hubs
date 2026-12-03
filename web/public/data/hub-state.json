@@ -1,8 +1,19 @@
 {
-  "lastSyncedAt": "2026-12-03T10:52:34.235Z",
+  "lastSyncedAt": "2026-12-03T11:09:38.844Z",
   "diagrams": [],
   "tasks": [],
   "syncLogs": [
+    {
+      "id": "sync-FE-fbc2fc971d7ce86becf20637f43e985139815bbb",
+      "timestamp": "2026-12-03T18:09:37+07:00",
+      "repo": "FE",
+      "author": "MinhTHB",
+      "commitHash": "fbc2fc971d7ce86becf20637f43e985139815bbb",
+      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/fbc2fc971d7ce86becf20637f43e985139815bbb",
+      "message": "style(profile): use standard app colours",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
     {
       "id": "sync-FE-5358a91bdce2d78d97517bc21ac9e58fa0b166af",
       "timestamp": "2026-12-03T15:11:53+07:00",
@@ -1639,17 +1650,6 @@
       "commitHash": "7a727e7004649d4cefac961dd57b9cbce00cda7b",
       "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/7a727e7004649d4cefac961dd57b9cbce00cda7b",
       "message": "fix(artist): keep small panels with closed borders from being discarded",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-FE-ef4ad5ad91d3cc0b184cf33be6425086adbb51ee",
-      "timestamp": "2026-11-29T11:54:33+07:00",
-      "repo": "FE",
-      "author": "trung kien",
-      "commitHash": "ef4ad5ad91d3cc0b184cf33be6425086adbb51ee",
-      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/ef4ad5ad91d3cc0b184cf33be6425086adbb51ee",
-      "message": "fix(artist): return polygon corners for skewed panels to clip cleanly",
       "affectedTaskIds": [],
       "affectedDiagramIds": []
     }
