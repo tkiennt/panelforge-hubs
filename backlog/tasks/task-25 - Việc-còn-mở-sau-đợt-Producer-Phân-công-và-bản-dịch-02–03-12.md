@@ -1,10 +1,10 @@
 ---
 id: TASK-25
 title: Việc còn mở sau đợt Producer, Phân công và bản dịch 02–03/12
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-02T19:04:01Z'
-updated_date: '2026-12-03T05:48:54Z'
+updated_date: '2026-12-03T05:50:51Z'
 labels:
   - producer
   - assignment
@@ -57,3 +57,20 @@ AC#2 (03/12, dev DB qua app, không qua seeder vì Naruto/One Piece tạo tay): 
 
 AC#7 (03/12): nghiệm thu 1440x900 (Producer, tổng quan studio, bảng việc studio, tổng quan series One Piece, bảng việc chương). Bố cục đạt (không cuộn ngang trang, không chữ < 12px, cột vừa, badge không bị cắt). 4 chỗ lệch số liệu đã sửa ở FE d636955b (trungkien, chưa push): cổng bố cục bỏ qua công đoạn tắt (hết 'chờ Script'), ô đã giao tính Đang làm trên thanh tình trạng/tiến độ công đoạn, bảng chương đang làm hiện % sản xuất và 'Chưa giao việc', KPI đổi nhãn 'Chương sắp đến hạn'. Còn lại (chưa sửa): thanh Review cấp chương trong khung Tiến độ công đoạn bị độn theo số trang.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Đã khép đủ 7 tiêu chí của đợt 02–03/12. Chưa push gì.
+
+- AC#1: thêm cột `chapter_editions.due_date` (BE 8e863034) và ô chọn hạn ở FE (0c7d9446).
+- AC#2: One Piece ch.1 được giao đủ 37 ô trên lưới, làm qua app trên dev DB, không sửa seeder.
+- AC#3: sửa test (FE 8087f37b).
+- AC#4: kiểm trên trình duyệt.
+- AC#5: đã có commit từ trước.
+- AC#6: KPI Chờ duyệt mở bảng có lọc (FE 81af2226 và ab1915d7).
+- AC#7: nghiệm thu ở 1440x900 và sửa 4 chỗ lệch số liệu (FE d636955b).
+- Ngoài AC: badge không còn bị cắt ở 1280 (FE 03347d4b).
+
+Còn lại: thanh Review cấp chương trong khung Tiến độ công đoạn bị tính theo số trang.
+<!-- SECTION:FINAL_SUMMARY:END -->
