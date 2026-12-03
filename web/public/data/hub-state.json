@@ -1,8 +1,19 @@
 {
-  "lastSyncedAt": "2026-12-03T05:21:33.603Z",
+  "lastSyncedAt": "2026-12-03T05:27:03.374Z",
   "diagrams": [],
   "tasks": [],
   "syncLogs": [
+    {
+      "id": "sync-FE-1cc037acca28dceabcd641f6390937b5def9b431",
+      "timestamp": "2026-12-03T12:26:48+07:00",
+      "repo": "FE",
+      "author": "MinhTHB",
+      "commitHash": "1cc037acca28dceabcd641f6390937b5def9b431",
+      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/1cc037acca28dceabcd641f6390937b5def9b431",
+      "message": "feat(reader): tailor pricing page for producers and show wallet status",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
     {
       "id": "sync-FE-4cd89dc6901092e6b7c70d888ece7af317af3f33",
       "timestamp": "2026-12-03T12:21:17+07:00",
@@ -1639,17 +1650,6 @@
       "commitHash": "d6f986904f45bb4905d1ea8d18fc036b9b127cf7",
       "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/d6f986904f45bb4905d1ea8d18fc036b9b127cf7",
       "message": "Merge branch 'trungkien-panel-split' into trungkien",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-FE-e12cdc1ed861120fc5d25390ef59c8c3b1cfe4de",
-      "timestamp": "2026-11-29T13:09:49+07:00",
-      "repo": "FE",
-      "author": "trung kien",
-      "commitHash": "e12cdc1ed861120fc5d25390ef59c8c3b1cfe4de",
-      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/e12cdc1ed861120fc5d25390ef59c8c3b1cfe4de",
-      "message": "feat(artist): validate panel count against frozen script for pencil stage",
       "affectedTaskIds": [],
       "affectedDiagramIds": []
     }
