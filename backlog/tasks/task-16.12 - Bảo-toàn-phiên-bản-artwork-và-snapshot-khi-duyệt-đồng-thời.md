@@ -1,10 +1,10 @@
 ---
 id: TASK-16.12
 title: Bảo toàn phiên bản artwork và snapshot khi duyệt đồng thời
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-01T05:51:26Z'
-updated_date: '2026-12-03T08:38:34Z'
+updated_date: '2026-12-03T14:13:08Z'
 labels:
   - workflow-audit
 dependencies: []
@@ -32,4 +32,6 @@ IMP-2.2/2.3 và phần Postgres của 9.1. IMP-2.4/9.3 tùy chọn khi đủ đi
 
 <!-- SECTION:NOTES:BEGIN -->
 03/12 kiểm code, chưa làm. IMP-2.2: `AssetConfigurations.cs:52-53` cố ý dùng `AreNullsDistinct()` (ghi chú nói để giữ artwork cấp trang cũ), chưa map 23505 → 409; cần chốt trước khi đổi. IMP-2.3: `ApproveChapterCommand` chưa khoá chương, `ChapterSnapshotBuilder.cs:69,98` còn catch rỗng, chưa có xmin cho ChapterEdition. Liên quan TASK-38 (giữ bản cũ khi nộp lại).
+
+03/12: merged BE trungkien ae1cabf8 (Codex + Claude review). Migration `20261203131323_UniquePageArtworkVersion`: unique index riêng cho artwork cấp trang (panel_id NULL, NULLS NOT DISTINCT) chỉ áp cho bản tạo từ 2026-12-04, bản trùng cũ giữ nguyên. Upload vẫn trả 409 cho mọi xung đột lưu. ApproveChapter: ITransactionalCommand + LockChapterAsync, Chapter.Approve tăng VersionVector. ChapterSnapshotBuilder bỏ catch rỗng. 183 test liên quan pass. Chưa làm: xmin cho ChapterEdition (IMP-2.3, khu vực bản dịch); chưa chạy lại has-pending-model-changes sau merge (API đang khoá file build), chạy khi E2E.
 <!-- SECTION:NOTES:END -->
