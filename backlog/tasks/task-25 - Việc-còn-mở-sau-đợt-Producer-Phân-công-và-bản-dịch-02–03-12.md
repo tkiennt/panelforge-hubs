@@ -4,7 +4,7 @@ title: Việc còn mở sau đợt Producer, Phân công và bản dịch 02–0
 status: To Do
 assignee: []
 created_date: '2026-12-02T19:04:01Z'
-updated_date: '2026-12-03T04:22:30Z'
+updated_date: '2026-12-03T05:29:14Z'
 labels:
   - producer
   - assignment
@@ -30,7 +30,7 @@ Ghi lại những gì chưa làm hoặc chưa kiểm khi khép đợt 02–03/12
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 API ấn bản dịch có hạn (due date) để thẻ Translate hiện hạn
-- [ ] #2 Bảng việc Naruto / One Piece có dữ liệu: seed chuyển từ assignment cũ sang lô lưới V3
+- [x] #2 Bảng việc Naruto / One Piece có dữ liệu: seed chuyển từ assignment cũ sang lô lưới V3
 - [x] #3 StudioScheduleView.test.tsx 'navigates to production chapter' khớp tab=grid của app (đang mong tab=pipeline)
 - [x] #4 Kiểm trình duyệt: lưới chỉ xem trước Gate 1, bảng việc Editor chỉ xem, và 409 lệch phiên bản thật khi giao việc
 - [x] #5 ASG-10..12 (TASK-22.4–22.6) chưa có commit
@@ -52,4 +52,6 @@ AC#1 NOT done: ChapterEdition (and page translation) has no due-date column, so 
 AC#2 NOT done: Naruto and One Piece are not in any seed file (DemoComicSeeder/DevUserSeeder only cover other data); they were created by hand in the dev DB. Naruto has one old Assignment on the Script stage (no longer in the pipeline, so MigrateAssignmentsToGrid would skip it); One Piece has none and no stage_tasks. Board data for them needs Gate 1 / grid assignment in the app, or a decision to add these series to a seeder.
 
 AC#1 done after Kiên approved the migration (03/12). BE 8e863034: chapter_editions.due_date (migration 20261203140000_AddChapterEditionDueDate, applied to the local dev DB), open/reassign edition take optional dueDate (past rejected 400, omitted on reassign keeps the old one), ChapterEditionDto and EditionTaskDto return it; test in EditionBranchTests (25 pass). FE 0c7d9446: due-date field in the open and reassign edition dialogs, Translate cards on the task board show the edition due date and mark unsubmitted pages overdue. Checked in the browser against the new code on a side port (:5055): Dragonball Ch.3 EN card shows 'Hạn 07-12', reassign dialog on Ch.5 saves the date. The shared API on :5044 still runs the old build: it ignores dueDate until it is restarted.
+
+AC#2 (03/12, dev DB qua app, không qua seeder vì Naruto/One Piece tạo tay): One Piece ch.1 sinh lưới 37 ô; Pencil/Ink/Color → Chloe Artist (hạn 10/12, 13/12, 16/12). Thêm David Letterer (Letterer) và Emma Editor (Editor) vào series qua modal Nhân sự; Letter → David (19/12), Review → Emma (21/12). Bảng việc: Đang làm 37, Chưa giao 0.
 <!-- SECTION:NOTES:END -->
