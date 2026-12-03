@@ -4,7 +4,7 @@ title: Việc còn mở sau đợt Producer, Phân công và bản dịch 02–0
 status: To Do
 assignee: []
 created_date: '2026-12-02T19:04:01Z'
-updated_date: '2026-12-03T05:29:14Z'
+updated_date: '2026-12-03T05:48:54Z'
 labels:
   - producer
   - assignment
@@ -35,7 +35,7 @@ Ghi lại những gì chưa làm hoặc chưa kiểm khi khép đợt 02–03/12
 - [x] #4 Kiểm trình duyệt: lưới chỉ xem trước Gate 1, bảng việc Editor chỉ xem, và 409 lệch phiên bản thật khi giao việc
 - [x] #5 ASG-10..12 (TASK-22.4–22.6) chưa có commit
 - [x] #6 Khối KPI Chờ duyệt mở bảng có lọc khi bảng có bộ lọc chờ duyệt
-- [ ] #7 Kiên nghệm thu UI dashboard Producer và bảng việc ở 1440x900
+- [x] #7 Kiên nghệm thu UI dashboard Producer và bảng việc ở 1440x900
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -54,4 +54,6 @@ AC#2 NOT done: Naruto and One Piece are not in any seed file (DemoComicSeeder/De
 AC#1 done after Kiên approved the migration (03/12). BE 8e863034: chapter_editions.due_date (migration 20261203140000_AddChapterEditionDueDate, applied to the local dev DB), open/reassign edition take optional dueDate (past rejected 400, omitted on reassign keeps the old one), ChapterEditionDto and EditionTaskDto return it; test in EditionBranchTests (25 pass). FE 0c7d9446: due-date field in the open and reassign edition dialogs, Translate cards on the task board show the edition due date and mark unsubmitted pages overdue. Checked in the browser against the new code on a side port (:5055): Dragonball Ch.3 EN card shows 'Hạn 07-12', reassign dialog on Ch.5 saves the date. The shared API on :5044 still runs the old build: it ignores dueDate until it is restarted.
 
 AC#2 (03/12, dev DB qua app, không qua seeder vì Naruto/One Piece tạo tay): One Piece ch.1 sinh lưới 37 ô; Pencil/Ink/Color → Chloe Artist (hạn 10/12, 13/12, 16/12). Thêm David Letterer (Letterer) và Emma Editor (Editor) vào series qua modal Nhân sự; Letter → David (19/12), Review → Emma (21/12). Bảng việc: Đang làm 37, Chưa giao 0.
+
+AC#7 (03/12): nghiệm thu 1440x900 (Producer, tổng quan studio, bảng việc studio, tổng quan series One Piece, bảng việc chương). Bố cục đạt (không cuộn ngang trang, không chữ < 12px, cột vừa, badge không bị cắt). 4 chỗ lệch số liệu đã sửa ở FE d636955b (trungkien, chưa push): cổng bố cục bỏ qua công đoạn tắt (hết 'chờ Script'), ô đã giao tính Đang làm trên thanh tình trạng/tiến độ công đoạn, bảng chương đang làm hiện % sản xuất và 'Chưa giao việc', KPI đổi nhãn 'Chương sắp đến hạn'. Còn lại (chưa sửa): thanh Review cấp chương trong khung Tiến độ công đoạn bị độn theo số trang.
 <!-- SECTION:NOTES:END -->
