@@ -1,8 +1,52 @@
 {
-  "lastSyncedAt": "2026-12-03T06:47:34.603Z",
+  "lastSyncedAt": "2026-12-03T07:23:05.721Z",
   "diagrams": [],
   "tasks": [],
   "syncLogs": [
+    {
+      "id": "sync-FE-df0839db5c19e72b248ea42620146d55b47908bd",
+      "timestamp": "2026-12-03T14:23:00+07:00",
+      "repo": "FE",
+      "author": "MinhTHB",
+      "commitHash": "df0839db5c19e72b248ea42620146d55b47908bd",
+      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/df0839db5c19e72b248ea42620146d55b47908bd",
+      "message": "feat(artist): read the desk script as one continuous flow",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
+    {
+      "id": "sync-FE-438477faa91184e10110000524a51d61c0f74866",
+      "timestamp": "2026-12-03T07:00:53Z",
+      "repo": "FE",
+      "author": "Claude",
+      "commitHash": "438477faa91184e10110000524a51d61c0f74866",
+      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/438477faa91184e10110000524a51d61c0f74866",
+      "message": "feat(artist): restructure the script drawer around the panel being drawn",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
+    {
+      "id": "sync-FE-a5159375f18d547a1d70ff5d659567875b6e19e4",
+      "timestamp": "2026-12-03T07:02:20Z",
+      "repo": "FE",
+      "author": "Claude",
+      "commitHash": "a5159375f18d547a1d70ff5d659567875b6e19e4",
+      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/a5159375f18d547a1d70ff5d659567875b6e19e4",
+      "message": "chore(merge): sync artist-letter into studio",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
+    {
+      "id": "sync-FE-46d3479624d7841f4b1ce6e0a2e227aab57dadda",
+      "timestamp": "2026-12-03T14:16:22+07:00",
+      "repo": "FE",
+      "author": "MinhTHB",
+      "commitHash": "46d3479624d7841f4b1ce6e0a2e227aab57dadda",
+      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/46d3479624d7841f4b1ce6e0a2e227aab57dadda",
+      "message": "feat(artist): read the desk script in story order",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
     {
       "id": "sync-FE-91d2f8c007fbb9afbc01f867bd100be92a04dcd6",
       "timestamp": "2026-12-03T13:47:08+07:00",
@@ -1606,50 +1650,6 @@
       "commitHash": "9015aa8cf8098b0959d070b0d14aa34771e77c67",
       "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/9015aa8cf8098b0959d070b0d14aa34771e77c67",
       "message": "chore(artist): update panel detection docs and header comments",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-FE-b4743cb0695be329952f8be64505fde1d59c1a3b",
-      "timestamp": "2026-11-29T12:07:01+07:00",
-      "repo": "FE",
-      "author": "trung kien",
-      "commitHash": "b4743cb0695be329952f8be64505fde1d59c1a3b",
-      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/b4743cb0695be329952f8be64505fde1d59c1a3b",
-      "message": "Merge branch 'trungkien-panel-split' into trungkien",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-FE-110e30dcf2c85ef3beca9c3cfcbcacb1e9e95fac",
-      "timestamp": "2026-11-29T12:08:29+07:00",
-      "repo": "FE",
-      "author": "trung kien",
-      "commitHash": "110e30dcf2c85ef3beca9c3cfcbcacb1e9e95fac",
-      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/110e30dcf2c85ef3beca9c3cfcbcacb1e9e95fac",
-      "message": "fix(producer): remove redundant buildExportUrl and buildPublishingUrl",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-FE-a2c2dc4cc91238d3cd184fd96d4a5087eb4e354f",
-      "timestamp": "2026-11-29T12:14:46+07:00",
-      "repo": "FE",
-      "author": "trung kien",
-      "commitHash": "a2c2dc4cc91238d3cd184fd96d4a5087eb4e354f",
-      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/a2c2dc4cc91238d3cd184fd96d4a5087eb4e354f",
-      "message": "fix(producer): show chapter subnav only when chapter is selected",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-FE-8390a2b6eb274a0c2fae4bfb72814dfe8fe08912",
-      "timestamp": "2026-11-29T12:16:34+07:00",
-      "repo": "FE",
-      "author": "trung kien",
-      "commitHash": "8390a2b6eb274a0c2fae4bfb72814dfe8fe08912",
-      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/8390a2b6eb274a0c2fae4bfb72814dfe8fe08912",
-      "message": "fix(producer): redirect restricted view to studio workspace",
       "affectedTaskIds": [],
       "affectedDiagramIds": []
     }
