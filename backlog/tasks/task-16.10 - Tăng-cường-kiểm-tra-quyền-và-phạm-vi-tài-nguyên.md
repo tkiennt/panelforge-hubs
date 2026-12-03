@@ -4,7 +4,7 @@ title: Tăng cường kiểm tra quyền và phạm vi tài nguyên
 status: In Progress
 assignee: []
 created_date: '2026-12-01T05:51:21Z'
-updated_date: '2026-12-03T09:32:56Z'
+updated_date: '2026-12-03T09:55:45Z'
 labels:
   - workflow-audit
 dependencies: []
@@ -36,4 +36,6 @@ IMP-0.1/0.2/0.4/0.5 và phần SEC của 9.1. Triển khai theo từng luồng p
 03/12 đã làm (BE trungkien, merge a1b284f2): IMP-0.1 `8c23b7e1`: Owner/Producer chỉ được miễn kiểm vai khi endpoint có liệt kê Producer, các trường hợp khác phải có vai Series; duyệt bản dịch thêm Producer (dự phòng §5.1/D5); handler Create/AddRevision/Confirm/SubmitConcept/SetCrowd kiểm lại vai. IMP-0.2 `fb407482`: supersede vào chương khác series hoặc chương không tồn tại → 404, script Frozen → 409, không ghi dữ liệu. IMP-0.5 `33ccc4ac`: Series chưa có pipeline → 409, bỏ việc mượn stage. Test: SeriesRoleGateFilterTests, BibleHandlerRoleAndChapterGuardTests, ArtworkUploadTests.
 
 Còn lại: IMP-0.4. Publisher đang dùng là `SystemRole.Publisher` toàn nền tảng (Q12); liên kết Studio duy nhất là `WorkspaceRole.Publisher` đã [Obsolete]. Theo BC-11 cần làm mô hình cấp quyền Studio→Publisher rồi mới giới hạn được, kèm test 403 cho Publisher ngoài Studio. Nợ phụ: auth service trong handler Bible là tham số tuỳ chọn (DI luôn truyền); route chỉ có workspaceId vẫn để Owner qua toàn bộ. FE cần ẩn các thao tác Producer nay bị 403 (Crowd, soạn Bible, bình luận concept).
+
+03/12 FE `529935e6`: ẩn các thao tác Producer nay bị 403 — tạo mục/biến thể Bible trong ProducerBibleLayout, thay thế bản khoá, bật/tắt Quần chúng, viết/trả lời nhận xét concept và "yêu cầu sửa thông tin" (Producer chỉ xem nhận xét). Còn IMP-0.4 như ghi chú trên.
 <!-- SECTION:NOTES:END -->
