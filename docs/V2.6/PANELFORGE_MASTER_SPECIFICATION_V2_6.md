@@ -67,6 +67,27 @@
 
 ---
 
+> **Chốt bổ sung 2026-12-02 — áp dụng cho phần nghiệp vụ đích của BR-06, BR-32 và BR-34:**
+> - Producer được duyệt Pencil và duyệt trang Original, giữ nguyên quy tắc BR-06 khác người làm. Duyệt trang Original nghiệm thu cả tranh và Letter trong một lượt, với nhãn giao diện **Duyệt trang**. Producer vẫn nghiệm thu cuối.
+> - Producer có thể mở ấn bản dịch và phân công từ đầu. Letterer được giao chỉ được làm từng trang khi Pencil của trang đó đã được **Editor** duyệt và Letterer Original đã nộp trang. Quyền dịch mở trước lượt Duyệt trang Original. Bản dịch dùng bản sao bóng Original hoặc bóng riêng, với nội dung và hình học lưu độc lập của từng ngôn ngữ.
+> - Producer nghiệm thu bản dịch khi mọi trang dịch đã được duyệt và chương gốc đạt `ChapterApproved`. Bàn giao, trả lại, đặt giá và phát hành theo từng ấn bản. Original không phải được bàn giao trước bản dịch. Publisher có quyền trên các Series thuộc Studio được cấp quyền.
+> - Giữ kịch bản `Frozen` sau Gate 1. `Crowd` thuộc đối tượng và áp dụng xuyên các Era. Stage `Final` và cờ monochrome riêng nằm ngoài phạm vi đợt này.
+> - LibreTranslate ra khỏi phạm vi dịch máy. Provider đích là Azure, Gemini và ChatGPT/OpenAI. Model và meter riêng của OpenAI còn cần chốt.
+>
+> - Khi nộp trang dịch, mỗi bóng phải có cách xử lý hợp lệ: đã dịch và có chữ, giữ nguyên gốc có lý do, hoặc không cần dịch có lý do. Bóng chờ dịch và lỗi tràn chữ cứng chặn nộp. Bóng không cần dịch được bỏ khỏi ảnh đọc và ảnh xuất.
+>
+> Các quyết định trên thay những mô tả lịch sử trái với chúng. Tham chiếu: [Kế hoạch TRN](../note/plans/11_TRANSLATION_PLAN.md), [Target Workflow](../audit/workflow-2026-12/TARGET_WORKFLOW.md), Backlog `TASK-10.1`, `TASK-10.4`, `TASK-16.1`–`TASK-16.5` và `TASK-16.8.1`.
+
+> **Chốt bổ sung 2026-12-03 — trang màu, Bible nhân vật, Quần chúng, nộp lại bài vẽ, nguồn dịch đổi:**
+> - **Trang màu (mở lại BC-12 cho phần Color; stage `Final` vẫn ngoài phạm vi).** Không cấu hình màu khi tạo series hay chương vì lúc đó chưa biết số trang. Tại modal Bắt đầu sản xuất (sau khi kịch bản và Bible đạt), Producer đánh dấu cả chương hoặc một số trang là trang màu. Chỉ trang màu sinh việc Color trên lưới việc. Việc Color giao theo công đoạn hoặc theo trang như cách chia việc hiện có. Thay câu "cờ monochrome riêng nằm ngoài phạm vi" ở khối 2026-12-02.
+> - **Thông tin nhân vật trong Bible chỉ còn ghi chú.** Tuổi, chiều cao và các đặc điểm khác ghi trong `ArtistNotes`; không có ô Tuổi riêng ở nhân vật. Biến thể tạo hình chỉ có tên biến thể. Thay mô tả `Age` của `BibleDetails` ở Module 1.
+> - **Chỉ Writer bật/tắt Quần chúng (Crowd)** vì Writer sở hữu nguyên tác (giữ Q19). Producer và Editor không bật/tắt, kể cả ở modal Bắt đầu sản xuất.
+> - **Artist được nộp lại khi bài đang chờ duyệt.** Bản mới thay bản đang chờ; bản cũ chuyển trạng thái "đã có bản mới" để Editor thấy rõ và không duyệt được bản cũ. Bổ sung cho BR-27; Quay lại sửa Pencil và Rút bài vẫn giữ.
+> - **Nguồn Original đổi chỉ cảnh báo bản dịch (BC-01).** Không chặn nộp, duyệt hay bàn giao bản dịch. ReopenChapter đánh dấu ấn bản cần soát: vẫn sửa và nộp được, nhưng phải soát và duyệt lại trước khi bàn giao. Sửa nội dung bản dịch đã duyệt thì phiên bản mới phải được duyệt lại.
+> - **Sửa Original đã duyệt (BC-03, chốt 2026-12-02).** Letterer được giao sửa được Original đã duyệt qua luồng mở lại trang. Phiên bản mới quay về luồng duyệt và báo Editor, Producer; bản đã bàn giao hoặc đã phát hành giữ nguyên snapshot cho tới khi phiên bản mới được duyệt và phát hành.
+>
+> Tham chiếu: Backlog `TASK-16.1`, `TASK-16.4`, `TASK-16.5`, `TASK-36` (trang màu), `TASK-37` (ghi chú nhân vật), `TASK-38` (nộp lại), `TASK-39` (quyền Crowd).
+
 ## PHẦN I. TỔNG QUAN LUỒNG NGHIỆP VỤ XUYÊN SUỐT (END-TO-END MASTER WORKFLOW)
 
 ### 1.1. Sơ Đồ Kiến Trúc Luồng Tinh Gọn (Mermaid Flowchart)
