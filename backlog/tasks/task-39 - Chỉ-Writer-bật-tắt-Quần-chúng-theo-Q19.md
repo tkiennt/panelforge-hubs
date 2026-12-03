@@ -1,9 +1,10 @@
 ---
 id: TASK-39
 title: Chỉ Writer bật/tắt Quần chúng theo Q19
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-03T08:23:33Z'
+updated_date: '2026-12-03T09:33:02Z'
 labels:
   - writer
   - bible
@@ -27,8 +28,14 @@ Code đang lệch: Producer bật/tắt được trong modal Bắt đầu sản 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 BE chỉ cho Writer của series bật/tắt Quần chúng; Producer và Editor nhận 403
+- [x] #1 BE chỉ cho Writer của series bật/tắt Quần chúng; Producer và Editor nhận 403
 - [ ] #2 Modal Bắt đầu sản xuất của Producer không còn nút bật/tắt, chỉ hiện nhân vật đang chặn và nhắc chuyển cho Writer
 - [ ] #3 Writer vẫn bật/tắt được ở màn kịch bản
-- [ ] #4 Test BE cho quyền theo vai
+- [x] #4 Test BE cho quyền theo vai
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+03/12 BE xong (8c23b7e1, merge a1b284f2): endpoint crowd chỉ cho Writer, `SetBibleEntryCrowdCommand` trả 403 với vai khác; test ở BibleControllerPermissionTests/SeriesRoleGateFilterTests. Còn AC #2: `StartProductionModal.tsx` vẫn hiện nút bật/tắt cho Producer, giờ bấm sẽ bị 403.
+<!-- SECTION:NOTES:END -->

@@ -4,7 +4,7 @@ title: Gắn duyệt trang dịch với phiên bản nội dung
 status: To Do
 assignee: []
 created_date: '2026-12-01T05:51:15Z'
-updated_date: '2026-12-03T08:38:30Z'
+updated_date: '2026-12-03T09:32:59Z'
 labels:
   - workflow-audit
 dependencies:
@@ -37,4 +37,6 @@ Quyết định 2026-12-02 · Mở bản dịch theo từng trang (thay mốc c�
 Chốt bổ sung 2026-12-02 · Ngưỡng mở quyền dịch từng trang: Pencil của chính trang đã được Editor duyệt VÀ Letterer Original đã nộp trang. Không đợi Editor thực hiện Duyệt trang Original. Ghi chú này giải quyết mục còn mở về ngưỡng 'đã có Letter Original': có bản nháp Letter chưa đủ. Producer vẫn được tạo ấn bản và phân công từ đầu; người dịch có thể dùng bóng Original làm nền hoặc tạo bóng riêng trong lớp bản dịch.
 
 03/12 kiểm code: IMP-4.1 làm dở — mở dịch theo trang xong (BE c0202bca); phiên bản nguồn chỉ so ở vé dịch máy (`AutoTranslateCommand.cs:24`, `UpsertTranslationElementCommand.cs:100`), chưa lưu version/hash nguồn trên ấn bản hay bóng dịch. IMP-4.2 làm dở — sửa bản dịch đã duyệt thì hạ duyệt, ReopenChapter đánh dấu cần soát; chưa có version lớp dịch trên `PageTranslationReview`, `ApproveEditionCommand.cs:63-75` không so version. IMP-4.3 chưa làm: `SubmitEditionTranslationCommand` cũ vẫn còn và FE còn gọi (`TranslationDeskView.tsx:429`); `ApproveEditionCommand.cs:42` còn đòi ChapterApproved. IMP-4.4 chưa làm: `GetChapterEditionsQuery.cs:36-51` vẫn tạo dòng khi GET. Chưa có test TR-05..07, HP-03.
+
+03/12 IMP-4.3 làm một phần (BE eb13a95e, FE 72b2dc11): bỏ `SubmitEditionTranslationCommand`, endpoint `editions/{lang}/submit` và nút nộp cả ấn bản ở bàn dịch. Còn giữ endpoint duyệt cả ấn bản `editions/{lang}/review` vì FE còn gọi (ReviewView.tsx, TranslationDeskView.tsx); `ApproveEditionCommand` vẫn đòi ChapterApproved. Duyệt ấn bản thì xoá cờ IsSourceOutdated. IMP-4.1/4.2/4.4 giữ nguyên như ghi chú trước.
 <!-- SECTION:NOTES:END -->
