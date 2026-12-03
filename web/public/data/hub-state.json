@@ -1,8 +1,30 @@
 {
-  "lastSyncedAt": "2026-12-03T11:09:38.844Z",
+  "lastSyncedAt": "2026-12-03T13:06:14.846Z",
   "diagrams": [],
   "tasks": [],
   "syncLogs": [
+    {
+      "id": "sync-BE-58c71f0b80f57c757bda6934a639a8dc2cfcdb1a",
+      "timestamp": "2026-12-03T20:01:30+07:00",
+      "repo": "BE",
+      "author": "MinhTHB",
+      "commitHash": "58c71f0b80f57c757bda6934a639a8dc2cfcdb1a",
+      "commitUrl": "https://github.com/DontPassAway/PanelForge_FA26SE251/commit/58c71f0b80f57c757bda6934a639a8dc2cfcdb1a",
+      "message": "test(auth): include readership dashboard in admin oversight list",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
+    {
+      "id": "sync-BE-3af67fc4315b94a55ea8a842dc79249112c82e53",
+      "timestamp": "2026-12-03T20:01:32+07:00",
+      "repo": "BE",
+      "author": "MinhTHB",
+      "commitHash": "3af67fc4315b94a55ea8a842dc79249112c82e53",
+      "commitUrl": "https://github.com/DontPassAway/PanelForge_FA26SE251/commit/3af67fc4315b94a55ea8a842dc79249112c82e53",
+      "message": "feat(account): add account security and session management APIs",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
     {
       "id": "sync-FE-fbc2fc971d7ce86becf20637f43e985139815bbb",
       "timestamp": "2026-12-03T18:09:37+07:00",
@@ -1628,28 +1650,6 @@
       "commitHash": "7ca0212fb4d6156522b6bb66a9a1ec7e0023cdc3",
       "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/7ca0212fb4d6156522b6bb66a9a1ec7e0023cdc3",
       "message": "fix(artist): allow speech bubbles bridging gutters to not block split",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-FE-4c4f3b76ca3faf3f738ad3800f0e63fbd162e68a",
-      "timestamp": "2026-11-29T11:48:09+07:00",
-      "repo": "FE",
-      "author": "chinsuhdh",
-      "commitHash": "4c4f3b76ca3faf3f738ad3800f0e63fbd162e68a",
-      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/4c4f3b76ca3faf3f738ad3800f0e63fbd162e68a",
-      "message": "feat(editor): slim Editor sidebar and add script review entry on desk (TASK-389)",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-FE-7a727e7004649d4cefac961dd57b9cbce00cda7b",
-      "timestamp": "2026-11-29T11:49:56+07:00",
-      "repo": "FE",
-      "author": "trung kien",
-      "commitHash": "7a727e7004649d4cefac961dd57b9cbce00cda7b",
-      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/7a727e7004649d4cefac961dd57b9cbce00cda7b",
-      "message": "fix(artist): keep small panels with closed borders from being discarded",
       "affectedTaskIds": [],
       "affectedDiagramIds": []
     }
