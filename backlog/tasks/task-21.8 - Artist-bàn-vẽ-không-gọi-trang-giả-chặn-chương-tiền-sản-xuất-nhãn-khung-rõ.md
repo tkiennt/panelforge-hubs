@@ -1,9 +1,11 @@
 ---
 id: TASK-21.8
 title: 'Artist: bàn vẽ không gọi trang giả, chặn chương tiền sản xuất, nhãn khung rõ'
-status: To Do
-assignee: []
+status: Done
+assignee:
+  - Codex
 created_date: '2026-12-02T16:56:28Z'
+updated_date: '2026-12-03T04:11:12Z'
 labels:
   - artist
   - fe
@@ -22,10 +24,28 @@ Audit 02/12, bàn vẽ /series/{id}/artist/desk?chapterId=… (Dragonball Ch.7).
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Mở bàn vẽ không phát sinh request nào tới /api/pages/page-default-* hay id trang giả khác; console không có lỗi 404 tương ứng
-- [ ] #2 Chương chưa chốt kịch bản không mở được bàn vẽ; nút bị tắt kèm lý do hoặc bàn vẽ hiện trạng thái chờ rõ
-- [ ] #3 Ô trạng thái trang có nhãn hoặc tooltip nói rõ hai con số là gì
-- [ ] #4 Chỉ còn một ô chọn chương trong bàn vẽ
-- [ ] #5 Thanh trên hiện hạn của công đoạn đang làm
-- [ ] #6 Test cho việc bỏ qua id trang giả và trạng thái chương tiền sản xuất
+- [x] #1 Mở bàn vẽ không phát sinh request nào tới /api/pages/page-default-* hay id trang giả khác; console không có lỗi 404 tương ứng
+- [x] #2 Chương chưa chốt kịch bản không mở được bàn vẽ; nút bị tắt kèm lý do hoặc bàn vẽ hiện trạng thái chờ rõ
+- [x] #3 Ô trạng thái trang có nhãn hoặc tooltip nói rõ hai con số là gì
+- [x] #4 Chỉ còn một ô chọn chương trong bàn vẽ
+- [x] #5 Thanh trên hiện hạn của công đoạn đang làm
+- [x] #6 Test cho việc bỏ qua id trang giả và trạng thái chương tiền sản xuất
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Dùng quy tắc hiện có nhận diện trang tạm để bỏ qua API element khi tải và nạp trước. Kiểm tra chặn tiền sản xuất ở đường vào danh sách và URL bàn vẽ. Làm rõ số khung, giữ một bộ chọn chương và hiển thị hạn từ ô Task Grid đúng trang/công đoạn.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+44 test bản vẽ/tải bóng đạt, gồm tải trang giả và truy cập chương tiền sản xuất qua URL. Hạn lấy từ lot của ô đang xem hoặc assignment đời cũ. Cần đối chiếu hạn/tooltip tại kích thước audit.
+<!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Artist seed ở 1440×900 có một bộ chọn chương và hiện hạn công đoạn 09/12/2026. Chương 2 tiền kỳ bị chặn ở danh sách và URL bàn vẽ. Network không gọi trang giả hoặc lỗi 404 tương ứng. Dữ liệu thử chỉ trong trình duyệt tái tạo 6/2 và tooltip nói rõ số khung trên bàn vẽ và theo kịch bản. Test bàn vẽ đạt. FE d0f2d38c.
+<!-- SECTION:FINAL_SUMMARY:END -->

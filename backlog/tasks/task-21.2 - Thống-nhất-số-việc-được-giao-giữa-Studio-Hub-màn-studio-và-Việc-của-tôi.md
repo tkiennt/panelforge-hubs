@@ -1,9 +1,11 @@
 ---
 id: TASK-21.2
 title: Thống nhất số việc được giao giữa Studio Hub, màn studio và Việc của tôi
-status: To Do
-assignee: []
+status: Done
+assignee:
+  - Codex
 created_date: '2026-12-02T16:55:20Z'
+updated_date: '2026-12-02T18:33:26Z'
 labels:
   - writer
   - artist
@@ -24,10 +26,28 @@ Audit 02/12 (Toei Animation › Dragonball). Cùng một người, mỗi màn đ
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Studio Hub, thẻ series ở màn studio, KPI và danh sách ở màn việc của vai hiện cùng một số việc chưa xong cho cùng người, cùng series
-- [ ] #2 Việc của Writer (kịch bản chương chưa chốt mà Writer được viết) được đếm ở cả Hub, thẻ series và /my-work
-- [ ] #3 Việc đã duyệt không tính vào số việc được giao; nếu cần hiện thì tách thành số riêng có nhãn
-- [ ] #4 Nhãn "bài chờ duyệt" chỉ hiện với vai có quyền duyệt; Writer, Artist, Letterer thấy số việc của mình
-- [ ] #5 Trạng thái "Đang: …" trên thẻ chương phản ánh công đoạn thật sự đang chạy, không dừng ở Pencil khi trang đã sang chữ
-- [ ] #6 Có test cho hàm/adapter đếm dùng chung với dữ liệu có việc đã duyệt lẫn việc chưa xong
+- [x] #1 Studio Hub, thẻ series ở màn studio, KPI và danh sách ở màn việc của vai hiện cùng một số việc chưa xong cho cùng người, cùng series
+- [x] #2 Việc của Writer (kịch bản chương chưa chốt mà Writer được viết) được đếm ở cả Hub, thẻ series và /my-work
+- [x] #3 Việc đã duyệt không tính vào số việc được giao; nếu cần hiện thì tách thành số riêng có nhãn
+- [x] #4 Nhãn "bài chờ duyệt" chỉ hiện với vai có quyền duyệt; Writer, Artist, Letterer thấy số việc của mình
+- [x] #5 Trạng thái "Đang: …" trên thẻ chương phản ánh công đoạn thật sự đang chạy, không dừng ở Pencil khi trang đã sang chữ
+- [x] #6 Có test cho hàm/adapter đếm dùng chung với dữ liệu có việc đã duyệt lẫn việc chưa xong
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Dùng API /me/work làm nguồn việc mở thống nhất cho Studio Hub, thẻ Series và KPI. Dùng lô Task Grid đang mở và chương kịch bản chưa chốt của Writer theo phân vai Series. Tách hàng chờ duyệt của Editor. Giữ tương thích DTO bằng trường tùy chọn. Kiểm thử số đếm khi lô có ô đã duyệt và chương chưa chốt.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Đồng nhất việc chưa xong theo lô Task Grid và chương kịch bản chưa chốt. Playwright 1440×900 xác nhận kết quả từ API, thẻ Dragonball và My Work: Writer 2, Artist 10, Letterer 3. Dashboard không hiện hàng chờ duyệt của Editor cho ba tài khoản. Backend assignment qua 305 test. Hai chương Writer đang InReview là Ch.2 và Ch.8.
+<!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Nguồn việc dùng chung gồm lô có ô chưa duyệt và kịch bản chưa chốt của Writer. Seed 1440×900 xác nhận đúng 2/10/3 giữa API, thẻ series và My Work, không lẫn hàng chờ duyệt. Test xác nhận số đếm lô hỗn hợp và nhãn khi Chữ đã bắt đầu.
+<!-- SECTION:FINAL_SUMMARY:END -->
