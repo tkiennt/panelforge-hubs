@@ -1,8 +1,19 @@
 {
-  "lastSyncedAt": "2026-12-03T05:10:59.808Z",
+  "lastSyncedAt": "2026-12-03T05:21:33.603Z",
   "diagrams": [],
   "tasks": [],
   "syncLogs": [
+    {
+      "id": "sync-FE-4cd89dc6901092e6b7c70d888ece7af317af3f33",
+      "timestamp": "2026-12-03T12:21:17+07:00",
+      "repo": "FE",
+      "author": "MinhTHB",
+      "commitHash": "4cd89dc6901092e6b7c70d888ece7af317af3f33",
+      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/4cd89dc6901092e6b7c70d888ece7af317af3f33",
+      "message": "feat(producer): focus finished series on releases and tidy studio page",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
     {
       "id": "sync-FE-ad375ea8e82ad7914e5bfefa8ae0fd9e381d95d8",
       "timestamp": "2026-12-03T12:10:44+07:00",
@@ -1639,17 +1650,6 @@
       "commitHash": "e12cdc1ed861120fc5d25390ef59c8c3b1cfe4de",
       "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/e12cdc1ed861120fc5d25390ef59c8c3b1cfe4de",
       "message": "feat(artist): validate panel count against frozen script for pencil stage",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-FE-6aa71d2e6121a06f819ca422f5995ca2df835bfc",
-      "timestamp": "2026-11-29T13:14:55+07:00",
-      "repo": "FE",
-      "author": "trung kien",
-      "commitHash": "6aa71d2e6121a06f819ca422f5995ca2df835bfc",
-      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/6aa71d2e6121a06f819ca422f5995ca2df835bfc",
-      "message": "fix(artist): auto update active stage index after task grid submission",
       "affectedTaskIds": [],
       "affectedDiagramIds": []
     }
