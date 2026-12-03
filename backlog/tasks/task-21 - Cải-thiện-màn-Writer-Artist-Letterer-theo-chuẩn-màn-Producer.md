@@ -1,11 +1,11 @@
 ---
 id: TASK-21
 title: Cải thiện màn Writer, Artist, Letterer theo chuẩn màn Producer
-status: In Progress
+status: Done
 assignee:
   - Codex
 created_date: '2026-12-02T16:54:25Z'
-updated_date: '2026-12-02T18:33:30Z'
+updated_date: '2026-12-03T04:11:13Z'
 labels:
   - writer
   - artist
@@ -36,7 +36,7 @@ Kiên 02/12: sau khi làm xong dashboard Producer (KPI, tiêu đề rõ, việc 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Mọi subtask của task này ở trạng thái Done hoặc được Kiên chuyển sang task khác có ghi lý do
+- [x] #1 Mọi subtask của task này ở trạng thái Done hoặc được Kiên chuyển sang task khác có ghi lý do
 - [x] #2 Kiên kiểm thử lại ba vai (writer@, artist@, letterer@ seed) ở 1440x900 và xác nhận việc cần làm nằm trên cùng màn đầu tiên sau khi vào studio
 <!-- AC:END -->
 
@@ -55,3 +55,9 @@ Worktree codex/task-21-role-workflows. Đã triển khai các phần điều hư
 
 133 test FE đích, typecheck và 305 test BE scoped đạt. Hai test có từ baseline trong LettererChapterProductionView được xác nhận riêng.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Cả 9 mục con đã Done. Lượt nghiệm thu cuối ở 1440×900 bằng ba vai seed xác nhận điều hướng, bàn viết và bàn vẽ. Typecheck và 232 test frontend theo phạm vi đạt, trong đó module script 143 test. FE d0f2d38c được commit cục bộ.
+<!-- SECTION:FINAL_SUMMARY:END -->
