@@ -193,3 +193,4 @@ SUI-01..05 làm song song được (file khác nhau, trừ SUI-02/03 cùng đụ
 |---|---|
 | 2026-12-03 | Lập plan từ kiểm định đọc code (`ab1915d7`). |
 | 2026-12-03 | Chốt QĐ-1..4; thêm SUI-09 (bật dark mode qua token); SUI-01 thêm xoá Lucian chết và `dashboard/LineChart`. |
+| 2026-12-03 | FE nhánh `feature/sui-fe` (sandbox `panelforge-agent-sui`, chưa merge `trungkien`): SUI-01 `bec95b2e`, SUI-02 `150a9f17`, SUI-03 `f9761128`, SUI-04 `a0531cde`, SUI-05 `9ab700c5` (còn 2 lightbox có overlay chú thích và end card trình đọc chờ Lead chốt), SUI-09a `158800b0` (chọn Sáng/Tối/Hệ thống sau cờ `VITE_ENABLE_DARK_MODE`). Thêm token `--studio-z-lightbox`. |
