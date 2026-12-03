@@ -1,8 +1,41 @@
 {
-  "lastSyncedAt": "2026-12-03T13:06:14.846Z",
+  "lastSyncedAt": "2026-12-03T14:57:31.620Z",
   "diagrams": [],
   "tasks": [],
   "syncLogs": [
+    {
+      "id": "sync-FE-836df8f0d854a3aee8a8cc19060885d4052396ca",
+      "timestamp": "2026-12-03T21:07:35+07:00",
+      "repo": "FE",
+      "author": "MinhTHB",
+      "commitHash": "836df8f0d854a3aee8a8cc19060885d4052396ca",
+      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/836df8f0d854a3aee8a8cc19060885d4052396ca",
+      "message": "feat(profile): redesign studio member and admin profiles",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
+    {
+      "id": "sync-FE-daddf1ac6aa91709d4edb4a4847533a65dcf3c37",
+      "timestamp": "2026-12-03T21:56:41+07:00",
+      "repo": "FE",
+      "author": "MinhTHB",
+      "commitHash": "daddf1ac6aa91709d4edb4a4847533a65dcf3c37",
+      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/daddf1ac6aa91709d4edb4a4847533a65dcf3c37",
+      "message": "feat(profile): add account security and device management",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
+    {
+      "id": "sync-BE-2bab3f43e585c1684a33d997df84b42b57d6a918",
+      "timestamp": "2026-12-03T21:07:35+07:00",
+      "repo": "BE",
+      "author": "MinhTHB",
+      "commitHash": "2bab3f43e585c1684a33d997df84b42b57d6a918",
+      "commitUrl": "https://github.com/DontPassAway/PanelForge_FA26SE251/commit/2bab3f43e585c1684a33d997df84b42b57d6a918",
+      "message": "feat(series): include caller role in workspace series listings",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
     {
       "id": "sync-BE-58c71f0b80f57c757bda6934a639a8dc2cfcdb1a",
       "timestamp": "2026-12-03T20:01:30+07:00",
@@ -1617,39 +1650,6 @@
       "commitHash": "e1dbc909fad12d4ecbb3bb80546db74d25d9fca3",
       "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/e1dbc909fad12d4ecbb3bb80546db74d25d9fca3",
       "message": "feat(editor): replace editor desk with dynamic gate tabs and chapter scroll review (TASK-387)",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-FE-231047fce31ce3c1db08c45ab30fd55d1c9413a1",
-      "timestamp": "2026-11-29T11:35:30+07:00",
-      "repo": "FE",
-      "author": "trung kien",
-      "commitHash": "231047fce31ce3c1db08c45ab30fd55d1c9413a1",
-      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/231047fce31ce3c1db08c45ab30fd55d1c9413a1",
-      "message": "fix(artist): remove fake heuristic panels on failed detection",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-FE-8988eaf4d16dbf38796829334c16fa2859be8163",
-      "timestamp": "2026-11-29T11:41:02+07:00",
-      "repo": "FE",
-      "author": "chinsuhdh",
-      "commitHash": "8988eaf4d16dbf38796829334c16fa2859be8163",
-      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/8988eaf4d16dbf38796829334c16fa2859be8163",
-      "message": "feat(reader): add dynamic stage switcher to series reader (TASK-388)",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-FE-7ca0212fb4d6156522b6bb66a9a1ec7e0023cdc3",
-      "timestamp": "2026-11-29T11:45:26+07:00",
-      "repo": "FE",
-      "author": "trung kien",
-      "commitHash": "7ca0212fb4d6156522b6bb66a9a1ec7e0023cdc3",
-      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/7ca0212fb4d6156522b6bb66a9a1ec7e0023cdc3",
-      "message": "fix(artist): allow speech bubbles bridging gutters to not block split",
       "affectedTaskIds": [],
       "affectedDiagramIds": []
     }
