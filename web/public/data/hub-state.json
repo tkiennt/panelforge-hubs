@@ -1,8 +1,19 @@
 {
-  "lastSyncedAt": "2026-12-03T04:55:05.460Z",
+  "lastSyncedAt": "2026-12-03T05:03:03.295Z",
   "diagrams": [],
   "tasks": [],
   "syncLogs": [
+    {
+      "id": "sync-FE-549f9961cf44fe8bec587f62206e041fc592c231",
+      "timestamp": "2026-12-03T12:02:41+07:00",
+      "repo": "FE",
+      "author": "MinhTHB",
+      "commitHash": "549f9961cf44fe8bec587f62206e041fc592c231",
+      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/549f9961cf44fe8bec587f62206e041fc592c231",
+      "message": "feat(ui): give each studio its own tone and lighten studio cards",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
     {
       "id": "sync-FE-eca4acdcd56fa7f5f0067383a82d7d8f906887ea",
       "timestamp": "2026-12-02T07:05:12Z",
@@ -1639,17 +1650,6 @@
       "commitHash": "cd4ad3f0a163838947b09dc92949f226961186c1",
       "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/cd4ad3f0a163838947b09dc92949f226961186c1",
       "message": "feat(artist): enable viewing previous pipeline stage artwork in read only mode",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-FE-6084a2b8e559b6229898a70bdf6233587ef88f0c",
-      "timestamp": "2026-11-29T13:29:42+07:00",
-      "repo": "FE",
-      "author": "trung kien",
-      "commitHash": "6084a2b8e559b6229898a70bdf6233587ef88f0c",
-      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/6084a2b8e559b6229898a70bdf6233587ef88f0c",
-      "message": "feat(artist): support multi-page batch submission in artist desk",
       "affectedTaskIds": [],
       "affectedDiagramIds": []
     }
