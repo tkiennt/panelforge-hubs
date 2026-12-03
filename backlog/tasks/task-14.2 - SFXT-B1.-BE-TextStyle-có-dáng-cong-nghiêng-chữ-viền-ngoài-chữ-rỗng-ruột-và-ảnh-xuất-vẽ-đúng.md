@@ -3,10 +3,10 @@ id: TASK-14.2
 title: >-
   SFXT-B1. [BE] TextStyle có dáng cong, nghiêng chữ, viền ngoài, chữ rỗng ruột
   và ảnh xuất vẽ đúng
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-03T04:14:59Z'
-updated_date: '2026-12-03T04:30:13Z'
+updated_date: '2026-12-03T06:45:39Z'
 labels:
   - letterer
   - sfx
@@ -28,9 +28,23 @@ SFX manga thường uốn theo đường chuyển động, nghiêng kiểu lao t
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 TextStyle nhận Warp, WarpAmount, Skew, OuterStrokeColor, OuterStrokeWidth, TextOpacity, LetterSpacing, Taper đều nullable; Validated() chặn giá trị ngoài miền ở plan 14 §3.1
-- [ ] #2 Event cũ không có các trường này vẫn đọc được và ảnh xuất không đổi
+- [x] #1 TextStyle nhận Warp, WarpAmount, Skew, OuterStrokeColor, OuterStrokeWidth, TextOpacity, LetterSpacing, Taper đều nullable; Validated() chặn giá trị ngoài miền ở plan 14 §3.1
+- [x] #2 Event cũ không có các trường này vẫn đọc được và ảnh xuất không đổi
 - [ ] #3 SkiaPageLetteringCompositor vẽ từng grapheme theo công thức §3.2, có ảnh golden cho 7 dáng
 - [ ] #4 Kiểm TEXT_OVERFLOW dùng hộp bao sau biến đổi
-- [ ] #5 Bộ test vector dùng chung (chữ, kiểu → toạ độ và góc từng grapheme) là file JSON trong repo BE mà FE chép sang được, xUnit chạy qua
+- [x] #5 Bộ test vector dùng chung (chữ, kiểu → toạ độ và góc từng grapheme) là file JSON trong repo BE mà FE chép sang được, xUnit chạy qua
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-03: BE commit c813f72a (feature/task-14-4-be), merged into trungkien b4b2771f (not pushed). The merge also brought in 808d2e2f (gloss, TASK-14.3) and 643ad9fa (SFX_NEAR_PANEL_EDGE, TASK-14.7) from the same branch.
+- #1: TextStyle got 8 nullable fields + Validated() (hollow text needs a stroke).
+- #2: fields default to null; with no glyph effect, drawing takes the old path (existing SkiaPageLetteringCompositorTests still pass).
+- #5: SfxWarp.cs implements plan §3.2; vectors at test/PanelForge.UnitTests/TestData/sfx-warp-vectors.json (6 shapes × 5 points), SfxWarpTests.
+- Draw: SkiaPageLetteringCompositor.DrawGlyphLine draws each grapheme (StringInfo), u = glyph centre / line width, angle uses line width; skew, letter spacing, taper, outer stroke, TextOpacity.
+- Narrow tests: SfxWarp|SkiaPageLetteringCompositor|SfxGloss|TextStyle = 48/48 pass.
+- STILL OPEN #3: only smoke render tests per shape (SkiaSfxWarpRenderTests), no golden images yet.
+- STILL OPEN #4: wrapping/overflow in the BE renderer measures with GlyphMaxScale (taper, bulge), but TEXT_OVERFLOW in LetteringWarningRules does not use the bounding box after the transform yet.
+- The FE half (TASK-14.5) sits uncommitted in worktree panelforge-agent-task-14-4/panelforge-fe: sfxWarp.ts + tests on the same JSON, overlay SVG per grapheme, Canvas export, SfxShapeControls, locales; the 'Lấy dáng từ bản gốc' button is not done.
+<!-- SECTION:NOTES:END -->
