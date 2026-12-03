@@ -1,8 +1,19 @@
 {
-  "lastSyncedAt": "2026-12-03T05:38:01.855Z",
+  "lastSyncedAt": "2026-12-03T06:11:14.601Z",
   "diagrams": [],
   "tasks": [],
   "syncLogs": [
+    {
+      "id": "sync-FE-fc7b43411deda3f701030630b8a2f57d42601f7c",
+      "timestamp": "2026-12-03T13:11:07+07:00",
+      "repo": "FE",
+      "author": "MinhTHB",
+      "commitHash": "fc7b43411deda3f701030630b8a2f57d42601f7c",
+      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/fc7b43411deda3f701030630b8a2f57d42601f7c",
+      "message": "feat(reader): guide top-ups and group wallet history by month",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
     {
       "id": "sync-FE-956f1ff3a4d886f9a4c0528b67a715ac37a45914",
       "timestamp": "2026-12-03T12:37:54+07:00",
@@ -1639,17 +1650,6 @@
       "commitHash": "4d7a12755dc9e6532cd146630dc0aeb5108b1b6c",
       "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/4d7a12755dc9e6532cd146630dc0aeb5108b1b6c",
       "message": "feat(editor): unify desk with review stats, add scroll shortcuts and direct notification routing (TASK-390)",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-FE-8e8dba97ce0773a852bfb130d8451a82df92206d",
-      "timestamp": "2026-11-29T12:52:49+07:00",
-      "repo": "FE",
-      "author": "trung kien",
-      "commitHash": "8e8dba97ce0773a852bfb130d8451a82df92206d",
-      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/8e8dba97ce0773a852bfb130d8451a82df92206d",
-      "message": "feat(producer): restore chapter approval button on export view",
       "affectedTaskIds": [],
       "affectedDiagramIds": []
     }
