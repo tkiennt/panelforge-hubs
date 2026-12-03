@@ -1,8 +1,19 @@
 {
-  "lastSyncedAt": "2026-12-03T06:11:14.601Z",
+  "lastSyncedAt": "2026-12-03T06:27:31.201Z",
   "diagrams": [],
   "tasks": [],
   "syncLogs": [
+    {
+      "id": "sync-FE-09851b794dcb0479fcb26fbefd424010537f4146",
+      "timestamp": "2026-12-03T13:27:16+07:00",
+      "repo": "FE",
+      "author": "MinhTHB",
+      "commitHash": "09851b794dcb0479fcb26fbefd424010537f4146",
+      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/09851b794dcb0479fcb26fbefd424010537f4146",
+      "message": "feat(artist): give the drawing desk room and fix series task counts",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
     {
       "id": "sync-FE-fc7b43411deda3f701030630b8a2f57d42601f7c",
       "timestamp": "2026-12-03T13:11:07+07:00",
@@ -1639,17 +1650,6 @@
       "commitHash": "be002aff4214fe101af465c0931125168ddbb95e",
       "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/be002aff4214fe101af465c0931125168ddbb95e",
       "message": "fix(chapter): localize hardcoded strings in chapter overview and workboard",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-FE-4d7a12755dc9e6532cd146630dc0aeb5108b1b6c",
-      "timestamp": "2026-11-29T12:33:57+07:00",
-      "repo": "FE",
-      "author": "chinsuhdh",
-      "commitHash": "4d7a12755dc9e6532cd146630dc0aeb5108b1b6c",
-      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/4d7a12755dc9e6532cd146630dc0aeb5108b1b6c",
-      "message": "feat(editor): unify desk with review stats, add scroll shortcuts and direct notification routing (TASK-390)",
       "affectedTaskIds": [],
       "affectedDiagramIds": []
     }
