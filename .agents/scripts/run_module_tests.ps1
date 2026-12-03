@@ -81,7 +81,7 @@ $ModuleMatrix = @{
         }
         Frontend = @{
             DirectPaths = @("src/roles/writer", "src/services/scriptLine.service.test.ts")
-            RelatedPaths = @("src/shared/features/script-review", "src/shared/modals/RefreezeScriptModal.test.tsx", "src/shared/modals/AutoAssignScriptLinesModal.test.tsx")
+            RelatedPaths = @("src/shared/features/script-review", "src/shared/modals/RefreezeScriptModal.test.tsx")
         }
         Mobile = @{
             DirectFiles = @()
@@ -119,7 +119,7 @@ $ModuleMatrix = @{
         }
         Frontend = @{
             DirectPaths = @("src/roles/producer", "src/shared/features/pipeline-board", "src/shared/features/production-workspace", "src/services/assignment.service.test.ts", "src/services/pipeline.service.ts")
-            RelatedPaths = @("src/shared/modals/AutoAssignScriptLinesModal.test.tsx", "src/shared/modals/StartProductionModal.test.tsx")
+            RelatedPaths = @("src/shared/modals/StartProductionModal.test.tsx")
         }
         Mobile = @{
             DirectFiles = @()
