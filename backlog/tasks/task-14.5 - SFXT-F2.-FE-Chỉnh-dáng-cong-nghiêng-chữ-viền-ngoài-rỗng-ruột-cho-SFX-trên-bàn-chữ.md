@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-03T04:15:50Z'
+updated_date: '2026-12-03T04:30:14Z'
 labels:
   - letterer
   - sfx
@@ -28,9 +29,9 @@ Phần FE của warp tham số. Overlay (SVG) và ảnh xuất FE (Canvas 2D) ph
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Khối Hiệu ứng âm thanh có Dáng chữ (7 dáng), Độ cong −1..1, Nghiêng chữ −30..30°, Viền ngoài, Rỗng ruột; chỉ lưu khi thả tay
+- [ ] #1 Khối SfxStyleControls có Dáng chữ (7 dáng), Độ cong −1..1, Nghiêng chữ −30..30°, To dần/Nhỏ dần, Giãn chữ, Viền ngoài, Rỗng ruột; chỉ lưu khi thả tay
 - [ ] #2 Overlay và compositePageRenderer vẽ từng grapheme theo công thức §3.2 khi Warp khác none; Warp none giữ cách vẽ cũ
 - [ ] #3 Vitest chạy cùng bộ test vector với BE, sai số ≤ 0.5px
-- [ ] #4 Bàn dịch có nút Lấy dáng từ bản gốc chép Warp, WarpAmount, Skew, Rotation sang bóng dịch
+- [ ] #4 Bàn dịch có nút Lấy dáng từ bản gốc chép Warp, WarpAmount, Skew, Taper, Rotation sang bóng dịch
 - [ ] #5 Chuỗi mới có đủ vi và en
 <!-- AC:END -->

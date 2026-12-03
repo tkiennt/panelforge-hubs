@@ -1,6 +1,6 @@
 # 14 · KHO SFX & CÔNG CỤ SFX (KỊCH BẢN, LETTERER, BẢN DỊCH) (`SFXT`)
 
-> **Spec:** Module 2 (Nhánh B – Vector Layer), BR-05 (bóng 1-1 dòng kịch bản, gồm SFX), BR-11 (version element), BR-20 (`TEXT_OVERFLOW`), BR-02 & BR-10 (AI chỉ đề xuất), BR-34 (ấn bản ngôn ngữ). `LETTERER_SPEC.md` §4.2, §5.5, §5.6.
+> **Spec:** Module 2 (Nhánh B – Vector Layer), BR-05 (bóng 1-1 dòng kịch bản, gồm SFX), BR-11 (version element), BR-20 (`TEXT_OVERFLOW`), BR-02 & BR-10 (AI chỉ đề xuất), BR-34 (ấn bản ngôn ngữ). Hub chưa có `LETTERER_SPEC.md` (plan 12 nhắc tới file này nhưng nó không nằm trong `docs/`). Công thức warp lấy §3.2 của plan này làm chuẩn.
 > **Nối tiếp:** `12_SFX_MULTILINGUAL_PLAN.md` (SFX-01..10, quyết định Q1–Q9 ngày 2026-12-01). Plan này **không lặp lại** khảo sát công cụ mã nguồn mở và font ở plan 12. Nó bổ sung phần plan 12 chưa có: thư viện SFX dùng lại, biến dạng (warp/nghiêng), chế độ hiển thị gốc/dịch/song song, quy trình duyệt và hiển thị SFX khi xuất bản.
 > **Liên quan:** TASK-14 (SFX, task cha), TASK-10 (TRN, đã xong), TASK-11 (màn Letterer, đã xong), TASK-21.9 (bug bàn chữ).
 > **Repo:** `PanelForge_FA26SE251` (BE), `panelforge-fe` (FE). Không có phần Mobile.
@@ -116,7 +116,7 @@ Kiên chốt ngày 2026-12-03: **một kho nhỏ dùng chung cho cả hệ thố
 | `L` | Lớn | 0.06 | 108 |
 | `XL` | Rất lớn | 0.085 | 153 |
 
-Kết quả luôn kẹp trong `MinFontSize..MaxFontSize` (14..160) của `TextStyle`. Hệ số là đề xuất, chốt ở Q-T14 sau khi thử trên trang thật.
+Kết quả luôn kẹp trong `MinFontSize..MaxFontSize` (14..160) của `TextStyle`. Hệ số đã chốt ở Q-T14, chỉnh lại sau khi thử trên trang thật.
 
 **Ô nhập SFX (`SfxInput`, component dùng chung ở `src/shared/features/lettering/`):**
 - Một ô chữ với **gợi ý từ kho khi gõ**: khớp chữ, phiên âm, nghĩa, hiện tối đa 8 mục, mỗi mục xem trước bằng đúng font của biến thể.
@@ -165,7 +165,7 @@ Kết quả luôn kẹp trong `MinFontSize..MaxFontSize` (14..160) của `TextSt
 - Mỗi grapheme được vẽ bằng `translate(x, y+dy) rotate(θ) scale(s)`, sau đó áp `Skew` lên cả dòng.
 - FE overlay: vẽ SVG `<text>` từng grapheme (chỉ khi `Warp ≠ none`, còn lại giữ đường vẽ DOM hiện tại). FE xuất ảnh: Canvas 2D `setTransform` từng grapheme. BE: Skia `SKCanvas.Concat` từng grapheme.
 - **Hộp bao để kiểm tràn và vùng cấm** = hộp bao của các grapheme sau biến đổi, rồi xoay theo `Rotation`.
-- **Đồng bộ:** đặt công thức trong một file đặc tả ngắn (`LETTERER_SPEC.md` §5.6, mục con mới) kèm 6 bộ test vector (chữ, kiểu → toạ độ, góc từng grapheme, sai số ≤ 0.5px). FE (Vitest) và BE (xUnit) cùng chạy một bộ vector. Thêm ảnh golden cho từng warp ở BE.
+- **Đồng bộ:** công thức ở mục này là chuẩn. Kèm 6 bộ test vector trong một file JSON đặt ở repo BE, FE chép sang khi làm TASK-14.5 (chữ, kiểu → toạ độ, góc từng grapheme, sai số ≤ 0.5px). FE (Vitest) và BE (xUnit) cùng chạy một bộ vector. Thêm ảnh golden cho từng warp ở BE.
 - **Giới hạn:** không làm mesh tự do, không làm chữ chạy theo đường Bézier vẽ tay (TypeBubbleX có, nhưng không lưu gọn và không đồng bộ được Skia).
 
 ### 3.3. UI
@@ -236,17 +236,17 @@ BE và FE làm độc lập được nhờ **hợp đồng chốt trước trong
 
 | ID | Repo | Nội dung | Phụ thuộc | Ghi chú |
 |---|---|---|---|---|
-| **SFXT-K1** (TASK-14.4) | BE, DB, QA | Kho SFX hệ thống: `SfxEntry`, `SfxVariant`, migration, seed 40–80 mục (`vi`, `en`), API tìm kiếm + Admin CRUD. Danh mục font (`GetFontCatalog`, thay `AllowedFonts`) + file TTF/OFL của font SFX mới. `ScriptLine` thêm `SfxEntryId`, `SfxFontFamily`, `SfxSizeLevel` | — (Q-T1/Q-T2 đã chốt; Q-T14/Q-T15 dùng số đề xuất) | **Ưu tiên 1** |
+| **SFXT-K1** (TASK-14.4) | BE, DB, QA | Kho SFX hệ thống: `SfxEntry`, `SfxVariant`, migration, seed 40–80 mục (`vi`, `en`), API tìm kiếm + Admin CRUD. Danh mục font (`GetFontCatalog`, thay `AllowedFonts`) + file TTF/OFL của font SFX mới. `ScriptLine` thêm `SfxEntryId`, `SfxFontFamily`, `SfxSizeLevel` | — | **Ưu tiên 1** |
 | **SFXT-I1** (TASK-14.11) | FE, QA | Component `SfxInput` (gợi ý kho, chọn font xem trước bằng chính font, cỡ S/M/L/XL và px, phím tắt) + gắn vào dòng `sfx` của bàn viết kịch bản | Hợp đồng §3.0; merge sau SFXT-K1 | **Ưu tiên 1**, làm song song K1 bằng dữ liệu giả |
 | **SFXT-I2** (TASK-14.8) | FE, QA | `SfxInput` ở bảng Thuộc tính Letterer (quy bậc ra px, áp kiểu khởi đầu từ dòng kịch bản), "Áp cho mọi SFX", ô dịch SFX + khối "Từ kho SFX", màn quản lý kho của Admin | SFXT-I1, SFXT-K1 | **Ưu tiên 2** |
 | **SFXT-F1** (TASK-14.1) | FE, QA | Thanh chế độ xem Gốc/Dịch/Song song ở bàn dịch và E12. Nút Lên trên/Xuống dưới | — | Làm ngay được |
 | **SFXT-B2** (TASK-14.3) | BE, DB, QA | `Gloss`, `GlossX`, `GlossY` trên bóng dịch, luật và vẽ ở compositor | Q1 (đã chốt) | |
 | **SFXT-F3** (TASK-14.6) | FE, QA | Ô Chú thích + tay nắm kéo trong bàn dịch | SFXT-B2 | |
-| **SFXT-B1** (TASK-14.2) | BE, QA | `TextStyle` thêm `Warp`, `WarpAmount`, `Skew`, `OuterStroke*`, `TextOpacity`, `LetterSpacing`, `Taper`. Compositor vẽ theo §3.2. Test vector + ảnh golden | Q-T3, Q-T4, Q-T10 | Không migration bảng (style nằm trong event/JSON) |
+| **SFXT-B1** (TASK-14.2) | BE, QA | `TextStyle` thêm `Warp`, `WarpAmount`, `Skew`, `OuterStroke*`, `TextOpacity`, `LetterSpacing`, `Taper`. Compositor vẽ theo §3.2. Test vector + ảnh golden | — (Q-T3, Q-T4, Q-T10 đã chốt) | Không migration bảng (style nằm trong event/JSON) |
 | **SFXT-F2** (TASK-14.5) | FE, QA | `SfxStyleControls` (dáng, độ cong, nghiêng, to dần, giãn chữ, viền ngoài, rỗng ruột). Vẽ warp trong overlay và `compositePageRenderer`. "Lấy dáng từ bản gốc" | SFXT-B1 | |
 | **SFXT-R1** (TASK-14.7) | BE, FE, QA | Kiểm khi nộp (tiếp tuyến cảnh báo, gloss đè vùng cấm chặn). Bộ lọc "Chỉ SFX" cho Editor | SFXT-B1, SFXT-B2 | |
 | **SFXT-A1** (TASK-14.9) | BE, FE, QA | Gợi ý AI cho SFX qua `AiSuggestion`, dùng kho làm ngữ cảnh | SFXT-K1 | Chỉ provider LLM |
-| **SFXT-S1** (TASK-14.10) | hub | Chốt Q-T còn mở. Cập nhật `LETTERER_SPEC.md`, spec V2.6 (Module 2, Writer) và Nhật ký quyết định | — | Docs |
+| **SFXT-S1** (TASK-14.10) | hub | Q-T đã chốt 2026-12-03. Còn: ghi kho SFX và các quyết định vào spec V2.6 (Module 2, Writer, Nhật ký quyết định) khi file spec không có ai đang sửa | — | Docs |
 
 **Thứ tự đề xuất:** (SFXT-K1 ‖ SFXT-I1) → SFXT-I2, SFXT-S1 chốt các câu còn mở song song. Song song nhánh bản dịch: SFXT-F1 ‖ SFXT-B2 → SFXT-F3. Sau đó SFXT-B1 → SFXT-F2 → SFXT-R1. SFXT-A1 làm cuối.
 
@@ -269,31 +269,24 @@ BE và FE làm độc lập được nhờ **hợp đồng chốt trước trong
 
 ---
 
-## 6. Câu hỏi cần Kiên chốt
+## 6. Quyết định đã chốt (Kiên, 2026-12-03)
 
-**Đã chốt (2026-12-03):**
-
-| # | Quyết định |
-|---|---|
-| Q-T1, Q-T2 | Kho SFX là **bảng dữ liệu riêng, một kho nhỏ dùng chung cả hệ thống**, Admin soạn. Không dùng Bible hay `TypographyPreset`. Trọng tâm là ô nhập: font và cỡ |
-
-**Còn mở:**
-
-| # | Câu hỏi | Đề xuất |
+| # | Câu hỏi | Quyết định |
 |---|---|---|
-| Q-T3 | Có làm warp tham số 7 dáng không? Plan 12 (mục SFX-08) từng loại warp | Có, vì dáng chữ mang nghĩa chuyển động. Làm sau phần kho và ô nhập |
-| Q-T4 | Có làm viền kép và chữ rỗng ruột không? | Có cả hai |
-| Q-T5 | SFX dưới tranh | Bỏ, dùng lớp SFX vẽ tay của Artist (Q6) |
+| Q-T1, Q-T2 | Kho SFX lưu ở đâu, phạm vi nào | **Bảng dữ liệu riêng, một kho nhỏ dùng chung cả hệ thống**, Admin soạn. Không dùng Bible hay `TypographyPreset`. Trọng tâm là ô nhập: font và cỡ |
+| Q-T3 | Có làm warp không | Có: warp tham số 7 dáng + độ cong + nghiêng chữ (§3.2). Làm sau phần kho và ô nhập. Thay ghi chú loại warp ở mục SFX-08 của plan 12 |
+| Q-T4 | Viền kép, chữ rỗng ruột | Làm cả hai |
+| Q-T5 | SFX dưới tranh | Bỏ. Khi cần, Artist vẽ tay trên lớp SFX riêng (Q6 plan 12) |
 | Q-T6 | Trang chú giải SFX cuối chương | Không làm đợt này |
-| Q-T7 | Nút "Xem bản gốc" ở Reader | Có, đưa vào plan 07 |
-| Q-T8 | In phiên âm lên ảnh | Không, chỉ lưu trong kho |
-| Q-T9 | Dùng biến thể kho trong bàn dịch có ghi nguồn bằng giá trị mới `SfxLibrary` của `TranslationProvider` không? | Có, để thống kê và truy vết |
-| Q-T10 | Mở lại Q4 của plan 12 cho **giãn chữ** (bóng đổ vẫn không làm)? | Có, vì giãn chữ gần như miễn phí khi chữ đã đặt theo grapheme |
-| Q-T11 | Cho studio tải font riêng lên không? | Không. Chỉ font OFL trong danh mục |
-| Q-T12 | Kho theo Studio/Series và luồng người dùng đề xuất mục | Để đợt sau. Đợt này chỉ Admin soạn |
-| Q-T13 | AI "SFX tiếp theo" ở bàn viết ưu tiên trả mục kho? | Có |
-| Q-T14 | Hệ số bậc cỡ S/M/L/XL (0.025 / 0.04 / 0.06 / 0.085 × chiều cao trang), quy theo khung với trang dọc | Dùng số đề xuất, chỉnh sau khi thử trên 2–3 trang thật |
-| Q-T15 | Danh sách font SFX đợt đầu (6–8 font) | Bangers, Dela Gothic One + 4–6 font chọn từ danh sách ứng viên §3.7 sau khi kiểm subset `vietnamese` |
+| Q-T7 | Nút "Xem bản gốc" ở Reader | Có. Ghi ở plan 07 (RDR-15) |
+| Q-T8 | In phiên âm lên ảnh | Không. Chỉ lưu trong kho |
+| Q-T9 | Ghi nguồn khi bản dịch dùng chữ từ kho | Thêm giá trị `SfxLibrary` vào enum `TranslationProvider` |
+| Q-T10 | Giãn chữ (mở lại Q4 plan 12) | Có làm giãn chữ. Bóng đổ vẫn không làm |
+| Q-T11 | Studio tải font riêng lên | Không. Chỉ font OFL trong danh mục |
+| Q-T12 | Kho theo Studio/Series, người dùng đề xuất mục | Để đợt sau |
+| Q-T13 | AI "SFX tiếp theo" ưu tiên mục kho | Có |
+| Q-T14 | Hệ số bậc cỡ | S 0.025 · M 0.04 · L 0.06 · XL 0.085 × chiều cao trang (trang dọc: × chiều cao khung). Chỉnh sau khi thử trên trang thật |
+| Q-T15 | Font SFX đợt đầu | Bangers, Dela Gothic One + 4–6 font từ danh sách ứng viên §3.7, chỉ font có subset `vietnamese` và qua kiểm bằng mắt. Tổng 6–8 font |
 
 ---
 
@@ -319,4 +312,5 @@ BE và FE làm độc lập được nhờ **hợp đồng chốt trước trong
 | Ngày | Task | Repo | Ghi chú |
 |---|---|---|---|
 | 2026-12-03 | Lập plan | hub | Đọc code `trungkien` (BE/FE), tham khảo nguồn ngoài, nối tiếp plan 12 |
+| 2026-12-03 | Chốt Q-T3..Q-T15 | hub | Kiên đồng ý cả đề xuất (§6). Thêm RDR-15 vào plan 07 |
 | 2026-12-03 | Chốt Q-T1/Q-T2 | hub | Kiên: kho SFX riêng, nhỏ, dùng chung cả hệ thống; trọng tâm ô nhập (font, cỡ). Thêm §3.0, §3.7, ô nhập ở bàn viết kịch bản, SFXT-K1/I1/I2 |

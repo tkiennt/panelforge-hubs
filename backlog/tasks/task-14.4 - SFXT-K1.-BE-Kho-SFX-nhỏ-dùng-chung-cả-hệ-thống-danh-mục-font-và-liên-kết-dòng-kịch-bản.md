@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-03T04:15:01Z'
-updated_date: '2026-12-03T04:27:22Z'
+updated_date: '2026-12-03T04:30:16Z'
 labels:
   - sfx
   - be
@@ -42,5 +42,5 @@ Kiên chốt 2026-12-03: một kho SFX nhỏ (khoảng 40–80 mục) dùng chun
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-Không chờ TASK-14.10: Q-T1/Q-T2 đã chốt. Q-T14 (hệ số bậc cỡ) và Q-T15 (danh sách font đợt đầu) dùng số đề xuất trong plan 14 §3.0/§3.7, chỉnh khi Kiên chốt.
+Q-T1..Q-T15 đã chốt 2026-12-03 (plan 14 §6). Bậc cỡ S 0.025 · M 0.04 · L 0.06 · XL 0.085 × chiều cao trang (trang dọc: × chiều cao khung). Font đợt đầu: Bangers, Dela Gothic One + 4–6 font ứng viên ở §3.7 có subset vietnamese. Thêm giá trị SfxLibrary vào enum TranslationProvider (Q-T9) cho TASK-14.8 dùng.
 <!-- SECTION:NOTES:END -->
