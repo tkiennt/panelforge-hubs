@@ -1,10 +1,10 @@
 ---
 id: TASK-14.8
 title: SFXT-I2. [FE] Ô nhập SFX ở bàn chữ, bàn dịch và màn quản lý kho của Admin
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-03T04:15:53Z'
-updated_date: '2026-12-03T04:27:21Z'
+updated_date: '2026-12-03T05:08:09Z'
 labels:
   - sfx
   - fe
@@ -37,3 +37,9 @@ Sau khi có component SfxInput (TASK-14.11) và kho SFX ở BE (TASK-14.4), Lett
 - [ ] #5 Màn Admin liệt kê, soạn, lưu trữ mục kho và biến thể (chữ, phiên âm, nghĩa, font, bậc cỡ)
 - [ ] #6 Vitest cho quy bậc ra px, áp hàng loạt dừng ở 409, khối Từ kho; chuỗi mới có đủ vi và en
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-03 (branch feature/task-14-4-fe, commit eb0c8134): SfxInput (src/shared/features/lettering/SfxInput.tsx) gắn vào khối SFX của LettererPropertyPanel: gợi ý kho ≤8, chọn font xem trước bằng chính font, cỡ S/M/L/XL theo chiều cao trang, Ctrl+[ / Ctrl+]. Typecheck xanh, chưa chạy test/i18n:check. Còn: ô dịch SFX + khối 'Từ kho SFX', màn Admin quản lý kho, 'Áp cho mọi SFX'. Cùng nhánh: aa37cd75 bàn dịch vẽ bóng thật + xoay + kéo đuôi + 4 góc.
+<!-- SECTION:NOTES:END -->

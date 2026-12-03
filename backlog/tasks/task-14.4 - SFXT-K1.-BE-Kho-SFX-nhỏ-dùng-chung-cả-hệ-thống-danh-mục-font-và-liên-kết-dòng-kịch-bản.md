@@ -3,10 +3,10 @@ id: TASK-14.4
 title: >-
   SFXT-K1. [BE] Kho SFX nhỏ dùng chung cả hệ thống, danh mục font và liên kết
   dòng kịch bản
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-03T04:15:01Z'
-updated_date: '2026-12-03T04:30:16Z'
+updated_date: '2026-12-03T05:08:08Z'
 labels:
   - sfx
   - be
@@ -43,4 +43,6 @@ Kiên chốt 2026-12-03: một kho SFX nhỏ (khoảng 40–80 mục) dùng chun
 
 <!-- SECTION:NOTES:BEGIN -->
 Q-T1..Q-T15 đã chốt 2026-12-03 (plan 14 §6). Bậc cỡ S 0.025 · M 0.04 · L 0.06 · XL 0.085 × chiều cao trang (trang dọc: × chiều cao khung). Font đợt đầu: Bangers, Dela Gothic One + 4–6 font ứng viên ở §3.7 có subset vietnamese. Thêm giá trị SfxLibrary vào enum TranslationProvider (Q-T9) cho TASK-14.8 dùng.
+
+2026-12-03 (worktree panelforge-agent-task-14-4, branch feature/task-14-4-be, commit 66611dc4, chưa merge/push): SfxEntry/SfxVariant + migration 20261203150000_AddSfxLibrary, seed 55 mục vi/en (Bangers/Patrick Hand), FontCatalog thay TextStyle.AllowedFonts (4 font hiện có), API /api/sfx-library (entries search, fonts; Admin POST/PUT/archived, 409 theo Version). dotnet build xanh, chưa chạy test. Còn lại: ScriptLine.SfxEntryId/SfxFontFamily/SfxSizeLevel (gộp vào TASK-14.11), font SFX mới (Dela Gothic One…) cần user cho phép tải TTF, trường Style gợi ý của biến thể, giá trị enum TranslationProvider.SfxLibrary.
 <!-- SECTION:NOTES:END -->
