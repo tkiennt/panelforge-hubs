@@ -1,0 +1,39 @@
+---
+id: TASK-14.8
+title: SFXT-I2. [FE] Ô nhập SFX ở bàn chữ, bàn dịch và màn quản lý kho của Admin
+status: To Do
+assignee: []
+created_date: '2026-12-03T04:15:53Z'
+updated_date: '2026-12-03T04:27:21Z'
+labels:
+  - sfx
+  - fe
+  - letterer
+  - translation
+  - admin
+dependencies:
+  - TASK-14.11
+  - TASK-14.4
+references:
+  - panelforge-hub/docs/note/plans/14_SFX_TOOL_PLAN.md
+parent_task_id: TASK-14
+priority: medium
+type: feature
+ordinal: 162000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Sau khi có component SfxInput (TASK-14.11) và kho SFX ở BE (TASK-14.4), Letterer, người dịch và Admin cần dùng cùng một ô nhập để chọn chữ từ kho, chọn font và chỉnh cỡ. Letterer đặt SFX từ dòng kịch bản phải nhận font và bậc cỡ Writer đã chọn, không phải chỉnh lại từ đầu. Plan 14_SFX_TOOL_PLAN.md §3.0 (bậc cỡ quy ra px), §3.3 mục 1, 2, 2b, 3.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Bảng Thuộc tính của Letterer có SfxInput: đổi chữ, chọn font, cỡ bậc S/M/L/XL và cỡ px 14..160, áp mục kho
+- [ ] #2 Đặt SFX từ dòng kịch bản dùng kiểu biến thể kho rồi ghi đè font và bậc cỡ của Writer, bậc quy ra px theo khổ trang và kẹp 14..160
+- [ ] #3 Áp font hoặc kiểu cho mọi SFX của trang/chương, mỗi element một version, gặp 409 thì dừng và báo số đã áp
+- [ ] #4 Ô dịch SFX dùng SfxInput, font lọc theo hệ chữ ngôn ngữ đích; khối Từ kho SFX hiện biến thể ngôn ngữ đích và chỉ ghi bóng dịch khi bấm Dùng
+- [ ] #5 Màn Admin liệt kê, soạn, lưu trữ mục kho và biến thể (chữ, phiên âm, nghĩa, font, bậc cỡ)
+- [ ] #6 Vitest cho quy bậc ra px, áp hàng loạt dừng ở 409, khối Từ kho; chuỗi mới có đủ vi và en
+<!-- AC:END -->

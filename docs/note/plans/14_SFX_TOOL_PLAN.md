@@ -1,4 +1,4 @@
-# 14 · CÔNG CỤ SFX TRONG MÀN LETTERER (`SFXT`)
+# 14 · KHO SFX & CÔNG CỤ SFX (KỊCH BẢN, LETTERER, BẢN DỊCH) (`SFXT`)
 
 > **Spec:** Module 2 (Nhánh B – Vector Layer), BR-05 (bóng 1-1 dòng kịch bản, gồm SFX), BR-11 (version element), BR-20 (`TEXT_OVERFLOW`), BR-02 & BR-10 (AI chỉ đề xuất), BR-34 (ấn bản ngôn ngữ). `LETTERER_SPEC.md` §4.2, §5.5, §5.6.
 > **Nối tiếp:** `12_SFX_MULTILINGUAL_PLAN.md` (SFX-01..10, quyết định Q1–Q9 ngày 2026-12-01). Plan này **không lặp lại** khảo sát công cụ mã nguồn mở và font ở plan 12. Nó bổ sung phần plan 12 chưa có: thư viện SFX dùng lại, biến dạng (warp/nghiêng), chế độ hiển thị gốc/dịch/song song, quy trình duyệt và hiển thị SFX khi xuất bản.
@@ -12,9 +12,11 @@
 
 1. **SFX vẫn là element `SOUND_EFFECT`, không tạo loại element mới.** Các thuộc tính riêng của SFX (biến dạng, nghiêng, viền kép) thêm vào `TextStyle` dưới dạng trường nullable, giống cách plan 12 thêm hình bóng. Bản dịch tiếp tục nằm trên lớp bản dịch theo ngôn ngữ, liên kết về SFX gốc qua `SourceElementId` (đã có).
 2. **Giai đoạn A và B của plan 12 phần lớn đã xong** trong TASK-10/TASK-11: thanh trượt nghiêng −45°…45°, ba màu SFX, bật/tắt viền, "Vừa bóng", `TranslationDisposition` (Thay thế / Giữ gốc / Không áp dụng) và đặt hàng loạt SFX của trang. Còn thiếu: trường `Gloss` (Q1 đã chốt nhưng chưa làm), thư viện SFX, warp, chế độ xem song song, gợi ý AI riêng cho SFX.
-3. **Thư viện SFX có hai tầng.** (a) *Kiểu SFX* (preset font/màu/viền/warp) dùng lại entity `TypographyPreset` cấp Series, entity này đã có `UsageType = "SoundEffect"` nhưng màn Letterer chưa dùng tới. (b) *Từ điển SFX* của Series gồm chữ gốc, phiên âm, nghĩa và chữ tương đương theo ngôn ngữ. Đề xuất lưu từ điển thành mục Bible loại Thuật ngữ để không thêm entity (cần Kiên chốt, Q-T2).
-4. **Warp dùng tham số, không dùng lưới (mesh).** Có một bộ cong cố định (cung, vòm, sóng, phình, cờ, dâng) và một hệ số −1..1. Mỗi ký tự được đặt và xoay theo một công thức chung, nên overlay FE (SVG), ảnh xuất FE (Canvas 2D) và ảnh xuất BE (Skia) cho cùng kết quả. Có bộ ảnh mẫu (golden) đối chiếu giữa ba nơi vẽ. Mesh warp tự do như Clip Studio không đồng bộ được giữa ba nơi vẽ và không lưu gọn trong event.
-5. **Không đổi state machine nào.** Duyệt SFX đi qua cổng có sẵn: Editor duyệt trang chữ (bản gốc) và duyệt trang bản dịch (TRN). Plan chỉ thêm điều kiện kiểm khi nộp và công cụ xem cho Editor.
+3. **Một kho SFX nhỏ (khoảng 40–80 mục) dùng chung cả hệ thống, chỉ Admin soạn** (Kiên chốt ngày 2026-12-03). Kho là bảng dữ liệu riêng, không dùng Bible hay `TypographyPreset`. Mỗi mục là một âm hay dùng (vd "ẦM", "VÚT", "THÌNH THỊCH"), có **biến thể theo ngôn ngữ**: chữ, phiên âm, nghĩa, **font**, **bậc cỡ** S/M/L/XL, kiểu gợi ý (§3.0).
+4. **Trọng tâm là ô nhập SFX `SfxInput`:** gõ chữ có gợi ý từ kho, chọn font (xem trước bằng chính font đó), chỉnh cỡ theo bậc (kịch bản) hoặc px (Letterer). Một component dùng ở bàn viết kịch bản, bàn chữ, bàn dịch và màn Admin. Dòng kịch bản `Sfx` lưu mục kho, font và bậc cỡ Writer chọn, làm điểm xuất phát cho Letterer. Bàn dịch đề xuất chữ tương đương từ kho, không phải AI, không tốn quota, vẫn cần người bấm "Dùng".
+5. **Warp dùng tham số, không dùng lưới (mesh).** Có một bộ cong cố định (cung, vòm, sóng, phình, cờ, dâng) và một hệ số −1..1. Mỗi ký tự được đặt và xoay theo một công thức chung, nên overlay FE (SVG), ảnh xuất FE (Canvas 2D) và ảnh xuất BE (Skia) cho cùng kết quả. Có bộ ảnh mẫu (golden) đối chiếu giữa ba nơi vẽ. Mesh warp tự do như Clip Studio không đồng bộ được giữa ba nơi vẽ và không lưu gọn trong event.
+6. **Font SFX lấy từ một danh mục font cố định trong mã** (chỉ font OFL đã kiểm hệ chữ), không cho tải font tuỳ ý lên.
+7. **Không đổi state machine nào.** Duyệt SFX đi qua cổng có sẵn: Editor duyệt trang chữ (bản gốc) và duyệt trang bản dịch (TRN). Plan chỉ thêm điều kiện kiểm khi nộp và công cụ xem cho Editor.
 
 ---
 
@@ -24,7 +26,7 @@
 - Đây là **cơ sở dữ liệu tra cứu** SFX trong comic Mỹ (khoảng 3.271 hiệu ứng từ 322 đầu truyện, phần lớn từ thập niên 1960 trở đi). Mỗi mục gắn với truyện và số phát hành, có cột **thẻ (tag)** và mô tả. Trang cho tìm kiếm nâng cao, duyệt theo hiệu ứng, theo thẻ và theo truyện. Một hiệu ứng có thể có nhiều **biến thể** (bản in lại khác màu, khác nét chữ).
 - Trang không hướng dẫn font, viền hay warp, cũng không bàn chuyện chuyển ngữ.
 - Hình ảnh thuộc bản quyền của nhà xuất bản, trang chỉ dùng cho mục đích giáo dục phi lợi nhuận và không có giấy phép cho dữ liệu → **PanelForge không lấy dữ liệu hay hình**.
-- **Điều học được:** tổ chức thư viện theo *thẻ + mô tả nghĩa*, và gom các biến thể vào một mục. Áp vào từ điển SFX của Series: một mục = một âm (vd "ẦM"), có thẻ loại, nghĩa, và nhiều biến thể kiểu (preset).
+- **Điều học được:** tổ chức thư viện theo *thẻ + mô tả nghĩa*, và gom các biến thể vào một mục. Áp vào kho SFX của hệ thống: một mục = một âm (vd "ẦM"), có thẻ loại, nghĩa, và nhiều biến thể kiểu (preset).
 
 ### 1.2. Quy ước lettering (Blambot – trang thuật ngữ lettering comic)
 - SFX dùng kiểu chữ thể hiện **cường độ và tính chất** của âm.
@@ -42,7 +44,7 @@
 - Ý kiến cộng đồng scanlation chia hai phe. Một phe cho rằng nhóm dịch khó vẽ lại đúng tinh thần SFX gốc, nên để nguyên và đặt bản dịch cạnh bên. Phe kia muốn thay hẳn với SFX dạng chữ trơn.
 - Scanlation để người dịch kiểu chữ (typesetter) chọn font, người làm sạch (cleaner) xoá chữ gốc và vẽ lại tranh bên dưới khi cần.
 - **The JADED Network** có từ điển SFX Nhật → Anh khoảng 2.000 mục, tra theo âm đầu kana, kèm ví dụ trong ngữ cảnh truyện. Từ điển này chỉ giải nghĩa, không hướng dẫn cách vẽ chữ.
-- **Áp vào PanelForge:** ba chế độ của plan 12 (Thay thế / Giữ gốc + chú thích / Không áp dụng) khớp với thực tế ngành. Mặc định **không** chèn phiên âm vào ảnh xuất bản (tránh lỗi rối của cách xuất bản kể trên). Phiên âm chỉ lưu trong từ điển để người dịch tra cứu. Vì PanelForge tự sản xuất tranh với chữ nằm ở lớp vector riêng, việc "xoá chữ gốc" chỉ còn là chuyện của SFX Artist vẽ tay (đã chốt Q6: vẽ trên lớp riêng).
+- **Áp vào PanelForge:** ba chế độ của plan 12 (Thay thế / Giữ gốc + chú thích / Không áp dụng) khớp với thực tế ngành. Mặc định **không** chèn phiên âm vào ảnh xuất bản (tránh lỗi rối của cách xuất bản kể trên). Phiên âm chỉ lưu trong kho SFX để người dịch tra cứu. Vì PanelForge tự sản xuất tranh với chữ nằm ở lớp vector riêng, việc "xoá chữ gốc" chỉ còn là chuyện của SFX Artist vẽ tay (đã chốt Q6: vẽ trên lớp riêng).
 
 ### 1.4. Công cụ vẽ (Clip Studio Paint)
 - SFX thường được **uốn theo đường chuyển động**. Clip Studio làm việc này bằng hai cách: đổi chữ sang vector rồi dùng Biến dạng lưới (Mesh Transformation), hoặc raster hoá bản sao lớp chữ rồi dùng Puppet Warp để bẻ từng ký tự. Thêm hiệu ứng **viền (Border)** hoặc nhân đôi lớp chữ để chữ nổi trên tranh.
@@ -80,7 +82,7 @@
 | T2 | **Không có warp, nghiêng (skew), viền kép, rỗng ruột** trong `TextStyle` | SFX chỉ thẳng hàng, khác xa SFX manga thật |
 | T3 | **Letterer không dùng `TypographyPreset` của Series**. Preset FE là hằng số cứng, chỉ có một kiểu `sfx` | Mỗi chương tự chỉnh lại màu/cỡ, các chương không thống nhất. Preset Producer tạo ra không có tác dụng ở bàn chữ |
 | T4 | `TypographyPreset` thiếu màu, viền, hình bóng. Các trường này nằm trong `TextStyle` nhưng không có trong preset | Preset Series chưa đủ để làm kiểu SFX |
-| T5 | **Không có từ điển SFX** (chữ gốc, phiên âm, nghĩa, chữ tương đương theo ngôn ngữ) | Người dịch tự nghĩ từ tượng thanh mỗi lần, các chương không thống nhất |
+| T5 | **Không có kho SFX** (chữ gốc, phiên âm, nghĩa, font, cỡ, chữ tương đương theo ngôn ngữ). Ô nhập SFX không chọn font hay cỡ ngay khi gõ | Người dịch tự nghĩ từ tượng thanh mỗi lần, các chương không thống nhất |
 | T6 | **Bàn dịch không có chế độ xem song song** (bản gốc mờ dưới bản dịch). Editor cũng không có | Khó đặt SFX dịch đúng chỗ SFX gốc. Khó duyệt |
 | T7 | **Không có gợi ý AI riêng cho SFX** (SFX-06 plan 12). Dịch nhanh của TRN dịch SFX như câu thường | Kết quả kém với từ tượng thanh |
 | T8 | Không có kiểm SFX khi nộp: SFX "tiếp tuyến" mép khung, gloss đè vùng cấm | Lỗi hình thức lọt qua duyệt |
@@ -89,7 +91,47 @@
 
 ## 3. Thiết kế
 
-### 3.1. Mô hình dữ liệu
+### 3.0. Kho SFX dùng chung cả hệ thống (nhỏ) và ô nhập SFX
+
+Kiên chốt ngày 2026-12-03: **một kho nhỏ dùng chung cho cả hệ thống**. Trọng tâm là **ô nhập SFX**: gõ chữ (hoặc chọn từ kho), **chọn font**, **chỉnh cỡ**, xem trước ngay. Kho theo Studio/Series và luồng đề xuất/duyệt mục kho **không làm đợt này** (để sau, xem Q-T12).
+
+**Kho (BE, `PanelForge.Domain/Entities/Content/`)** — chỉ Admin soạn, mọi người dùng trong hệ thống đọc:
+
+| Entity | Trường | Ghi chú |
+|---|---|---|
+| `SfxEntry` | `Id`, `Key` (slug duy nhất), `Category`, `Intensity` (1 nhẹ · 2 vừa · 3 mạnh), `UsageNote` (≤ 300 ký tự), `IsArchived`, `Version` | Khoảng **40–80 mục** phổ biến (không phải từ điển lớn) |
+| `SfxVariant` | `SfxEntryId`, `Language` (mã `ContentLanguages`), `Text` (≤ 24 ký tự), `Reading?` (phiên âm Latin), `Meaning?` (≤ 120 ký tự), `IsPrimary`, `FontFamily`, `SizeLevel`, `Style?` (`TextStyle` gợi ý đầy đủ, nullable) | Mỗi ngôn ngữ có đúng một biến thể `IsPrimary`. `FontFamily` và `SizeLevel` là bắt buộc vì đây là thứ người dùng cần nhất |
+
+- **`Category` (enum, cố định):** `Impact`, `Explosion`, `Motion`, `Mechanical`, `Nature`, `Body`, `Emotion`, `Silence`, `Voice`, `Comedic`.
+- **Seed:** đội tự soạn, mỗi mục có biến thể `vi` và `en` (thêm `ja` khi có người soạn, chỉ để tra cứu, chưa mở ấn bản `ja` theo Q5). **Không chép** dữ liệu từ comicbookfx.com hay JADED. Seed idempotent theo `Key` trong `MasterDataSeeder`. Admin sửa qua màn quản lý đơn giản (§3.3 mục 2b).
+- **Không xoá cứng:** mục đã được tham chiếu chỉ được lưu trữ (`IsArchived`).
+- **API (CQRS, `Features/SfxLibrary/`):** `SearchSfxEntries` (q theo chữ/phiên âm/nghĩa, category, language), `GetSfxEntry`, và cho Admin `Create/Update/ArchiveSfxEntry`, `Upsert/RemoveSfxVariant`. Sửa dùng `Version` (409 khi lệch, BR-11). `GetFontCatalog` (§3.7).
+
+**Cỡ SFX theo bậc (`SizeLevel`), quy ra px theo khổ trang.** Writer không biết khổ trang và cũng không cần chọn px, nên kho và kịch bản lưu bậc. Letterer đặt ra trang thì quy bậc ra px, rồi tinh chỉnh px như hiện tại.
+
+| Bậc | Tên | px = chiều cao trang × | Trang 1800px |
+|---|---|---|---|
+| `S` | Nhỏ | 0.025 | 45 |
+| `M` | Vừa | 0.04 | 72 |
+| `L` | Lớn | 0.06 | 108 |
+| `XL` | Rất lớn | 0.085 | 153 |
+
+Kết quả luôn kẹp trong `MinFontSize..MaxFontSize` (14..160) của `TextStyle`. Hệ số là đề xuất, chốt ở Q-T14 sau khi thử trên trang thật.
+
+**Ô nhập SFX (`SfxInput`, component dùng chung ở `src/shared/features/lettering/`):**
+- Một ô chữ với **gợi ý từ kho khi gõ**: khớp chữ, phiên âm, nghĩa, hiện tối đa 8 mục, mỗi mục xem trước bằng đúng font của biến thể.
+- **Chọn font**: danh sách font SFX trong danh mục (§3.7), lọc theo hệ chữ của ngôn ngữ đang nhập, mỗi dòng **hiển thị tên font bằng chính font đó và bằng chữ đang gõ**.
+- **Chỉnh cỡ**: 4 nút bậc S/M/L/XL. Ở màn Letterer có thêm thanh px 14..160 và nút "Vừa bóng" (đã có).
+- **Xem trước trực tiếp** chữ với font, cỡ, màu, viền hiện tại, trên nền giấy và trên ảnh khung (ở màn Letterer).
+- Bàn phím: `↑/↓` chọn gợi ý, `Enter` áp, `Esc` đóng. `Ctrl+[` / `Ctrl+]` giảm/tăng một bậc cỡ.
+- Dùng ở: dòng `sfx` của bàn viết kịch bản, bảng Thuộc tính của Letterer, ô dịch SFX, và màn quản lý kho của Admin.
+
+**Liên kết với chỗ dùng:**
+- `ScriptLine` (Kind `Sfx`) thêm `SfxEntryId?`, `SfxFontFamily?`, `SfxSizeLevel?`. Đây là **gợi ý của Writer** cho Letterer, không phải kiểu cuối cùng. Kịch bản bị khoá (`IsScriptFrozen`) thì không đổi được, theo luật đóng băng hiện có.
+- Letterer đặt SFX từ dòng kịch bản → kiểu khởi đầu = `Style` của biến thể (nếu có), ghi đè bằng font và bậc cỡ của dòng kịch bản (nếu Writer đã chọn), quy bậc ra px theo khổ trang. Sau đó Letterer chỉnh tự do.
+- Bàn dịch: SFX gốc có `SfxEntryId` và kho có biến thể ngôn ngữ đích → hiện khối "Từ kho SFX" (chữ + font + cỡ gợi ý). Người dịch bấm "Dùng" thì mới ghi bóng dịch (`Translated`). Nguồn ghi bằng giá trị mới `SfxLibrary` của enum `TranslationProvider`, hoặc để null nếu không thêm giá trị enum (Q-T9). Không qua `AiSuggestion` vì đây không phải AI.
+
+### 3.1. Mô hình dữ liệu SFX trên trang
 
 **Không thêm loại element, không đổi state machine.** Mọi trường mới đều nullable (event cũ đọc ra null = hành vi cũ).
 
@@ -100,6 +142,8 @@
 | `Skew` | `TextStyle` | −30..30 độ | Nghiêng chữ kiểu "lao tới" (khác `Rotation` xoay cả khối) |
 | `OuterStrokeColor`, `OuterStrokeWidth` | `TextStyle` | #RRGGBB, 0..16 | Viền ngoài thứ hai (viền kép kiểu SFX manga). Viền trong vẫn là `StrokeColor/StrokeWidth` |
 | `TextOpacity` | `TextStyle` | 0..1, null = 1 | Độ đục ruột chữ. 0 + viền = SFX rỗng ruột (Q-T4). `FillOpacity` hiện có là của nền bóng, không dùng lại |
+| `LetterSpacing` | `TextStyle` | −0.1..0.5 em, null = 0 | Giãn chữ. Rẻ vì chữ SFX đã đặt theo từng grapheme (§3.2). Mở lại Q4 của plan 12 (Q-T10) |
+| `Taper` | `TextStyle` | −1..1, null = 0 | Cỡ chữ to dần (dương) hoặc nhỏ dần (âm) từ ký tự đầu tới cuối, kiểu "ầm ẦM ẦM". Hệ số co giãn grapheme = 1 + Taper·(u − 0.5) |
 | `Gloss` | Bóng dịch (`TranslationElement`) | ≤ 40 ký tự, chỉ khi `KeepOriginal` | Chú thích nhỏ cạnh SFX gốc (Q1) |
 | `GlossX`, `GlossY` | Bóng dịch | px trang, null = tự đặt ngay dưới SFX | Cho Letterer kéo chú thích ra khỏi vùng cấm |
 
@@ -109,9 +153,9 @@
 - `NotApplicable` → vẽ SFX gốc, không chú thích.
 - `Pending` → không cho nộp trang (luật TRN đang có).
 
-**Thư viện SFX** (hai tầng, xem Q-T1/Q-T2):
-- *Kiểu SFX* = `TypographyPreset` với `UsageType = SoundEffect`. Mở rộng preset bằng một cột `StyleJson` chứa nguyên `TextStyle` đã `Validated()`, thay cho việc nhân đôi từng trường. Các trường cũ (FontFamily, FontSize…) giữ lại để tương thích. Letterer áp preset thì FE chép `StyleJson` vào element và ghi `Preset = tên preset`. Sửa preset **không** tự cập nhật element đã đặt (không có hiệu ứng ngầm). Có nút "Áp lại preset cho SFX của chương" chạy tường minh, mỗi element một version (BR-11).
-- *Từ điển SFX* = mục Bible loại Thuật ngữ, gắn thẻ `sfx`, nội dung có cấu trúc: chữ gốc, phiên âm, nghĩa, thẻ loại (va chạm, nổ, chuyển động, máy móc, thiên nhiên, cơ thể/cảm xúc, im lặng/không khí), và chữ tương đương theo từng ngôn ngữ kèm preset gợi ý. Dùng Bible thì có sẵn duyệt Bible, revision append-only và đưa được vào ngữ cảnh AI.
+**Thư viện SFX** = Kho SFX ở §3.0 (thay cho phương án `TypographyPreset` + Bible). Áp kiểu từ kho thì FE chép `Style` của biến thể vào element và ghi `Preset = khoá mục kho`. Sửa mục kho **không** tự cập nhật element đã đặt (không có hiệu ứng ngầm). Có nút "Áp lại kiểu kho cho SFX của chương" chạy tường minh, mỗi element một version (BR-11).
+
+**Dòng kịch bản ↔ kho ↔ element:** xem §3.0 (`ScriptLine.SfxEntryId/SfxFontFamily/SfxSizeLevel`). Element `SOUND_EFFECT` đặt từ dòng đó kế thừa liên kết qua `ScriptLineId` (đã có, BR-05), nên không cần thêm trường trên element.
 
 ### 3.2. Warp tham số — một công thức cho ba nơi vẽ
 
@@ -124,38 +168,46 @@
 - **Đồng bộ:** đặt công thức trong một file đặc tả ngắn (`LETTERER_SPEC.md` §5.6, mục con mới) kèm 6 bộ test vector (chữ, kiểu → toạ độ, góc từng grapheme, sai số ≤ 0.5px). FE (Vitest) và BE (xUnit) cùng chạy một bộ vector. Thêm ảnh golden cho từng warp ở BE.
 - **Giới hạn:** không làm mesh tự do, không làm chữ chạy theo đường Bézier vẽ tay (TypeBubbleX có, nhưng không lưu gọn và không đồng bộ được Skia).
 
-### 3.3. UI trong màn Letterer
+### 3.3. UI
 
 Theo `DESIGN_RULES.md`: dùng primitive `src/shared/ui/`, icon Lucide, cam studio cho hành động chính, violet chỉ cho AI, chữ ≥ `text-xs`, mọi chuỗi song ngữ vi/en.
 
-1. **Khối "Hiệu ứng âm thanh" ở Thuộc tính** (đã có màu, viền, nghiêng) thêm:
-   - Ô chọn **Dáng chữ** (7 dáng, biểu tượng nhỏ vẽ bằng SVG tĩnh) + thanh **Độ cong** −1..1. Chỉ lưu khi thả tay (quy tắc canvas).
-   - Thanh **Nghiêng chữ** −30°…30° (tách khỏi Góc xoay đã có).
-   - **Viền ngoài** bật/tắt + màu (đen/trắng/màu nhấn) + độ dày.
-   - **Rỗng ruột** bật/tắt (Q-T4).
-   - Nút **Lên trên / Xuống dưới** để đổi `ZIndex` so với các bóng khác. Đặt SFX **dưới tranh** không làm được vì lớp chữ luôn nằm trên ảnh trang (xem Q-T5).
-2. **Ngăn "Thư viện SFX"** (mở từ tab Thoại & SFX):
-   - Tab **Kiểu**: preset `SoundEffect` của Series + kiểu có sẵn của FE. Bấm để áp cho SFX đang chọn, hoặc "Áp cho mọi SFX của trang/chương" (gọi tuần tự, mỗi element một version, gặp 409 thì dừng và báo).
-   - Tab **Từ điển**: tìm theo chữ/phiên âm/nghĩa/thẻ loại. Bấm một mục thì đặt SFX mới với chữ và preset gợi ý của mục, hoặc thay chữ của SFX đang chọn.
-   - Letterer **không sửa** từ điển trực tiếp. Có nút "Đề xuất thêm vào từ điển" tạo mục Bible nháp theo luồng Bible hiện có.
+**Ô nhập + bộ chỉnh SFX dùng chung.** `SfxInput` (§3.0: chữ, gợi ý kho, font, cỡ) là phần **ưu tiên làm trước**. `SfxStyleControls` là phần chỉnh nâng cao: tách khối "Hiệu ứng âm thanh" hiện ở `LettererPropertyPanel.tsx` thành component trong `src/shared/features/lettering/`, dùng ở bảng Thuộc tính của Letterer, màn quản lý kho của Admin và ô dịch SFX. Nhờ vậy kiểu soạn trong kho và kiểu chỉnh trên trang là cùng một bộ công cụ. `SfxStyleControls` gồm:
+- **Chữ:** font và cỡ lấy từ `SfxInput` (danh mục §3.7, lọc theo hệ chữ của ngôn ngữ), đậm.
+- **Màu:** 3 màu nhanh (đã có) + ô màu hex.
+- **Viền:** viền trong (đã có), viền ngoài (màu + độ dày), rỗng ruột.
+- **Dáng:** Dáng chữ (7 dáng, biểu tượng SVG tĩnh) + Độ cong −1..1, Nghiêng chữ −30°…30°, To dần/Nhỏ dần (`Taper`), Giãn chữ (`LetterSpacing`).
+- **Khối:** Góc xoay (đã có, −45°…45°), Lên trên / Xuống dưới (`ZIndex`), Vừa bóng (đã có).
+- **Xem trước trực tiếp** với chữ đang chọn. Chỉ lưu khi thả tay (quy tắc canvas). Nút "Về mặc định".
+- Đặt SFX **dưới tranh** không làm được, vì lớp chữ luôn nằm trên ảnh trang (Q-T5).
+
+0. **Bàn viết kịch bản (Writer, `ScreenplayFlowEditor` TipTap):**
+   - Dòng `sfx` (đã có, kể cả mẫu chèn nhanh `insertQuickTemplate('sfx')`) dùng `SfxInput`. Gõ chữ thì hiện gợi ý từ kho. Bên cạnh có **ô chọn font** và **4 nút cỡ S/M/L/XL**. Chữ của dòng hiện ngay bằng font và cỡ tương đối đã chọn (cỡ trong kịch bản chỉ thu theo tỉ lệ, không theo px trang).
+   - Chọn từ kho → chữ của biến thể chính trong ngôn ngữ gốc của Series, font và bậc cỡ của biến thể, lưu `SfxEntryId`. Dòng hiện chip nhỏ "Kho: <khoá>". Sửa chữ thì chip đổi thành "đã chỉnh". Gõ chữ tự do (không có trong kho) vẫn chọn được font và cỡ.
+   - Gợi ý AI "SFX tiếp theo" (đã có) ưu tiên trả mục kho khớp trước khi sinh chữ mới (Q-T13).
+1. **Letterer, bảng Thuộc tính:** `SfxInput` ở đầu khối SFX (đổi chữ, font, cỡ px, áp mục kho), bên dưới là `SfxStyleControls`. Đặt SFX từ dòng kịch bản → kiểu khởi đầu theo §3.0 (biến thể kho, rồi ghi đè bằng font và bậc cỡ của Writer).
+2. **"Áp cho mọi SFX của trang/chương"** (font, hoặc toàn bộ kiểu): gọi tuần tự, mỗi element một version, gặp 409 thì dừng và báo số đã áp.
+2b. **Màn quản lý kho (Admin, màn cấu hình nền tảng):** danh sách mục lọc theo Loại/Ngôn ngữ. Soạn mục gồm khoá, loại, cường độ, ghi chú dùng, và bảng biến thể theo ngôn ngữ (chữ, phiên âm, nghĩa, font, bậc cỡ, kiểu qua `SfxInput` + `SfxStyleControls`). Lưu trữ mục. Màn này gọn, không có luồng duyệt.
 3. **Bàn dịch (L12):** thêm thanh chuyển chế độ xem cho SFX:
    - **Gốc**: chỉ lớp gốc.
    - **Dịch**: ảnh như độc giả sẽ thấy (theo Disposition).
    - **Song song**: SFX gốc mờ 35% nằm dưới bản dịch, để đặt bản dịch trùng hướng và cỡ.
    - Ô dịch SFX có thêm ô **Chú thích** (khi chọn Giữ gốc) và tay nắm kéo vị trí chú thích.
-   - Nút **"Lấy dáng từ bản gốc"** chép `Warp/WarpAmount/Skew/Rotation` từ SFX gốc sang bóng dịch (ý tưởng "ước lượng kiểu từ bản gốc" của BallonsTranslator, plan 12 §1.1).
+   - Nút **"Lấy dáng từ bản gốc"** chép `Warp/WarpAmount/Skew/Taper/Rotation` từ SFX gốc sang bóng dịch (ý tưởng "ước lượng kiểu từ bản gốc" của BallonsTranslator, plan 12 §1.1).
+   - Ô dịch SFX dùng `SfxInput`, nên người dịch chọn được font hợp hệ chữ của ngôn ngữ đích và chỉnh cỡ.
+   - Khối **"Từ kho SFX"** (khi SFX gốc có liên kết kho): hiện biến thể của ngôn ngữ đích kèm xem trước font và cỡ, bấm "Dùng" để ghi bóng dịch (§3.0).
 4. **Editor** (màn duyệt trang chữ và tab Bản dịch E12): cùng thanh chế độ xem Gốc/Dịch/Song song (chỉ đọc). Bộ lọc "Chỉ SFX" làm nổi các SFX trên trang. Nhận xét dùng ghim nhận xét trang (`PageComments`) có sẵn.
 
 ### 3.4. Luồng duyệt với Editor (không thêm trạng thái)
 
 - **Bản gốc:** SFX đi cùng trang chữ trong cổng duyệt hiện có. Khi nộp trang, BE kiểm thêm: hộp bao SFX sau warp không tràn khung trang, có cảnh báo tiếp tuyến với mép khung (khoảng cách 0 < d < 6px → **cảnh báo**, không chặn).
 - **Bản dịch:** nộp trang dịch thì chặn khi còn SFX `Pending` (đã có) và khi `Gloss` vượt 40 ký tự hoặc đè vùng cấm (**chặn**, giống chữ tràn cứng theo QĐ 6 của TASK-10.1). Editor trả sửa bằng ghim nhận xét trên SFX đó.
-- **Từ điển SFX:** mục mới đi qua duyệt Bible hiện có. Chỉ mục đã duyệt mới hiện trong thư viện của Letterer (mục nháp chỉ người đề xuất thấy).
+- **Kho SFX:** chỉ Admin sửa, không có luồng đề xuất/duyệt trong đợt này (Q-T12).
 
 ### 3.5. AI hỗ trợ (hợp với PanelForge.AI hiện có)
 
 - Dùng lại đường dịch TRN (provider Gemini/OpenAI/Azure, quota dịch, `AiSuggestion` theo Q7). **Không thêm provider.**
-- Prompt riêng cho `SOUND_EFFECT`. Đầu vào: chữ SFX gốc, mô tả hành động của khung (dòng kịch bản), các mục từ điển SFX khớp, ngôn ngữ đích. Đầu ra: phiên âm, nghĩa ngắn, 2–3 chữ tương đương (≤ 12 ký tự) và một phương án "giữ gốc + chú thích".
+- Prompt riêng cho `SOUND_EFFECT`. Đầu vào: chữ SFX gốc, mô tả hành động của khung (dòng kịch bản), các mục kho SFX khớp, ngôn ngữ đích. Đầu ra: phiên âm, nghĩa ngắn, 2–3 chữ tương đương (≤ 12 ký tự) và một phương án "giữ gốc + chú thích".
 - Kết quả là `AiSuggestion`. Chỉ khi Letterer bấm "Dùng" mới ghi vào bóng dịch (và ghi `AiSuggestionDecision`). Chỉ bật với provider LLM: LibreTranslate dịch theo từ nên kết quả với SFX rất kém.
 - Gợi ý **dáng/warp** bằng AI: **không làm**. Không có tín hiệu hình ảnh đáng tin, và dễ thành trang trí vô nghĩa (AGENTS.md §7.2).
 
@@ -164,28 +216,39 @@ Theo `DESIGN_RULES.md`: dùng primitive `src/shared/ui/`, icon Lucide, cam studi
 - **Ảnh độc giả và CBZ/PDF theo ngôn ngữ**: ghép ở server (`SkiaPageLetteringCompositor`) theo luật Disposition ở §3.1, gồm cả warp/nghiêng/viền kép/gloss. Ảnh gốc (`lang = original`) không đổi.
 - **Không** đưa phiên âm vào ảnh. **Không** sinh trang chú giải cuối chương trong đợt này (Q-T6).
 - Reader: có thể thêm nút "Xem bản gốc" dùng ảnh `lang=original` có sẵn. Đây là việc của plan 07, chỉ ghi lại ở đây (Q-T7).
-- Font: giữ 4 font hiện có. Nếu thêm font SFX (vd Dela Gothic One, OFL, có tiếng Việt) thì thêm cùng lúc vào `AllowedFonts`, `Exports/Fonts` (kèm `OFL-*.txt`) và FE `index.html`.
+- Font: theo danh mục §3.7. Ảnh xuất BE chỉ vẽ được font có file TTF trong `Exports/Fonts`.
+
+### 3.7. Danh mục font
+
+- **Một danh mục cố định trong mã**, thay cho `TextStyle.AllowedFonts` 4 font hiện nay. Mỗi font có: tên family, file TTF ở BE, các hệ chữ hỗ trợ (`latin`, `vietnamese`, `japanese`…), vai trò (`dialogue` | `sfx` | cả hai), giấy phép (chỉ OFL), file `OFL-*.txt`. BE phát danh mục qua API (`GetFontCatalog`), để FE lọc font theo ngôn ngữ của ấn bản/biến thể và tự nạp font từ Google Fonts.
+- **Không cho studio tải font lên:** rủi ro giấy phép (nhiều font comic thương mại cấm nhúng vào app/web), và server phải giữ file để Skia vẽ. Muốn thêm font thì đội thêm vào danh mục kèm bằng chứng giấy phép (Q-T11).
+- **Ứng viên font SFX** (phải kiểm `ofl/<font>/METADATA.pb` của `google/fonts` có subset `vietnamese` trước khi thêm, và kiểm bằng mắt dấu tiếng Việt trên chữ hoa):
+  - Đã kiểm ở plan 12: **Bangers** (đang dùng, có `vietnamese`), **Dela Gothic One** (`japanese` + `vietnamese`).
+  - Chưa kiểm: Bungee, Luckiest Guy, Rubik Mono One, Black Ops One, Chakra Petch, Sigmar One.
+  - Mục tiêu đợt đầu: 6–8 font SFX phủ các sắc thái mạnh/khối, tròn/vui, sắc/máy móc, viết tay. Font CJK khác chỉ thêm khi mở ấn bản CJK (Q5).
+- **Hệ chữ ↔ ngôn ngữ:** chọn font không có hệ chữ của ngôn ngữ thì FE cảnh báo, BE `Validated()` từ chối khi lưu bóng dịch.
 
 ---
 
 ## 4. Các đợt triển khai
 
-BE và FE làm độc lập được nhờ **hợp đồng chốt trước trong plan này** (§3.1, §3.2). FE có thể làm đợt F1 song song với B1/B2.
+BE và FE làm độc lập được nhờ **hợp đồng chốt trước trong plan này** (§3.0, §3.1, §3.2). FE dựng `SfxInput` trên dữ liệu giả trong lúc BE làm kho.
 
 | ID | Repo | Nội dung | Phụ thuộc | Ghi chú |
 |---|---|---|---|---|
-| **SFXT-B1** (TASK-14.2) | BE, QA | `TextStyle` thêm `Warp`, `WarpAmount`, `Skew`, `OuterStroke*`, `TextOpacity` (nullable, `Validated()`). `SkiaPageLetteringCompositor` vẽ theo §3.2. Test vector + ảnh golden. Hộp bao sau biến đổi dùng cho `TEXT_OVERFLOW` | Q-T3, Q-T4 | Không migration bảng (style nằm trong event/JSON) |
-| **SFXT-B2** (TASK-14.3) | BE, DB, QA | `Gloss`, `GlossX`, `GlossY` trên bóng dịch (`UpsertTranslationElement`, event, DTO). Luật: chỉ khi `KeepOriginal`, ≤ 40 ký tự, kiểm vùng cấm khi nộp trang dịch. Compositor vẽ gloss | Q1 (đã chốt) | Event cũ đọc = null |
-| **SFXT-B3** (TASK-14.4) | BE, DB, QA | `TypographyPreset.StyleJson` (TextStyle đầy đủ) + migration. API lọc theo `UsageType`. Quyền: Producer/Editor sửa, Letterer đọc | Q-T1 | Giữ các cột cũ |
-| **SFXT-F1** (TASK-14.1) | FE, QA | Thư viện SFX tab Kiểu (preset FE + preset Series qua API hiện có, chỉ đọc), áp cho SFX đang chọn / cả trang / cả chương. Thanh chế độ xem Gốc/Dịch/Song song ở bàn dịch và E12. Nút Lên trên/Xuống dưới | — | Làm ngay được, chưa cần BE mới |
-| **SFXT-F2** (TASK-14.5) | FE, QA | Điều khiển Dáng chữ/Độ cong/Nghiêng/Viền ngoài/Rỗng ruột. Vẽ warp trong overlay (SVG) và `compositePageRenderer` (Canvas 2D) theo §3.2, chạy cùng bộ test vector với BE. "Lấy dáng từ bản gốc" | Hợp đồng §3.1–3.2; merge sau SFXT-B1 | Mock API cho tới khi B1 xong |
-| **SFXT-F3** (TASK-14.6) | FE, QA | Ô Chú thích + tay nắm kéo trong bàn dịch, hiển thị gloss ở chế độ Dịch/Song song | SFXT-B2 | |
-| **SFXT-D1** (TASK-14.8) | BE, FE, QA | Từ điển SFX trên Bible (mục Thuật ngữ thẻ `sfx`, nội dung có cấu trúc). Tab Từ điển trong thư viện. "Đề xuất thêm" tạo mục nháp | Q-T2, SFXT-F1 | Nếu Q-T2 chọn entity riêng thì tách task BE |
-| **SFXT-A1** (TASK-14.9) | BE, FE, QA | Gợi ý AI cho SFX qua `AiSuggestion` (§3.5) | SFXT-D1 (dùng từ điển làm ngữ cảnh); có thể làm trước bản không có từ điển | Chỉ provider LLM |
-| **SFXT-R1** (TASK-14.7) | BE, FE, QA | Kiểm khi nộp: tiếp tuyến (cảnh báo), gloss đè vùng cấm (chặn). Bộ lọc "Chỉ SFX" cho Editor | SFXT-B1, SFXT-B2 | |
-| **SFXT-S1** (TASK-14.10) | hub | Cập nhật `LETTERER_SPEC.md` §4.2/§5.6 (warp, gloss, thư viện), spec V2.6 Module 2 và Nhật ký quyết định với các Q-T đã chốt | Sau khi Kiên chốt Q-T | Docs |
+| **SFXT-K1** (TASK-14.4) | BE, DB, QA | Kho SFX hệ thống: `SfxEntry`, `SfxVariant`, migration, seed 40–80 mục (`vi`, `en`), API tìm kiếm + Admin CRUD. Danh mục font (`GetFontCatalog`, thay `AllowedFonts`) + file TTF/OFL của font SFX mới. `ScriptLine` thêm `SfxEntryId`, `SfxFontFamily`, `SfxSizeLevel` | — (Q-T1/Q-T2 đã chốt; Q-T14/Q-T15 dùng số đề xuất) | **Ưu tiên 1** |
+| **SFXT-I1** (TASK-14.11) | FE, QA | Component `SfxInput` (gợi ý kho, chọn font xem trước bằng chính font, cỡ S/M/L/XL và px, phím tắt) + gắn vào dòng `sfx` của bàn viết kịch bản | Hợp đồng §3.0; merge sau SFXT-K1 | **Ưu tiên 1**, làm song song K1 bằng dữ liệu giả |
+| **SFXT-I2** (TASK-14.8) | FE, QA | `SfxInput` ở bảng Thuộc tính Letterer (quy bậc ra px, áp kiểu khởi đầu từ dòng kịch bản), "Áp cho mọi SFX", ô dịch SFX + khối "Từ kho SFX", màn quản lý kho của Admin | SFXT-I1, SFXT-K1 | **Ưu tiên 2** |
+| **SFXT-F1** (TASK-14.1) | FE, QA | Thanh chế độ xem Gốc/Dịch/Song song ở bàn dịch và E12. Nút Lên trên/Xuống dưới | — | Làm ngay được |
+| **SFXT-B2** (TASK-14.3) | BE, DB, QA | `Gloss`, `GlossX`, `GlossY` trên bóng dịch, luật và vẽ ở compositor | Q1 (đã chốt) | |
+| **SFXT-F3** (TASK-14.6) | FE, QA | Ô Chú thích + tay nắm kéo trong bàn dịch | SFXT-B2 | |
+| **SFXT-B1** (TASK-14.2) | BE, QA | `TextStyle` thêm `Warp`, `WarpAmount`, `Skew`, `OuterStroke*`, `TextOpacity`, `LetterSpacing`, `Taper`. Compositor vẽ theo §3.2. Test vector + ảnh golden | Q-T3, Q-T4, Q-T10 | Không migration bảng (style nằm trong event/JSON) |
+| **SFXT-F2** (TASK-14.5) | FE, QA | `SfxStyleControls` (dáng, độ cong, nghiêng, to dần, giãn chữ, viền ngoài, rỗng ruột). Vẽ warp trong overlay và `compositePageRenderer`. "Lấy dáng từ bản gốc" | SFXT-B1 | |
+| **SFXT-R1** (TASK-14.7) | BE, FE, QA | Kiểm khi nộp (tiếp tuyến cảnh báo, gloss đè vùng cấm chặn). Bộ lọc "Chỉ SFX" cho Editor | SFXT-B1, SFXT-B2 | |
+| **SFXT-A1** (TASK-14.9) | BE, FE, QA | Gợi ý AI cho SFX qua `AiSuggestion`, dùng kho làm ngữ cảnh | SFXT-K1 | Chỉ provider LLM |
+| **SFXT-S1** (TASK-14.10) | hub | Chốt Q-T còn mở. Cập nhật `LETTERER_SPEC.md`, spec V2.6 (Module 2, Writer) và Nhật ký quyết định | — | Docs |
 
-**Thứ tự đề xuất:** SFXT-F1 ‖ SFXT-B1 ‖ SFXT-B2 → SFXT-F2, SFXT-F3 → SFXT-R1 → SFXT-B3 → SFXT-D1 → SFXT-A1. SFXT-S1 chạy ngay sau khi chốt câu hỏi.
+**Thứ tự đề xuất:** (SFXT-K1 ‖ SFXT-I1) → SFXT-I2, SFXT-S1 chốt các câu còn mở song song. Song song nhánh bản dịch: SFXT-F1 ‖ SFXT-B2 → SFXT-F3. Sau đó SFXT-B1 → SFXT-F2 → SFXT-R1. SFXT-A1 làm cuối.
 
 ---
 
@@ -198,24 +261,39 @@ BE và FE làm độc lập được nhờ **hợp đồng chốt trước trong
 | Vẽ SVG từng grapheme chậm khi trang có nhiều SFX | Chỉ dùng đường vẽ grapheme khi `Warp ≠ none`. Không vẽ lại trong lúc kéo, chỉ khi thả |
 | Hộp bao sau warp làm cảnh báo vùng cấm nhiều hơn trước | Dùng hộp bao thật (đa giác) cho vùng cấm, không dùng hộp chữ nhật lớn |
 | Dấu tiếng Việt chồng trên chữ hoa Bangers bị cắt khi cong mạnh | Giới hạn `WarpAmount` cho `vi` hoặc thêm khoảng đệm trên. Kiểm bằng mắt trên ảnh golden |
-| Preset Series sửa đổi làm người dùng tưởng SFX cũ cũng đổi theo | Không cập nhật ngầm. Hiện nhãn "khác preset" khi style element khác `StyleJson` |
-| Từ điển trên Bible làm phình Bible và lẫn với thuật ngữ cốt truyện | Thẻ `sfx` riêng, bộ lọc riêng trong màn Bible (Q-T2) |
+| Admin sửa mục kho làm người dùng tưởng SFX cũ cũng đổi theo | Không cập nhật ngầm. Element chỉ chép kiểu lúc đặt |
+| Nạp nhiều font để xem trước trong ô chọn font làm chậm trang | Chỉ nạp font khi mở danh sách, Google Fonts chia lát `unicode-range`. Giới hạn 6–8 font SFX |
+| Cỡ bậc quy ra px không hợp mọi khổ trang (webtoon dọc rất cao) | Quy theo chiều cao **khung** thay vì trang khi trang là dạng dọc; chốt ở Q-T14 |
+| Font không có dấu tiếng Việt làm vỡ chữ | Danh mục ghi hệ chữ, FE lọc và BE `Validated()` từ chối (§3.7) |
 | Đổi hợp đồng event (`TextStyle`, bóng dịch) | Chỉ thêm trường nullable. Test đọc event cũ |
 
 ---
 
 ## 6. Câu hỏi cần Kiên chốt
 
+**Đã chốt (2026-12-03):**
+
+| # | Quyết định |
+|---|---|
+| Q-T1, Q-T2 | Kho SFX là **bảng dữ liệu riêng, một kho nhỏ dùng chung cả hệ thống**, Admin soạn. Không dùng Bible hay `TypographyPreset`. Trọng tâm là ô nhập: font và cỡ |
+
+**Còn mở:**
+
 | # | Câu hỏi | Đề xuất |
 |---|---|---|
-| Q-T1 | Kiểu SFX dùng lại `TypographyPreset` (thêm `StyleJson`) hay tạo bảng preset SFX riêng? Preset cấp Series hay cấp Studio? | Dùng lại `TypographyPreset`, cấp Series |
-| Q-T2 | Từ điển SFX lưu ở Bible (mục Thuật ngữ, thẻ `sfx`) hay entity riêng `SfxLexiconEntry`? | Bible: có sẵn duyệt, revision và ngữ cảnh AI |
-| Q-T3 | Plan 12 (mục SFX-08) loại warp vì cho là trang trí. Nay có làm warp tham số 7 dáng không? | Có, vì warp là một phần ngữ nghĩa của SFX (đường chuyển động). Q4 (bóng đổ, giãn chữ) vẫn giữ là không làm |
-| Q-T4 | Có làm viền kép và chữ rỗng ruột không? | Có cả hai, chi phí nhỏ và là kiểu SFX phổ biến |
-| Q-T5 | SFX "dưới tranh" (chữ nằm sau nhân vật): bỏ, hay dựa vào lớp SFX vẽ tay của Artist (Q6)? | Bỏ. Lớp chữ luôn ở trên ảnh. Khi cần SFX sau nhân vật, Artist vẽ tay trên lớp riêng |
-| Q-T6 | Có sinh trang chú giải SFX cuối chương cho ấn bản dịch không? | Không làm đợt này |
-| Q-T7 | Reader có nút "Xem bản gốc" không? | Có, nhưng đưa vào plan 07 (Reader), ngoài phạm vi plan này |
-| Q-T8 | Phiên âm có in lên ảnh không (kiểu gốc / romaji / dịch)? | Không. Chỉ lưu trong từ điển để tra |
+| Q-T3 | Có làm warp tham số 7 dáng không? Plan 12 (mục SFX-08) từng loại warp | Có, vì dáng chữ mang nghĩa chuyển động. Làm sau phần kho và ô nhập |
+| Q-T4 | Có làm viền kép và chữ rỗng ruột không? | Có cả hai |
+| Q-T5 | SFX dưới tranh | Bỏ, dùng lớp SFX vẽ tay của Artist (Q6) |
+| Q-T6 | Trang chú giải SFX cuối chương | Không làm đợt này |
+| Q-T7 | Nút "Xem bản gốc" ở Reader | Có, đưa vào plan 07 |
+| Q-T8 | In phiên âm lên ảnh | Không, chỉ lưu trong kho |
+| Q-T9 | Dùng biến thể kho trong bàn dịch có ghi nguồn bằng giá trị mới `SfxLibrary` của `TranslationProvider` không? | Có, để thống kê và truy vết |
+| Q-T10 | Mở lại Q4 của plan 12 cho **giãn chữ** (bóng đổ vẫn không làm)? | Có, vì giãn chữ gần như miễn phí khi chữ đã đặt theo grapheme |
+| Q-T11 | Cho studio tải font riêng lên không? | Không. Chỉ font OFL trong danh mục |
+| Q-T12 | Kho theo Studio/Series và luồng người dùng đề xuất mục | Để đợt sau. Đợt này chỉ Admin soạn |
+| Q-T13 | AI "SFX tiếp theo" ở bàn viết ưu tiên trả mục kho? | Có |
+| Q-T14 | Hệ số bậc cỡ S/M/L/XL (0.025 / 0.04 / 0.06 / 0.085 × chiều cao trang), quy theo khung với trang dọc | Dùng số đề xuất, chỉnh sau khi thử trên 2–3 trang thật |
+| Q-T15 | Danh sách font SFX đợt đầu (6–8 font) | Bangers, Dela Gothic One + 4–6 font chọn từ danh sách ứng viên §3.7 sau khi kiểm subset `vietnamese` |
 
 ---
 
@@ -241,3 +319,4 @@ BE và FE làm độc lập được nhờ **hợp đồng chốt trước trong
 | Ngày | Task | Repo | Ghi chú |
 |---|---|---|---|
 | 2026-12-03 | Lập plan | hub | Đọc code `trungkien` (BE/FE), tham khảo nguồn ngoài, nối tiếp plan 12 |
+| 2026-12-03 | Chốt Q-T1/Q-T2 | hub | Kiên: kho SFX riêng, nhỏ, dùng chung cả hệ thống; trọng tâm ô nhập (font, cỡ). Thêm §3.0, §3.7, ô nhập ở bàn viết kịch bản, SFXT-K1/I1/I2 |

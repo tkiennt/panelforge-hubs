@@ -4,11 +4,13 @@ title: SFXT-A1. [BE+FE] AI gợi ý phiên âm, nghĩa và chữ tương đươn
 status: To Do
 assignee: []
 created_date: '2026-12-03T04:15:54Z'
+updated_date: '2026-12-03T04:27:23Z'
 labels:
   - translation
   - ai
   - sfx
-dependencies: []
+dependencies:
+  - TASK-14.4
 references:
   - panelforge-hub/docs/note/plans/14_SFX_TOOL_PLAN.md
   - panelforge-hub/docs/note/plans/12_SFX_MULTILINGUAL_PLAN.md
@@ -21,7 +23,7 @@ ordinal: 163000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Dịch nhanh của TRN dịch SFX như câu thường, nên kết quả với từ tượng thanh rất kém. Đây là SFX-06 của plan 12, làm theo plan 14_SFX_TOOL_PLAN.md §3.5: dùng lại provider, quota dịch và AiSuggestion của TASK-10 (Q7), không thêm provider. Chỉ bật với provider LLM. Có thể làm trước TASK-14.8 (Từ điển SFX), khi đó gợi ý chưa có ngữ cảnh từ điển.
+Dịch nhanh của TRN dịch SFX như câu thường, nên kết quả với từ tượng thanh rất kém. Đây là SFX-06 của plan 12, làm theo plan 14_SFX_TOOL_PLAN.md §3.5: dùng lại provider, quota dịch và AiSuggestion của TASK-10 (Q7), không thêm provider. Chỉ bật với provider LLM. Dùng kho SFX hệ thống (TASK-14.4) làm ngữ cảnh: mục kho khớp được ưu tiên trả trước khi sinh chữ mới.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
