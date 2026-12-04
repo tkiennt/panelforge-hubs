@@ -92,8 +92,8 @@ sudo ./deploy.sh --force                         # cả 2 môi trường
 File trong `deploy/staging` đổi (compose, Caddyfile, deploy.sh) thì VM **không tự nhận**. Phải chạy lại bootstrap với nhánh chứa bản mới:
 
 ```bash
-cd /opt/panelforge/src-main && sudo git fetch origin deploy \
-  && sudo git show FETCH_HEAD:deploy/staging/bootstrap.sh > /root/panelforge-bootstrap.sh \
+cd /opt/panelforge/src-main && sudo git fetch -q origin deploy \
+  && sudo git show origin/deploy:deploy/staging/bootstrap.sh | sudo tee /root/panelforge-bootstrap.sh > /dev/null \
   && sudo bash /root/panelforge-bootstrap.sh deploy
 ```
 
@@ -152,6 +152,16 @@ sudo docker compose exec -T postgres-main pg_dump -U panelforge -Fc panelforge >
 5. Promote theo quy trình nhóm (`dev` → `main` qua `promote_branch.ps1`), theo dõi `journalctl -fu panelforge-deploy`.
 
 ---
+
+## 6B. Dự phòng (backup ngoài VM + host dự phòng)
+
+Mọi thứ của BE nằm trên 1 VM, nên có 3 lớp dự phòng (chi tiết và các bước: `PanelForge_FA26SE251/deploy/standby/README.md`):
+
+| Lớp | Cách làm | Khi nào dùng |
+|---|---|---|
+| A. Backup ngoài VM | `deploy/staging/backup-offsite.sh`, timer `panelforge-backup` 02:00 giờ VN: dump `pg_main` → R2 `panelforge-backup/db/`, khoá Data Protection → `dp/`, ảnh → bucket `panelforge-assets-standby` (cùng khoá object với AssetStorage R2). Giữ 14 ngày. | Luôn chạy; cần biến `R2_*` trong `.env` |
+| B. BE dự phòng | Render Blueprint `deploy/standby/render.yaml` (API + AI + Postgres 17, build từ `main`, ảnh đọc từ bucket R2); `deploy/standby/restore.sh db <url>` nạp dump mới nhất | Chỉ tạo khi VM sập |
+| C. FE dự phòng | Netlify build `main` theo `panelforge-fe/netlify.toml`, cùng biến `VITE_*`; domain thêm vào Firebase Authorized domains và `MAIN_FE_ORIGIN_2` (CORS) | Khi Cloudflare Pages lỗi, hoặc trỏ sang BE dự phòng |
 
 ## 7. Giới hạn đã biết
 
