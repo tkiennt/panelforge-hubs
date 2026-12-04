@@ -1,6 +1,7 @@
-# 16 · GIAO DIỆN BÀN ĐẶT CHỮ (`LTD`)
+# 16 · GIAO DIỆN MÀN LETTERER (`LTD`)
 
-> **Phạm vi:** màn **Đặt chữ** của Letterer (`/…/letterer-desk`, chế độ "Đặt chữ"; chế độ "Dịch" dùng chung khung). **Repo:** `panelforge-fe`. Không đổi BE, state machine hay quyền.
+> **Phạm vi:** mọi màn của Letterer: bàn **Đặt chữ**, chế độ **Dịch**, **Việc của tôi**, **Bảng việc**, **Lịch**. **Repo:** chủ yếu `panelforge-fe`; BE chỉ khi ghi rõ. Không đổi state machine hay quyền.
+> **Cập nhật 2026-12-05:** thêm §7–§9 sau khi đi lại các màn bằng tài khoản Letterer seed (1366×768) và dịch thử trọn trang 1 Ch.10 sang EN.
 > **Lập ngày:** 2026-12-04 · đọc code nhánh `trungkien` + ảnh chụp Ch.10 Dragonball (Trang 1, 8/14 bóng).
 > **Nối tiếp:** `08_UI_QUALITY_PLAN.md`, `14_SFX_TOOL_PLAN.md` (Q-T16: font/cỡ SFX là việc của Letterer), `13_SHARED_UI_CONSOLIDATION_PLAN.md`.
 
@@ -60,3 +61,45 @@ Mỗi bước: `npm run typecheck`, `npm run i18n:check`, vitest các file lette
 | 2026-12-04 | **User chốt:** Writer gộp Hành động + Dẫn truyện thành một loại **Lời dẫn** (lưu `Narration`, đọc được cả `Action` cũ); thanh loại dòng còn 7 (Ctrl+1..7). Dữ liệu cũ tạo lại được, không migration | FE `51deda84`, BE `30091611` |
 
 Còn mở: dòng SFX hiện nhãn "Nhân vật: (SFX)" — sửa trong LTD-09. BE vẫn giữ enum `Action` (mặc định của entity, AI gợi ý dòng) và coi như Lời dẫn.
+
+## 7. Màn danh sách việc (P1)
+
+| ID | Hiện tại (đã xem 2026-12-05) | Đề xuất |
+|---|---|---|
+| **LTD-12** | "Việc của tôi" chỉ có 4 việc Đặt chữ; Bảng việc (lọc "Của tôi") có thêm **11 việc Translate · EN** không hiện ở đây. Letterer không có lối vào việc dịch từ trang chính | Tìm nguyên nhân (lọc theo stage hay theo loại việc) rồi hiện cả việc Dịch, nhóm theo chương: "Đặt chữ" / "Dịch · EN", nút mở thẳng `desk?…&lang=en` |
+| **LTD-13** | "Việc của tôi": phụ đề "Bắt đầu, **tải artwork**…" (của Artist); nhãn "Sản xuất trang 1-1"; nút "Mở bàn đặt chữ" màu hồng (ngoài bảng màu ngữ nghĩa); ô chọn "Toàn bộ Studio" trùng tab "Toàn Studio"; mỗi thẻ chương rộng hết màn nhưng chỉ chứa 1 ô trang 340px | Phụ đề theo vai trò; nhãn "Trang 1"; nút chính dùng `.btn-cta-primary`; bỏ ô chọn trùng; ô trang xếp lưới nhiều cột trong thẻ chương |
+| **LTD-14** | Bảng việc lọc "Của tôi" vẫn hiện 7 làn công đoạn, 5 làn trống (Pencil, Ink, Color, Duyệt…); khối lọc chiếm ~160px; tiêu đề "Duyệt cả chương" xuống dòng | Khi lọc "Của tôi": chỉ hiện làn của công đoạn mình (Letter, Translate); khối lọc thu gọn còn một hàng, mở rộng khi cần |
+| **LTD-15** | Lịch: mọi chương ghi "Chưa có hạn" dù việc Letterer có hạn (16/12, 27/12); không thấy hạn của chính mình. Vào Lịch thì sidebar đổi sang ngữ cảnh Studio ("Về Sảnh Studio"), nhãn vai trò thành "Thành viên" | Thêm hàng/mốc **hạn việc của tôi** (lô việc), chương không có hạn chương thì lấy hạn lô sớm nhất; giữ sidebar series và nhãn vai trò như các màn khác |
+
+## 8. Bàn làm việc, cả hai chế độ (P1)
+
+| ID | Hiện tại | Đề xuất |
+|---|---|---|
+| **LTD-16** | Ở 1366px: menu app 256px + cột trang 190px + cột phải ~370px, canvas còn ~540px | Vào bàn làm việc thì tự thu menu app thành dải icon (nút thu gọn đã có, nhớ lựa chọn); kết hợp LTD-05 |
+| **LTD-17** | Trang đã duyệt (chỉ xem) vẫn hiện nút "Gỡ" ở từng dòng và cụm Thứ tự đọc / Vùng cấm | Chỉ xem → ẩn nút sửa, giữ chọn/cuộn tới bóng; banner "Đã duyệt" đã có |
+
+## 9. Chế độ Dịch (P0–P1)
+
+Rút ra khi dịch thử trang 1 Ch.10 (23 câu, OpenAI): phải dịch lại 2 lần, gỡ 1 xung đột, sửa tay 14 bóng lố trước khi nộp được.
+
+| ID | Hiện tại | Đề xuất |
+|---|---|---|
+| **LTD-18** (P0) | Gợi ý dịch chỉ giữ trong bộ nhớ (`useTranslationDesk` `useState`), tải lại trang là mất, phải gọi AI lại (tốn quota) | Giữ gợi ý chưa dùng theo `chương/ngôn ngữ/trang` qua `sessionStorage` cho tới khi dùng/bỏ hoặc acceptance token hết hạn (kiểm hạn `TranslationSuggestionTokens` trước khi làm) |
+| **LTD-19** (P0) | "Dùng tất cả" bỏ qua gợi ý lố chữ (chỉ báo số đã bỏ qua); bóng lố phải sửa từng cái: thoại bấm "Vừa bóng", SFX **không có** "Vừa bóng" chỉ có "To hơn" 10%/lần | Nút **"Sửa lố cả trang"**: thoại → vừa cỡ chữ; SFX → giảm cỡ chữ trước, chưa đủ thì nới khung (giới hạn +40%); cuối cùng liệt kê ô vẫn lố, bấm để nhảy tới. "Dùng tất cả" dùng luôn gợi ý lố rồi chạy bước này |
+| **LTD-20** | Xung đột (ô vừa sửa nơi khác) chỉ hiện toast "Bóng này…", không ghi K mấy; nút nộp khoá với "Còn ô xung đột chưa chọn bản" | Toast và lý do khoá ghi số ô (K8), bấm để nhảy tới ô; ô xung đột có viền cảnh báo trong danh sách |
+| **LTD-21** | Gợi ý AI sai nghĩa rõ (K13 "chế độ trọng lực ngược" → "toxic black power juice"); nhãn "Gợi ý AI · Lố chữ" vẫn hiện sau khi đã dùng | Kiểm tra cấu hình "Dùng ngữ cảnh Bible" và ngữ cảnh khung gửi cho provider (BE, plan 11); ẩn khối gợi ý sau khi đã dùng |
+| **LTD-22** | Đặt chữ: dòng SFX hiện "Nhân vật: (SFX) BEEP!" (đã ghi ở LTD-09) | Gộp vào LTD-09: nhãn "SFX", không có người nói |
+
+## 10. Thứ tự làm đề xuất (cập nhật)
+
+1. **P0 Dịch:** LTD-18, LTD-19 (đỡ tốn quota và thao tác nhiều nhất).
+2. **Việc của tôi / Bảng việc:** LTD-12 (lối vào việc dịch), LTD-13, LTD-14.
+3. **Khung bàn làm việc:** LTD-16, LTD-05, LTD-08, LTD-17, rồi LTD-03/04/09/10 (cột phải).
+4. LTD-15 (Lịch, có thể cần BE trả hạn lô), LTD-20, LTD-21, LTD-06/07/11.
+
+Kiểm như §4: typecheck, i18n, vitest đúng file đã sửa; trình duyệt bằng Letterer seed, Ch.10 Dragonball, 1366 và 1920px.
+
+### Cần user chốt thêm
+
+4. **LTD-19:** cho phép tự nới khung SFX tới +40% không, hay chỉ giảm cỡ chữ (khung giữ như bản gốc)?
+5. **LTD-16:** tự thu menu app khi vào bàn làm việc, hay chỉ nhớ lựa chọn của người dùng?
