@@ -48,3 +48,13 @@ Mỗi bước: `npm run typecheck`, `npm run i18n:check`, vitest các file lette
 1. **LTD-04:** nút nộp khi còn dòng chưa đặt — disabled kèm lý do (đề xuất), hay cho nộp kèm xác nhận?
 2. **LTD-05:** cột trang dạng thumbnail hẹp (đề xuất) hay bỏ hẳn cột, chỉ dùng dải trang dưới canvas?
 3. **LTD-10:** hàng nút icon (đề xuất) hay một nút "+" mở menu?
+
+## 6. Nhật ký
+
+| Ngày | Việc | Commit |
+|---|---|---|
+| 2026-12-04 | LTD-01 xong: phân loại dòng theo `kind` (SFX, dẫn truyện) | FE `88164cc0` |
+| 2026-12-04 | LTD-02 xong: một vùng cuộn ở cột phải, khung danh sách không bị ép cắt (cả Artist sidebar) | FE `f7656081` |
+| 2026-12-04 | **User chốt:** SFX có trong kịch bản phải đặt hết mới được nộp trang. BE cổng nộp Lettering đếm thêm dòng `Kind = Sfx` | BE `1b1fa47a` |
+
+Còn mở: dòng dẫn truyện (`Kind = Narration`) FE đã tính vào số phải đặt, BE chưa chặn. Dòng SFX hiện nhãn "Nhân vật: (SFX)" — sửa trong LTD-09.
