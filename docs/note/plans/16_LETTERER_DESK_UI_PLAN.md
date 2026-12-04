@@ -59,7 +59,7 @@ Mỗi bước: `npm run typecheck`, `npm run i18n:check`, vitest các file lette
 | 2026-12-04 | **User chốt:** SFX có trong kịch bản phải đặt hết mới được nộp trang. BE cổng nộp Lettering đếm thêm dòng `Kind = Sfx` | BE `1b1fa47a` |
 | 2026-12-04 | **User chốt:** màn Đặt chữ chỉ hiện Thoại (kể cả suy nghĩ) và SFX; Hành động / Lời dẫn không đặt, không tính | FE `04560446` |
 | 2026-12-04 | **User chốt:** Writer gộp Hành động + Dẫn truyện thành một loại **Lời dẫn** (lưu `Narration`, đọc được cả `Action` cũ); thanh loại dòng còn 7 (Ctrl+1..7). Dữ liệu cũ tạo lại được, không migration | FE `51deda84`, BE `30091611` |
-| 2026-12-05 | LTD-18 xong: gợi ý dịch chưa dùng giữ qua tải lại (`sessionStorage`, 25 phút < vé 30 phút, bỏ khi chữ gốc đổi). LTD-19 xong: nút "Sửa lố cả trang" (thoại vừa cỡ chữ; SFX thu chữ rồi nới khung từng 10% tới +40%, theo đề xuất ở lựa chọn 4), liệt kê ô còn lố; "Dùng tất cả" nhận cả gợi ý lố rồi sửa. Chưa thử trên trình duyệt: các trang dịch đang Chờ duyệt | FE `f173b343` |
+| 2026-12-05 | LTD-18 xong: gợi ý dịch chưa dùng giữ qua tải lại (`sessionStorage`, 25 phút < vé 30 phút, bỏ khi chữ gốc đổi). LTD-19 xong: nút "Sửa lố cả trang" (thoại vừa cỡ chữ; SFX thu chữ rồi nới khung từng 10% tới +40%, theo đề xuất ở lựa chọn 4), liệt kê ô còn lố; "Dùng tất cả" nhận cả gợi ý lố rồi sửa. Đã thử trên Ch.6 EN (rút trang): gợi ý còn sau tải lại; "Sửa lố" thu K4 từ 26px về 14px, báo ô còn lố. Sửa thêm: vé gợi ý chỉ đi với một lần lưu (trước đó "Dùng tất cả" rồi thu chữ bị 409) | FE `f173b343`, `e822ab1e` |
 
 Còn mở: dòng SFX hiện nhãn "Nhân vật: (SFX)" — sửa trong LTD-09. BE vẫn giữ enum `Action` (mặc định của entity, AI gợi ý dòng) và coi như Lời dẫn.
 
