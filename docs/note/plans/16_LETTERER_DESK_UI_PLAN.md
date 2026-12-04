@@ -56,5 +56,7 @@ Mỗi bước: `npm run typecheck`, `npm run i18n:check`, vitest các file lette
 | 2026-12-04 | LTD-01 xong: phân loại dòng theo `kind` (SFX, dẫn truyện) | FE `88164cc0` |
 | 2026-12-04 | LTD-02 xong: một vùng cuộn ở cột phải, khung danh sách không bị ép cắt (cả Artist sidebar) | FE `f7656081` |
 | 2026-12-04 | **User chốt:** SFX có trong kịch bản phải đặt hết mới được nộp trang. BE cổng nộp Lettering đếm thêm dòng `Kind = Sfx` | BE `1b1fa47a` |
+| 2026-12-04 | **User chốt:** màn Đặt chữ chỉ hiện Thoại (kể cả suy nghĩ) và SFX; Hành động / Lời dẫn không đặt, không tính | FE `04560446` |
+| 2026-12-04 | **User chốt:** Writer gộp Hành động + Dẫn truyện thành một loại **Lời dẫn** (lưu `Narration`, đọc được cả `Action` cũ); thanh loại dòng còn 7 (Ctrl+1..7). Dữ liệu cũ tạo lại được, không migration | FE `51deda84`, BE `30091611` |
 
-Còn mở: dòng dẫn truyện (`Kind = Narration`) FE đã tính vào số phải đặt, BE chưa chặn. Dòng SFX hiện nhãn "Nhân vật: (SFX)" — sửa trong LTD-09.
+Còn mở: dòng SFX hiện nhãn "Nhân vật: (SFX)" — sửa trong LTD-09. BE vẫn giữ enum `Action` (mặc định của entity, AI gợi ý dòng) và coi như Lời dẫn.
