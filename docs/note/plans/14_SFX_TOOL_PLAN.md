@@ -287,6 +287,7 @@ BE và FE làm độc lập được nhờ **hợp đồng chốt trước trong
 | Q-T13 | AI "SFX tiếp theo" ưu tiên mục kho | Có |
 | Q-T14 | Hệ số bậc cỡ | S 0.025 · M 0.04 · L 0.06 · XL 0.085 × chiều cao trang (trang dọc: × chiều cao khung). Chỉnh sau khi thử trên trang thật |
 | Q-T15 | Font SFX đợt đầu | Bangers, Dela Gothic One + 4–6 font từ danh sách ứng viên §3.7, chỉ font có subset `vietnamese` và qua kiểm bằng mắt. Tổng 6–8 font |
+| Q-T16 (2026-12-04, đổi §3.0 mục 0) | Ô font / cỡ S–XL / nút "Nhất quán" trên màn Writer | **Bỏ khỏi màn Writer.** Chọn font và cỡ là việc của Letterer. Dòng `sfx` của Writer chỉ nhập chữ; gợi ý đã lưu (`SfxEntryId`, font, bậc cỡ) vẫn giữ khi lưu kịch bản. FE `f09c1085` gỡ `WriterSfxHintBar` |
 
 ---
 
