@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-03T04:14:59Z'
-updated_date: '2026-12-03T06:45:39Z'
+updated_date: '2026-12-05T08:56:45Z'
 labels:
   - letterer
   - sfx
@@ -30,8 +30,8 @@ SFX manga thường uốn theo đường chuyển động, nghiêng kiểu lao t
 <!-- AC:BEGIN -->
 - [x] #1 TextStyle nhận Warp, WarpAmount, Skew, OuterStrokeColor, OuterStrokeWidth, TextOpacity, LetterSpacing, Taper đều nullable; Validated() chặn giá trị ngoài miền ở plan 14 §3.1
 - [x] #2 Event cũ không có các trường này vẫn đọc được và ảnh xuất không đổi
-- [ ] #3 SkiaPageLetteringCompositor vẽ từng grapheme theo công thức §3.2, có ảnh golden cho 7 dáng
-- [ ] #4 Kiểm TEXT_OVERFLOW dùng hộp bao sau biến đổi
+- [x] #3 SkiaPageLetteringCompositor vẽ từng grapheme theo công thức §3.2, có ảnh golden cho 7 dáng
+- [x] #4 Kiểm TEXT_OVERFLOW dùng hộp bao sau biến đổi
 - [x] #5 Bộ test vector dùng chung (chữ, kiểu → toạ độ và góc từng grapheme) là file JSON trong repo BE mà FE chép sang được, xUnit chạy qua
 <!-- AC:END -->
 
@@ -47,4 +47,6 @@ SFX manga thường uốn theo đường chuyển động, nghiêng kiểu lao t
 - STILL OPEN #3: only smoke render tests per shape (SkiaSfxWarpRenderTests), no golden images yet.
 - STILL OPEN #4: wrapping/overflow in the BE renderer measures with GlyphMaxScale (taper, bulge), but TEXT_OVERFLOW in LetteringWarningRules does not use the bounding box after the transform yet.
 - The FE half (TASK-14.5) sits uncommitted in worktree panelforge-agent-task-14-4/panelforge-fe: sfxWarp.ts + tests on the same JSON, overlay SVG per grapheme, Canvas export, SfxShapeControls, locales; the 'Lấy dáng từ bản gốc' button is not done.
+
+2026-12-05 (verify, no new code): #3 and #4 were already delivered by BE 6aa680a4 on trungkien (golden PNGs for 7 shapes in test/PanelForge.UnitTests/TestData/sfx-golden, SkiaSfxWarpGoldenTests; TEXT_OVERFLOW via SfxWarp.GlyphBounds in LetteringWarningRules, SfxWarpedOverflowTests) but the ACs were never ticked. Re-checked: dotnet build OK; filter SfxWarp|SkiaPageLetteringCompositor|SfxGloss|TextStyle|SkiaSfxWarpGolden = 63/63 pass. Tolerance is per-channel 48 with max 0.2% differing pixels, not the ±1px of plan 12 Q9 (anti-aliasing differs between machines). Remaining: the FE half TASK-14.5.
 <!-- SECTION:NOTES:END -->
