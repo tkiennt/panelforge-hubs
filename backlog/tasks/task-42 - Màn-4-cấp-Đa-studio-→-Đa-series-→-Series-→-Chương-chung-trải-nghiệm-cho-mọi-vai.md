@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-05T08:00:17Z'
-updated_date: '2026-12-05T09:03:17Z'
+updated_date: '2026-12-05T09:35:43Z'
 labels:
   - writer
   - artist
@@ -42,4 +42,16 @@ Kiên 05/12 yêu cầu kế hoạch màn 4 cấp cho ba vai sáng tác. Theo spe
 
 <!-- SECTION:NOTES:BEGIN -->
 05/12 Kiên chốt K1–K4 (plan 17 §3.7): mở rộng ra Producer, Editor, Publisher. K1 Editor: sidebar ghi "Việc của tôi", màn/task gọi "Cần duyệt", không thêm Bảng việc riêng. K2 gộp Lịch về StudioScheduleView, bỏ EditorScheduleView. K3 khung chương chung hai bước (CTR-05 vai sáng tác, CTR-11 Producer/Editor dùng vỏ). K4 Publisher là vai cấp studio, vào mô hình cấp (spec phải sửa trước). Thêm CTR-08..12 = TASK-42.8..42.12. Q1–Q8 vẫn chờ (chặn CTR-03, CTR-04).
+
+Đợt 1 (giao 05/12, điều phối: phiên Share UI). FE merge vào `trungkien-ui-fix-0512` (Kiên kiểm trước khi vào trungkien); BE vào `trungkien`.
+
+| Task | Phiên giữ | Trạng thái |
+|---|---|---|
+| 42.1 CTR-01 [BE] API series của tôi | ctr-01-be (mới) | Đang làm |
+| 42.8 CTR-08 buildNav | Share UI | Done (FE 50a2adde; L01: Letterer dùng trang chủ studio + my-work chung, a22bbb21) |
+| 42.9 CTR-09 sidebar cấp 1 | Share UI | Kế tiếp |
+| 42.10 CTR-10 một màn Lịch | Shared component | Done (1770cb8b); Editor kiểm phía Editor |
+| 42.12 CTR-12 sửa spec Publisher | publisher-studio-role | Đang làm (đợt 1 chỉ phần spec) |
+
+Lưu ý: CTR-02/08/10 đã lỡ vào `trungkien` (ee8b0235) trước khi có quy định ui-fix; đã gộp cùng nội dung vào `trungkien-ui-fix-0512` (541cafd2). `trungkien` chưa push; chờ Kiên quyết có lùi `trungkien` về f376d1cb hay giữ.
 <!-- SECTION:NOTES:END -->
