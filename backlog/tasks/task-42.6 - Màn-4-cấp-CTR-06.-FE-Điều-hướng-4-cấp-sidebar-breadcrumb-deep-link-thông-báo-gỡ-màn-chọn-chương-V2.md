@@ -3,11 +3,11 @@ id: TASK-42.6
 title: >-
   [Màn 4 cấp] CTR-06. [FE] Điều hướng 4 cấp: sidebar, breadcrumb, deep link
   thông báo, gỡ màn chọn chương V2
-status: In Progress
+status: Done
 assignee:
   - '@claude-ctr-06'
 created_date: '2026-12-05T08:02:14Z'
-updated_date: '2026-12-05T11:29:52Z'
+updated_date: '2026-12-05T16:14:59Z'
 labels:
   - fe
   - ui
@@ -57,7 +57,7 @@ Sau khi có màn mới ở 4 cấp, đường đi giữa các cấp phải thố
 - [x] #1 Sidebar studio và series của ba vai có mục Tổng quan đứng đầu, các mục còn lại theo plan 17 §3.3, §3.4
 - [x] #2 Breadcrumb đổi studio giữ cấp hiện tại; đổi series giữ trang con nếu vai ở series mới có trang đó, không thì về tổng quan series; có lối về /my-work
 - [x] #3 Thông báo của studio B bấm khi đang ở studio A mở đúng studio B và đúng màn của vai series, có test hai studio
-- [ ] #4 Các route chọn chương V2 chuyển hướng một bước về khung chương cho Writer, Artist, Letterer theo kết quả Q7, giữ tham số chương/trang; Editor không đổi
+- [x] #4 Các route chọn chương V2 chuyển hướng một bước về khung chương cho Writer, Artist, Letterer theo kết quả Q7, giữ tham số chương/trang; Editor không đổi
 - [x] #5 Mỗi đích có một route, không có chuỗi chuyển hướng hai bước
 - [x] #6 Có test route và sidebar cho ba vai
 <!-- AC:END -->
@@ -80,4 +80,16 @@ Sau khi có màn mới ở 4 cấp, đường đi giữa các cấp phải thố
 Codex (ctr06-routes-test) lỗi model `gpt-6.2-sol` không dùng được với tài khoản ChatGPT → Claude tự viết test #6.
 
 #4 CHƯA LÀM: chờ CTR-05 (khung chương chung) merge, Main giao sau. `series/:sid/artist|script|letterer|workspace` và `fromChapterManagement` (Artist → `workspace?chapterId=`) vẫn trỏ màn chọn chương V2. Giữ task In Progress.
+
+2026-12-05 #4 xong, merge FE `trungkien` = 04c60f21 (không push). Commit: 0ec55eb6 route, 3143cfb2 nút về bàn vẽ, a47bc792 link lưới; merge 4bfc5495 (ctr-06b), 04c60f21 (ctr-06c).
+
+#4 (Q7): `series/:sid/script|artist|letterer|workspace` của Writer/Artist/Letterer → `production` một bước qua `toContributorChapter(tab)` (`legacyRedirectTargets.ts`), giữ `chapter` (cả `chapterId` cũ), `page`, `pageId`: script → `tab=script`; artist, letterer → tab Việc của tôi của vai (`work` / `letter`); workspace → `tab=grid` (`?tab=crew` → `crew`) cho cả 5 vai sản xuất. Editor giữ các màn chọn chương ở script/artist/letterer. Route `production` trỏ thẳng `ContributorChapterFrame`; đã xoá `AuthorChapterProductionView.tsx` và `LettererChapterProductionView.tsx`; test của lớp bọc Letterer chuyển thành `ContributorChapterFrame.letterer.test.tsx`. `WorkspaceView` không còn route nào dùng (file vẫn còn, đề nghị dọn).
+
+#5: `buildArtistTaskGridUrl` giờ dựng `production?chapter=&tab=grid`, nên `chapters?chapterId=` của Artist, series review và link thông báo lưới không còn đi 2 bước qua `workspace`.
+
+Việc TASK-42.5 để lại: nút đầu header `FocusWorkspaceLayout` ghi "‹ Ch.N" (khoá `navigation.focus.backToChapter`, `backToChapterTooltip` vi/en) và mở khung chương khi biết số chương, tên series vào tooltip; link chương mặc định và `chapterPath` của `ArtistDeskView` dùng `buildChapterProductionUrl` (Artist `tab=work`, Letterer `tab=letter`).
+
+Test: `routes.contributor.test.tsx` thêm 18 ca chọn chương V2 (agy, Claude đọc diff; mỗi ca kiểm đúng 2 mục lịch sử và đích đứng yên), `routes.producer.test.tsx`, `FocusWorkspaceLayout.test.tsx` (sửa thêm ca sidebar Letterer hỏng từ #1), `ArtistDeskView.test.tsx`, `routePaths`, `legacyRedirectTargets`, `NotificationBell`, `NotificationCenterView`. Tất cả pass; typecheck sạch trên trungkien.
+
+Còn link trỏ vào route chuyển hướng 1 bước (không phải chuỗi): `MyWorkView.tsx` 756/765/1106, `ScriptEditorView.tsx` 1719/2676 (`series/:sid/script`), `ArtistDeskView.tsx` 1584 (vai khác Artist → `/artist`), `FocusWorkspaceLayout.handleBackToProject` (không ai gọi). Đề nghị CTR-07 hoặc plan Editor xử lý.
 <!-- SECTION:NOTES:END -->
