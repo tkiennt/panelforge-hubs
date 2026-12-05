@@ -1,6 +1,6 @@
 # KẾ HOẠCH MÀN 4 CẤP CHO WRITER, ARTIST, LETTERER (CONTRIBUTOR SCREENS)
 
-> **Prefix:** `CTR` · **Lập ngày:** 2026-12-05 · **Trạng thái:** K1–K4 đã chốt (§3.7), Q1–Q8 chờ Kiên chốt §8. · **Backlog:** TASK-42 (CTR-01..12 = TASK-42.1..42.12)
+> **Prefix:** `CTR` · **Lập ngày:** 2026-12-05 · **Trạng thái:** K1–K4 (§3.7) và Q1–Q8 (§8) đã chốt. · **Backlog:** TASK-42 (CTR-01..12 = TASK-42.1..42.12)
 > **Yêu cầu (Kiên):** lên kế hoạch xây dựng màn hình cấp Đa studio → Đa series → Series → Chapter cho Writer, Artist, Letterer; có sơ đồ; không code.
 > **Nguồn:** Master Spec V2.6 (D10 vai theo Series, Gate 1, lưới V3, BR-31/34), `DESIGN_RULES.md`, `SIDEBAR_CONVENTION.md`, Producer UI v2 (TASK-18, mô hình 2 cấp Studio → Series), TASK-21 (sửa màn 3 vai), TASK-21.10 (bảng việc vai sáng tác), TASK-11.x (Letterer), plan Bible của phiên `bible-audit-41-5` (chỉ tham chiếu).
 > **Đo trên:** `panelforge-fe` trungkien `5c6d512f`, `PanelForge_FA26SE251` trungkien. Không sửa file nào trong hai repo code.
@@ -465,20 +465,18 @@ flowchart LR
 
 ---
 
-## 8. Câu hỏi chờ Kiên chốt
+## 8. Câu hỏi đã chốt (Kiên, 05/12)
 
-| # | Câu hỏi | Đề xuất mặc định |
+| # | Câu hỏi | Kiên chốt |
 |---|---|---|
 | Q1 | Sau đăng nhập, người không phải Producer vào đâu? | Có việc ở ≥2 studio → `/my-work`; chỉ 1 studio → tổng quan studio đó |
-| Q2 | Vào series thì mở Tổng quan series (mới) hay Việc của tôi? | Tổng quan series (việc của tôi nằm trên cùng của màn đó) |
-| Q3 | Ai vừa là Editor ở series X vừa là Artist ở series Y cùng studio: tổng quan studio hiện gì? | Một màn gộp; Editor thêm khối "Chờ bạn duyệt" dẫn tới hàng chờ duyệt Editor |
-| Q4 | Cấp 3/4 hiện việc người khác tới mức nào: tên người + trạng thái, hay chỉ trạng thái? | Tên + trạng thái + hạn (chỉ xem), như bảng việc creator mode |
-| Q5 | Việc dịch ấn bản cần hạn? (thêm cột hạn cho ấn bản — cần migration) | Có, làm cùng TASK-25 AC#1; trước đó hiện "Chưa có hạn" |
-| Q6 | Mở "Đọc bộ truyện" cho Artist và Letterer? | Có (chỉ đọc chương đã duyệt) |
-| Q7 | Gỡ `/workspaces/:ws/overview` (Letterer) và các màn chọn chương V2 (`script`, `artist`, `letterer`, `workspace`) cho 3 vai, chỉ để chuyển hướng? | Có |
-| Q8 | `/my-work` có khối thông báo riêng hay chỉ chuông? | Khối 5 thông báo chưa đọc, không thay trang `/notifications` |
-
-Ghi kết quả chốt vào bảng này (và Nhật ký quyết định của spec nếu là quyết định nghiệp vụ) trước khi nhận CTR-03.
+| Q2 | Vào series mở Tổng quan series hay Việc của tôi? | Tổng quan series, việc của tôi nằm trên cùng. Gộp "Việc của tôi" cấp series vào Tổng quan series; `series/:sid/my-work` chỉ còn chuyển hướng |
+| Q3 | Vừa là Editor ở series X vừa là Artist ở series Y cùng studio: tổng quan studio hiện gì? | Một màn gộp; Editor có thêm khối "Chờ bạn duyệt" dẫn tới hàng "Cần duyệt" |
+| Q4 | Cấp 3/4 hiện việc người khác tới mức nào? | Như bảng việc hiện tại và bảng của Producer: tên + trạng thái + hạn, chỉ xem với vai không giao việc. Tái dùng đúng component bảng việc, không dựng bản riêng |
+| Q5 | Việc dịch ấn bản cần hạn? | Đồng ý; hạn đã có từ TASK-25 AC#1 (BE 8e863034), chỉ ghi nhận |
+| Q6 | Mở "Đọc bộ truyện" cho Artist và Letterer? | Có, chỉ chương đã duyệt |
+| Q7 | Gỡ `/workspaces/:ws/overview` riêng và các màn chọn chương V2 (`script`, `artist`, `letterer`, `workspace`)? | Có, chỉ để chuyển hướng, đồng bộ với mọi vai khác (`/overview` đã gỡ ở L01) |
+| Q8 | `/my-work` có khối thông báo riêng? | Có: khối 5 thông báo chưa đọc, không thay trang `/notifications` |
 
 ---
 
@@ -488,3 +486,4 @@ Ghi kết quả chốt vào bảng này (và Nhật ký quyết định của sp
 |---|---|
 | 2026-12-05 | Lập plan (đề xuất, chưa code). Backlog: TASK-42 (cha), TASK-42.1..42.7 = CTR-01..07, đều To Do |
 | 2026-12-05 | Kiên chốt K1–K4: mở rộng ra mọi vai (§3.7), Editor ghi "Việc của tôi", gộp Lịch, khung chương hai bước, Publisher là vai cấp studio. Thêm CTR-08..12 (TASK-42.8..42.12). |
+| 2026-12-05 | Kiên chốt Q1–Q8 (§8); Q2 gộp my-work series vào Tổng quan series, Q4 tái dùng bảng việc. Nhánh FE: bỏ `trungkien-ui-fix-0512`, merge thẳng `trungkien`. CTR-09 xong. |

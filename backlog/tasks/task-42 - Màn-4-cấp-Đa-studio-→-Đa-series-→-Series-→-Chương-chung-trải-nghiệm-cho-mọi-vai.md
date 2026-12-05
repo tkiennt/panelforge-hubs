@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-05T08:00:17Z'
-updated_date: '2026-12-05T10:05:28Z'
+updated_date: '2026-12-05T10:07:14Z'
 labels:
   - writer
   - artist
@@ -32,7 +32,7 @@ Kiên 05/12 yêu cầu kế hoạch màn 4 cấp cho ba vai sáng tác. Theo spe
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Kiên đã chốt Q1–Q8 trong §8 của plan 17 và kết quả được ghi vào plan
+- [x] #1 Kiên đã chốt Q1–Q8 trong §8 của plan 17 và kết quả được ghi vào plan
 - [ ] #2 Mọi sub-task CTR-01..07 ở trạng thái Done hoặc được Kiên chuyển đi có ghi lý do
 - [ ] #3 Số việc của cùng một người khớp nhau ở cả 4 cấp với ba vai seed
 - [ ] #4 Producer, Editor, Writer, Artist, Letterer, Publisher dùng cùng khung sidebar theo cấp như plan 17 §3.7
@@ -58,4 +58,10 @@ Lưu ý: CTR-02/08/10 đã lỡ vào `trungkien` (ee8b0235) trước khi có quy
 05/12 Kiên quyết "Giữ nguyên": không lùi FE `trungkien`; CTR-02/08/10 giữ ở cả `trungkien` (tới ee8b0235) và `trungkien-ui-fix-0512`. Từ giờ FE vẫn merge vào ui-fix.
 
 05/12 CTR-09 (42.9) Done: FE e5f84b16, merge vào `trungkien-ui-fix-0512` = ae5b3f37 (chưa push, chưa vào `trungkien`). Còn của đợt 1: 42.1 (ctr-01-be), 42.12 (Publisher) đang làm; thêm vai PUBLISHER vào buildNav cấp studio/series (Share UI) khi Publisher báo xong. Q1–Q8 đã gửi Kiên chốt.
+
+05/12 Kiên chốt Q1–Q8 (ghi ở plan 17 §8). Q1 ≥2 studio có việc → /my-work, 1 studio → tổng quan studio. Q2 mở Tổng quan series; gộp Việc của tôi cấp series vào đó, `series/:sid/my-work` chỉ chuyển hướng. Q3 màn gộp + khối "Chờ bạn duyệt" cho Editor. Q4 tái dùng bảng việc hiện tại/bảng Producer (tên + trạng thái + hạn, chỉ xem). Q5 hạn ấn bản đã có (TASK-25, BE 8e863034). Q6 mở Đọc bộ truyện cho Artist/Letterer (chương đã duyệt). Q7 gỡ màn chọn chương V2 + /overview riêng, chỉ chuyển hướng. Q8 /my-work có khối 5 thông báo chưa đọc.
+
+05/12 Kiên bỏ nhánh `trungkien-ui-fix-0512`: FE merge thẳng `trungkien` (không push). FE `trungkien` fast-forward tới 9d5e65f0 (gồm CTR-09, CTR-12 FE), nhánh ui-fix đã xoá, `panelforge.workBranch` = trungkien.
+
+Chờ Kiên (từ phiên Editor, kiểm CTR-10): công tắc "Cả studio" ở Lịch không có tác dụng với vai ngoài Producer vì BE GetSeriesListQuery chỉ trả series người gọi là thành viên. (a) ẩn công tắc với vai không phải Producer (FE) hay (b) nới quyền đọc lịch cả studio ở BE (RBAC).
 <!-- SECTION:NOTES:END -->
