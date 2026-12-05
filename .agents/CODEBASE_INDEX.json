@@ -91,11 +91,11 @@
     },
     "bible": {
       "description": "Series bible: Character designs, location lore, and consistency references",
-      "endpoints": ["/api/bible/characters", "/api/bible/locations"],
+      "endpoints": ["/api/series/{seriesId}/bible", "/api/series/{seriesId}/bible/entries", "/api/series/{seriesId}/bible/design-queue", "/api/chapters/{chapterId}/cast/{entryId}/revision", "/api/panels/{panelId}/bible"],
       "backend": {
         "controller": "PanelForge_FA26SE251/src/PanelForge.API/Controllers/BibleController.cs",
         "cqrs_folder": "PanelForge_FA26SE251/src/PanelForge.Application/Features/Bible",
-        "entities": ["PanelForge_FA26SE251/src/PanelForge.Domain/Entities/Bible/BibleEntry.cs", "PanelForge_FA26SE251/src/PanelForge.Domain/Entities/Bible/BibleEntryRevision.cs"]
+        "entities": ["PanelForge_FA26SE251/src/PanelForge.Domain/Entities/Bible/SeriesBible.cs", "PanelForge_FA26SE251/src/PanelForge.Domain/Entities/Bible/BibleEntry.cs", "PanelForge_FA26SE251/src/PanelForge.Domain/Entities/Bible/BibleEntryRevision.cs"]
       },
       "frontend": {
         "services": ["panelforge-fe/src/services/bible.service.ts"],
