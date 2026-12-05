@@ -4,7 +4,7 @@ title: '[SFX] SFXT-R1. [BE+FE] Kiểm SFX khi nộp trang và lọc Chỉ SFX ch
 status: To Do
 assignee: []
 created_date: '2026-12-03T04:15:52Z'
-updated_date: '2026-12-05T09:02:38Z'
+updated_date: '2026-12-05T09:10:41Z'
 labels:
   - letterer
   - editor
@@ -29,7 +29,17 @@ Lỗi hình thức của SFX (chạm sát mép khung mà không đè, chú thíc
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 Nộp trang chữ trả cảnh báo (không chặn) khi hộp bao SFX cách mép khung 0 < d < 6px
-- [ ] #2 Nộp trang dịch bị chặn khi chú thích đè vùng cấm hoặc quá 40 ký tự
-- [ ] #3 Màn duyệt trang của Editor có bộ lọc Chỉ SFX làm nổi các SFX trên trang
-- [ ] #4 Không đổi state machine nào; có xUnit cho luật và Vitest cho bộ lọc
+- [x] #2 Nộp trang dịch bị chặn khi chú thích đè vùng cấm hoặc quá 40 ký tự
+- [x] #3 Màn duyệt trang của Editor có bộ lọc Chỉ SFX làm nổi các SFX trên trang
+- [x] #4 Không đổi state machine nào; có xUnit cho luật và Vitest cho bộ lọc
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-05 verify. Code delivered on 2026-12-03, never logged here.
+- #1 BE done: 643ad9fa adds SFX_NEAR_PANEL_EDGE (LetteringWarningRules, 0 < gap < 6px, SOUND_EFFECT only, panel rects from LetteringPageAnalysis); it is a warning, not in SubmissionBlockReason, so it does not block. Test SfxNearPanelEdgeTests. LEFT OPEN: the original-language lettering desk (LetteringWorkspace / shared/features/lettering) does not render snapshot warnings at all, and the lettering submit does not return warnings, so the letterer never sees this warning. Only TranslationDeskView lists per-element warnings (translated pages). Remaining work is FE: show the SFX_NEAR_PANEL_EDGE message on the lettering desk (per element or before submitting).
+- #2 done: EditionWorkGuard blocks page-translation submit when a gloss is longer than Page.MaxGlossLength (40) or overlaps a keep-out zone (SubmitPageTranslationCommand passes SfxGloss.ZonesAsync); 808d2e2f, tests SfxGlossTests (Gloss_LongerThan40_IsRejected, Submission_IsBlocked_WhenGlossOverlapsKeepOutZone).
+- #3 done: FE ecb20565 'Chỉ SFX' filter + SfxHighlightOverlay in editor ChapterReviewTab, vi/en key; on trungkien-ui-fix-0512.
+- #4: no state machine changed; xUnit SfxNearPanelEdge|SfxGloss 13/13 pass, Vitest SfxHighlightOverlay 1/1 pass.
+<!-- SECTION:NOTES:END -->
