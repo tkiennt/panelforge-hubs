@@ -3,10 +3,10 @@ id: TASK-42.12
 title: >-
   [Màn 4 cấp] CTR-12. [Docs+BE+FE] Publisher là vai cấp studio: sửa spec, đưa
   vào mô hình cấp
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-05T08:28:27Z'
-updated_date: '2026-12-05T09:03:45Z'
+updated_date: '2026-12-05T09:51:25Z'
 labels:
   - publisher
   - docs
@@ -30,8 +30,22 @@ Kiên 05/12 (K4): Publisher là vai cấp studio, không còn là vai cấp hệ
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Spec V2.6 có dòng Nhật ký quyết định cho K4 và các đoạn Module 5, BR-32, BR-33 không còn mâu thuẫn
-- [ ] #2 BE: Publisher chỉ thấy và thao tác trên studio của mình; test BE theo module release đạt; không đổi máy trạng thái
+- [x] #1 Spec V2.6 có dòng Nhật ký quyết định cho K4 và các đoạn Module 5, BR-32, BR-33 không còn mâu thuẫn
+- [x] #2 BE: Publisher chỉ thấy và thao tác trên studio của mình; test BE theo module release đạt; không đổi máy trạng thái
 - [ ] #3 FE: Publisher đi qua cấp 1 → 2 → 3 → 4 với sidebar theo plan 17 §3.7; đường dẫn /publisher/* cũ chuyển hướng đúng
-- [ ] #4 Kiểm trình duyệt 1440 với publisher@ seed
+- [x] #4 Kiểm trình duyệt 1440 với publisher@ seed
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-05 (Claude, CTR-12): Kiên chọn (a) Publisher là thành viên studio (WorkspaceRole.Publisher) như Producer/Member → spec Q44 (hub 78ace57), sửa Module 5, BR-32, BR-33(3), Q8/Q12/Q43.
+
+BE (gộp vào trungkien ecc8c2d8): bỏ SystemRole.Publisher và StudioPublisherGrant (giữ bảng cũ làm lịch sử); migration 20261205084851_PublisherStudioMemberRole chuyển grant đang hiệu lực thành workspace_members Publisher và đổi users.role Publisher → User; JWT thêm role Publisher khi có membership Publisher Active; RequireWorkspaceRole/RequireStudioPublisher kiểm theo từng studio; tài khoản ngân hàng nền tảng + duyệt VietQR chỉ Admin; Publisher đọc được danh sách series và ảnh bìa của studio mình. Máy trạng thái phát hành không đổi. Test hẹp: 982/984 đạt (Payments, Exports, Chapters, Catalog, Publisher, Admin, Workspaces, Series, Bible, RequireWorkspaceRoleFilter); 2 test Postgres integration lỗi do mật khẩu DB cục bộ, không do code. Snapshot EF kiểm bằng migrations add thử ra rỗng.
+
+FE (gộp vào trungkien 487827a1): màn Publisher vào khung /workspaces/:ws (Tổng quan, my-work = Chờ phát hành, schedule, revenue + revenue/payments + revenue/readers; series overview/publishing/revenue; chapters/:cid/publishing), helper src/roles/publisher/lib/publisherPaths.ts, /publisher/* cũ chuyển hướng 1 bước qua PublisherLegacyRedirect; nút duyệt/từ chối VietQR ẩn ở màn studio (chỉ Admin).
+
+Kiểm trình duyệt 1440 với publisher@ seed (DB thử riêng panelforge_ctr12): cấp 1 → studio → các màn cấp 2/3/4 hiển thị, redirect cũ đúng.
+
+Còn lại cho AC3: sidebar Publisher trong buildNav (CTR-08) — đã gửi danh sách mục cho phiên Share UI; nhánh publisher cũ trong AppShell.tsx (isPublisher theo vai hệ thống, href /publisher/*) giờ là code chết, Share UI gỡ khi thêm mục mới.
+<!-- SECTION:NOTES:END -->
