@@ -4,7 +4,7 @@ title: 'Editor UI v2: đồng bộ 2 cấp Studio/Series theo Producer v2'
 status: Done
 assignee: []
 created_date: '2026-12-02T07:05:50Z'
-updated_date: '2026-12-05T05:23:52Z'
+updated_date: '2026-12-05T05:29:19Z'
 labels:
   - editor
   - fe
@@ -50,4 +50,6 @@ Checks for passes 2–3: typecheck clean, i18n:check 100%, eslint clean, vitest 
 Merged into trungkien: passes 2–3 + 57d9197d were already merged by 0f1a2f2e; passes 4–5 merged by 57dbf61f (--no-ff). Post-merge checks: typecheck clean, i18n:check 100%, vitest editor studio/series/ScriptReview + StudioOverviewView + MemberSeriesPortal + producer SeriesOverviewView 80/80. Not pushed. Worktree panelforge-agent-task-19 removed (junction rmdir first) and feature/task-19-fe deleted; the generated note/ copy is left in that folder.
 
 Not done: §0-I lighter sidebar badge. AppShell needs translation and change-request items so the badge matches the 'Cần duyệt' screen; a lighter FE query would make the counts disagree. Those queries share cache keys with the Editor screens, so there is no duplicate fetch on those pages. A real fix needs a BE count endpoint for the editor dashboard; until then, keep it as is.
+
+Pass 7 (single test run) on trungkien 57dbf61f: src/roles/editor (all) + producer SeriesOverviewView/ProducerStudioOverview + shared needs-you, series-list, production, task-board, StudioOverviewView, studio-overview: 47 files, 389/389 pass, no fixes needed. The plan has no pass 8 (the table ends at 7). TASK-19 closed; ReviewView/TaskGridBoard (TASK-16.13) untouched.
 <!-- SECTION:NOTES:END -->
