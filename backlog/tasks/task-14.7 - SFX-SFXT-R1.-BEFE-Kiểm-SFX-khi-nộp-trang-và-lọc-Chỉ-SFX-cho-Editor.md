@@ -4,7 +4,7 @@ title: '[SFX] SFXT-R1. [BE+FE] Kiểm SFX khi nộp trang và lọc Chỉ SFX ch
 status: To Do
 assignee: []
 created_date: '2026-12-03T04:15:52Z'
-updated_date: '2026-12-05T09:10:41Z'
+updated_date: '2026-12-05T09:21:38Z'
 labels:
   - letterer
   - editor
@@ -28,7 +28,7 @@ Lỗi hình thức của SFX (chạm sát mép khung mà không đè, chú thíc
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Nộp trang chữ trả cảnh báo (không chặn) khi hộp bao SFX cách mép khung 0 < d < 6px
+- [x] #1 Nộp trang chữ trả cảnh báo (không chặn) khi hộp bao SFX cách mép khung 0 < d < 6px
 - [x] #2 Nộp trang dịch bị chặn khi chú thích đè vùng cấm hoặc quá 40 ký tự
 - [x] #3 Màn duyệt trang của Editor có bộ lọc Chỉ SFX làm nổi các SFX trên trang
 - [x] #4 Không đổi state machine nào; có xUnit cho luật và Vitest cho bộ lọc
@@ -42,4 +42,6 @@ Lỗi hình thức của SFX (chạm sát mép khung mà không đè, chú thíc
 - #2 done: EditionWorkGuard blocks page-translation submit when a gloss is longer than Page.MaxGlossLength (40) or overlaps a keep-out zone (SubmitPageTranslationCommand passes SfxGloss.ZonesAsync); 808d2e2f, tests SfxGlossTests (Gloss_LongerThan40_IsRejected, Submission_IsBlocked_WhenGlossOverlapsKeepOutZone).
 - #3 done: FE ecb20565 'Chỉ SFX' filter + SfxHighlightOverlay in editor ChapterReviewTab, vi/en key; on trungkien-ui-fix-0512.
 - #4: no state machine changed; xUnit SfxNearPanelEdge|SfxGloss 13/13 pass, Vitest SfxHighlightOverlay 1/1 pass.
+
+2026-12-05 #1 FE done: 3d8d0389 feat(letterer): warn when an SFX sits just inside a panel edge, merged into trungkien-ui-fix-0512 as 6f8072cf (not into trungkien, Kien reviews first). New src/shared/lib/lettering/sfxEdge.ts mirrors BE NearEdgeGap (0 < gap < 6px from the panel in element.panelId, SOUND_EFFECT only). The letterer property panel shows an amber note (sfx-edge-callout) for the selected SFX. Submitting a page with such SFX still succeeds, but the success toast becomes a warning with the count (useLetterCellActions noticeAfterSubmit). New vi/en keys production.lettererProps.sfxNearEdge and sfxNearEdgeAfterSubmit. Checks: typecheck OK, eslint on changed files OK, vitest sfxEdge + LettererPropertyPanel 10/10 and LettererDeskView 14/14. Not checked by hand in the browser.
 <!-- SECTION:NOTES:END -->
