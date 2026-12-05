@@ -378,6 +378,47 @@ flowchart TD
 
 Không cần API mới cho thông báo: sửa ở FE (§4.3).
 
+### 6.1. Hợp đồng API CTR-01 (đã có, BE `trungkien` c0cc6ab1)
+
+`GET /api/me/series?workspaceId={guid?}` — `[Authorize]`, tài khoản lấy từ token. Handler `GetMySeriesQuery` (`Features/Account/Queries/GetMySeries`), dùng chung phạm vi `AccountScope` với `/api/account/projects/recent`.
+
+- **Phạm vi:** Studio người gọi là chủ hoặc thành viên `Active`. Producer (chủ Studio hoặc vai Studio Producer) thấy mọi Series của Studio đó; vai khác chỉ thấy Series còn `SeriesMember` (đã rời Series thì mất). Admin nhận `[]` (BR-07).
+- **`workspaceId`:** bỏ trống = mọi Studio; Studio ngoài phạm vi → **403**.
+- **`myRole`:** vai trong Series (D10); Producer không được gán riêng vào Series → `"Producer"`. Enum trả dạng chuỗi như các API khác.
+- **`myCells`:** ô (trang × công đoạn) trong lô của tôi, bỏ lô `Closed`, ô `Cancelled`, chương `Archived`. `done` = Approved · `pendingReview` = Submitted + UnderReview · `inProgress` = InProgress · `rework` = ReworkRequired · `notStarted` = Assigned · `total` = tổng 5 số. Writer chưa có ô lưới (việc kịch bản vẫn lấy từ `GET /api/me/work`).
+- **`nextDueDate`:** hạn sớm nhất (UTC) trong các lô của tôi còn ô chưa duyệt, kể cả đã quá hạn; `null` khi không còn.
+- **`chaptersInProduction`:** số chương `InProduction` của Series (toàn Series, không chỉ phần của tôi).
+- Sắp xếp: `workspaceName`, rồi `title`.
+
+```json
+[
+  {
+    "workspaceId": "6f1c…", "workspaceName": "Alpha Studio",
+    "seriesId": "a3d2…", "title": "Kiếm Sĩ Mực", "coverUrl": "/api/series/a3d2…/cover?v=9f8e…",
+    "myRole": "Artist", "isCompleted": false, "chaptersInProduction": 1,
+    "myCells": { "done": 1, "pendingReview": 2, "inProgress": 1, "rework": 1, "notStarted": 2, "total": 7 },
+    "nextDueDate": "2026-12-10T00:00:00Z"
+  },
+  {
+    "workspaceId": "6f1c…", "workspaceName": "Alpha Studio",
+    "seriesId": "b7e0…", "title": "Trăng Giấy", "coverUrl": null,
+    "myRole": "Letterer", "isCompleted": false, "chaptersInProduction": 1,
+    "myCells": { "done": 1, "pendingReview": 0, "inProgress": 0, "rework": 0, "notStarted": 0, "total": 1 },
+    "nextDueDate": null
+  }
+]
+```
+
+TypeScript gợi ý cho FE:
+
+```ts
+export interface MyCellCounts { done: number; pendingReview: number; inProgress: number; rework: number; notStarted: number; total: number }
+export interface MySeries {
+  workspaceId: string; workspaceName: string; seriesId: string; title: string; coverUrl: string | null;
+  myRole: WorkspaceRole; isCompleted: boolean; chaptersInProduction: number; myCells: MyCellCounts; nextDueDate: string | null;
+}
+```
+
 ---
 
 ## 7. Kế hoạch triển khai
