@@ -4,7 +4,7 @@ title: '[UI chung] SUI. Gom component dùng chung frontend về một bộ primi
 status: To Do
 assignee: []
 created_date: '2026-12-03T04:08:57Z'
-updated_date: '2026-12-05T09:02:52Z'
+updated_date: '2026-12-05T10:41:33Z'
 labels:
   - frontend
   - ui
@@ -37,4 +37,11 @@ Kiểm định 2026-12-03 (fe `ab1915d7`) cho thấy FE có ba bộ primitive so
 
 <!-- SECTION:NOTES:BEGIN -->
 2026-12-03 Lead chốt QĐ-1..4 (plan 13 §4): xoá 9 Lucian chết; giữ Tabs + SegTabs theo luật dùng; cho phép dark mode (thêm SUI-09 = TASK-26.9); giữ charts/ cho thời gian/doanh thu và dashboard/ cho công đoạn, xoá dashboard/LineChart.
+
+2026-12-05 Sidebar (Kiên yêu cầu qua Main + trực tiếp): FE `8ac9ef85`, merge `61e5b5a6` vào `trungkien` (chưa push).
+- Đổi cấp (tài khoản / studio / series) không còn trượt ngang (#286 fwd/back): menu tắt thoáng rồi nạp lại tại chỗ, mục hiện lần lượt (chỉ opacity, stagger 30ms, trần 240ms); pill active đặt thẳng vào mục mới, không lò xo qua cấp. Khoá cấp gồm `workspaceId` nên đổi studio cũng nạp lại.
+- Thu/mở: width 200ms `cubic-bezier(.16,1,.3,1)` → 320ms `cubic-bezier(.22,1,.36,1)` (ease-out không vọt). Màu theme/hover 150ms `ease` → 220ms `--studio-ease-standard`.
+- Nhãn mục khi mở rộng: fade + trượt 6px sau 140ms, stagger theo `--i` 24ms (trần 192ms) — tham khảo Lucian #417/#040; trước đây `.pf-sb-label` có CSS nhưng không được gắn ở đâu. Trong lần nạp lại cấp thì nhãn không trượt (mục đã fade).
+- `prefers-reduced-motion` tắt hết. Giữ `SIDEBAR_THEMES`, `onChangeTheme`, popover người dùng, không đè class lên `.pf-sidebar`.
+- File: `styles/modules/sidebar-theme.css`, `styles/modules/lucian/lucian-286-sidebar-step.css`, `shared/ui/Sidebar.tsx`, `app/AppShellSidebar.tsx` (chỉ khối level/data-step). Test AppShell + ui + CollapsibleNavRail 71/71 xanh, tsc xanh. Chưa kiểm bằng mắt trên trình duyệt.
 <!-- SECTION:NOTES:END -->

@@ -4,7 +4,7 @@ title: '[UI chung] SUI-06. Thay markup lặp nhỏ trong role views bằng primi
 status: In Progress
 assignee: []
 created_date: '2026-12-03T04:10:09Z'
-updated_date: '2026-12-05T10:08:52Z'
+updated_date: '2026-12-05T10:41:31Z'
 labels:
   - frontend
   - SUI
@@ -65,4 +65,11 @@ Giữ nguyên có chủ ý (không phải pill trạng thái/empty state): ô s�
 - CTR-06 điều hướng: `shared/components/StudioSwitcher.tsx` (gắn trong `AppShell`, file Share UI giữ).
 
 Cần kiểm: `roles/letterer/components/LettererKanbanBoard.tsx` có vẻ không còn ai import — xác nhận rồi xoá theo SUI-01 thay vì sửa.
+
+2026-12-05 đợt kế (agy + codex, Claude nghiệm thu; merge FE vào `trungkien`, chưa push):
+- Spinner: agy (Gemini 4 Hydrogen) thay 16 file guest/reader/admin/artist/editor/writer/shared/app bằng `Spinner` (`b451a6b3`, `d30a60e8`, merge `7d67f768`). Icon nút chỉ xoay khi chạy (RegisterPage, ScriptEditorView, NotificationCenterView nút làm mới) giữ nguyên.
+- Empty state/pill: codex thay ở 12 file artist/editor/writer/publisher (`7ce33cd9`). Nghiệm thu: EmptyState mặc định (tiêu đề serif lớn, py-10) quá to cho inspector/drawer → thêm prop tuỳ chọn `size='sm'` (mặc định `md`, không đổi màn cũ) dùng cho ArtistDeskInspector, ArtworkVersionStrip, PanelModelSheetBlock, ArtworkNotesTab, ScriptScenesDrawer; trả lại 2 ô giữ chỗ ảnh (QuickViewCard sketch, QR PublisherBankSettings) vì không phải empty state; xoá `CR_STATUS_BADGE` không còn dùng (`0ac6c646`, merge `5b4e555f`).
+- Kiểm: tsc xanh; 11 file test liên quan 132/132 xanh sau merge.
+
+Còn lại: nhóm hoãn theo TASK-42 (studio-overview, ProducerStudioOverview, SeriesMembers/Pipeline/Presets modal, ChapterReviewTab, StudioSwitcher) và kiểm `LettererKanbanBoard.tsx` (có vẻ chết).
 <!-- SECTION:NOTES:END -->
