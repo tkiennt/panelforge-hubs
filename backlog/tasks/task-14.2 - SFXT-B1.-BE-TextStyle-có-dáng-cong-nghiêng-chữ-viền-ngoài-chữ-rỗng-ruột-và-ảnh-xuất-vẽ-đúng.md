@@ -3,10 +3,10 @@ id: TASK-14.2
 title: >-
   SFXT-B1. [BE] TextStyle có dáng cong, nghiêng chữ, viền ngoài, chữ rỗng ruột
   và ảnh xuất vẽ đúng
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-03T04:14:59Z'
-updated_date: '2026-12-05T08:56:45Z'
+updated_date: '2026-12-05T08:59:55Z'
 labels:
   - letterer
   - sfx
@@ -50,3 +50,9 @@ SFX manga thường uốn theo đường chuyển động, nghiêng kiểu lao t
 
 2026-12-05 (verify, no new code): #3 and #4 were already delivered by BE 6aa680a4 on trungkien (golden PNGs for 7 shapes in test/PanelForge.UnitTests/TestData/sfx-golden, SkiaSfxWarpGoldenTests; TEXT_OVERFLOW via SfxWarp.GlyphBounds in LetteringWarningRules, SfxWarpedOverflowTests) but the ACs were never ticked. Re-checked: dotnet build OK; filter SfxWarp|SkiaPageLetteringCompositor|SfxGloss|TextStyle|SkiaSfxWarpGolden = 63/63 pass. Tolerance is per-channel 48 with max 0.2% differing pixels, not the ±1px of plan 12 Q9 (anti-aliasing differs between machines). Remaining: the FE half TASK-14.5.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+BE half of the SFX shape work is done. TextStyle has 8 nullable fields (warp, skew, outer stroke, hollow, spacing, taper) with Validated(). SkiaPageLetteringCompositor draws each grapheme using the plan 14 §3.2 formula. Golden PNGs exist for the 7 shapes (c813f72a/b4b2771f, 6aa680a4). TEXT_OVERFLOW measures the bounding box after the warp. The shared vector JSON is in the repo for the FE to copy. Filter SfxWarp|SkiaPageLetteringCompositor|SfxGloss|TextStyle|SkiaSfxWarpGolden: 63/63 pass (2026-12-05). The FE half continues in TASK-14.5.
+<!-- SECTION:FINAL_SUMMARY:END -->
