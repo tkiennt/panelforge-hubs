@@ -153,7 +153,7 @@ Thứ tự: BWC-BE trước (ghi hợp đồng vào task), rồi BE-MW và FE-TB
 
 | # | Câu hỏi | Đề xuất |
 |---|---|---|
-| **Q-a** | Có thêm trường **"người phụ trách"** cho mục Bible không? Chỉ để hiển thị (vd. Producer ghi "Chloe vẽ GOKU"), **không** ảnh hưởng quyền và không phải phân công | Chưa thêm. Nếu cần: `BibleEntry.PreferredArtistUserId` tuỳ chọn, chỉ đổi `IsMine` của `ArtistDesign` thành "của người phụ trách, hoặc mọi Artist nếu trống"; cần migration nhỏ, Producer/Writer đặt. Quyết định trước BWC-BE |
+| **Q-a** | Có giao người vẽ cho mục Bible không? | **Chốt 2026-12-05 (Kiên): có.** Editor giao Artist của Series cho cả mục hoặc từng thời kỳ (thời kỳ ghi đè mục), có hạn tuỳ chọn. Chặn cứng: chỉ người được giao được nộp concept (403); chưa giao thì Artist nào cũng nộp. `ArtistDesign.isMine` = người được giao, hoặc mọi Artist nếu chưa giao. BE xong ở TASK-44.6 (migration `AddBibleArtistAssignment`), FE ở TASK-44.7 |
 | **Q-b** | Bản `ConceptSubmitted` có còn hiện trong hàng của Artist (để nộp lại) không? | Có, ở chế độ "Đang chờ khoá" chỉ xem, không đếm vào số việc của Artist |
 | **Q-c** | Ô Bible có hạn không? | Hiển thị hạn sớm nhất của chương đang chờ (chỉ đọc), không lưu hạn riêng |
 | **Q-d** | Producer thấy `GateBlock` ở đâu ngoài tab Tiền sản xuất? | Tổng quan series của Producer + một cột lọc trên Bảng việc; không thêm vào "Việc của tôi" của Producer |
