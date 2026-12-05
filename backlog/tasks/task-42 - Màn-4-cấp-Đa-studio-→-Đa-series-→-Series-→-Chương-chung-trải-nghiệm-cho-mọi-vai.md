@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-05T08:00:17Z'
-updated_date: '2026-12-05T09:37:02Z'
+updated_date: '2026-12-05T10:05:28Z'
 labels:
   - writer
   - artist
@@ -49,11 +49,13 @@ Kiên 05/12 yêu cầu kế hoạch màn 4 cấp cho ba vai sáng tác. Theo spe
 |---|---|---|
 | 42.1 CTR-01 [BE] API series của tôi | ctr-01-be (mới) | Đang làm |
 | 42.8 CTR-08 buildNav | Share UI | Done (FE 50a2adde; L01: Letterer dùng trang chủ studio + my-work chung, a22bbb21) |
-| 42.9 CTR-09 sidebar cấp 1 | Share UI | Kế tiếp |
+| 42.9 CTR-09 sidebar cấp 1 | Share UI | Done (FE e5f84b16, ui-fix ae5b3f37) |
 | 42.10 CTR-10 một màn Lịch | Shared component | Done (1770cb8b); Editor kiểm phía Editor |
 | 42.12 CTR-12 sửa spec Publisher | publisher-studio-role | Đang làm (đợt 1 chỉ phần spec) |
 
 Lưu ý: CTR-02/08/10 đã lỡ vào `trungkien` (ee8b0235) trước khi có quy định ui-fix; đã gộp cùng nội dung vào `trungkien-ui-fix-0512` (541cafd2). `trungkien` chưa push; chờ Kiên quyết có lùi `trungkien` về f376d1cb hay giữ.
 
 05/12 Kiên quyết "Giữ nguyên": không lùi FE `trungkien`; CTR-02/08/10 giữ ở cả `trungkien` (tới ee8b0235) và `trungkien-ui-fix-0512`. Từ giờ FE vẫn merge vào ui-fix.
+
+05/12 CTR-09 (42.9) Done: FE e5f84b16, merge vào `trungkien-ui-fix-0512` = ae5b3f37 (chưa push, chưa vào `trungkien`). Còn của đợt 1: 42.1 (ctr-01-be), 42.12 (Publisher) đang làm; thêm vai PUBLISHER vào buildNav cấp studio/series (Share UI) khi Publisher báo xong. Q1–Q8 đã gửi Kiên chốt.
 <!-- SECTION:NOTES:END -->
