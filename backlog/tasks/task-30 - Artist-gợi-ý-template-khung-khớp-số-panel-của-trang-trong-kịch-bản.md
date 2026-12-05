@@ -1,10 +1,10 @@
 ---
 id: TASK-30
-title: 'Artist: gợi ý template khung khớp số panel của trang trong kịch bản'
+title: '[Artist] Gợi ý template khung khớp số panel của trang trong kịch bản'
 status: Done
 assignee: []
 created_date: '2026-12-03T07:59:33Z'
-updated_date: '2026-12-03T12:42:57Z'
+updated_date: '2026-12-05T09:01:10Z'
 labels:
   - artist
   - fe

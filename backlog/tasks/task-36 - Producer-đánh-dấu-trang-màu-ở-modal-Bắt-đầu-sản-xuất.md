@@ -1,10 +1,10 @@
 ---
 id: TASK-36
-title: Producer đánh dấu trang màu ở modal Bắt đầu sản xuất
+title: '[Producer] Đánh dấu trang màu ở modal Bắt đầu sản xuất'
 status: To Do
 assignee: []
 created_date: '2026-12-03T08:00:23Z'
-updated_date: '2026-12-03T08:23:18Z'
+updated_date: '2026-12-05T08:48:12Z'
 labels:
   - producer
   - pipeline
@@ -43,4 +43,6 @@ Hiện tại BE tắt Color khi format chứa "MANGA" (`SeriesPipelineFactory.cs
 03/12 đối chiếu tài liệu: TRÁI với chốt 2026-12-02 trong Master Spec (dòng 74) và TARGET_WORKFLOW:74 — "Stage Final và cờ monochrome riêng nằm ngoài phạm vi đợt này" (BC-12). Hiện Color tắt theo heuristic format chứa "MANGA" (`SeriesPipelineFactory.cs:68-73`, audit ART-04). Làm draft này nghĩa là mở lại BC-12; cần Kiên quyết trước, nếu giữ ngoài phạm vi thì archive.
 
 03/12 Kiên chốt hướng trên, chuyển từ Draft sang To Do. Cần làm rõ khi triển khai: đổi trang màu sau khi đã bắt đầu sản xuất có được không (kịch bản Frozen sau Gate 1).
+
+05/12 tái cấu trúc backlog: liên quan TASK-16.11 (readiness Start Production), không đổi cha được qua MCP. Xem docs/note/BACKLOG_RESTRUCTURE_2026-12-05.md.
 <!-- SECTION:NOTES:END -->

@@ -1,10 +1,10 @@
 ---
 id: TASK-3
-title: 'Artist: sửa bàn vẽ'
+title: '[Artist] Sửa bàn vẽ'
 status: Done
 assignee: []
 created_date: '2026-11-29T06:47:32Z'
-updated_date: '2026-11-29T07:32:41Z'
+updated_date: '2026-12-05T08:50:33Z'
 labels:
   - artist
 dependencies: []

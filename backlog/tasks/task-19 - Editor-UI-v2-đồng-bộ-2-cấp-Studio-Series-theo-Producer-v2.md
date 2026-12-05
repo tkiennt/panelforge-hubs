@@ -1,10 +1,10 @@
 ---
 id: TASK-19
-title: 'Editor UI v2: đồng bộ 2 cấp Studio/Series theo Producer v2'
+title: '[Editor] UI v2: đồng bộ 2 cấp Studio/Series theo Producer v2'
 status: Done
 assignee: []
 created_date: '2026-12-02T07:05:50Z'
-updated_date: '2026-12-05T05:29:19Z'
+updated_date: '2026-12-05T08:59:49Z'
 labels:
   - editor
   - fe

@@ -1,10 +1,10 @@
 ---
 id: TASK-43
-title: 'Editor: tab Phân công chỉ xem thay Lưới công đoạn, bỏ Bảng việc riêng'
+title: '[Editor] Tab Phân công chỉ xem thay Lưới công đoạn, bỏ Bảng việc riêng'
 status: Done
 assignee: []
 created_date: '2026-12-05T08:02:50Z'
-updated_date: '2026-12-05T08:03:05Z'
+updated_date: '2026-12-05T09:01:44Z'
 labels:
   - editor
   - fe

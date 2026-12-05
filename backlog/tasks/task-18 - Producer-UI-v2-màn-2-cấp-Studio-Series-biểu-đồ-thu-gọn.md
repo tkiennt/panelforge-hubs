@@ -1,11 +1,11 @@
 ---
 id: TASK-18
-title: 'Producer UI v2: màn 2 cấp Studio/Series, biểu đồ, thu gọn'
+title: '[Producer] UI v2: màn 2 cấp Studio/Series, biểu đồ, thu gọn'
 status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-02T06:33:38Z'
-updated_date: '2026-12-03T08:33:26Z'
+updated_date: '2026-12-05T08:59:31Z'
 labels:
   - producer
   - fe

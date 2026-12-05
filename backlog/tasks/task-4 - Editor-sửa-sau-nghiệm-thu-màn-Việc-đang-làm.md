@@ -1,10 +1,10 @@
 ---
 id: TASK-4
-title: 'Editor: sửa sau nghiệm thu màn Việc đang làm'
+title: '[Editor] Sửa sau nghiệm thu màn Việc đang làm'
 status: Done
 assignee: []
 created_date: '2026-11-29T06:47:40Z'
-updated_date: '2026-12-03T07:58:34Z'
+updated_date: '2026-12-05T08:51:22Z'
 labels:
   - editor
 dependencies: []

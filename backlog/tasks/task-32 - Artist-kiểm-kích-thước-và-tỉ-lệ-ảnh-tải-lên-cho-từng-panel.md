@@ -1,10 +1,10 @@
 ---
 id: TASK-32
-title: 'Artist: kiểm kích thước và tỉ lệ ảnh tải lên cho từng panel'
+title: '[Artist] Kiểm kích thước và tỉ lệ ảnh tải lên cho từng panel'
 status: Done
 assignee: []
 created_date: '2026-12-03T07:59:35Z'
-updated_date: '2026-12-03T13:56:47Z'
+updated_date: '2026-12-05T09:01:15Z'
 labels:
   - artist
   - fe

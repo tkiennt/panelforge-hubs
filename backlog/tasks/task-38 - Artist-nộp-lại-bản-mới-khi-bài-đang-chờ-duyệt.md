@@ -1,10 +1,10 @@
 ---
 id: TASK-38
-title: Artist nộp lại bản mới khi bài đang chờ duyệt
+title: '[Artist] Nộp lại bản mới khi bài đang chờ duyệt'
 status: Done
 assignee: []
 created_date: '2026-12-03T08:00:24Z'
-updated_date: '2026-12-03T13:56:52Z'
+updated_date: '2026-12-05T09:01:26Z'
 labels:
   - artist
   - review

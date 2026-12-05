@@ -1,12 +1,12 @@
 ---
 id: TASK-14
 title: >-
-  SFX: kho SFX hệ thống, ô nhập font/cỡ, công cụ SFX và SFX đa ngôn ngữ (plan
+  [SFX] Kho SFX hệ thống, ô nhập font/cỡ, công cụ SFX và SFX đa ngôn ngữ (plan
   12, 14)
 status: To Do
 assignee: []
 created_date: '2026-11-30T18:30:30Z'
-updated_date: '2026-12-03T04:30:18Z'
+updated_date: '2026-12-05T09:02:22Z'
 labels:
   - letterer
   - translation

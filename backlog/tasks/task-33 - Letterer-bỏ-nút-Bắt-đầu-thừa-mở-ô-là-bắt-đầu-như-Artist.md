@@ -1,10 +1,10 @@
 ---
 id: TASK-33
-title: 'Letterer: bỏ nút "Bắt đầu" thừa, mở ô là bắt đầu như Artist'
+title: '[Letterer] Bỏ nút "Bắt đầu" thừa, mở ô là bắt đầu như Artist'
 status: Done
 assignee: []
 created_date: '2026-12-03T07:59:36Z'
-updated_date: '2026-12-03T12:42:05Z'
+updated_date: '2026-12-05T09:01:18Z'
 labels:
   - letterer
   - fe

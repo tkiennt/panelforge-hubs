@@ -1,10 +1,10 @@
 ---
 id: TASK-2
-title: 'Producer: duyệt và bàn giao chương'
+title: '[Producer] Duyệt và bàn giao chương'
 status: In Progress
 assignee: []
 created_date: '2026-11-29T06:47:26Z'
-updated_date: '2026-12-01T05:52:42Z'
+updated_date: '2026-12-05T08:46:08Z'
 labels:
   - producer
   - chapter-handoff
