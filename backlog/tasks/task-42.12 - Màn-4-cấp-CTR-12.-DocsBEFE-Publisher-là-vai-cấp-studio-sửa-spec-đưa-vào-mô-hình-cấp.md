@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-05T08:28:27Z'
-updated_date: '2026-12-05T09:51:25Z'
+updated_date: '2026-12-05T09:55:42Z'
 labels:
   - publisher
   - docs
@@ -48,4 +48,6 @@ FE (gộp vào trungkien 487827a1): màn Publisher vào khung /workspaces/:ws (T
 Kiểm trình duyệt 1440 với publisher@ seed (DB thử riêng panelforge_ctr12): cấp 1 → studio → các màn cấp 2/3/4 hiển thị, redirect cũ đúng.
 
 Còn lại cho AC3: sidebar Publisher trong buildNav (CTR-08) — đã gửi danh sách mục cho phiên Share UI; nhánh publisher cũ trong AppShell.tsx (isPublisher theo vai hệ thống, href /publisher/*) giờ là code chết, Share UI gỡ khi thêm mục mới.
+
+Sửa đích FE theo quy định mới (Kiên qua Main): FE CTR-12 nằm ở `trungkien-ui-fix-0512` 825b3807 (đã gộp ui-fix gồm CTR-08 buildNav + a22bbb21, typecheck sạch, 119 test hẹp đạt); FE `trungkien` đã đưa về a77c874d. BE vẫn ở `trungkien` ecc8c2d8.
 <!-- SECTION:NOTES:END -->
