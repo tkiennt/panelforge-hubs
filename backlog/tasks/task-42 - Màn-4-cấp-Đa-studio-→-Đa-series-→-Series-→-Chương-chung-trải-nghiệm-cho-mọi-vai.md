@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-05T08:00:17Z'
-updated_date: '2026-12-05T10:07:14Z'
+updated_date: '2026-12-05T10:24:07Z'
 labels:
   - writer
   - artist
@@ -64,4 +64,14 @@ Lưu ý: CTR-02/08/10 đã lỡ vào `trungkien` (ee8b0235) trước khi có quy
 05/12 Kiên bỏ nhánh `trungkien-ui-fix-0512`: FE merge thẳng `trungkien` (không push). FE `trungkien` fast-forward tới 9d5e65f0 (gồm CTR-09, CTR-12 FE), nhánh ui-fix đã xoá, `panelforge.workBranch` = trungkien.
 
 Chờ Kiên (từ phiên Editor, kiểm CTR-10): công tắc "Cả studio" ở Lịch không có tác dụng với vai ngoài Producer vì BE GetSeriesListQuery chỉ trả series người gọi là thành viên. (a) ẩn công tắc với vai không phải Producer (FE) hay (b) nới quyền đọc lịch cả studio ở BE (RBAC).
+
+05/12 Share UI: FE trungkien 881fcf3b (f1fb1d6b) gồm:
+- Nav Publisher trong studio (spec Q44). Cấp studio: Việc của tôi = Chờ phát hành, Lịch, Doanh thu, mọi series. Cấp series: Tổng quan, Ấn bản & giá, Doanh thu.
+- AppShell không còn coi PUBLISHER là vai hệ thống, nên Publisher có sidebar cấp tài khoản.
+- Q2: series 'Việc của tôi' mở Tổng quan series.
+- Q6: Artist/Letterer có 'Đọc bộ truyện'.
+
+Kiểm tra:
+- 79 test nav/AppShell/FocusWorkspaceLayout pass, typecheck sạch.
+- Trên trình duyệt mới kiểm được cấp tài khoản. BE đang chạy là bản cũ: /auth/me vẫn trả role Publisher và GET series trả 403. Cần restart BE từ trungkien rồi kiểm lại cấp studio và series của Publisher.
 <!-- SECTION:NOTES:END -->
