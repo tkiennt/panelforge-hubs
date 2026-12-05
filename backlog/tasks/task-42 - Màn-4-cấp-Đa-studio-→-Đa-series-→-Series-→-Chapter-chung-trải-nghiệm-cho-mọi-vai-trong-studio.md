@@ -1,11 +1,12 @@
 ---
 id: TASK-42
 title: >-
-  Màn 4 cấp Đa studio → Đa series → Series → Chapter cho Writer, Artist,
-  Letterer
+  Màn 4 cấp Đa studio → Đa series → Series → Chapter, chung trải nghiệm cho mọi
+  vai trong studio
 status: To Do
 assignee: []
 created_date: '2026-12-05T08:00:17Z'
+updated_date: '2026-12-05T08:27:19Z'
 labels:
   - writer
   - artist
@@ -34,4 +35,11 @@ Kiên 05/12 yêu cầu kế hoạch màn 4 cấp cho ba vai sáng tác. Theo spe
 - [ ] #1 Kiên đã chốt Q1–Q8 trong §8 của plan 17 và kết quả được ghi vào plan
 - [ ] #2 Mọi sub-task CTR-01..07 ở trạng thái Done hoặc được Kiên chuyển đi có ghi lý do
 - [ ] #3 Số việc của cùng một người khớp nhau ở cả 4 cấp với ba vai seed
+- [ ] #4 Producer, Editor, Writer, Artist, Letterer, Publisher dùng cùng khung sidebar theo cấp như plan 17 §3.7
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+05/12 Kiên chốt K1–K4 (plan 17 §3.7): mở rộng ra Producer, Editor, Publisher. K1 Editor: sidebar ghi "Việc của tôi", màn/task gọi "Cần duyệt", không thêm Bảng việc riêng. K2 gộp Lịch về StudioScheduleView, bỏ EditorScheduleView. K3 khung chương chung hai bước (CTR-05 vai sáng tác, CTR-11 Producer/Editor dùng vỏ). K4 Publisher là vai cấp studio, vào mô hình cấp (spec phải sửa trước). Thêm CTR-08..12 = TASK-42.8..42.12. Q1–Q8 vẫn chờ (chặn CTR-03, CTR-04).
+<!-- SECTION:NOTES:END -->

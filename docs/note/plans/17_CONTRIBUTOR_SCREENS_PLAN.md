@@ -1,6 +1,6 @@
 # KẾ HOẠCH MÀN 4 CẤP CHO WRITER, ARTIST, LETTERER (CONTRIBUTOR SCREENS)
 
-> **Prefix:** `CTR` · **Lập ngày:** 2026-12-05 · **Trạng thái:** đề xuất, chưa code, chờ Kiên chốt §8. · **Backlog:** TASK-42 (CTR-01..07 = TASK-42.1..42.7)
+> **Prefix:** `CTR` · **Lập ngày:** 2026-12-05 · **Trạng thái:** K1–K4 đã chốt (§3.7), Q1–Q8 chờ Kiên chốt §8. · **Backlog:** TASK-42 (CTR-01..12 = TASK-42.1..42.12)
 > **Yêu cầu (Kiên):** lên kế hoạch xây dựng màn hình cấp Đa studio → Đa series → Series → Chapter cho Writer, Artist, Letterer; có sơ đồ; không code.
 > **Nguồn:** Master Spec V2.6 (D10 vai theo Series, Gate 1, lưới V3, BR-31/34), `DESIGN_RULES.md`, `SIDEBAR_CONVENTION.md`, Producer UI v2 (TASK-18, mô hình 2 cấp Studio → Series), TASK-21 (sửa màn 3 vai), TASK-21.10 (bảng việc vai sáng tác), TASK-11.x (Letterer), plan Bible của phiên `bible-audit-41-5` (chỉ tham chiếu).
 > **Đo trên:** `panelforge-fe` trungkien `5c6d512f`, `PanelForge_FA26SE251` trungkien. Không sửa file nào trong hai repo code.
@@ -174,6 +174,34 @@ flowchart TD
 | Tab "Kịch bản" | sửa (bàn viết) | chỉ xem | chỉ xem | |
 | Bàn làm việc | bàn viết | bàn vẽ | bàn chữ + bàn dịch | Giữ nguyên, chỉ thêm đường về |
 | "Đọc bộ truyện" ở sidebar | ● | ○ | ○ | ○ = đề xuất mở cho cả 3 (Q6) |
+
+### 3.7. Mở rộng ra mọi vai trong studio (Kiên chốt 2026-12-05)
+
+Phạm vi plan mở rộng từ 3 vai sáng tác ra **Producer, Editor, Writer, Artist, Letterer, Publisher**: mọi vai có chung trải nghiệm, cùng vị trí thì cùng loại mục, chỉ khác "hàng việc của tôi", nhóm quản trị và bàn làm việc riêng.
+
+| Vị trí sidebar | Producer | Editor | Writer / Artist / Letterer | Publisher |
+|---|---|---|---|---|
+| **Cấp 1 · Tài khoản** (`/my-work`, `/workspaces`, `/notifications`, `/profile`) | CỦA TÔI: Việc của tôi · Thông báo — STUDIO: các studio (số việc mở) — TÀI KHOẢN: Hồ sơ | = | = | = (studio đã cấp quyền phát hành) |
+| **Cấp 2 · Studio** ① | Tổng quan | Tổng quan | Tổng quan | Tổng quan |
+| ② Hàng việc của tôi (nhãn sidebar luôn **"Việc của tôi"**) | Bảng việc | màn **Cần duyệt** | Việc của tôi | Chờ phát hành |
+| ③ ④ | Lịch | Lịch | Bảng việc · Lịch | Lịch phát hành |
+| Quản trị | Nhân sự · Doanh thu · Cài đặt | – | – | Doanh thu |
+| SERIES | mọi series | series của tôi | series của tôi | series của studio |
+| **Cấp 3 · Series** | Tổng quan series · Sản xuất chương · Bible · Nhân sự · Doanh thu · Lưu trữ & AI | Tổng quan series · Việc của tôi (Cần duyệt) · Sản xuất chương · Bible · Nhân sự | Tổng quan series · Việc của tôi · Sản xuất chương · Bible · Nhân sự · Đọc bộ truyện | Tổng quan series · Ấn bản & giá · Doanh thu |
+| **Cấp 4 · Chương** | Khung chương chung, tab Phân công · Tiến độ · Xuất bản | Khung chung, tab Duyệt · Phân công (chỉ xem) | Khung chung, tab theo §3.5 | Khung chung, tab Ấn bản & phát hành |
+
+Quy tắc chung: tên nhóm và nhãn dùng một bộ khoá i18n ("Nhân sự" thay "Thành viên"/"Đội ngũ"); nút quay lại đầu sidebar luôn lên **một** cấp ("‹ Tổng quan studio" trong series, "‹ Tất cả studio" trong studio); `/profile`, `/notifications` luôn dùng sidebar cấp 1; mục sidebar dựng bằng **một** hàm thuần `buildNav({ level, role, workspaceId, seriesId, chapterId, pathname, counts })` dùng chung cho `AppShell` và `FocusWorkspaceLayout`.
+
+Quyết định của Kiên (2026-12-05):
+
+| # | Quyết định |
+|---|---|
+| K1 | Editor: mục ② trên sidebar ghi **"Việc của tôi"** như mọi vai; màn và task gọi là **"Cần duyệt"**. Không thêm lại Bảng việc riêng cho Editor (giữ TASK-43). |
+| K2 | **Gộp Lịch**: một `StudioScheduleView` cho mọi vai (chế độ sửa cho Producer; chế độ "series/chương của tôi" + khối "Cần chú ý" cho Editor và vai sáng tác); bỏ `EditorScheduleView`. |
+| K3 | **Khung chương chung làm hai bước**: (1) 3 vai sáng tác (CTR-05); (2) Producer và Editor dùng phần vỏ khung, giữ nội dung tab của họ (CTR-11). |
+| K4 | **Publisher là vai cấp studio**, không còn là vai cấp hệ thống như trước; Publisher đi vào mô hình cấp như các vai khác (CTR-12). Spec V2.6 §5 Module 5 và BR-32/33 còn ghi "vai trò hệ thống do Admin tạo" → CTR-12 cập nhật spec và Nhật ký quyết định trước khi code. |
+
+Q1–Q8 ở §8 vẫn chờ chốt (CTR-03, CTR-04 cần Q1, Q2, Q3, Q6, Q7).
 
 ---
 
@@ -418,3 +446,4 @@ Ghi kết quả chốt vào bảng này (và Nhật ký quyết định của sp
 | Ngày | Nội dung |
 |---|---|
 | 2026-12-05 | Lập plan (đề xuất, chưa code). Backlog: TASK-42 (cha), TASK-42.1..42.7 = CTR-01..07, đều To Do |
+| 2026-12-05 | Kiên chốt K1–K4: mở rộng ra mọi vai (§3.7), Editor ghi "Việc của tôi", gộp Lịch, khung chương hai bước, Publisher là vai cấp studio. Thêm CTR-08..12 (TASK-42.8..42.12). |
