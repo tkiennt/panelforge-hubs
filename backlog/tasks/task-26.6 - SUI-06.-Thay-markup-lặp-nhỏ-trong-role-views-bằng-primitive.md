@@ -1,9 +1,10 @@
 ---
 id: TASK-26.6
 title: SUI-06. Thay markup lặp nhỏ trong role views bằng primitive
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-03T04:10:09Z'
+updated_date: '2026-12-05T07:46:27Z'
 labels:
   - frontend
   - SUI
@@ -33,3 +34,11 @@ Role views tự dựng lại các mẩu nhỏ đã có primitive: 18 chỗ tự 
 - [ ] #4 Theme sidebar (paper, ink, ocean, plum) vẫn đúng ở thanh Artist
 - [ ] #5 Test của từng view bị sửa và typecheck xanh
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Đối chiếu code trungkien 2026-12-05 (session khác làm, đã merge, chưa push). Role đã thay spinner/skeleton/progress/search/badge/avatar bằng primitive: producer `14f8676c`, editor `a9e19a27`, writer `3922d56e`, artist `dfbc1695`, admin `23238f46`, reader `b356264f`, publisher `6b00e146` + `33637dc7` (merge `bd619897`). `<Spinner>` đang dùng 68 chỗ.
+
+Còn lại (đếm Loader2 animate-spin ngoài shared/ui, không tính test): shared/features 89, guest 6, shared/views 4, shared/components 4, editor 3, writer 3, app 3, artist 2; letterer, admin, producer, publisher, reader = 0. Phần lớn còn lại nằm ở shared/features → làm theo feature (task-board, collaboration, series-bible, production...). AC chưa tick: cần kiểm từng mục (initials, empty state, pill) trên phần còn lại.
+<!-- SECTION:NOTES:END -->
