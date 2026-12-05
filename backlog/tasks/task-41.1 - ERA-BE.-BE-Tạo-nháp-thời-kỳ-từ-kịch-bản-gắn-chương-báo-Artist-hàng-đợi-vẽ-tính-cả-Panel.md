@@ -3,9 +3,10 @@ id: TASK-41.1
 title: >-
   ERA-BE. [BE] Tạo nháp thời kỳ từ kịch bản (gắn chương), báo Artist, hàng đợi
   vẽ tính cả Panel
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-04T05:08:41Z'
+updated_date: '2026-12-05T07:29:18Z'
 labels:
   - be
   - bible
@@ -57,11 +58,17 @@ HỢP ĐỒNG API (Q40):
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Tạo biến thể với chapterId và bindTo=chapter gắn bản mới cho chương, chương sau chưa chốt kế thừa theo, trong một transaction
-- [ ] #2 Kịch bản Frozen trả 409 SCRIPT_FROZEN, chương khác series trả 404, trùng tên thời kỳ trả 409, vai khác Writer trả 403; không có bản nháp mồ côi nào được tạo khi lỗi
-- [ ] #3 bindTo=panel chỉ tạo biến thể Draft, không đổi binding của chương
-- [ ] #4 Artist của series nhận một thông báo khi có thời kỳ mới; người tạo không nhận
-- [ ] #5 Design queue trả panelUsages và đếm cả chương chỉ dùng bản đó theo Panel
-- [ ] #6 GetPanelBible trả isPanelStage đúng cho bản theo Panel và bản của chương
-- [ ] #7 Có unit test cho từng điều trên; dotnet build xanh; chỉ chạy test module bible
+- [x] #1 Tạo biến thể với chapterId và bindTo=chapter gắn bản mới cho chương, chương sau chưa chốt kế thừa theo, trong một transaction
+- [x] #2 Kịch bản Frozen trả 409 SCRIPT_FROZEN, chương khác series trả 404, trùng tên thời kỳ trả 409, vai khác Writer trả 403; không có bản nháp mồ côi nào được tạo khi lỗi
+- [x] #3 bindTo=panel chỉ tạo biến thể Draft, không đổi binding của chương
+- [x] #4 Artist của series nhận một thông báo khi có thời kỳ mới; người tạo không nhận
+- [x] #5 Design queue trả panelUsages và đếm cả chương chỉ dùng bản đó theo Panel
+- [x] #6 GetPanelBible trả isPanelStage đúng cho bản theo Panel và bản của chương
+- [x] #7 Có unit test cho từng điều trên; dotnet build xanh; chỉ chạy test module bible
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-05: merged into BE trungkien 47adee3f (Codex + Claude review). Local only, not pushed. Covered end-to-end by EraFlowScenarioTests (TASK-41.5, merged fd866d08).
+<!-- SECTION:NOTES:END -->

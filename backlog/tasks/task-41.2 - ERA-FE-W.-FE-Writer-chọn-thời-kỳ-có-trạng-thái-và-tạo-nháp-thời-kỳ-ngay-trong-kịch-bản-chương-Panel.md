@@ -3,9 +3,10 @@ id: TASK-41.2
 title: >-
   ERA-FE-W. [FE] Writer: chọn thời kỳ có trạng thái và tạo nháp thời kỳ ngay
   trong kịch bản (chương + Panel)
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-04T05:09:31Z'
+updated_date: '2026-12-05T07:29:19Z'
 labels:
   - fe
   - writer
@@ -47,11 +48,17 @@ Giao diện tối giản (Q40):
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Ô chọn thời kỳ của chương và của Panel có mục + Thời kỳ mới mở form tên/tuổi/ghi chú tại chỗ, không rời bàn viết
-- [ ] #2 Lưu form ở thẻ chương tạo bản nháp và gắn ngay cho chương; danh sách thực thể chương cập nhật bản mới với nhãn Writer chọn
-- [ ] #3 Lưu form ở Panel tạo bản nháp, Panel hiện nhãn thời kỳ và lựa chọn được lưu cùng lần Lưu kịch bản
-- [ ] #4 Mỗi bản trong ô chọn hiện chip trạng thái Nháp / Đã nộp / Vẽ lại / Đã khoá
-- [ ] #5 Lỗi 409 (trùng tên, kịch bản Frozen) hiện thông báo rõ, không đổi lựa chọn hiện tại
-- [ ] #6 Vai khác Writer và kịch bản Frozen không thấy + Thời kỳ mới
-- [ ] #7 Chuỗi giao diện đủ vi/en; có vitest cho tạo thời kỳ ở chương, ở Panel và trạng thái chỉ xem; typecheck xanh
+- [x] #1 Ô chọn thời kỳ của chương và của Panel có mục + Thời kỳ mới mở form tên/tuổi/ghi chú tại chỗ, không rời bàn viết
+- [x] #2 Lưu form ở thẻ chương tạo bản nháp và gắn ngay cho chương; danh sách thực thể chương cập nhật bản mới với nhãn Writer chọn
+- [x] #3 Lưu form ở Panel tạo bản nháp, Panel hiện nhãn thời kỳ và lựa chọn được lưu cùng lần Lưu kịch bản
+- [x] #4 Mỗi bản trong ô chọn hiện chip trạng thái Nháp / Đã nộp / Vẽ lại / Đã khoá
+- [x] #5 Lỗi 409 (trùng tên, kịch bản Frozen) hiện thông báo rõ, không đổi lựa chọn hiện tại
+- [x] #6 Vai khác Writer và kịch bản Frozen không thấy + Thời kỳ mới
+- [x] #7 Chuỗi giao diện đủ vi/en; có vitest cho tạo thời kỳ ở chương, ở Panel và trạng thái chỉ xem; typecheck xanh
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-05: merged into FE trungkien d80f735c (Writer era picker and draft creation in script). Local only, not pushed.
+<!-- SECTION:NOTES:END -->

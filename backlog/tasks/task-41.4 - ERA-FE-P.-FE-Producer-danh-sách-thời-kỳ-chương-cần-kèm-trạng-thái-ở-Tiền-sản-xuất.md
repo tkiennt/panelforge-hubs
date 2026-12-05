@@ -3,10 +3,10 @@ id: TASK-41.4
 title: >-
   ERA-FE-P. [FE] Producer: danh sách thời kỳ chương cần, kèm trạng thái, ở Tiền
   sản xuất
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-04T05:09:33Z'
-updated_date: '2026-12-04T05:09:57Z'
+updated_date: '2026-12-05T07:29:21Z'
 labels:
   - fe
   - producer
@@ -40,9 +40,15 @@ Giao diện tối giản (Q40): dưới dòng Series Bible của `PreProductionT
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Tab Tiền sản xuất hiện bảng thời kỳ chương cần, mỗi bản của chương và mỗi bản theo Panel một dòng, bỏ Quần chúng
-- [ ] #2 Mỗi dòng có nguồn và chip trạng thái đúng màu ngữ nghĩa; dòng chưa khoá xếp trước; tiêu đề đếm đã khoá x/y
-- [ ] #3 Producer không có thao tác đổi thời kỳ nào; nút Bắt đầu sản xuất vẫn chỉ bật theo readiness.canStartProduction
-- [ ] #4 Chương đã bắt đầu sản xuất không hiện bảng
-- [ ] #5 Chuỗi giao diện đủ vi/en; có vitest cho xếp thứ tự, đếm x/y và dòng theo Panel
+- [x] #1 Tab Tiền sản xuất hiện bảng thời kỳ chương cần, mỗi bản của chương và mỗi bản theo Panel một dòng, bỏ Quần chúng
+- [x] #2 Mỗi dòng có nguồn và chip trạng thái đúng màu ngữ nghĩa; dòng chưa khoá xếp trước; tiêu đề đếm đã khoá x/y
+- [x] #3 Producer không có thao tác đổi thời kỳ nào; nút Bắt đầu sản xuất vẫn chỉ bật theo readiness.canStartProduction
+- [x] #4 Chương đã bắt đầu sản xuất không hiện bảng
+- [x] #5 Chuỗi giao diện đủ vi/en; có vitest cho xếp thứ tự, đếm x/y và dòng theo Panel
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-05: merged into FE trungkien 1e6cd970 (Producer era list with status in pre-production). Local only, not pushed.
+<!-- SECTION:NOTES:END -->

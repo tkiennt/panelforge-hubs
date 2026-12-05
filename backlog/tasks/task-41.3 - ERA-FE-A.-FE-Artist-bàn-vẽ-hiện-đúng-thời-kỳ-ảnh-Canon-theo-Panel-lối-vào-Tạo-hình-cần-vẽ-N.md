@@ -3,9 +3,10 @@ id: TASK-41.3
 title: >-
   ERA-FE-A. [FE] Artist: bàn vẽ hiện đúng thời kỳ + ảnh Canon theo Panel, lối
   vào "Tạo hình cần vẽ (N)"
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-04T05:09:32Z'
+updated_date: '2026-12-05T07:29:20Z'
 labels:
   - fe
   - artist
@@ -43,9 +44,15 @@ Giao diện tối giản (Q40):
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Panel có thời kỳ riêng hiện ảnh concept của đúng bản đó, không hiện ảnh cấp mục
-- [ ] #2 Nhãn Model Sheet ghi tên thời kỳ và số bản; chip Theo Panel chỉ hiện khi isPanelStage = true
-- [ ] #3 Màn chọn chương của Artist hiện Tạo hình cần vẽ (N) khi có việc và mở màn Bible khi bấm; N = 0 thì ẩn
-- [ ] #4 Badge điều hướng Bible của Artist hiện cần vẽ khi N > 0, badge của Editor không đổi
-- [ ] #5 Chuỗi giao diện đủ vi/en; cập nhật PanelModelSheetBlock.test.tsx cho ảnh và nhãn theo thời kỳ
+- [x] #1 Panel có thời kỳ riêng hiện ảnh concept của đúng bản đó, không hiện ảnh cấp mục
+- [x] #2 Nhãn Model Sheet ghi tên thời kỳ và số bản; chip Theo Panel chỉ hiện khi isPanelStage = true
+- [x] #3 Màn chọn chương của Artist hiện Tạo hình cần vẽ (N) khi có việc và mở màn Bible khi bấm; N = 0 thì ẩn
+- [x] #4 Badge điều hướng Bible của Artist hiện cần vẽ khi N > 0, badge của Editor không đổi
+- [x] #5 Chuỗi giao diện đủ vi/en; cập nhật PanelModelSheetBlock.test.tsx cho ảnh và nhãn theo thời kỳ
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-05: merged into FE trungkien 68236967 (Artist desk shows the right era and per-panel Canon, design queue entry). Local only, not pushed.
+<!-- SECTION:NOTES:END -->
