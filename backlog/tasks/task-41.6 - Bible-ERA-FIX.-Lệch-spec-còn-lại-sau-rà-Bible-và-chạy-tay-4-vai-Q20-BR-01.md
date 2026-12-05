@@ -4,7 +4,7 @@ title: '[Bible] ERA-FIX. Lệch spec còn lại sau rà Bible và chạy tay 4 v
 status: To Do
 assignee: []
 created_date: '2026-12-05T08:00:22Z'
-updated_date: '2026-12-05T09:03:15Z'
+updated_date: '2026-12-05T09:10:38Z'
 labels:
   - bible
   - era
@@ -35,7 +35,7 @@ Found on 2026-12-05 while auditing the Series Bible against the V2.6 spec and ru
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 Writer can endorse a concept from the FE (Q20) and the endorsement shows to the Editor
-- [ ] #2 Kiên has decided items 2 and 4; BE follows the decision and has a narrow test
+- [x] #2 Kiên has decided items 2 and 4; BE follows the decision and has a narrow test
 - [x] #3 Producer gets 403 on DELETE revision
 - [x] #4 NARRATION/caption speakers do not create Character stubs that block Gate 1
 - [ ] #5 vi production.json has no English strings for era; the Gate select shows the inherited revision correctly
@@ -61,4 +61,9 @@ Found on 2026-12-05 while auditing the Series Bible against the V2.6 spec and ru
 - Còn mở: #1, #5, #7 (FE), #2, #4 (chờ Kiên), #9 (docs), phần deploy của #8.
 
 Sửa dòng trên: #9 và nửa đầu #5 đã xong ở phiên khác (hub df47247, FE f376d1cb). Còn mở: #1, #7 (FE), #2, #4 (chờ Kiên), phần DB deploy của #8.
+
+2026-12-05 Kiên chốt #2 và #4 theo đề xuất. BE `9d77fecd` fix(bible): keep writer definition when artist submits concept (merge `8e1d4ec1` vào trungkien):
+- #2: SubmitBibleConcept bỏ qua Name/Description/DetailsJson/Age/ArtistNotes/StageName của Artist; định nghĩa của Writer giữ nguyên, không tạo phiên bản nội dung. Chọn "bỏ qua" thay vì 403 vì luồng tải nhanh ở FE (SeriesBibleView ~dòng 1159) luôn gửi lại mô tả cấp mục, khác mô tả của bản thời kỳ, nên 403 sẽ chặn Artist nộp concept cho thời kỳ. Mục chưa có bản nào: tạo bản đầu chỉ kèm ảnh. Test `BibleConceptVersioningTests.ArtistContentFields_AreIgnored_WriterDefinitionStays`, `EntryWithoutRevision_CreatesFirstVersion_WithoutArtistContent`. Việc FE tiếp theo: form nộp concept của Artist nên để các trường nội dung ở chế độ chỉ đọc.
+- #4: giữ nguyên hành vi: nộp lại khi đang chờ Editor được phép (thay ảnh, sự kiện mới, cùng phiên bản); Editor khoá theo conceptEventId cũ nhận 409. Đã có test `SubmitConcept_IncrementsConceptVersionNumber_AndRecordsServerSideSha`, `ConfirmCanon_WhenConceptEventMismatched_ReturnsConflict`.
+- Test hẹp Bible + quyền: 266/266.
 <!-- SECTION:NOTES:END -->
