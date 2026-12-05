@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-05T08:00:17Z'
-updated_date: '2026-12-05T10:24:07Z'
+updated_date: '2026-12-05T10:29:10Z'
 labels:
   - writer
   - artist
@@ -74,4 +74,6 @@ Chờ Kiên (từ phiên Editor, kiểm CTR-10): công tắc "Cả studio" ở L
 Kiểm tra:
 - 79 test nav/AppShell/FocusWorkspaceLayout pass, typecheck sạch.
 - Trên trình duyệt mới kiểm được cấp tài khoản. BE đang chạy là bản cũ: /auth/me vẫn trả role Publisher và GET series trả 403. Cần restart BE từ trungkien rồi kiểm lại cấp studio và series của Publisher.
+
+05/12 Kiên chọn (a) cho công tắc "Cả studio" ở Lịch: ẩn ở FE, không đổi quyền đọc ở BE, không sửa spec RBAC. FE trungkien 81622d44 (9e9fae31): StudioScheduleView bỏ hẳn công tắc. Vai không phải Producer chỉ thấy series mình là thành viên; Producer vẫn thấy cả studio. Câu gợi ý ở trạng thái trống không còn nhắc công tắc. Bỏ key scopeAria/scopeMine/scopeStudio vi/en. Kiểm tra: typecheck sạch, 30 test StudioScheduleView + routes.producer pass. Chưa push.
 <!-- SECTION:NOTES:END -->
