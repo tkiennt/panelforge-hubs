@@ -19,7 +19,7 @@ param(
     [Parameter(Mandatory = $true)][string]$Worktree,
     [string]$Task,
     [string]$TaskFile,
-    [string]$Model = 'gemini-3.8-flash-medium',
+    [string]$Model = 'Gemini 4 Hydrogen (Medium)',
     # 'auto' = first Claude Sonnet (else any Claude) listed by `agy models` for the signed-in account; '' = no fallback.
     [string]$FallbackModel = 'auto',
     [string]$Base = 'trungkien',
