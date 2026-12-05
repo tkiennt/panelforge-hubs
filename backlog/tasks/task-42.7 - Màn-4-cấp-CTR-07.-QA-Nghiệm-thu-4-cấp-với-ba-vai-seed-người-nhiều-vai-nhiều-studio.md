@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-05T08:02:15Z'
-updated_date: '2026-12-05T09:03:28Z'
+updated_date: '2026-12-05T16:18:28Z'
 labels:
   - qa
   - writer
@@ -16,6 +16,7 @@ dependencies:
   - TASK-42.6
 documentation:
   - docs/note/plans/17_CONTRIBUTOR_SCREENS_PLAN.md
+  - docs/audit/ctr-07/CASES.md
 parent_task_id: TASK-42
 priority: medium
 type: task
@@ -36,3 +37,24 @@ Mục tiêu của plan 17 là người dùng đi từ mọi studio xuống đún
 - [ ] #4 Từ mỗi bàn làm việc quay về đúng chương và tab
 - [ ] #5 Lỗi phát hiện được ghi thành sub-task của TASK-42
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-05 CHUẨN BỊ nghiệm thu (chưa chạy; giữ To Do, chờ Kiên bảo chạy).
+
+DB thử: `panelforge_ctr07` (Postgres local :5432) = bản sao DB dev `panelforge` (pg_dump -Fc → pg_restore --no-owner), BE tự áp 2 migration mới khi khởi động. DB dev không bị đụng. Không sửa code seed BE (seed chỉ có user + series đã phát hành của KomaForge; việc của 3 vai lấy từ dữ liệu dev đã có ở Toei).
+
+Thêm vào DB thử qua API thật (BE trungkien trỏ ctr07, :5077): series "CTR07 Hai Studio" ở KomaForge (`1149835f-70ea-4a80-aa73-d15aecd779ef`, producer@ tạo); artist@ là Writer của series đó (Artist ở Toei) → (b); editor@ là Editor; Ch.1 `67a5346a-a135-4c5a-bf50-20c6536e8213` (PreProduction, kịch bản chưa khoá); editor@ góp ý kịch bản → thông báo ScriptCommentAdded cho artist@ ở studio B → (c).
+
+Tài khoản theo ca: writer@ (C1-W, C2-W, C2-W4, C4-W); artist@ (C1-A, C2-A/A3/A4, cả nhóm C3 người nhiều vai + deep link chéo studio, C4-W2/A/A2); letterer@ (C1-L, C2-L/L4, C4-L/T); cả 3 cho C2-badge, C4-V2. Mật khẩu = mật khẩu seed chung (DevUserSeeder), test đọc từ env E2E_SEED_PASSWORD.
+
+Số việc lúc chuẩn bị (lô mở + kịch bản + ấn bản): writer@ 6 (Toei), artist@ 19 (Toei 18 + KomaForge 1), letterer@ 12 (6 lô + 6 ấn bản en).
+
+Ca nghiệm thu: `docs/audit/ctr-07/CASES.md` (§1 cách đếm, §2–§5 ca #1–#4, §6 lệnh chạy).
+E2E (FE trungkien merge `f0351c32`, chưa chạy với BE thật): `panelforge-fe/e2e/specs/10-ctr07-four-levels.spec.ts` (26 ca) + `panelforge-fe/e2e/fixtures/ctr07.ts`. Đã chạy `tsc --noEmit` và `playwright test --list` (26 ca). C4-V2 đã khớp CTR-06 #4 (04c60f21).
+
+Nghi lỗi cần soi khi chạy: (1) tổng quan studio + badge sidebar không cộng ấn bản dịch → letterer@ cấp 2 dự kiến 6 vs cấp 1 12; (2) khung chương Artist loại lô Letter vai Artist (Dragonball Ch.7) → lệch 1; (3) nút về từ bàn không nhớ tab đã rời (grid → work, bàn dịch → letter thay vì loc); (4) tiêu đề thông báo BE ghi "Chương 1.00".
+
+Lệnh chạy khi Kiên bảo (chi tiết CASES §6): BE trungkien với `ConnectionStrings__PostgreSQL` đổi `Database=panelforge_ctr07`, `ASPNETCORE_URLS=http://localhost:5077`; FE: `$env:VITE_API_URL='http://localhost:5077/api'; $env:CTR07_E2E='1'; $env:E2E_SEED_PASSWORD='<seed>'; cd panelforge-fe; npx playwright test e2e/specs/10-ctr07-four-levels.spec.ts` (tắt Vite :3000 đang trỏ BE dev trước).
+<!-- SECTION:NOTES:END -->
