@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-05T08:28:26Z'
-updated_date: '2026-12-05T09:03:39Z'
+updated_date: '2026-12-05T09:46:35Z'
 labels:
   - fe
   - ui
@@ -33,3 +33,9 @@ Plan 17 §3.7 K3 bước 2. Sau khi CTR-05 tạo vỏ khung chương chung (đ�
 - [ ] #2 Nội dung và hành vi tab của Producer, Editor không đổi; tham số URL (chapter, tab, bộ lọc) giữ nguyên
 - [ ] #3 Test hiện có của ChapterProductionView và EditorChapterProductionView đạt; kiểm trình duyệt 1440 với producer@, editor@
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-05 vỏ `ChapterFrame` (`src/shared/features/production/ChapterFrame.tsx`, FE merge `a77c874d`) sẵn cho Producer/Editor: dùng `selector={<ChapterRail …/>}`, `headerLeading` cho nút ẩn/hiện rail, `meta` cho dòng phát hành/hạn riêng, `renderHistory={({isOpen,onClose}) => <ChapterHistoryDrawer của vai … initialPageNumber onOpenFullProvenance />}` kèm `historyOpen`/`onHistoryOpenChange` để mở Lịch sử theo trang, `stepper` cho ProductionStageStepper. Lưu ý: vỏ đặt `selector` phía trên khung; Producer/Editor đang đặt ChapterRail thành cột `aside` bên trái → giữ cột ở màn của vai và bỏ qua `selector`, hoặc thêm prop bố cục theo OCP khi làm.
+<!-- SECTION:NOTES:END -->

@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-05T08:01:45Z'
-updated_date: '2026-12-05T09:03:25Z'
+updated_date: '2026-12-05T09:46:33Z'
 labels:
   - fe
   - ui
@@ -39,3 +39,9 @@ Cấp chương đang có hai khuôn khác nhau (một cho Writer/Artist, một c
 - [ ] #6 Khuôn không còn nơi dùng được xác minh và gỡ cùng test của nó
 - [ ] #7 Chuỗi vi và en; theo DESIGN_RULES
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-05 vỏ khung chương dùng chung đã có (phiên Shared component, FE `d405d714`, merge `a77c874d` vào trungkien, chưa push): `src/shared/features/production/ChapterFrame.tsx`. Props: `seriesId`, `chapter` (id, chapterNumber, title, status, pagesCount, targetReleaseDate), `selector?` (ChapterCardList/ChapterRail đặt trên khung), `tabs`/`activeTab`/`onTabChange`, `tabsPlacement?: 'header' | 'below'`, `headerLeading?`, `meta?` (thay "N trang · Hạn"), `actions?`, `stepper?` (ChapterStageStepper), `renderHistory?` (hàm nhận {isOpen,onClose} hoặc `false`; mặc định drawer dùng chung), `historyOpen?`/`onHistoryOpenChange?` (điều khiển từ ngoài), `data-testid`, `children` = nội dung tab. Tiêu đề thống nhất `Chương N · tên` (bỏ tên nếu trùng mặc định). AuthorChapterProductionView (Writer/Artist) và LettererChapterProductionView đã dùng vỏ (Letterer `tabsPlacement='below'`); nội dung tab giữ nguyên. CTR-05 còn: hợp nhất hai màn thành một `ContributorChapterFrame` theo cấu hình vai, tab grid/script/read, đường về từ bàn làm việc.
+<!-- SECTION:NOTES:END -->
