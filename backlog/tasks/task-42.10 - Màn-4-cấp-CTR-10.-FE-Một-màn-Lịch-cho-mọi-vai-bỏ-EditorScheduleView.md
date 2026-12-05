@@ -1,10 +1,10 @@
 ---
 id: TASK-42.10
 title: '[Màn 4 cấp] CTR-10. [FE] Một màn Lịch cho mọi vai, bỏ EditorScheduleView'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-05T08:28:24Z'
-updated_date: '2026-12-05T09:03:35Z'
+updated_date: '2026-12-05T09:17:08Z'
 labels:
   - fe
   - ui
@@ -28,8 +28,14 @@ Plan 17 §3.7 K2. Hiện có `roles/producer/views/StudioScheduleView.tsx` (prop
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Một component Lịch cho mọi vai; EditorScheduleView bị xoá, route schedule không còn nhánh theo vai ngoài chế độ sửa/xem
-- [ ] #2 Producer: hành vi không đổi (sửa được, mọi chương)
-- [ ] #3 Editor và vai sáng tác: mặc định chỉ series/chương của tôi, có khối Cần chú ý, có công tắc xem cả studio; ?series= vẫn lọc đúng
-- [ ] #4 Chuỗi mới có vi và en; test component và route cập nhật
+- [x] #1 Một component Lịch cho mọi vai; EditorScheduleView bị xoá, route schedule không còn nhánh theo vai ngoài chế độ sửa/xem
+- [x] #2 Producer: hành vi không đổi (sửa được, mọi chương)
+- [x] #3 Editor và vai sáng tác: mặc định chỉ series/chương của tôi, có khối Cần chú ý, có công tắc xem cả studio; ?series= vẫn lọc đúng
+- [x] #4 Chuỗi mới có vi và en; test component và route cập nhật
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Xong 2026-12-05, merge FE `1770cb8b` vào trungkien (commit `ff0f8760`), chưa push. `StudioScheduleView` thêm prop tuỳ chọn `defaultScope: 'studio' | 'mine'` (mặc định `studio` = hành vi Producer, không công tắc). `mine`: chỉ series có `currentUserRole` (vai ở series, spec D10), SegTabs Của tôi / Cả studio lưu ở `?scope=studio`, khối Cần chú ý có sẵn, EmptyState khi chưa ở series nào; `?series=` vẫn lọc trên cả studio. Route `schedule` bỏ `ByRole`: `<StudioScheduleView readOnly={role !== 'PRODUCER'} defaultScope={role === 'PRODUCER' ? 'studio' : 'mine'} />`. Xoá `EditorScheduleView` + test (đã báo phiên Editor trước). Chuỗi `producer.schedule.scope*`, `noMySeries*` vi+en. Test: StudioScheduleView + routes.producer 30/30 xanh. Chưa chuyển file sang `src/shared/` (còn import GanttTimeline, schedule lib tương đối trong roles/producer) — làm khi gom thư mục lịch.
+<!-- SECTION:NOTES:END -->
