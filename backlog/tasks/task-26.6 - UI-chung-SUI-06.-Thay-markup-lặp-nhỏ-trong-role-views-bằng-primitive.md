@@ -4,7 +4,7 @@ title: '[UI chung] SUI-06. Thay markup lặp nhỏ trong role views bằng primi
 status: In Progress
 assignee: []
 created_date: '2026-12-03T04:10:09Z'
-updated_date: '2026-12-05T09:03:04Z'
+updated_date: '2026-12-05T10:08:52Z'
 labels:
   - frontend
   - SUI
@@ -51,4 +51,18 @@ Lead chốt 2026-12-05: giữ hình tạm 1 chữ (SpeakerAvatar, ảnh nhỏ Bi
 2026-12-05 shared/features đợt 2 (merge FE `94fd879d` vào trungkien, chưa push): 32 pill trạng thái tự dựng → `Badge` theo tone (ai-agents, chapter-reader, collaboration, lettering, script-review `453fc688`; series-bible `2aec7bd5`); 4 empty state → `EmptyState` (DependencyGraphModal, TaskGridBoard, WorkspaceView, ChapterProvenanceModal) cùng pill ở 2 file sau (`1b627ebf`); `production/ReadTab.tsx` 3 spinner → `Spinner` (`9e15b1bb`). shared/features không còn Loader2 animate-spin. Test BibleEntityDetailModal: sửa ca workbench WRITER/LETTERER chờ `findByText` danh sách chương thay vì đọc ngay (đua với lần render đầu, lộ ra khi đổi sang Badge); 44/44 xanh, 11 file test liên quan xanh, typecheck xanh sau merge.
 
 Giữ nguyên có chủ ý (không phải pill trạng thái/empty state): ô số tròn (AddRevisionModal, BibleEntityDetailModal), chip đếm (AiAssistPanel, SeriesBibleView, ProducerBibleLayout), tag metadata vuông (AiImageDraftsSection, AiVersionGraphModal, SeriesBibleView), dòng 'chưa có X' một dòng trong danh sách. Còn lại cho AC #2: spinner ngoài shared/features (guest 6, shared/views 4, shared/components 4, editor 3, writer 3, app 3, artist 2) và rà empty state/pill trong roles/*.
+
+2026-12-05 Chưa làm — chia phần còn lại theo ranh giới với màn 4 cấp (TASK-42), quét trên FE `trungkien` 9d5e65f0.
+
+**Đợt kế (không đụng TASK-42, làm được ngay):**
+- Spinner `animate-spin` tự dựng: guest (`LoginPage`, `RegisterPage`, `landing/reader/SeriesDetailPanel`), reader (`ReaderWalletView`, `SeriesDetailView`), admin (`views/components/AdminUi`), artist (`desk/ArtistCanvaSidebar`, `desk/ArtistVisualConsistencyPanel`), editor (`scroll-review/ChapterAiMarksModal`), writer (`ScriptEditorView`, `script/flow/ScreenplayFlowEditor`), shared (`views/NotificationCenterView`, `components/AuthenticatedImage`, `components/RouteFallback`, `components/WorkspaceCoverPickerDialog`, `components/PanelFrameOverlay`), app (`FocusWorkspaceLayout`).
+- Empty state/pill: rà `border-dashed` trong bàn Artist (~14 file `roles/artist/components/**`), Writer (`ScriptEditorView`, `ScriptScenesDrawer`, `ScriptRightBiblePanel`, `flow/QuickViewCard`), Editor duyệt (`ChapterReviewView`, `artwork-review/*`, `script-review/SubmittedScriptPane`, `ChapterAiMarksModal`), Letterer (`TranslationDeskCanvas`), guest/reader/admin/publisher (`HeroCarousel`, `HeroRails`, `PreviewCatalogSection`, `StudioPricingSection`, `ReaderPricingView`, `EmailTemplatesCard`, `PublisherBankSettingsView`, `MultilingualPublishingMatrix`). Lưu ý: nhiều `border-dashed` là dropzone, đường gióng canvas, safe-zone — không phải empty state, phải xem từng chỗ.
+
+**Hoãn tới khi Share UI xong TASK-42 (tránh sửa trùng file):**
+- CTR-03 Tổng quan studio: `shared/views/studio-overview/` (`StudioModals`, `SeriesModals`, `ChapterDueDateForm`, `StudioAuditTab`, `StudioAutomationTab` — spinner), `roles/producer/views/ProducerStudioOverview.tsx` (empty state).
+- CTR-04 cấp series: `roles/producer/modals/SeriesMembersModal`, `SeriesPipelineModal`, `SeriesPresetsModal` (hỏi Share UI trước).
+- CTR-11 khung chương: `roles/editor/views/production/ChapterReviewTab.tsx`.
+- CTR-06 điều hướng: `shared/components/StudioSwitcher.tsx` (gắn trong `AppShell`, file Share UI giữ).
+
+Cần kiểm: `roles/letterer/components/LettererKanbanBoard.tsx` có vẻ không còn ai import — xác nhận rồi xoá theo SUI-01 thay vì sửa.
 <!-- SECTION:NOTES:END -->
