@@ -1,10 +1,10 @@
 ---
 id: TASK-14.8
 title: '[SFX] SFXT-I2. [FE] Ô nhập SFX (chữ, font, cỡ) ở bàn chữ và bàn dịch'
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-03T04:15:53Z'
-updated_date: '2026-12-06T04:06:47Z'
+updated_date: '2026-12-06T06:24:17Z'
 labels:
   - sfx
   - fe
@@ -31,10 +31,10 @@ Sau khi gỡ kho SFX hệ thống (Q-T17, 9511f57a, f98fad95), dùng component S
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 Bảng Thuộc tính của Letterer có SfxInput: đổi chữ, chọn font, cỡ bậc S/M/L/XL và cỡ px 14..160
-- [ ] #2 Đặt SFX từ dòng kịch bản nhận font và bậc cỡ gợi ý của dòng kịch bản (nếu có), quy bậc ra px theo khổ trang và kẹp 14..160
+- [x] #2 Đặt SFX từ dòng kịch bản nhận font và bậc cỡ gợi ý của dòng kịch bản (nếu có), quy bậc ra px theo khổ trang và kẹp 14..160
 - [x] #3 Áp font hoặc kiểu cho mọi SFX của trang/chương, mỗi element một version, gặp 409 thì dừng và báo số đã áp
 - [x] #4 Ô dịch SFX dùng SfxInput, font lọc theo hệ chữ ngôn ngữ đích
-- [ ] #5 Vitest cho quy bậc ra px, áp hàng loạt dừng ở 409; chuỗi mới có đủ vi và en
+- [x] #5 Vitest cho quy bậc ra px, áp hàng loạt dừng ở 409; chuỗi mới có đủ vi và en
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -47,4 +47,6 @@ Sau khi gỡ kho SFX hệ thống (Q-T17, 9511f57a, f98fad95), dùng component S
 2026-12-03 (feature/task-14-4-fe d0e0537f): bảng Thuộc tính SFX có 'Áp font cho mọi SFX' và 'Áp cả kiểu' cho cả trang; mỗi bóng lưu theo version riêng, gặp 409/lỗi thì dừng, tải lại trang và báo số đã áp. Phạm vi chương chưa làm.
 
 2026-12-06: Thu hẹp AC theo Q-T17, bỏ màn Admin kho SFX và khối Từ kho SFX.
+
+2026-12-06 (thread SFX): AC #2 đã có ở FE 187a2e04 (useLetteringBalloons.addElement: SFX từ dòng kịch bản nhận ScriptLine.sfx font/bậc cỡ, quy ra px theo chiều cao trang bằng sfxSizeToPx, kẹp 14..160). AC #5: FE 43ab3637 thêm src/shared/features/lettering/sfxStyleBulk.test.ts (quy bậc S/M/L/XL ra px và kẹp, gợi ý font/cỡ khi đặt SFX từ dòng, applySfxStyleToPage gửi version riêng từng bóng và dừng ở 409 báo số đã áp). i18n:check 100%.
 <!-- SECTION:NOTES:END -->
