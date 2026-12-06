@@ -1,8 +1,63 @@
 {
-  "lastSyncedAt": "2026-12-06T08:22:05.103Z",
+  "lastSyncedAt": "2026-12-06T08:58:04.473Z",
   "diagrams": [],
   "tasks": [],
   "syncLogs": [
+    {
+      "id": "sync-FE-6cd67c9ec67e8d6f0d445b36409a365cac143072",
+      "timestamp": "2026-12-05T18:43:17+07:00",
+      "repo": "FE",
+      "author": "trung kien",
+      "commitHash": "6cd67c9ec67e8d6f0d445b36409a365cac143072",
+      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/6cd67c9ec67e8d6f0d445b36409a365cac143072",
+      "message": "refactor(ui): use shared chapter frame stepper for producer and editor",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
+    {
+      "id": "sync-FE-899699ada3f09ad264b6a623cdef9410817d2c94",
+      "timestamp": "2026-12-05T18:45:57+07:00",
+      "repo": "FE",
+      "author": "trung kien",
+      "commitHash": "899699ada3f09ad264b6a623cdef9410817d2c94",
+      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/899699ada3f09ad264b6a623cdef9410817d2c94",
+      "message": "chore(merge): merge ctr-11 chapter frame stepper into trungkien",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
+    {
+      "id": "sync-FE-1a6165bf5a810009622b20dc3c2925c71e4b37ef",
+      "timestamp": "2026-12-06T11:32:09+07:00",
+      "repo": "FE",
+      "author": "trung kien",
+      "commitHash": "1a6165bf5a810009622b20dc3c2925c71e4b37ef",
+      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/1a6165bf5a810009622b20dc3c2925c71e4b37ef",
+      "message": "refactor(ui): use PageHeader and DataTable in reader views",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
+    {
+      "id": "sync-FE-652c76fb1e9c84498bc7d27bb126f473dedcd2c5",
+      "timestamp": "2026-12-06T11:35:21+07:00",
+      "repo": "FE",
+      "author": "trung kien",
+      "commitHash": "652c76fb1e9c84498bc7d27bb126f473dedcd2c5",
+      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/652c76fb1e9c84498bc7d27bb126f473dedcd2c5",
+      "message": "refactor(ui): enable dark mode by default and clean bg-white/text-11px",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
+    {
+      "id": "sync-BE-ecc8c2d8c044cd10eaa4d6bc09c73812db03c626",
+      "timestamp": "2026-12-05T16:46:53+07:00",
+      "repo": "BE",
+      "author": "trung kien",
+      "commitHash": "ecc8c2d8c044cd10eaa4d6bc09c73812db03c626",
+      "commitUrl": "https://github.com/DontPassAway/PanelForge_FA26SE251/commit/ecc8c2d8c044cd10eaa4d6bc09c73812db03c626",
+      "message": "chore(merge): sync trungkien into ctr-12 backend branch",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
     {
       "id": "sync-FE-f04b200f5e8385009b2e6da1ae0cbf07aed02d6e",
       "timestamp": "2026-12-05T18:34:56+07:00",
@@ -1595,61 +1650,6 @@
       "commitHash": "1ccc392ba88df8f4df9e102893f1ae2eff5a65d1",
       "commitUrl": "https://github.com/tranbaoming/panelforge-mobile/commit/1ccc392ba88df8f4df9e102893f1ae2eff5a65d1",
       "message": "chore(merge): merge baominh into main (integration tests for TASK-16/20)",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-MOBILE-7d6840cf720db826225fb07c1aad52888edde4dd",
-      "timestamp": "2026-11-27T22:06:43+07:00",
-      "repo": "MOBILE",
-      "author": "MinhTHB",
-      "commitHash": "7d6840cf720db826225fb07c1aad52888edde4dd",
-      "commitUrl": "https://github.com/tranbaoming/panelforge-mobile/commit/7d6840cf720db826225fb07c1aad52888edde4dd",
-      "message": "feat(mobile): add 2FA authenticator setup and security section",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-MOBILE-b0d0dc44c2bbd3856510efc83a3fa73e387766f3",
-      "timestamp": "2026-11-27T22:08:14+07:00",
-      "repo": "MOBILE",
-      "author": "MinhTHB",
-      "commitHash": "b0d0dc44c2bbd3856510efc83a3fa73e387766f3",
-      "commitUrl": "https://github.com/tranbaoming/panelforge-mobile/commit/b0d0dc44c2bbd3856510efc83a3fa73e387766f3",
-      "message": "fix(mobile): keep delete-account last and capture messenger before closing 2FA dialogs",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-MOBILE-fb9a425c2223987c458f999295baecade60c1d48",
-      "timestamp": "2026-11-27T22:08:15+07:00",
-      "repo": "MOBILE",
-      "author": "MinhTHB",
-      "commitHash": "fb9a425c2223987c458f999295baecade60c1d48",
-      "commitUrl": "https://github.com/tranbaoming/panelforge-mobile/commit/fb9a425c2223987c458f999295baecade60c1d48",
-      "message": "Merge branch 'baominh-2fa' into baominh",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-FE-fbcdf726a06b273e89ac71c71bc45d127f49f3d8",
-      "timestamp": "2026-12-06T11:36:32+07:00",
-      "repo": "FE",
-      "author": "trung kien",
-      "commitHash": "fbcdf726a06b273e89ac71c71bc45d127f49f3d8",
-      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/fbcdf726a06b273e89ac71c71bc45d127f49f3d8",
-      "message": "chore(ui): add SUI-08 eslint gates and update shared/ui README",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-MOBILE-d3808a6bd75239d1bf86b93d6ed2949114947031",
-      "timestamp": "2026-11-27T22:09:21+07:00",
-      "repo": "MOBILE",
-      "author": "MinhTHB",
-      "commitHash": "d3808a6bd75239d1bf86b93d6ed2949114947031",
-      "commitUrl": "https://github.com/tranbaoming/panelforge-mobile/commit/d3808a6bd75239d1bf86b93d6ed2949114947031",
-      "message": "Merge branch 'baominh' into main",
       "affectedTaskIds": [],
       "affectedDiagramIds": []
     }
