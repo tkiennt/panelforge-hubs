@@ -1,10 +1,10 @@
 ---
 id: TASK-9
 title: '[Letterer] Trang đã nộp không kẹt "chờ duyệt" vì cờ kiểm tra lại bóng thoại'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-29T14:36:45Z'
-updated_date: '2026-12-05T08:46:39Z'
+updated_date: '2026-12-06T05:54:57Z'
 labels:
   - review
   - lettering
@@ -42,4 +42,6 @@ Hướng sửa là đề xuất trong phân tích, làm trên trungkien, chia th
 01/12 phân loại: 9.2, 9.3 CLAUDE (luồng nghiệp vụ); 9.1 Kiên đã dặn không làm.
 
 05/12 tái cấu trúc backlog: thuộc mảng vòng duyệt TASK-5 (không đổi cha được qua MCP). Xem docs/note/BACKLOG_RESTRUCTURE_2026-12-05.md.
+
+2026-12-06: đóng theo yêu cầu Long Thần; 9.2, 9.3 Done, 9.1 đã lưu trữ (Kiên dặn không làm).
 <!-- SECTION:NOTES:END -->
