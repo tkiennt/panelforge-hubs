@@ -333,3 +333,14 @@ Còn để ý: luồng chưa chạy đầu-cuối trên Postgres/app thật (AII
 - Theo Lucian UX/UI và mẫu chung của web (FE `49931c71`): dải bước port từ Lucian #444 *Checkout steps* (vạch nối tô dần, dấu ✓ bật lên ở bước xong, bước hiện tại có vòng thở; thêm trạng thái "cần sửa" màu đỏ khi bị trả); dải ảnh nháp của Editor dùng chip `v1, v2…` theo Lucian #176 như bàn vẽ Artist; mục đang chọn dùng nền `studio-accent-soft` thay tím (tím chỉ cho nút AI); bảng chương của Producer dùng `DataTable`.
 - Không đổi nghiệp vụ hay API.
 
+
+### 6.7. Dịch trong series ảnh AI (2026-12-06, BE `db034944`, `6229ae25`; FE `00e9e749`)
+
+Quyết định của người dùng: series bật ảnh AI không có Letterer, nên **Editor dịch trước khi nộp chương**, chỉ các ngôn ngữ Producer đã mở (BR-34). Producer duyệt bản gốc và bản dịch cùng lúc.
+
+- Producer mở ấn bản như cũ (tab Ngôn ngữ của chương) và giao người dịch; series AI cho chọn Editor (`isTranslationAssigneeRole(role, aiSeries)`, BE `EditionWorkGuard.AssigneeErrorAsync` / `IsTranslatorRole`).
+- Editor dịch ở **bàn dịch của Letterer** (`letterer/desk?chapter=…&lang=xx`), dùng được Dịch tự động và gợi ý SFX. Màn AI sinh ảnh thêm bước **Dịch** (chỉ hiện khi có bản đã mở) và nút "Dịch EN".
+- Trang dịch sửa được khi chương AI đang ở "Đang làm"; đã nộp / bị trả thì khoá với lý do `aiSubmitted` (bấm "Chỉnh sửa" để mở lại).
+- "Nộp chương" nộp luôn mọi trang dịch chưa nộp (`AiTranslationRules.SubmitAsync`); trang do người khác dịch phải được người đó nộp trước. "Chỉnh sửa" rút các trang dịch về.
+- Producer: màn duyệt có tab Bản gốc / từng ngôn ngữ để xem trang hoàn chỉnh với lớp chữ bản dịch. Duyệt trang = duyệt luôn trang dịch; "Duyệt cả chương" duyệt chương rồi nghiệm thu các ấn bản đã đủ trang (`ApproveEdition`, tạo snapshot).
+- Không đổi DB/enum; thêm giá trị `aiSubmitted` cho `editLockReason` của trang dịch.
