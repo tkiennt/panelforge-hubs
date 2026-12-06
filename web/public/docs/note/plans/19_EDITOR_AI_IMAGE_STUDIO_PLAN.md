@@ -306,7 +306,7 @@ User chốt 8 điểm cho Series bật AI. Đã làm ở BE `625a719b`, FE `f6ec
 | 5 | Producer **trả từng trang** kèm lý do | ✅ Chỉ duyệt / trả khi chương đã nộp (409 `AI_CHAPTER_NOT_SUBMITTED`). Trả sửa báo Editor (`AiPageReturned`); chương sang `Returned` |
 | 6 | Producer **"Duyệt cả chương"**: duyệt nốt các trang rồi khoá chương (Gate 3); bàn giao vẫn riêng | ✅ `POST /api/chapters/{id}/ai-review/approve-all` (bốn mắt BR-06) rồi FE gọi `ApproveChapter` |
 | 7 | Nháp chưa dùng giữ lại, **tự bỏ khi chương được duyệt** | ✅ `ApproveChapter` của Series AI chuyển nháp `Ready` của chương sang `Discarded` (hết hạn) và báo Editor (`AiChapterApproved`) |
-| 8 | **AI sinh lời thoại + SFX** | ⏳ User chọn **lớp chữ tự động** (bóng thoại / SFX là phần tử canvas sửa được, không vẽ chữ vào ảnh). Chưa làm |
+| 8 | **AI sinh lời thoại + SFX** | ✅ (v1) User chọn **lớp chữ tự động**, làm **trước khi nộp**. Editor của Series AI mở bàn chữ (`letterer/desk`), nút "Tạo lớp chữ tự động" đặt mọi dòng thoại / suy nghĩ / dẫn truyện / SFX của trang thành phần tử chữ thật (cùng cấu trúc bóng hiện có, kéo thả / sửa được). Nộp chương dùng cổng nộp Lettering (đủ chữ, không tràn chưa xác nhận); lớp chữ khoá khi đã nộp. BE `48b04136`, FE `3131d1e6`. Chưa có: AI nhìn ảnh để tránh mặt nhân vật khi đặt bóng (đang dùng luật chỗ trống trong khung) |
 
 Trạng thái nộp chương (`AiChapterSubmissionState`) tính từ dòng mới nhất của bảng append-only `ai_chapter_submissions` (`Submitted` / `Reopened`): không có hoặc `Reopened` → `Editing`; `Submitted` → `Submitted`, hoặc `Returned` nếu có quyết định trả sửa sau lúc nộp. `GET /api/series/{id}/ai-progress` có thêm `submissionState`, `submittedAt`.
 
