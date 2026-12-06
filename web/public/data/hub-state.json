@@ -1,8 +1,118 @@
 {
-  "lastSyncedAt": "2026-12-06T09:57:28.903Z",
+  "lastSyncedAt": "2026-12-06T10:04:27.490Z",
   "diagrams": [],
   "tasks": [],
   "syncLogs": [
+    {
+      "id": "sync-FE-34a8cbf38e6c51a2c57a0f5f6cad0d2b16373d1b",
+      "timestamp": "2026-12-06T06:22:46+00:00",
+      "repo": "FE",
+      "author": "Claude",
+      "commitHash": "34a8cbf38e6c51a2c57a0f5f6cad0d2b16373d1b",
+      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/34a8cbf38e6c51a2c57a0f5f6cad0d2b16373d1b",
+      "message": "feat(letterer): load dela gothic one for sfx preview",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
+    {
+      "id": "sync-FE-43ab3637500aefda3771c2340dbac622ac64da7a",
+      "timestamp": "2026-12-06T06:22:46+00:00",
+      "repo": "FE",
+      "author": "Claude",
+      "commitHash": "43ab3637500aefda3771c2340dbac622ac64da7a",
+      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/43ab3637500aefda3771c2340dbac622ac64da7a",
+      "message": "test(letterer): cover sfx size levels, script hints and bulk 409 stop",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
+    {
+      "id": "sync-FE-327577f3d3c47af9a92e053e19ce03ccebe72ddc",
+      "timestamp": "2026-12-06T06:22:47+00:00",
+      "repo": "FE",
+      "author": "Claude",
+      "commitHash": "327577f3d3c47af9a92e053e19ce03ccebe72ddc",
+      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/327577f3d3c47af9a92e053e19ce03ccebe72ddc",
+      "message": "feat(editor): add sfx view modes to edition tab and guard sfx z-order",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
+    {
+      "id": "sync-FE-49931c719623ea9151493752b15de8a4f7e99e1d",
+      "timestamp": "2026-12-06T10:04:11+00:00",
+      "repo": "FE",
+      "author": "Claude",
+      "commitHash": "49931c719623ea9151493752b15de8a4f7e99e1d",
+      "commitUrl": "https://github.com/tkiennt/panelforge-fe/commit/49931c719623ea9151493752b15de8a4f7e99e1d",
+      "message": "style(ui): align ai flow with lucian steps and shared web patterns",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
+    {
+      "id": "sync-BE-3009161156a3a02cb86907e6bad2ab0917db1ad8",
+      "timestamp": "2026-12-04T13:11:53+07:00",
+      "repo": "BE",
+      "author": "trung kien",
+      "commitHash": "3009161156a3a02cb86907e6bad2ab0917db1ad8",
+      "commitUrl": "https://github.com/DontPassAway/PanelForge_FA26SE251/commit/3009161156a3a02cb86907e6bad2ab0917db1ad8",
+      "message": "fix(ai): read narration lines as panel context for sfx suggestions",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
+    {
+      "id": "sync-BE-d18637f7350fc2b02e927c6cf2edef898b7a3a99",
+      "timestamp": "2026-12-04T22:36:26+07:00",
+      "repo": "BE",
+      "author": "chinsuhdh",
+      "commitHash": "d18637f7350fc2b02e927c6cf2edef898b7a3a99",
+      "commitUrl": "https://github.com/DontPassAway/PanelForge_FA26SE251/commit/d18637f7350fc2b02e927c6cf2edef898b7a3a99",
+      "message": "feat(ai-image): add stage-aware ai image drafts for artists",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
+    {
+      "id": "sync-BE-522be5e4656e6626bb8e0eb7567378cb128afa86",
+      "timestamp": "2026-12-05T12:03:01+07:00",
+      "repo": "BE",
+      "author": "trung kien",
+      "commitHash": "522be5e4656e6626bb8e0eb7567378cb128afa86",
+      "commitUrl": "https://github.com/DontPassAway/PanelForge_FA26SE251/commit/522be5e4656e6626bb8e0eb7567378cb128afa86",
+      "message": "fix(chapter): merge chapter edition xmin token into trungkien",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
+    {
+      "id": "sync-BE-af9bcb9e98db933d02a962a3629db803f5919dfe",
+      "timestamp": "2026-12-05T12:03:02+07:00",
+      "repo": "BE",
+      "author": "trung kien",
+      "commitHash": "af9bcb9e98db933d02a962a3629db803f5919dfe",
+      "commitUrl": "https://github.com/DontPassAway/PanelForge_FA26SE251/commit/af9bcb9e98db933d02a962a3629db803f5919dfe",
+      "message": "feat(review): merge approved-page guard and reopen regions",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
+    {
+      "id": "sync-BE-3069507f004e14a11551f795a52d72ad3112e356",
+      "timestamp": "2026-12-05T12:09:27+07:00",
+      "repo": "BE",
+      "author": "trung kien",
+      "commitHash": "3069507f004e14a11551f795a52d72ad3112e356",
+      "commitUrl": "https://github.com/DontPassAway/PanelForge_FA26SE251/commit/3069507f004e14a11551f795a52d72ad3112e356",
+      "message": "feat(review): turn pinned page comments into marked regions",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
+    {
+      "id": "sync-BE-d10c277ef7b0f88a3bebfe718e18aa4cfb6b7f4d",
+      "timestamp": "2026-12-05T12:11:46+07:00",
+      "repo": "BE",
+      "author": "trung kien",
+      "commitHash": "d10c277ef7b0f88a3bebfe718e18aa4cfb6b7f4d",
+      "commitUrl": "https://github.com/DontPassAway/PanelForge_FA26SE251/commit/d10c277ef7b0f88a3bebfe718e18aa4cfb6b7f4d",
+      "message": "fix(assignment): recheck chapter status after taking the chapter lock",
+      "affectedTaskIds": [],
+      "affectedDiagramIds": []
+    },
     {
       "id": "sync-MOBILE-292ba5c2c8bd616462cb3d70265e0a265691e61a",
       "timestamp": "2026-11-24T14:57:46+07:00",
@@ -1540,116 +1650,6 @@
       "commitHash": "f422a104fc209164852226493bb5cab5f5e972c9",
       "commitUrl": "https://github.com/tranbaoming/panelforge-mobile/commit/f422a104fc209164852226493bb5cab5f5e972c9",
       "message": "merge(mobile): fixes from Windows app testing from baominh",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-MOBILE-9b1df9fc06d61ffe9867257575a95b37f4c4d100",
-      "timestamp": "2026-11-20T14:18:40+07:00",
-      "repo": "MOBILE",
-      "author": "MinhTHB",
-      "commitHash": "9b1df9fc06d61ffe9867257575a95b37f4c4d100",
-      "commitUrl": "https://github.com/tranbaoming/panelforge-mobile/commit/9b1df9fc06d61ffe9867257575a95b37f4c4d100",
-      "message": "fix(mobile): show the auto-next countdown above reader controls",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-MOBILE-8f07df52a2243a517b6e7c63817fb3ec108a5209",
-      "timestamp": "2026-11-20T14:18:46+07:00",
-      "repo": "MOBILE",
-      "author": "MinhTHB",
-      "commitHash": "8f07df52a2243a517b6e7c63817fb3ec108a5209",
-      "commitUrl": "https://github.com/tranbaoming/panelforge-mobile/commit/8f07df52a2243a517b6e7c63817fb3ec108a5209",
-      "message": "merge(mobile): auto-next countdown fix from baominh",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-MOBILE-5c7ef1f52e0fca5ecaad45a9fac55631e9003936",
-      "timestamp": "2026-11-23T18:31:19+07:00",
-      "repo": "MOBILE",
-      "author": "MinhTHB",
-      "commitHash": "5c7ef1f52e0fca5ecaad45a9fac55631e9003936",
-      "commitUrl": "https://github.com/tranbaoming/panelforge-mobile/commit/5c7ef1f52e0fca5ecaad45a9fac55631e9003936",
-      "message": "chore(mobile): remove external review module and unused camera/mic permissions for Reader-only app",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-MOBILE-e0a149ac48a45713d100808664d927d539189c2a",
-      "timestamp": "2026-11-23T18:32:48+07:00",
-      "repo": "MOBILE",
-      "author": "MinhTHB",
-      "commitHash": "e0a149ac48a45713d100808664d927d539189c2a",
-      "commitUrl": "https://github.com/tranbaoming/panelforge-mobile/commit/e0a149ac48a45713d100808664d927d539189c2a",
-      "message": "feat(mobile): add native FLAG_SECURE DRM, iOS capture shield, reader watermark, and com.panelforge.reader app ID",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-MOBILE-4146aaac66745f5eabbc7d3efe34782fd6b04bca",
-      "timestamp": "2026-11-23T18:34:30+07:00",
-      "repo": "MOBILE",
-      "author": "MinhTHB",
-      "commitHash": "4146aaac66745f5eabbc7d3efe34782fd6b04bca",
-      "commitUrl": "https://github.com/tranbaoming/panelforge-mobile/commit/4146aaac66745f5eabbc7d3efe34782fd6b04bca",
-      "message": "feat(mobile): clear offline packages on logout and add offline banner to /downloads",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-MOBILE-bd1943050e96c0c454152de74da23e5601273eec",
-      "timestamp": "2026-11-23T18:37:28+07:00",
-      "repo": "MOBILE",
-      "author": "MinhTHB",
-      "commitHash": "bd1943050e96c0c454152de74da23e5601273eec",
-      "commitUrl": "https://github.com/tranbaoming/panelforge-mobile/commit/bd1943050e96c0c454152de74da23e5601273eec",
-      "message": "feat(mobile): add active devices management screen with remote logout",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-MOBILE-236c5d5df67ae4ceafdef5d66808e366dacab068",
-      "timestamp": "2026-11-23T18:39:02+07:00",
-      "repo": "MOBILE",
-      "author": "MinhTHB",
-      "commitHash": "236c5d5df67ae4ceafdef5d66808e366dacab068",
-      "commitUrl": "https://github.com/tranbaoming/panelforge-mobile/commit/236c5d5df67ae4ceafdef5d66808e366dacab068",
-      "message": "feat(mobile): add maintenance mode and force update gate overlay",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-MOBILE-54e2ab90424814e4e906ab29ad728e61cde4d747",
-      "timestamp": "2026-11-23T18:42:00+07:00",
-      "repo": "MOBILE",
-      "author": "MinhTHB",
-      "commitHash": "54e2ab90424814e4e906ab29ad728e61cde4d747",
-      "commitUrl": "https://github.com/tranbaoming/panelforge-mobile/commit/54e2ab90424814e4e906ab29ad728e61cde4d747",
-      "message": "feat(mobile): add Google Play Billing IAP service and transaction dispute UI",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-MOBILE-f3d65f539fb42d2990ac659e93ba63e9d8123b3e",
-      "timestamp": "2026-11-24T14:37:43+07:00",
-      "repo": "MOBILE",
-      "author": "MinhTHB",
-      "commitHash": "f3d65f539fb42d2990ac659e93ba63e9d8123b3e",
-      "commitUrl": "https://github.com/tranbaoming/panelforge-mobile/commit/f3d65f539fb42d2990ac659e93ba63e9d8123b3e",
-      "message": "Merge branch 'baominh'",
-      "affectedTaskIds": [],
-      "affectedDiagramIds": []
-    },
-    {
-      "id": "sync-MOBILE-441f42cc468bf91968c3b56ee890a41a10755d28",
-      "timestamp": "2026-11-24T14:57:42+07:00",
-      "repo": "MOBILE",
-      "author": "MinhTHB",
-      "commitHash": "441f42cc468bf91968c3b56ee890a41a10755d28",
-      "commitUrl": "https://github.com/tranbaoming/panelforge-mobile/commit/441f42cc468bf91968c3b56ee890a41a10755d28",
-      "message": "fix(mobile): refresh wallet when the wallet dialog opens",
       "affectedTaskIds": [],
       "affectedDiagramIds": []
     }

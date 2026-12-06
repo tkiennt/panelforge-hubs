@@ -330,5 +330,6 @@ Còn để ý: luồng chưa chạy đầu-cuối trên Postgres/app thật (AII
 - Dải 4 bước dùng chung `shared/features/ai-agents/AiChapterSteps.tsx` (Chốt ảnh → Lớp chữ → Nộp chương → Producer duyệt), nút của bước hiện tại nằm bên phải, một dòng gợi ý bên dưới. Thay cho các khung thông báo dài ở cả Editor và Producer.
 - Producer: bỏ thẻ trạng thái, khung "Ai làm gì" và bảng hạn mức/chi phí (đã có ở Cài đặt Series); trạng thái AI hiện cạnh liên kết Cài đặt. Ô lý do chỉ mở sau khi bấm "Trả sửa" → "Gửi trả sửa". Ảnh từng panel gập dưới ảnh trang hoàn chỉnh.
 - Editor: bỏ nút Chốt/Bỏ khi ảnh đã là ảnh chính, bỏ câu lặp "ảnh không có chữ"; sửa chữ cũ ("Letterer đặt lời thoại sau", "Editor khác khoá Canon").
+- Theo Lucian UX/UI và mẫu chung của web (FE `49931c71`): dải bước port từ Lucian #444 *Checkout steps* (vạch nối tô dần, dấu ✓ bật lên ở bước xong, bước hiện tại có vòng thở; thêm trạng thái "cần sửa" màu đỏ khi bị trả); dải ảnh nháp của Editor dùng chip `v1, v2…` theo Lucian #176 như bàn vẽ Artist; mục đang chọn dùng nền `studio-accent-soft` thay tím (tím chỉ cho nút AI); bảng chương của Producer dùng `DataTable`.
 - Không đổi nghiệp vụ hay API.
 
