@@ -1,0 +1,240 @@
+# 19 · KẾ HOẠCH LUỒNG SERIES SẢN XUẤT BẰNG AI SINH ẢNH — EDITOR AI STUDIO, BIBLE AI & GỠ AI KHỎI ARTIST (`AIIMG`)
+
+> **Nguồn đặc tả:** [`PANELFORGE_MASTER_SPECIFICATION_V2_6.md`](../../V2.6/PANELFORGE_MASTER_SPECIFICATION_V2_6.md) (**Q45**, BR-02, BR-06, BR-10, BR-15, §5.1, §5.3), [`DESIGN_RULES.md`](../../spec/DESIGN_RULES.md) (§1.5, §3.4, §4.9, §8, §9), [`17_CONTRIBUTOR_SCREENS_PLAN.md`](17_CONTRIBUTOR_SCREENS_PLAN.md) (§3.7), [`SIDEBAR_CONVENTION.md`](../SIDEBAR_CONVENTION.md).
+> **Repo:** `PanelForge_FA26SE251`, `panelforge-fe` (Mobile không can thiệp studio authoring).
+> **Trạng thái:** 📋 Kế hoạch chi tiết (chưa code) — Lập & chốt ngày 2026-12-06.
+
+---
+
+## 1. Tổng quan Nghiệp vụ & Các Quyết định Đã Chốt (2026-12-06, Q45)
+
+### 1.1. Ba nguyên tắc đã chốt cho luồng sản xuất ảnh bằng AI
+1. **AI xuất ảnh thuần:** Mọi ảnh AI sinh ra là **ảnh tranh thuần không có chữ, không có bong bóng thoại hay SFX vẽ đè lên ảnh**. Chương dùng ảnh AI không bắt buộc phải đi qua công đoạn Letterer trước khi Producer duyệt và bàn giao (Letterer đặt bóng thoại vector & dịch thuật chỉ là tùy chọn nếu Producer có giao việc).
+2. **Giữ công tắc AI ở cấp Series (`Series.AiImageLevel`), không làm ở cấp Chapter:** Producer bật/tắt AI sinh ảnh ngay ở cấp **Series** (không thêm cờ mới ở bảng `Chapter`, không sửa `CreateChapterModal`).
+3. **Series Bible cũng do AI sinh ảnh dựa vào mô tả của Editor:** Trên các Series bật AI, **Editor** nhập/chỉnh mô tả tạo hình (nhân vật, địa điểm, đạo cụ) để AI sinh ảnh Model Sheet gắn vào `BibleEntryRevision` (`CanonLocked`), sau đó AI đọc Script + chính các Model Sheet này để sinh ảnh cho từng panel chương.
+
+### 1.2. Luồng chuẩn 6 bước
+
+```mermaid
+flowchart LR
+    P1["1. Producer bật AI ở cấp Series<br/>(Series.AiImageLevel != Off)"] --> W1["2. Writer viết Script<br/>(Page → Panel → ScriptLine + Bible)"]
+    P1 --> B1["2b. Editor mô tả tạo hình<br/>→ AI sinh Model Sheet Series Bible"]
+    W1 --> E1["3. Editor mở Editor AI Studio<br/>(tab=ai-studio)"]
+    B1 --> E1
+    E1 --> AI["4. AI đọc Script + Model Sheet Bible<br/>xuất ẢNH THUẦN cho Panel"]
+    AI --> E2["5. Editor đối chiếu (Script / Bible / Vision)<br/>& chỉnh Prompt sửa lại"]
+    E2 -->|"Chưa đạt"| AI
+    E2 -->|"Đạt & Chốt ảnh"| P2["6. Producer duyệt (4-mắt BR-06)<br/>& Bàn giao Publisher"]
+```
+
+### 1.3. Ranh giới vai trò sau Q45
+
+| Vai trò | Sở hữu & Thao tác trên Series bật AI | Bị chặn / Gỡ bỏ |
+|---|---|---|
+| **Producer** | Bật/tắt `Series.AiImageLevel` (khi Studio bật AI), tạo chương, chốt Gate 1, **duyệt kết quả ảnh AI của Editor (tuân thủ 4-mắt BR-06)**, trả sửa kèm ghi chú nếu chưa đạt, **Chốt chương (Gate 3) & Bàn giao Publisher** | Không tự viết kịch bản thay Writer; không tự duyệt ảnh do chính mình sinh |
+| **Writer** | Viết Script (`Page -> Panel -> ScriptLine`), bôi đen/gắn liên kết nhân vật/địa điểm/đạo cụ vào Series Bible (`script_line_bible_links`, `chapter_bible_bindings`, `panel_bible_variants`) | Không sinh ảnh AI |
+| **Editor** | **Độc quyền sinh ảnh AI thuần** cho **Series Bible** (từ mô tả của Editor) và cho **Panel chương** trên màn hình **Editor AI Studio** (từ Script + Model Sheet Series Bible), đối chiếu (Side-by-side / Version Graph / Vision), **nhập/chỉnh prompt sinh lại**, chọn bản ảnh chốt | Không tự duyệt chương/ảnh mình sinh (4-mắt BR-06); không khóa/bàn giao thay Producer |
+| **Artist** | Vẽ tay truyền thống, tách khung tranh (`OpenCvPanelSplitter` / `panelDetection.ts`), tự kiểm Vision Consistency (`ArtistVisualConsistencyPanel`) | **Gỡ hoàn toàn mọi tính năng sinh ảnh AI** (`AiImageDraft`, `RunThumbnail`, `ImagePrompt`, `PanelAiTools`, tải PNG AI, `pf_pending_ai_downloads_v1`, `AiBackgroundQuestionsModal`) |
+
+### 1.4. Vòng đời đầy đủ của một Series sản xuất bằng AI sinh ảnh (End-to-End)
+
+1. **Giai đoạn A — Khởi tạo & Cấu hình Series (Producer):**
+   - Studio bật `WorkspaceAiConfig.IsEnabled == true`, cấu hình provider/model sinh ảnh & hạn mức `AiImages` / `AiTokens`.
+   - Producer tạo Series hoặc mở `SeriesSettingsView`, bật `Series.AiImageLevel != Off` (**chỉ đặt ở cấp Series**, tuyệt đối không thêm cờ AI ở cấp `Chapter`).
+   - Đội hình tối thiểu cho Series dùng AI sinh ảnh là **Producer + Writer + Editor** (không bắt buộc phân công `Artist` / `Letterer`).
+2. **Giai đoạn B — Tạo hình Series Bible bằng AI (Writer + Editor):**
+   - Tạo `BibleEntry` (`Character` / `Location` / `Prop`) và bộ quy chuẩn phong cách `ConsistencyRules` (Style rules).
+   - **Editor** nhập hoặc chỉnh mô tả tạo hình trực tiếp trên màn hình Series Bible để AI sinh **Model Sheet thuần** (nền sạch, không chữ/watermark), xem lại và chỉnh mô tả sinh lại nếu chưa đạt.
+   - Sau khi ưng ý, Editor áp ảnh vào `BibleEntryRevision` và khóa `CanonLocked` để làm ảnh tham chiếu nhất quán cho toàn bộ các chương trong Series.
+3. **Giai đoạn C — Tiền kỳ & Kịch bản Chương (Producer + Writer):**
+   - Producer tạo chương (`PreProduction`); Writer soạn kịch bản `Page -> Panel -> ScriptLine` và gắn liên kết nhân vật/địa điểm/đạo cụ vào Series Bible (`script_line_bible_links`, `chapter_bible_bindings`, `panel_bible_variants`).
+   - Producer chốt **Gate 1 (`PreProduction → InProduction`)**: chỉ kiểm kịch bản hợp lệ và `ChapterCastGate` (Bible có bản hiệu lực), **không** chặn bởi việc thiếu `Artist` / `Letterer`.
+4. **Giai đoạn D — Sản xuất Ảnh Thuần theo Panel (Editor AI Studio):**
+   - Editor mở `tab=ai-studio` trong `EditorChapterProductionView`.
+   - Hệ thống nạp `ScriptLines` + `BibleEntryRevision` + Model Sheet `CanonLocked` + `ConsistencyRules` để sinh **ảnh tranh thuần không có chữ, không có bong bóng thoại hay SFX**.
+   - Editor đối chiếu (Side-by-side / Slider / Overlay / kiểm Vision Consistency ngay trên `AiImageDraft (Ready)`), sửa Prompt và bấm `Regenerate` (lưu `ParentDraftId` + provenance) cho đến khi đạt → bấm **Chọn làm ảnh chính** (`UseAiImageDraft`) → đủ toàn bộ panel thì gửi Producer duyệt.
+5. **Giai đoạn E — Duyệt 4-mắt (BR-06), Chốt chương & Bàn giao (Producer + Publisher):**
+   - Producer (phải khác tài khoản Editor đã sinh/chốt ảnh) xem lại toàn bộ trang ảnh AI ở `PostProductionTab`. Nếu chưa đạt: trả sửa kèm ghi chú → quay lại Giai đoạn D.
+   - Nếu đạt: Producer duyệt ảnh AI → kiểm **Gate 3 (`ChapterLockGate`)** (mọi panel có nội dung đã có ảnh chốt, không còn draft `Queued`/`Running`, có duyệt 4-mắt, không bị chặn bởi ô Artist/Letterer trống) → `ApproveChapter` → `HandOffChapter` sang Publisher (Letterer đặt bóng thoại/dịch thuật chỉ là tùy chọn nếu Producer giao riêng).
+
+---
+
+## 2. Kiểm tra & Kế hoạch Logic Backend (`PanelForge_FA26SE251` — chưa code)
+
+### 2.1. Sửa 5 lỗi P0/P1 tồn đọng ở hạ tầng sinh ảnh AI hiện tại
+1. **[P0] Crash lặp vô hạn `AiImageDraftWorker` khi `panel.SceneId == null`:**
+   - *Vị trí:* `PanelForge.Domain/Entities/Ai/AiWorkflowRun.cs:67-68` và `ProcessNextAiImageDraftCommand.cs:103-107`.
+   - *Giải pháp:* Bổ sung `or AiWorkflowType.ImageDraft` vào điều kiện miễn `sceneId` tại `AiWorkflowRun.cs:67` (cũng cần cho cả luồng sinh ảnh Series Bible không có `SceneId`/`ChapterId`).
+2. **[P0] Vi phạm Unique Index `(RunId, StepIndex)` khi Fallback Model kích hoạt:**
+   - *Vị trí:* `CopilotGate.cs:87`, `ProcessNextAiImageDraftCommand.cs:150-194`, `AiAgentStepConfiguration.cs:51`.
+   - *Giải pháp:* Thêm tham số `int stepIndex = 1` vào `CopilotGate.RecordStepAsync` và truyền chỉ số tăng dần theo từng lần thử model trong `ProcessNextAiImageDraftCommand`.
+3. **[P0] Lệch giới hạn `References.Count` (BE gửi tới 4 vs `PanelForge.AI` chặn > 3):**
+   - *Vị trí:* `ProcessNextAiImageDraftCommand.cs:128-143`, `AiImageDraftRules.cs:31`, `PanelForge.AI/Program.cs:109`.
+   - *Giải pháp:* Đồng bộ trần `References` (cho phép tối đa 4–5 ảnh: 1 ảnh gốc cần sửa + tối đa 3–4 character sheet từ Series Bible) ở cả BE và `PanelForge.AI`.
+4. **[P0] `UseAiImageDraftCommand` thiếu Transaction (`ITransactionalCommand` / `IUnitOfWork`), `LockChapterAsync` & Guard BC-03:**
+   - *Vị trí:* `UseAiImageDraftCommand.cs:24, 91-106`, `BalloonFitRules.cs:20-49`.
+   - *Giải pháp:* Implement `ITransactionalCommand` (hoặc bọc `_unitOfWork.ExecuteInTransactionAsync`), gọi `_db.LockChapterAsync` trước khi tính `NextVersionAsync`, và kiểm tra trạng thái trang/chương chưa khóa duyệt (BC-03).
+5. **[P0/P1] Vượt giới hạn `Prompt.Length > 4000` & nhãn tham chiếu sai trong `GeminiImageGenerator`:**
+   - *Vị trí:* `PanelForge.AI/Program.cs:109`, `AiImageDraftRules.cs:82`, `PanelForge.AI/Gateway/ImageGenerators.cs:74`.
+   - *Giải pháp:* Bảo đảm tổng độ dài `EditablePrompt + LockedConstraints` không vượt trần kiểm tra (hoặc nâng trần ở `PanelForge.AI`), và phân biệt nhãn loại ảnh tham chiếu trong `ImageReference` (`CharacterSheet` vs `PreviousPanel` vs `EditSource`) thay vì hardcode `"Ảnh tham chiếu nhân vật"` cho tất cả.
+
+### 2.2. Giữ cấu hình AI ở cấp Series (`Series.AiImageLevel`)
+- **Không sửa `Chapter` entity**, không thêm cột `AllowAiImageGeneration`, không sửa `CreateChapterCommand` / `CreateChapterModal`.
+- Kiểm tra bật AI thông qua `series.AiImageLevel != AiImageLevel.Off` (kết hợp `WorkspaceAiConfig.IsEnabled == true`).
+- Rà soát `SeriesSettingsView` & `UpdateSeriesCommand`: đơn giản hóa thông điệp UI từ "nháp theo công đoạn Artist" sang "Bật sinh ảnh AI (Editor sinh ảnh Bible & Chương)". Không ép buộc cấu hình `PipelineStage.AiImageTool` cho các stage vẽ tay của Artist.
+
+### 2.3. Chuyển quyền sinh ảnh sang `Editor` & Gỡ hoàn toàn khỏi `Artist`
+1. **Gỡ khỏi `Artist`:**
+   - Trên `AiImageDraftsController`: chặn `WorkspaceRole.Artist` ở toàn bộ endpoint (`Create`, `Preview`, `CreateBatch`, `Use`, `Regenerate`, `Discard`, `Download`, `DownloadPage`), trả `403 Forbidden`.
+   - Chặn `WorkspaceRole.Artist` trên `POST /api/series/{seriesId}/ai/thumbnail` (`RunThumbnailCommand.cs:69-71`) và `AiWorkflowType.Artist` / `AiSuggestionKind.ImagePrompt` (`AiWorkflowPolicy.cs:20,36,46`).
+   - Giữ nguyên quyền của Artist trên `POST /api/panels/{panelId}/check-image-consistency` (tự kiểm Vision) và `POST /api/pages/{pageId}/split-artwork` (tách khung).
+2. **Mở cho `Editor` không phụ thuộc `StageTask` của Artist:**
+   - Trong `CreateAiImageDraftCommand`, `UseAiImageDraftCommand`, `DiscardAiImageDraftCommand`:
+     - Kiểm `series.AiImageLevel != AiImageLevel.Off` (`403 AI_DISABLED` nếu tắt).
+     - Kiểm quyền `Editor` (hoặc `Producer` cấu hình/dự phòng — vẫn tuân thủ 4-mắt BR-06 khi duyệt) qua `HasSeriesRoleAsync`.
+     - **Gỡ bỏ** bắt buộc `ThumbnailRules.HeldStageAsync` (không đòi Editor giữ ô vẽ Artist).
+     - **Gỡ bỏ** chặn `MustBeMonochrome` / cấm `Finished` cho `Purpose == Draft` khi Editor sinh ảnh chương hoặc ảnh Series Bible.
+
+### 2.4. Sinh ảnh Model Sheet Series Bible bằng AI dựa trên mô tả của Editor
+Hiện tại `Series Bible` chỉ hỗ trợ `Artist` upload ảnh thủ công hoặc `Writer` sinh text nháp (`RunBibleStubDraft`). Kế hoạch bổ sung luồng AI sinh ảnh cho Bible:
+
+1. **Dữ liệu & Lưu trữ:**
+   - Mở rộng `AiImageDraft` (hoặc thêm bảng/cột nullable `BibleEntryId`, `BibleRevisionId`, `TargetKind = Panel | BibleEntry`) cho phép tạo draft nhắm vào một `BibleEntry` (`Character` / `Location` / `Prop`) của Series; cho phép `ChapterId`/`PageId`/`PanelId` nullable khi `TargetKind == BibleEntry` (và hỗ trợ cả `AiWorkflowRun` không gắn Chapter/Scene).
+2. **Logic sinh ảnh (`CreateBibleAiImageDraftCommand` / `ProcessNextAiImageDraftCommand`):**
+   - Chỉ `Editor` của Series được gọi khi `series.AiImageLevel != AiImageLevel.Off` (`403` cho role khác).
+   - Input nhận: `entryId`, mô tả tạo hình của Editor (`description` / `artistNotes` / `prompt`), `style` / `aspectRatio` (ví dụ Character turnaround/portrait, Location sheet, Prop sheet), và tùy chọn ảnh tham chiếu của biến thể trước (khi tạo biến thể mới như "Lúc nhỏ" từ bản gốc).
+   - Prompt ràng buộc **ảnh Model Sheet thuần** (nền sạch, rõ khuôn mặt/trang phục/đạo cụ, không text/watermark/bong bóng thoại).
+   - Kiểm tra 2 MB storage pre-check, quota `AiImages` & token, provenance (`provider`, `model`, `seed`, `promptHash`) dùng chung hạ tầng `AiImageDraftWorker`.
+3. **Áp dụng vào Series Bible (`UseBibleAiImageDraftCommand`):**
+   - Editor xem preview, chỉnh mô tả/prompt và `Regenerate` nhiều lần nếu cần.
+   - Khi bấm **Dùng cho mục Bible**, tạo `Asset` (CAS SHA-256, `Origin = AiGenerated`) và tạo/cập nhật `BibleEntryRevision` kèm ảnh Model Sheet mới (và ghi `SourceAiImageDraftId` / provenance); Editor có thể duyệt khóa `CanonLocked` ngay sau khi kiểm tra đạt để mọi chương dùng được làm tham chiếu.
+
+### 2.5. Nối dữ liệu `Script → Panel → Series Bible` & Ràng buộc Xuất Ảnh Thuần
+1. **Đọc Script trực tiếp cho Panel (`AiImageDraftRules.LoadSceneAsync`):**
+   - Truy vấn `Panel` (`Direction`, `BoundingBox`, `ReadingOrder`, `SceneId`), toàn bộ `ScriptLine` thuộc panel (`Where(l => l.PanelId == panelId)` theo `LineOrder`: `Action`, `Dialogue`, `Thought`, `Narration`, `Sfx`, `SpeakerLabel`), kèm `Scene.Heading`/`Scene.Summary`, `Chapter.Outline`, `Series.StoryArc`, `ConsistencyRules` (Style rules).
+2. **Đọc Series Bible hiệu lực cho Panel (`LoadCharactersAsync` + `LoadSheetsAsync`):**
+   - Gom `BibleEntryId` từ `ScriptLineBibleLinks` của các dòng trong panel + `SpeakerLabel` khớp `BibleEntry.NormalizedName` + `PanelBibleVariants` + `ChapterBibleBindings` (`BR-15`, bỏ qua `IsCrowd`).
+   - Đọc đặc tả ngoại hình từ `BibleEntryRevision.SnapshotJson` (`Description`, `ArtistNotes`) thay vì `entry.Description` cũ; đính kèm ảnh Model Sheet (kể cả Model Sheet do AI sinh cho Bible) vào `References` gửi sang `PanelForge.AI`.
+3. **Ép quy tắc Ảnh Thuần trong Prompt:**
+   - Trong `AiImageDraftRules.LockedConstraints`: luôn chèn chỉ thị bắt buộc xuất **ảnh minh họa thuần không có chữ, không có khung thoại, không có bong bóng thoại, không có hiệu ứng chữ SFX, không có watermark** (*pure text-free manga/webtoon panel illustration, strictly no speech bubbles, no text, no captions, no SFX lettering*).
+   - Tách riêng phần hội thoại trong `ScriptLine` vào ngữ cảnh biểu cảm/hành động nhân vật (để AI hiểu biểu cảm và tương tác của nhân vật khi nói), nhưng **không yêu cầu AI vẽ chữ thoại lên tranh**.
+4. **Nâng cấp đối chiếu & prompt sửa lại (`Regenerate` + Vision trên Draft):**
+   - `POST /api/series/{seriesId}/ai-image-drafts/{draftId}/regenerate`: mở rộng nhận `string? EditedPrompt` và `bool UseParentAsReference = true` (cho phép gửi ảnh `ParentDraft` kèm Model Sheet Series Bible sang `GeminiImageGenerator` để sửa trực tiếp theo prompt của Editor).
+   - Bổ sung kiểm tra **Vision Consistency trên nháp `AiImageDraft (Ready)`** (`POST /api/series/{seriesId}/ai-image-drafts/{draftId}/check-consistency`) để Editor đối chiếu sai lệch nhân vật với Model Sheet Series Bible trước khi bấm chốt `Use`.
+
+### 2.6. Gate 1, Chốt ảnh & Producer Duyệt (4-mắt BR-06) + Bàn giao
+1. **Gate 1 (`StartChapterProductionCommand`):**
+   - Khi `series.AiImageLevel != AiImageLevel.Off`: cho phép chuyển `ChapterStatus: PreProduction → InProduction` mà **không bắt buộc có `artistStages` hay phân công `Artist` / `Letterer`**. Vẫn kiểm `Script` hợp lệ (`InReview` → `Frozen`) và `ChapterCastGate.EvaluateStartAsync` (Bible có bản hiệu lực).
+2. **Chốt ảnh vào Panel (`UseAiImageDraftCommand` & `FinalArtwork`):**
+   - Gắn `AssetReference` vào stage AI / stage hiển thị cuối của pipeline để `FinalArtwork.SelectAsync` và `ChapterSnapshotBuilder` nhận diện đủ mọi panel/trang khi đọc chương, export và phát hành (ảnh thuần, không đòi hỏi bóng thoại Letterer).
+3. **Producer duyệt & bàn giao (`ApproveChapterCommand`, `ChapterLockGate`, 4-mắt BR-06):**
+   - **Quy tắc 4-mắt BR-06:** Với ảnh AI do **Editor** sinh & chốt, **Producer** là người duyệt từng trang/chương và có thể trả sửa (ghi chú yêu cầu Editor chỉnh prompt lại).
+   - Cập nhật `ConfirmChapterReviewCommand` & `ChapterLockGate.cs`:
+     - Trên Series bật AI có chương dùng ảnh AI: không chặn bởi `TASK_GRID_NOT_APPROVED` của ô Artist/Letterer trống và bỏ cảnh báo `PAGES_WITHOUT_WORK` theo Artist/Letterer; thay bằng kiểm:
+       1. Mọi Panel có nội dung của chương đều đã có ảnh AI được Editor chốt (`AssetReference`);
+       2. Không còn `AiImageDraft` ở trạng thái `Queued`/`Running` (và cảnh báo nếu còn `Ready` chưa quyết định);
+       3. Đã có quyết định duyệt của **Producer** (khác người dùng Editor đã tạo/chốt ảnh).
+   - Đủ điều kiện Gate 3 → Producer bấm `ApproveChapter` (`ChapterApproved`) và `HandOffChapter` (`ChapterHandedOff`) sang Publisher bình thường.
+
+### 2.7. Bảng Hợp đồng API dự kiến (Tóm tắt)
+
+| Endpoint | Thay đổi dự kiến |
+|---|---|
+| `POST /api/series/{seriesId}/bible/entries/{entryId}/ai-image-drafts` *(Mới)* | **Editor** nhập/chỉnh mô tả tạo hình để AI sinh Model Sheet Series Bible; hỗ trợ `preview`, `use` (gắn vào `BibleEntryRevision`), `discard`, `regenerate`. |
+| `POST /api/series/{seriesId}/panels/{panelId}/ai-image-drafts` (+ `/preview`, `/batch`, `/use`, `/discard`, `/regenerate`) | Đổi RBAC: **chỉ `Editor`**, chặn `Artist` (`403`). Đọc ngữ cảnh từ Script + Series Bible, ép xuất **ảnh thuần**. `Regenerate` nhận thêm `editedPrompt` & `useParentAsReference`. |
+| `POST /api/series/{seriesId}/ai-image-drafts/{draftId}/check-consistency` *(Mới)* | Chạy Vision Consistency so `AiImageDraft (Ready)` với Model Sheet Series Bible trước khi chốt. |
+| `POST /api/chapters/{chapterId}/ai-pages/{pageId}/review` *(hoặc mở rộng TaskGrid review)* | Cho phép **Producer** duyệt hoặc yêu cầu Editor sửa lại ảnh AI của trang/chương (kiểm 4-mắt BR-06). |
+| `POST /api/series/{seriesId}/ai/thumbnail` & `AiWorkflowType.Artist` | Gỡ/chặn `Artist` (`403`), hợp nhất vào luồng Editor AI Studio. |
+
+---
+
+## 3. Kế hoạch Xây dựng Màn hình mới cho Editor (`Editor AI Studio` & Bible AI — chưa code)
+
+### 3.1. Routing & Vị trí trong Kiến trúc 4 cấp (`17_CONTRIBUTOR_SCREENS_PLAN.md`)
+- **Màn hình chương (`EditorChapterProductionView`):**
+  - URL: `/workspaces/:workspaceId/series/:seriesId/production?chapter=<chapterId>&tab=ai-studio&page=<n>`
+  - Mở rộng `ProductionTab` trong `src/app/routePaths.ts` thêm `'ai-studio'`.
+  - **Điều kiện hiển thị:** Tab **Sinh ảnh AI** (`ai-studio`) chỉ hiển thị khi `series.aiImageLevel !== 'Off'`, đặt ngay sau tab `Kịch bản (script)` và trước `Duyệt trang (review)`.
+  - Bật `canvasAutoCollapse` khi `tab === 'ai-studio'` để thu gọn `ChapterRail` ở độ rộng `1024–1599px` (không thêm mục sidebar thừa).
+- **Màn hình Series Bible (`EditorSeriesBibleView` / `BibleEntryReviewPanel`):**
+  - Bổ sung panel **"Sinh Model Sheet bằng AI"** cho **Editor** khi `series.aiImageLevel !== 'Off'` — nhập mô tả nhân vật/địa điểm/đạo cụ, sinh nháp ảnh thuần Model Sheet, xem lại & chỉnh mô tả sinh lại, bấm **Áp dụng làm Model Sheet** (gắn vào `BibleEntryRevision` và khóa `CanonLocked`).
+
+### 3.2. Thiết kế Bố cục 3 cột cho `Editor AI Studio` (`DESIGN_RULES.md §3.4`)
+
+```text
+┌────────────────────────────────────────────────────────────────────────────────────────┐
+│ Toolbar (PageHeader / Studio Bar): [Trang 1 ▾] · Tiến độ: 4/6 panel đã chốt · Ảnh thuần│
+│                                    [✦ Sinh hàng loạt]   [Gửi Producer duyệt]           │
+├──────────────────┬──────────────────────────────────┬──────────────────────────────────┤
+│ CỘT TRÁI (w-72)  │ VÙNG GIỮA (flex-1)               │ CỘT PHẢI (w-80 / w-96, tone="ai")│
+│                  │                                  │                                  │
+│ 1. Panel trang   │ [Xem đơn | So mẫu Bible | So bản]│ • Nhân vật Bible tham chiếu      │
+│  [P1] Đã chốt ✓  │ ┌──────────────────────────────┐ │   [An v2 🔒] [Bà Lan v1 🔒]      │
+│  [P2] Chờ chọn   │ │                              │ │ • Prompt sinh ảnh thuần (sửa đc) │
+│  [P3] Cần sửa !  │ │    AuthenticatedImage        │ │   [Textarea...]                  │
+│                  │ │    + ImageViewerLightbox     │ │ • Ràng buộc ảnh thuần (chỉ đọc)  │
+│ 2. Kịch bản      │ │                              │ │ • [✦ Sinh ảnh] / Chỉnh sửa nhanh │
+│  (đọc từ Script) │ └──────────────────────────────┘ │   [✓ Sửa dựa trên ảnh đang xem]  │
+│                  │ Filmstrip lịch sử draft của panel│ • Provenance: provider · model   │
+│ 3. Mẫu Series    │ [v1] [v2 (đang xem)] [v3]        │   · seed · promptHash            │
+│    Bible         │ [Kiểm tra Vision Consistency]    │ • [Chọn làm ảnh chính] [Bỏ nháp] │
+└──────────────────┴──────────────────────────────────┴──────────────────────────────────┘
+```
+
+### 3.3. Quy chuẩn UI, Primitives & Tái sử dụng (`src/shared/ui/`)
+- **Primitives bắt buộc:** `PageHeader`, `SectionHeader`, `Card`, `CardHeader`, `CardBody`, `Button` (`variant="ai"` + `Sparkles` cho sinh ảnh AI, `variant="primary"` cho CTA cam `Gửi Producer duyệt`), `Badge`, `StatusBadge`, `Tabs`/`SegTabs`, `Field`, `Textarea`, `EmptyState`, `Skeleton`, `Spinner`, `Alert`, `ConfirmDialog`, `Drawer`. Không phá vỡ `src/shared/ui/` và tuân thủ `studio-tokens.css` + i18n VI/EN (`npm run i18n:check`).
+- **Thành phần tái sử dụng / tách shared:**
+  1. Di chuyển `PanelModelSheetBlock` (`src/roles/artist/components/desk/PanelModelSheetBlock.tsx`) lên `src/shared/features/series-bible/PanelModelSheetBlock.tsx` để dùng chung giữa Artist (chương vẽ tay) và Editor AI Studio.
+  2. Tái dùng `AuthenticatedImage`, `ImageViewerLightbox`, `AiVersionGraphModal` (3 chế độ `side-by-side` / `slider` / `overlay`), `VisualChecksTab`.
+  3. Tạo module sạch tại `src/roles/editor/views/ai-studio/`: `EditorAiStudioTab.tsx`, `AiPanelListColumn.tsx`, `AiCompareViewport.tsx`, `AiPromptInspector.tsx`, và component `BibleAiSheetGenerator.tsx` cho màn `EditorSeriesBibleView`.
+- **Cập nhật Producer UI đi kèm:**
+  - `SeriesSettingsView.tsx`: giữ công tắc `Series.AiImageLevel` ở cấp Series, cập nhật mô tả nhãn phù hợp luồng mới (Editor sinh ảnh Bible & Chương thuần, Producer duyệt).
+  - `PreProductionTab.tsx` (Gate 1): hiển thị trạng thái "Series đang bật AI ảnh thuần" và cho phép bắt đầu sản xuất không cần phân công Artist/Letterer.
+  - `PostProductionTab.tsx`: bổ sung khối duyệt 4-mắt cho trang/ảnh AI của Editor (`Duyệt ảnh AI` / `Yêu cầu Editor sửa lại` kèm lý do) trước khi `Chốt chương` → `Bàn giao Publisher`.
+
+---
+
+## 4. Kế hoạch Gỡ phần sinh ảnh AI khỏi Artist (`panelforge-fe` — chưa code)
+
+### 4.1. Danh sách chính xác phần PHẢI GỠ khỏi Artist
+
+| File FE | Thành phần / Code cần gỡ |
+|---|---|
+| `src/roles/artist/views/ArtistDeskView.tsx` | Import & render `<PanelAiTools />`, `<AiBackgroundQuestionsModal />`, `AiImageLevel`, `seriesAiImageLevel`, theo dõi `pf_pending_ai_downloads_v1` (`pendingAiDownloadRev`, `declineDownloadedAi`), banner `artist-desk-decline-ai-bar`, tham số thứ 8 vào `uploadArtwork`, gọi `getAiBackgroundQuestions`. |
+| `src/roles/artist/components/desk/ArtistDeskInspector.tsx` | Tab `'ai'` (`inspector-tab-ai`), props AI (`aiPanel`, `canUsePanelAi`, `aiImageLevel`, `currentStageTool`, `aiNameById`, `chapterVersion`, `readingDirection`, `onReloadArtworks`) và nhánh render `<PanelAiTools />`. |
+| `src/shared/features/ai-agents/PanelAiTools.tsx` | Gỡ hoàn toàn (không còn nút `ImagePrompt`, `RunThumbnail` hay nháp ảnh AI trên bàn Artist). |
+| `src/shared/features/ai-agents/AiBackgroundQuestionsModal.tsx` | Gỡ hoàn toàn (chỉ tồn tại cho luồng Artist tải ảnh AI về vẽ đè). |
+| `src/shared/features/collaboration/ArtworkPanel.tsx` | Gỡ `pf_pending_ai_downloads_v1` subscription, checkbox `artwork-panel-decline-ai-box` và tham số `declineDownloadedAi` khi Artist upload. *(Giữ badge nguồn AI read-only).* |
+| `src/shared/features/collaboration/TaskGridWorkCards.tsx` | Gỡ gọi `getAiBackgroundQuestions` và `<AiBackgroundQuestionsModal />` khi submit lô việc Artist. |
+| `src/services/aiImageDrafts.service.ts` & `src/services/artwork.service.ts` | Gỡ toàn bộ helper `localStorage` `pf_pending_ai_downloads_v1` và tham số `declineDownloadedAi` ở `uploadArtwork`. *(Giữ nguyên toàn bộ HTTP API client của `aiImageDraftsService` cho Editor).* |
+| `src/roles/artist/components/desk/ArtworkVersionStrip.tsx` | Gỡ `aiDownloadDraftIds` / `declineDownloadedAi` helpers; chỉ giữ strip xem/khôi phục phiên bản vẽ tay. |
+| Unit tests liên quan | Cập nhật `ArtistDeskView.test.tsx`, `ArtistDeskInspector.test.tsx`, `ArtworkPanel.test.tsx`, `aiImageDrafts.service.test.ts`, `artwork.service.test.ts`, gỡ `AiBackgroundQuestionsModal.test.tsx`. |
+
+### 4.2. Danh sách phần PHẢI GIỮ LẠI cho Artist
+- **Tách khung tự động (OpenCV/XY-cut):** `detectPanelsFromSketchImage`, `handleAutoDetectPanels`, `handleRecutPanels`, `panelService.splitArtwork`, `panelDetection.ts`, `SplitPanelStrip.tsx`, `PanelFrameOverlay.tsx`, `ArtistLayoutToolbar.tsx`.
+- **Tự kiểm nhất quán hình ảnh (Vision Consistency):** `ArtistVisualConsistencyPanel.tsx`, `handleSelfCheckSelectedPanel`, tab `'vision'` trong `ArtistDeskInspector.tsx`.
+- **Vẽ tay & Tham chiếu:** `ArtistCanvasViewport`, `ArtworkCanvas`, `ArtworkCanvasDropzone`, `ArtworkVersionStrip` (restore v1/v2), `ArtistScriptReader`, `PanelModelSheetBlock` (dùng từ `shared`), `ChangeRequestRegionOverlay`, `SafeZoneOverlay`, `LetteringBalloonOverlay`.
+
+---
+
+## 5. Lộ trình Triển khai & Tiêu chí Nghiệm thu
+
+### 5.1. Lộ trình Triển khai theo Pha
+
+| Mã Task | Pha | Phạm vi | Nội dung chính |
+|---|---|---|---|
+| `AIIMG-01` | Pha 1 (BE) | `PanelForge.Domain` / `AI` / `Application` | Vá 5 lỗi P0/P1 hạ tầng (`ImageDraft` `SceneId`, `stepIndex` fallback, `References.Count`, `UseAiImageDraft` transaction + lock, trần Prompt & label Gemini). |
+| `AIIMG-02` | Pha 1 (BE) | `Bible` + `AiImages` | Mở rộng `AiImageDraft` cho `BibleEntry` (`CreateBibleAiImageDraft`, `UseBibleAiImageDraft`), giúp **Editor** sinh ảnh Model Sheet Series Bible từ mô tả & áp vào `BibleEntryRevision` (`CanonLocked`). |
+| `AIIMG-03` | Pha 1 (BE) | `AiImageDraftRules` + `Regenerate` | Nối ngữ cảnh thật `ScriptLines` + `ScriptLineBibleLinks` + `BibleEntryRevision.SnapshotJson`; ép ràng buộc **ảnh thuần** (không chữ/bóng thoại); nâng cấp `Regenerate` (`EditedPrompt` + `UseParentAsReference`) + Vision Consistency trên `AiImageDraft`. |
+| `AIIMG-04` | Pha 1 (BE) | `AiImageDraftsController`, `AiWorkflowPolicy`, `Gate 1/3` | Chuyển quyền sinh ảnh sang `Editor`, chặn `Artist` (`403`), gỡ `HeldStageAsync`/`MustBeMonochrome`, mở Gate 1 trên Series bật AI không cần Artist/Letterer, mở Producer duyệt 4-mắt (BR-06) + cập nhật `ChapterLockGate` & `FinalArtwork`. |
+| `AIIMG-05` | Pha 2 (FE) | `Artist` cleanup | Gỡ toàn bộ sinh ảnh AI, `PanelAiTools`, `AiBackgroundQuestionsModal`, `pf_pending_ai_downloads_v1`; di chuyển `PanelModelSheetBlock` lên `shared/features/series-bible/`. |
+| `AIIMG-06` | Pha 2 (FE) | `Producer` UI | Cập nhật `SeriesSettingsView` (nhãn `AiImageLevel` theo Q45), `PreProductionTab` (Gate 1 không ép Artist/Letterer), và `PostProductionTab` (duyệt 4-mắt ảnh AI của Editor & yêu cầu sửa lại). |
+| `AIIMG-07` | Pha 2 (FE) | `Editor Bible AI` + `Editor AI Studio` | Thêm khối sinh Model Sheet AI ở `EditorSeriesBibleView` / `BibleEntryReviewPanel`; xây dựng tab `ai-studio` trong `EditorChapterProductionView` (bố cục 3 cột, Script + Bible, Preview/Đối chiếu/Vision, Prompt thuần & Regenerate, Chọn bản chốt, i18n VI/EN). |
+| `AIIMG-08` | Pha 3 (QA) | `Unit & E2E` | Chạy module tests: `run_module_tests.ps1 -Module ai,bible,chapter,consistency,release`; FE `tsc --noEmit`, `npm run i18n:check`, Vitest theo các spec bị tác động. |
+
+### 5.2. Tiêu chí Nghiệm thu (Acceptance Criteria / DoD)
+- **RBAC:** Tài khoản `Artist` nhận `403` trên mọi endpoint sinh ảnh AI; bàn vẽ Artist không còn `PanelAiTools`, `AiBackgroundQuestionsModal`, `pf_pending_ai_downloads_v1`, nhưng giữ nguyên tách khung (OpenCV) và tự kiểm Vision.
+- **Công tắc cấp Series:** Schema `Chapter` và `CreateChapterModal` không thay đổi; khi `Series.AiImageLevel == Off`, tab `ai-studio` và khối Bible AI ẩn, còn API trả `403 AI_DISABLED`.
+- **Series Bible AI:** Editor sinh được Model Sheet thuần từ mô tả → áp vào `BibleEntryRevision` → khóa `CanonLocked` → ảnh Model Sheet tự động xuất hiện trong `References` khi sinh ảnh Panel chương.
+- **Ảnh thuần & Prompt:** Mọi prompt cho Panel và Series Bible đều mang ràng buộc ảnh thuần không chữ/bong bóng thoại/SFX; `Regenerate` nhận `EditedPrompt` + `UseParentAsReference` và lưu đầy đủ `ParentDraftId` + provenance.
+- **4-mắt & Gate 1/3:** Producer khởi động sản xuất, duyệt và bàn giao chương ảnh AI thành công mà không cần phân công Artist/Letterer; hệ thống chặn tự duyệt nếu `Producer == Editor` đã tạo/chốt ảnh (BR-06).

@@ -22,9 +22,11 @@
 
 ## 1. Chuẩn Hóa Xử Lý Lỗi & Kiến Trúc Phản Hồi
 
-Hệ thống PanelForge áp dụng mô hình Clean Architecture kết hợp `Result<T>` pattern và middleware xử lý ngoại lệ tập trung (`GlobalExceptionHandlerMiddleware`). Mọi lỗi trả về cho client đều tuân theo chuẩn RFC 7807 (Problem Details).
+Hệ thống PanelForge áp dụng mô hình Clean Architecture kết hợp `Result<T>`. Controller chuyển `Result.ErrorCode` thành mã HTTP.
 
-### 1.1 Cấu Trúc Payload Phản Hồi Chuẩn (Problem Details)
+> **Hiện trạng code (BE `120b359d`, 2026-11-29):** chưa có middleware xử lý ngoại lệ tập trung và chưa dùng thống nhất chuẩn RFC 7807. Body lỗi khác nhau giữa các controller: có nơi trả `{ error, code }`, có nơi trả `{ message, code }`, và một số lỗi không có `code`. Payload ở mục 1.1 là thiết kế mục tiêu, client không được giả định API đã trả dạng này.
+
+### 1.1 Payload Mục Tiêu (Problem Details, chưa triển khai)
 
 ```json
 {
@@ -51,7 +53,7 @@ Hệ thống PanelForge áp dụng mô hình Clean Architecture kết hợp `Res
 
 | Mã HTTP | Tên Phân Loại | Kịch Bản Điển Hình Trong PanelForge | Hướng Xử Lý Phía Client (FE/Mobile) |
 | :--- | :--- | :--- | :--- |
-| **`400 Bad Request`** | Validation Error | Dữ liệu đầu vào sai định dạng, vi phạm ràng buộc FluentValidation (vd: thiếu tên project, tọa độ bóng thoại nằm ngoài trang). | Đánh dấu viền đỏ trường nhập liệu, hiển thị tooltip thông báo lỗi chi tiết theo từng field. |
+| **`400 Bad Request`** | Validation Error | Dữ liệu đầu vào sai định dạng, không qua bước kiểm tra trong handler (vd: thiếu tên project, tọa độ bóng thoại nằm ngoài trang). | Đánh dấu viền đỏ trường nhập liệu, hiển thị tooltip thông báo lỗi chi tiết theo từng field. |
 | **`401 Unauthorized`** | Authentication Failure | Token JWT hết hạn, thiếu Bearer token trong header `Authorization`, hoặc Refresh Token bị thu hồi. | Tự động gọi endpoint `/api/auth/refresh-token`. Nếu thất bại, xóa session và điều hướng về trang Login. |
 | **`403 Forbidden`** | Authorization / Rule Guard | Vi phạm RBAC (vai trò), ABAC (quyền theo phân công), vi phạm nguyên tắc Bốn Mắt (Four-Eyes Rule), hoặc cố truy cập Studio khác. | Hiển thị màn hình chặn quyền (Access Denied Dialog / Screen) kèm lý do giải thích nghiệp vụ rõ ràng. |
 | **`404 Not Found`** | Resource Missing | Truy vấn ID Chapter, Task, Asset hoặc Language Edition không tồn tại hoặc đã bị Soft Delete. | Hiển thị trang 404 Not Found hoặc Toast thông báo tài nguyên không còn tồn tại. |
@@ -73,7 +75,7 @@ sequenceDiagram
     actor Producer as Nhà sản xuất (Producer)
     participant FE as Frontend React
     participant API as Backend API (.NET 9)
-    participant DB as PostgreSQL 16
+    participant DB as PostgreSQL 17
     participant CAS as Cloudflare R2 (CAS Storage)
 
     %% Bước 1: Soạn thảo kịch bản
@@ -173,7 +175,7 @@ sequenceDiagram
     participant FE as Canvas Studio (React)
     participant API as Backend API
     participant S3 as Storage Engine (R2 CAS)
-    participant DB as PostgreSQL 16
+    participant DB as PostgreSQL 17
 
     %% Artist Upload Layer
     Artist->>FE: Vẽ xong layer (Pencil / Ink) -> Nhấn Tải Lên
@@ -252,7 +254,7 @@ sequenceDiagram
     actor Artist as Họa sĩ (Assignee)
     participant FE as Review Canvas
     participant API as Backend API
-    participant DB as PostgreSQL 16
+    participant DB as PostgreSQL 17
 
     Reviewer->>FE: Bấm chọn Panel đích hoặc khoanh vùng lỗi trên Canvas + nhận xét
     FE->>API: POST /api/pages/{pageId}/change-requests
@@ -321,7 +323,7 @@ sequenceDiagram
     participant FE as Release Center
     participant API as Backend API
     participant Worker as Background Export Job
-    participant DB as PostgreSQL 16
+    participant DB as PostgreSQL 17
 
     Producer->>FE: Bấm "Phê duyệt hoàn tất Chapter" (Approve Chapter)
     FE->>API: POST /api/chapters/{chapterId}/approve
@@ -385,7 +387,7 @@ sequenceDiagram
     actor Publisher as Nhà phát hành (Publisher)
     participant FE as Publishing Portal
     participant API as Backend API
-    participant DB as PostgreSQL 16
+    participant DB as PostgreSQL 17
 
     Publisher->>FE: Tạo ấn bản ngôn ngữ mới (vd: vi, en, ja)
     FE->>API: POST /api/chapters/{chapterId}/editions
@@ -442,7 +444,7 @@ sequenceDiagram
     participant App as Mobile App / Web Reader
     participant API as Backend API (.NET 9)
     participant SePay as Cổng SePay (VietQR Webhook)
-    participant DB as PostgreSQL 16
+    participant DB as PostgreSQL 17
 
     %% Nạp tiền ví
     Reader->>App: Chọn nạp 50.000 VNĐ -> Tạo đơn nạp
@@ -511,6 +513,8 @@ sequenceDiagram
 
 Dưới đây là bảng tổng hợp đầy đủ các mã lỗi nghiệp vụ của PanelForge, nguyên nhân và cách xử lý chuẩn hóa:
 
+> **Hiện trạng code (BE `120b359d`, 2026-11-29):** backend không trả các mã `ERR_*` trong bảng dưới. Chúng là tên tham chiếu cho từng tình huống, client không được dùng để so sánh lỗi. Mã dùng chung thật nằm ở `ResultErrorCodes` (`PanelForge.Application/Common/Result.cs`): `NOT_FOUND`, `EDITION_NOT_PUBLISHED`, `CONFLICT`, `PRICE_CHANGED`, `HASH_MISMATCH`, `SCRIPT_VERSION_OUTDATED`, `SCRIPT_MANIFEST_OUTDATED`, `UNSAVED_SCRIPT_DRAFT`, `BIBLE_GATE_BLOCKED`, `ACTIVE_ARTWORK_ON_REMOVED_PAGE`, `CANNOT_DELETE_ACTIVE_PRODUCTION_PAGE`, `CHAPTER_READ_ONLY`, `UNAUTHORIZED`, `FORBIDDEN`, `VALIDATION_FAILED`, `AI_UNAVAILABLE`, `PAYMENT_PROVIDER_UNAVAILABLE`, `AI_INVALID_OUTPUT`, `AI_DISABLED`, `AI_QUOTA_EXCEEDED`.
+
 | Mã Lỗi Hệ Thống (Error Code) | HTTP | Module / Nguồn Phát Sinh | Nguyên Nhân Gốc (Root Cause) | Hướng Khắc Phục Cho Người Dùng / Dev |
 | :--- | :--- | :--- | :--- | :--- |
 | `ERR_AUTH_EXPIRED` | 401 | Auth / JWT | Access Token đã hết hạn. | Client tự động gọi Refresh Token; nếu thất bại chuyển hướng về Login. |
@@ -529,7 +533,7 @@ Dưới đây là bảng tổng hợp đầy đủ các mã lỗi nghiệp vụ 
 | `ERR_SCRIPT_VERSION_OUTDATED` | 409 | Pre-Production / Gate 1 | Kịch bản có bản nộp mới hơn bản Producer đang duyệt (Q26/SCR-41). | Tải lại trang để Producer kiểm tra phiên bản kịch bản mới nhất trước khi bấm Bắt đầu sản xuất. |
 | `ERR_CANNOT_RESTORE_APPROVED_ARTWORK` | 409 | Production / Artwork | Khôi phục bản vẽ cũ khi ô task hoặc trang đã đạt `Approved`. | Editor phải thực hiện Reopen ô task (REV-09) trước khi cho phép khôi phục bản vẽ cũ. |
 | `ERR_AI_STREAM_UNAUTHORIZED` | 401/403 | AI Copilot / Realtime | Kết nối SignalR `AiStreamHub` không có token hợp lệ hoặc không thuộc Series. | Gửi kèm cookie `pf_access` và header `X-Requested-With`; tài khoản phải là thành viên trong Series. |
-| `ERR_IMMUTABLE_HISTORY_VIOLATION` | 500 | Core / Persistence Guard | Cố ý thực hiện UPDATE hoặc DELETE trên bảng lịch sử bất biến. | Vi phạm AppendOnlyHistoryGuard. Chỉ được phép INSERT bản ghi mới, tuyệt đối không sửa lịch sử. |
+| `ERR_IMMUTABLE_HISTORY_VIOLATION` | 500 | Core / Persistence Guard | Cố ý thực hiện UPDATE hoặc DELETE trên bảng lịch sử bất biến. | Vi phạm `PanelForgeDbContext.EnforceAppendOnly()`. Chỉ được phép INSERT bản ghi mới, tuyệt đối không sửa lịch sử. |
 | `ERR_EDITION_NOT_PUBLISHED` | 404 | Reader / Paywall | Yêu cầu đọc ngôn ngữ chưa được phát hành chính thức. | Trả về 404 Not Found cách ly, hướng dẫn độc giả chọn ngôn ngữ đã phát hành. |
 | `ERR_INSUFFICIENT_FUNDS` | 402 | Reader / Wallet | Số dư ví tiền VNĐ của độc giả nhỏ hơn giá ấn bản. | Điều hướng độc giả sang màn hình Nạp tiền qua mã VietQR SePay. |
 | `ERR_PAYMENT_TRANSACTION_EXPIRED`| 400 | Payment / SePay | Chuyển tiền vào đơn hàng nạp đã quá thời hạn 15 phút. | Hệ thống chuyển vào mục Suspense; Admin sẽ kiểm tra và cộng tiền thủ công. |

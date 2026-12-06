@@ -1,10 +1,10 @@
 ---
 id: TASK-26.7
 title: '[UI chung] SUI-07. Thay khung lớn tự dựng: header, tab, bảng, card, nút'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-03T04:10:11Z'
-updated_date: '2026-12-05T09:03:06Z'
+updated_date: '2026-12-06T04:36:59Z'
 labels:
   - frontend
   - SUI
@@ -28,10 +28,16 @@ Phần lớn độ lệch giao diện nằm ở khung: 28 `<h1>` thô và 2 head
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Header trang trong roles/* dùng PageHeader (trừ guest auth/legal)
-- [ ] #2 Tablist tự dựng chuyển sang `Tabs` (chia khu vực nội dung) hoặc `SegTabs` (đổi chế độ xem/bộ lọc) theo QĐ-2
-- [ ] #3 Xử lý phím mũi tên của Tabs và SegTabs dùng chung một hook
-- [ ] #4 Bảng ngoài admin dùng DataTable
+- [x] #1 Header trang trong roles/* dùng PageHeader (trừ guest auth/legal)
+- [x] #2 Tablist tự dựng chuyển sang `Tabs` (chia khu vực nội dung) hoặc `SegTabs` (đổi chế độ xem/bộ lọc) theo QĐ-2
+- [x] #3 Xử lý phím mũi tên của Tabs và SegTabs dùng chung một hook
+- [x] #4 Bảng ngoài admin dùng DataTable
 - [ ] #5 Publisher, admin, artist không còn `<button>` thô cho nút thường và nút icon
 - [ ] #6 Có ảnh chụp trước/sau cho mỗi role đã sửa; test view bị sửa và typecheck xanh
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+FE fb90805 + a3f4b563 + 1a6165bf + 3102952ae: tách useTabListKeyboard dùng chung cho Tabs/SegTabs; chuyển admin, publisher, editor, reader, ChapterEraTable, ScriptImportModal sang PageHeader, DataTable, Tabs/SegTabs. Còn lại: rà <button> thô trong roles/artist và chụp ảnh trước/sau (#5, #6).
+<!-- SECTION:NOTES:END -->

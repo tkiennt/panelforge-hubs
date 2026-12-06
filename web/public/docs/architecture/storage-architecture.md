@@ -213,21 +213,26 @@ Artist xem và chấp nhận ──► dùng làm ARTWORK_LAYER hoặc element n
 ```
 
 ```text
-Yêu cầu tạo ảnh (prompt + reference từ Series Bible)
-        ▼
-Job nền ──► provider ảnh do Admin cấu hình (ví dụ ComfyUI tự host)
-        ▼
-AiSuggestion (kèm provenance: model, tham số, input, output)
-        ▼
-Asset mới (Origin = AiGenerated, AiSuggestionId = ...)
-        ▼
-Người dùng Accept / Edit / Reject ──► chỉ khi Accept mới gắn vào Panel
+Producer bật AI ở cấp Series (Series.AiImageLevel != Off)
+        ├──► Editor mô tả tạo hình → AI sinh Model Sheet Series Bible (lưu & CanonLocked)
+        └──► Writer viết Script (liên kết Bible)
+                ▼
+             Editor mở Editor AI Studio: gửi yêu cầu (Script panel + Model Sheet Series Bible + prompt)
+                ▼
+             Job nền (AiImageDraft) ──► provider ảnh (Gemini / Cloudflare Workers AI) xuất ảnh thuần (không chữ/bóng thoại)
+                ▼
+             Editor đối chiếu & prompt sửa lại (lượt mới append-only, lưu provenance: model, tham số, input, output)
+                ▼
+             Asset mới (Origin = AiGenerated, SourceAiImageDraftId = ...)
+                ▼
+             Editor chọn bản chốt vào Panel → Producer duyệt (4-mắt BR-06) & bàn giao
 ```
 
 Nguyên tắc:
 
 - Kết quả đi qua cùng pipeline của mục 5.1 và 5.2 (hash, lưu object, tạo variant), và thuộc cùng Workspace với asset nguồn.
-- Chưa được Accept thì asset AI/tách nền không xuất hiện trong artwork của Panel, không vào export.
+- Ảnh nháp AI chưa được chọn/chốt không xuất hiện trong artwork chính thức của Panel, không vào export.
+- Artist không có quyền sinh ảnh AI (Q45).
 - Asset dẫn xuất tính vào Storage Quota của Workspace.
 - Cả hai thao tác ghi provenance theo `requirements.md` mục 6.2 và 8.
 

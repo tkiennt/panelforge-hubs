@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-05T08:00:17Z'
-updated_date: '2026-12-05T10:29:10Z'
+updated_date: '2026-12-06T04:38:11Z'
 labels:
   - writer
   - artist
@@ -37,6 +37,24 @@ Kiên 05/12 yêu cầu kế hoạch màn 4 cấp cho ba vai sáng tác. Theo spe
 - [ ] #3 Số việc của cùng một người khớp nhau ở cả 4 cấp với ba vai seed
 - [ ] #4 Producer, Editor, Writer, Artist, Letterer, Publisher dùng cùng khung sidebar theo cấp như plan 17 §3.7
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+2026-12-06 · Sửa hồi quy ba vai theo yêu cầu người dùng: thống nhất dữ liệu việc mở và badge ở bốn cấp, kể cả ấn bản; dùng lại đường dẫn bàn làm việc, giữ chương/trang/tab khi về từ Lưới chương; dùng cùng breadcrumb chương và nhãn tab; sửa trạng thái kịch bản tiền sản xuất và thu gọn bộ chọn chương. Chạy test frontend liên quan và kiểm tra i18n/typecheck.
+
+### 2026-12-06 · Đề xuất cải thiện UI dashboard web bốn cấp
+
+Phạm vi theo plan 17 §3.2–3.7. Cấp 1–2 gộp vai khi tổng hợp việc cá nhân. Cấp 3–4 dùng ngữ cảnh vai Series; Publisher là vai cấp Studio và đi theo luồng phát hành. Admin nằm ngoài luồng này. Áp dụng DESIGN_RULES và bất biến component. Tái sử dụng PageHeader, Panel/Surface, Badge/Tone, Button, SegTabs, EmptyState, Alert và Skeleton theo API hiện có. Xử lý các vấn đề dùng chung cùng TASK-26.2/26.3 nếu cần thay đổi diện rộng.
+
+- P0 · Chốt số đo trình duyệt ở các trạng thái thường/hover/focus/selected của nút chính, badge, deadline, bộ lọc và tabs trên cả hai theme. Tính từ token hiện tại: Button primary light chữ trắng trên #ea580c = 3,56:1 (hover #c2410c = 5,18:1); ink-subtle #78716c trên nền trang #f3f0e9 = 4,22:1; focus Lucian #f97316 trên nền card #fcfbf8 = 2,71:1 khi quy tắc này áp dụng. Kiểm tra computed styles/tổ hợp màu thực tế trước khi sửa; ưu tiên token semantic và biến scoped. WCAG 2.2 AA: 4,5:1 chữ thường, 3:1 chữ lớn và dấu hiệu phi văn bản thiết yếu so với màu kề; trạng thái có nhãn/ký hiệu và focus nhìn thấy khi dùng bàn phím.
+- P1 · Pilot Cấp 4 → Cấp 3. Cấp 4: đưa tên chương, hạn, công đoạn/lý do chặn và hành động theo quyền vào cùng vùng chính; phân biệt “chưa được giao việc” với “có thể mở trình soạn”; giữ ngữ cảnh chương/tab/trang khi quay lại. Chi tiết toàn pipeline nằm trong tab Tiến độ chương; bảng/lưới tiếp tục giữ chức năng và nhãn nghiệp vụ. Cấp 3: đưa chương → đang chờ công đoạn/ai → hạn → hành động thành luồng quét chính. Giữ danh sách việc và ngoại lệ đặc thù Writer/Artist/Letterer ở vùng ưu tiên, gom mục trùng; đặt tiến độ tổng/việc người khác sau nội dung tác nghiệp, dẫn phần đầy đủ sang Bảng việc. Có biến thể Producer/Editor và luồng ấn bản Publisher.
+- P2 · Cấp 2: ưu tiên theo việc cần xử lý trong studio (Producer: series/chương có rủi ro, Editor: chờ duyệt, Publisher: chờ phát hành, người đóng góp: việc và series của mình). KPI gắn với danh sách được lọc hoặc đích cụ thể; hạn ở rail chỉ bổ sung thông tin hoặc thu gọn khi trùng. Cấp 1: ưu tiên một hàng đợi đa studio, sắp việc cần sửa/quá hạn/sắp hạn theo quy tắc nghiệp vụ, hiển thị studio + vai + series/chương và mở thẳng việc; cân bằng bản dịch trong cùng thứ tự ưu tiên, giới hạn 5 thông báo chưa đọc theo Q8. Mỗi khối phải hỗ trợ một quyết định, một hành động hoặc giải thích một trạng thái.
+- Nghiệm thu CTR-07 có phạm vi ở 1440×900, 768 và 390 CSS px, sáng/tối, VI/EN và bàn phím. Có dữ liệu, rỗng, lỗi một phần, tên dài; kiểm tra Writer, Artist, Letterer, Producer, Editor, Publisher và tài khoản nhiều vai/đa studio. Đối chiếu số việc theo cùng phạm vi/định nghĩa, kể cả ấn bản; mở đúng deep link, đúng vai và giữ chương/tab/trang khi quay lại. Đo lại WCAG trên UI thực, kèm ảnh trước/sau ở cả 4 cấp. Dùng test module liên quan theo ma trận và CTR-07 khi đủ môi trường seed. JSON lần chạy 05/12 có 3 ca đạt, 23 ca không đạt, gồm lỗi login, timeout và assertion; không dùng làm bằng chứng cho bố cục hiện tại hoặc để suy ra nguyên nhân từng hồi quy.
+- UI tham chiếu: Lucian UX/UI Prompt https://lucianlabs.dev/uxui-prompt/ (#124 đo tương phản, #415 breadcrumb, #416 tabs, #439 skeleton, #440 empty state); Linear Triage https://linear.app/docs/triage và Inbox https://linear.app/docs/inbox cho danh sách ưu tiên và hành động theo dòng. Ánh xạ qua --studio-* và giữ phạm vi theme của Shell/Sidebar.
+
+Đề xuất lập từ mã frontend tại workspace ngày 06/12, ảnh có sẵn CTR-07 và SSOT. Mẫu cấp 4 là minh họa thiết kế. Cần bổ sung baseline runtime của Cấp 1–3 và biến thể vai trước khi chốt thay đổi component.
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
@@ -76,4 +94,8 @@ Kiểm tra:
 - Trên trình duyệt mới kiểm được cấp tài khoản. BE đang chạy là bản cũ: /auth/me vẫn trả role Publisher và GET series trả 403. Cần restart BE từ trungkien rồi kiểm lại cấp studio và series của Publisher.
 
 05/12 Kiên chọn (a) cho công tắc "Cả studio" ở Lịch: ẩn ở FE, không đổi quyền đọc ở BE, không sửa spec RBAC. FE trungkien 81622d44 (9e9fae31): StudioScheduleView bỏ hẳn công tắc. Vai không phải Producer chỉ thấy series mình là thành viên; Producer vẫn thấy cả studio. Câu gợi ý ở trạng thái trống không còn nhắc công tắc. Bỏ key scopeAria/scopeMine/scopeStudio vi/en. Kiểm tra: typecheck sạch, 30 test StudioScheduleView + routes.producer pass. Chưa push.
+
+2026-12-06 · FE dùng chung danh sách việc mở cho cấp tài khoản/studio/series/chương và badge, gồm cả ấn bản dịch. Lưới chương mở bàn theo vai và giữ chương/trang/tab nguồn khi quay về. Breadcrumb dùng chung nhãn tab với khung chương. Đã thu gọn bộ chọn khi nhiều chương và sửa trạng thái phần việc kịch bản ở tổng quan series. Typecheck và i18n đạt. Kiểm bàn Artist/Writer 68/68 và khung chương 10/10 đạt.
+
+2026-12-06 · Commit FE fc412364. Chạy lại bộ test AppShell/Focus, số việc/badge, Tổng quan, khung chương và bàn Letterer đạt 139/139. Bộ test bàn Artist/Writer đạt 68/68. Đã xác minh keep tab nguồn qua test mở bàn và URL quay lại.
 <!-- SECTION:NOTES:END -->

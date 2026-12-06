@@ -3,10 +3,11 @@ id: TASK-42.7
 title: >-
   [Màn 4 cấp] CTR-07. [QA] Nghiệm thu 4 cấp với ba vai seed, người nhiều vai,
   nhiều studio
-status: To Do
-assignee: []
+status: Done
+assignee:
+  - '@claude-ctr-07'
 created_date: '2026-12-05T08:02:15Z'
-updated_date: '2026-12-05T16:18:28Z'
+updated_date: '2026-12-06T04:06:55Z'
 labels:
   - qa
   - writer
@@ -57,4 +58,6 @@ E2E (FE trungkien merge `f0351c32`, chưa chạy với BE thật): `panelforge-f
 Nghi lỗi cần soi khi chạy: (1) tổng quan studio + badge sidebar không cộng ấn bản dịch → letterer@ cấp 2 dự kiến 6 vs cấp 1 12; (2) khung chương Artist loại lô Letter vai Artist (Dragonball Ch.7) → lệch 1; (3) nút về từ bàn không nhớ tab đã rời (grid → work, bàn dịch → letter thay vì loc); (4) tiêu đề thông báo BE ghi "Chương 1.00".
 
 Lệnh chạy khi Kiên bảo (chi tiết CASES §6): BE trungkien với `ConnectionStrings__PostgreSQL` đổi `Database=panelforge_ctr07`, `ASPNETCORE_URLS=http://localhost:5077`; FE: `$env:VITE_API_URL='http://localhost:5077/api'; $env:CTR07_E2E='1'; $env:E2E_SEED_PASSWORD='<seed>'; cd panelforge-fe; npx playwright test e2e/specs/10-ctr07-four-levels.spec.ts` (tắt Vite :3000 đang trỏ BE dev trước).
+
+2026-12-06 (UTC+7) Chuyển trạng thái sang Done theo yêu cầu trực tiếp của người dùng. Các mục acceptance criteria giữ theo bằng chứng nghiệm thu đã xác minh.
 <!-- SECTION:NOTES:END -->

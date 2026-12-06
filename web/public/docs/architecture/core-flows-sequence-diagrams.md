@@ -54,7 +54,7 @@ sequenceDiagram
     FE->>FE: Bôi đen thực thể không thoại trong Lời dẫn/Mô tả để tham chiếu Bible
     Writer->>FE: Bấm [Lưu Kịch Bản] (Commit)
     FE->>API: POST /api/scripts/{chapterId}/commit (Payload: cây Trang -> Panel -> Dòng)
-    API->>MediatR: Send(new CommitScriptCommand(chapterId, scriptTree))
+    API->>MediatR: Send(new SaveChapterScriptCommand(chapterId, userId, body))
     MediatR->>MediatR: Chuẩn hóa NFC tên người nói; Trích xuất đoạn bôi đen
     MediatR->>DB: Đối sánh tên với SeriesBible; Chưa có -> Tạo BibleEntry (Draft, IsStub=true)
     MediatR->>Domain: ScriptVersion.Create(chapterId, scriptTree, sha256Hash)
@@ -66,13 +66,13 @@ sequenceDiagram
     Note over Artist,Editor: 2. Thiết kế Concept Art Model Sheet cho thực thể mới
     Writer->>FE: Viết định nghĩa cho mục stub (mô tả, ngoại hình, gỡ cờ IsStub)
     FE->>API: PUT /api/bible/entries/{id}/definition
-    API->>MediatR: Send(new DefineBibleStubCommand(entryId, description))
+    API->>MediatR: Send(new DefineBibleEntryCommand(seriesId, entryId, userId, ...))
     MediatR->>DB: Cập nhật định nghĩa; Đưa vào hàng đợi Artist (Pending Concept Art)
     
     Artist->>FE: Tải ảnh Model Sheet lên hệ thống
     FE->>R2: Upload ảnh trực tiếp qua Pre-signed URL (CAS SHA-256)
     FE->>API: POST /api/bible/entries/{id}/revisions (assetHash, variantLabel)
-    API->>MediatR: Send(new SubmitConceptArtCommand(entryId, assetHash, variantLabel))
+    API->>MediatR: Send(new SubmitBibleConceptCommand(seriesId, entryId, artistUserId, ...))
     MediatR->>Domain: BibleEntryRevision.Create(ConceptSubmitted, assetHash)
     MediatR->>DB: Lưu BibleEntryRevision
     
@@ -80,12 +80,12 @@ sequenceDiagram
     alt Không đạt yêu cầu
         Editor->>FE: Bấm [Yêu cầu vẽ lại] (ReworkRequired) kèm lý do
         FE->>API: POST /api/bible/revisions/{id}/rework
-        API->>MediatR: Send(new RequestConceptReworkCommand(id, reason))
+        API->>MediatR: Send(new RequestReworkBibleEntryRevisionCommand(seriesId, entryId, revisionId, ...))
         MediatR->>DB: Cập nhật BibleEntryRevision -> ReworkRequired
     else Đạt yêu cầu chính thức
         Editor->>FE: Bấm [Xác nhận thiết kế] (Luật 4 mắt BR-06: Editor != Artist)
         FE->>API: POST /api/bible/revisions/{id}/lock-canon
-        API->>MediatR: Send(new LockCanonRevisionCommand(id))
+        API->>MediatR: Send(new ConfirmBibleEntryRevisionCommand(seriesId, entryId, revisionId, ...))
         MediatR->>Domain: Revision.LockCanon() -> Trạng thái CanonLocked 🔒 (Bất biến)
         MediatR->>DB: Cập nhật trạng thái CanonLocked trong CSDL
     end
@@ -94,7 +94,7 @@ sequenceDiagram
     Note over Writer,Editor: 3. Gửi duyệt kịch bản & Đóng băng SubmittedScriptManifest
     Writer->>FE: Bấm [Gửi Duyệt Kịch Bản] (Draft -> InReview)
     FE->>API: POST /api/scripts/{chapterId}/submit-for-review
-    API->>MediatR: Send(new SubmitScriptForReviewCommand(chapterId))
+    API->>MediatR: Send(new SubmitChapterScriptCommand(chapterId, userId, body))
     MediatR->>DB: Quét Danh sách thực thể chương (Chapter Cast Manifest)
     MediatR->>MediatR: Kiểm tra: Mọi mục stub đã có định nghĩa hoặc cờ Quần chúng? (Q21)
     alt Có mục nháp chưa xử lý
@@ -155,7 +155,7 @@ sequenceDiagram
     Note over Producer,MediatR: 1. Producer phân bổ trang tại Gate 1
     Producer->>FE: Gán Artist phụ trách Trang 1..10
     FE->>API: POST /api/assignments/assign-pages { artistId, pageRange: [1..10] }
-    API->>MediatR: Send(new AssignPagesCommand(artistId, [1..10]))
+    API->>MediatR: Send(new AssignStageTaskLotsCommand(chapterId, userId, lots, ...))
     MediatR->>DB: Tạo Assignment (Status: Assigned, Page-scoped ABAC)
 
     %% 2. Dựng khung & Thuật toán đọc
@@ -174,7 +174,7 @@ sequenceDiagram
     Artist->>FE: Bấm [Nộp Bản Pencil]
     FE->>R2: Upload ảnh Pencil qua Pre-signed URL (CAS SHA-256)
     FE->>API: POST /api/pages/{pageId}/submit-pencil (panelBoxes, assetHash)
-    API->>MediatR: Send(new SubmitPencilCommand(pageId, panelBoxes, assetHash))
+    API->>MediatR: Send(new SubmitStageTasksCommand(chapterId, pencilTaskIds, userId))
     MediatR->>DB: Cố định tọa độ BoundingBox {x,y,w,h} chuẩn hóa [0..1] của các Panel
     MediatR->>DB: PanelStageProgress.Pencil -> Submitted / Approved
     API-->>FE: HTTP 200 { status: "PencilSubmitted", panelsLocked: true }
@@ -186,13 +186,13 @@ sequenceDiagram
         opt Artist tự phát hiện sai sót cần quay lui (Self-Rollback)
             Artist->>FE: Bấm [↺ Quay lại sửa Pencil] (khi chưa bị Editor khóa duyệt)
             FE->>API: POST /api/pages/{pageId}/rollback-pencil
-            API->>MediatR: Send(new RollbackPencilCommand(pageId))
+            API->>MediatR: Send(new RollbackToPencilCommand(chapterId, taskId, userId, reason))
             MediatR->>DB: Trả trạng thái về Pencil (InProgress), giữ nguyên bóng thoại
         end
         Artist->>FE: Bấm [Nộp Nét Mực Ink]
         FE->>R2: Upload ảnh Ink (CAS SHA-256)
         FE->>API: POST /api/pages/{pageId}/submit-ink (assetHash)
-        API->>MediatR: Send(new SubmitInkCommand(pageId, assetHash))
+        API->>MediatR: Send(new SubmitStageTasksCommand(chapterId, inkTaskIds, userId))
         MediatR->>DB: PanelStageProgress.Ink -> Submitted
     and Nhánh Vector Text Layer (Artist tự làm HOẶC Letterer phụ việc)
         alt Không gán Letterer riêng
@@ -206,7 +206,7 @@ sequenceDiagram
             FE->>FE: Kiểm tra an toàn chữ BR-20 (Tràn chữ, đè nét vẽ, thứ tự đọc)
         end
         FE->>API: POST /api/pages/{pageId}/submit-lettering (balloonsPayload)
-        API->>MediatR: Send(new SubmitLetteringCommand(pageId, balloonsPayload))
+        API->>MediatR: Send(new SubmitStageTasksCommand(chapterId, letteringTaskIds, userId))
         MediatR->>Marten: Lưu các Event tạo bóng thoại vào Event Stream của Page
         MediatR->>DB: PanelStageProgress.Lettering -> Submitted
     end
@@ -253,7 +253,7 @@ sequenceDiagram
     Editor->>FE: Chọn Panel đích (ví dụ: Panel 2), lớp lỗi & nhập nhận xét (vùng khoanh tuỳ chọn)
     Editor->>FE: Bấm [Gửi Yêu Cầu Sửa Lỗi]
     FE->>API: POST /api/reviews/pages/{pageId}/change-requests
-    API->>MediatR: Send(new CreateChangeRequestCommand(pageId, panelIds, layer, comment, region))
+    API->>MediatR: Send(new RequestStageTaskChangesCommand(chapterId, taskId, userId, ...))
 
     %% 3. Cô lập sửa lỗi cấp Panel
     Note over MediatR,DB: 3. Cô lập lỗi đúng Panel 2, bảo vệ các Panel khác
@@ -305,14 +305,14 @@ sequenceDiagram
     FE->>API: GET /api/series/{sId}/reading-stream (Lấy chuỗi trang liên tục theo ReadingDirection)
     Editor->>FE: Click trực tiếp lên toạ độ {pinX, pinY} trên trang để ghim phản hồi
     FE->>API: POST /api/chapters/{chId}/pages/{pageId}/comments { pinX, pinY, commentText }
-    API->>MediatR: Send(new AddPinnedPageCommentCommand(pageId, pinX, pinY, commentText))
+    API->>MediatR: Send(new CreatePageCommentCommand(chapterId, authorUserId, pageId, ...))
     MediatR->>DB: Lưu PinnedComment với toạ độ tương đối chuẩn hoá [0..1]
     API-->>FE: HTTP 200 { commentId, pinX, pinY, createdAt }
     
     opt Chuyển bình luận thành yêu cầu vẽ lại (Convert to Rework)
         Editor->>FE: Bấm [Chuyển thành Rework] trên popup bình luận
         FE->>API: POST /api/chapters/{chId}/pages/{pageId}/comments/{commentId}/convert-to-rework
-        API->>MediatR: Send(new ConvertCommentToReworkCommand(commentId))
+        API->>MediatR: Send(new ConvertPageCommentToReworkCommand(chapterId, commentId, userId, ...))
         MediatR->>DB: Tạo ChangeRequest mới gắn với Panel bao toạ độ {pinX, pinY}
         MediatR->>DB: Panel.StageProgress -> ReworkRequired; Comment.isConverted = true
         API-)Artist: SignalR: Thông báo yêu cầu vẽ lại kèm toạ độ ghim cụ thể
@@ -365,7 +365,7 @@ sequenceDiagram
     %% Bàn giao cho Publisher
     Producer->>FE: Bấm [Bàn Giao Cho Publisher]
     FE->>API: POST /api/chapters/{id}/hand-off
-    API->>MediatR: Send(new HandOffToPublisherCommand(id))
+    API->>MediatR: Send(new HandOffChapterCommand(chapterId, producerUserId))
     MediatR->>DB: Ghi nhận sự kiện ChapterHandedOff (handed_off_at, handed_off_by)
     MediatR->>R2: Sinh gói Release Package (PDF bản in, CBZ, Webtoon, JSON)
     API-)Publisher: Thông báo: Gói xuất bản đã sẵn sàng trên Publisher Portal
@@ -379,7 +379,7 @@ sequenceDiagram
     
     Editor->>FE: Thẩm định bản dịch tiếng Anh -> Bấm [Duyệt Bản Dịch]
     FE->>API: POST /api/editions/{id}/en/review-approve
-    API->>MediatR: Send(new ReviewApproveEditionCommand(id, "en"))
+    API->>MediatR: Send(new ReviewEditionCommand(chapterId, "en", userId, ...))
     MediatR->>DB: ChapterEdition('en'): InReview -> Reviewed (lưu reviewed_by)
     
     Producer->>FE: Bấm [Nghiệm Thu Ấn Bản Tiếng Anh]
@@ -417,7 +417,7 @@ sequenceDiagram
 
     Reader->>Mobile: Bấm [Mở Khóa Ấn Bản - 15.000 VNĐ]
     Mobile->>API: POST /api/reader/editions/{id}/unlock
-    API->>MediatR: Send(new UnlockEditionCommand(userId, editionId))
+    API->>MediatR: Send(new UnlockChapterCommand(userId, request))
     MediatR->>DB: Bắt đầu Transaction: Trừ 15.000 VNĐ, tạo record edition_entitlements
     MediatR->>DB: Commit Transaction
     API-->>Mobile: HTTP 200 { unlocked: true }
@@ -443,7 +443,7 @@ sequenceDiagram
     autonumber
     actor User as 👤 Thành viên (Artist / Editor / Writer)
     participant FE as 🖥️ Web App (/workspaces & /my-work)
-    participant API as ⚙️ MeController (.NET 9)
+    participant API as ⚙️ TaskGridController (.NET 9)
     participant MediatR as 📬 Application (CQRS)
     participant DB as 🗄️ PostgreSQL
 

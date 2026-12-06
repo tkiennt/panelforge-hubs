@@ -240,13 +240,16 @@ Artist xem và chấp nhận ──► mới được gắn vào panel
 
 Asset gốc giữ nguyên; asset mới thuộc cùng Workspace và tính vào hạn mức. Ghi tên công cụ/model đã dùng.
 
-### 6.4 Ảnh do AI tạo
+### 6.4 Ảnh do AI tạo (Q45 — Editor Series Bible & Editor AI Studio)
 
 ```
-Yêu cầu (prompt + tham chiếu Bible) ──► Job nền ──► provider ảnh do Admin cấu hình
-  → AiSuggestion (provenance: model, tham số, input, output)
-  → Asset (Origin = AiGenerated, AiSuggestionId = ...)
-  → Người dùng Accept / Edit / Reject; chỉ khi Accept mới gắn vào panel
+Producer bật AI ở cấp Series (Series.AiImageLevel != Off)
+  ├─ Series Bible: Editor nhập/sửa mô tả → AI sinh ảnh Model Sheet → Editor đối chiếu/chỉnh & chốt vào BibleEntryRevision (CanonLocked)
+  └─ Chương truyện: Writer viết Script (gắn Series Bible)
+       → Editor mở Editor AI Studio: gửi yêu cầu (Script panel + Model Sheet Series Bible + prompt)
+       → Job nền (AiImageDraft: Queued → Running → Ready) gọi provider ảnh (Gemini / Cloudflare Workers AI) xuất ảnh thuần (không chữ/bóng thoại)
+       → Editor đối chiếu (Script, Model Sheet Bible, Vision) & chỉnh prompt sửa lại (Regenerate)
+       → Chỉ khi Editor chọn bản chốt (Used) mới gắn vào panel, rồi Producer duyệt (4-mắt BR-06) & bàn giao
 ```
 
 ### 6.5 Lưu script
@@ -327,10 +330,8 @@ Xuất lỗi: báo lỗi, không làm hỏng dữ liệu có cấu trúc
 | | Liên kết nội dung với Bible (tham chiếu bôi đen, cờ Quần chúng, biến thể theo chương) | PostgreSQL (`script_line_bible_links`, `chapter_bible_bindings`, mục 4.1) | Không | 📋 |
 | | Quyết định với đề xuất AI | PostgreSQL (`AiSuggestionDecision`) | Không | ✅ |
 | **Artist** | Layout trang, khung panel | PostgreSQL (`Panel.BoundingBox`) + Marten (canvas) | Không | ✅ |
-| | Artwork Thumbnail/Pencil/Ink/Color | PostgreSQL (`Assets` + tham chiếu trong layer) | **Ảnh gốc, display, thumb trong object storage** | 📋 |
+| | Artwork Thumbnail/Pencil/Ink/Color (vẽ tay) | PostgreSQL (`Assets` + tham chiếu trong layer) | **Ảnh gốc, display, thumb trong object storage** | 📋 |
 | | Ảnh tách nền | `Assets` (Origin = BackgroundRemoved) | Object storage | 📋 |
-| | Prompt ảnh cho panel | PostgreSQL (`ContentRevision` kind ImagePrompt) | Không | ✅ |
-| | Ảnh AI tạo | `Assets` (Origin = AiGenerated) + `AiSuggestion` | Object storage | 📋 |
 | | Nộp panel review | PostgreSQL (`Assignment.Submitted`) | Không | 🟡 |
 | **Letterer** | Balloon, khung dẫn, hiệu ứng chữ | **Marten** (`ElementAdded`, `ElementMoved`), có `ScriptLineId`, `SpeakerId` | Không (chữ là dữ liệu, không phải ảnh) | ✅ nền / 🟡 liên kết |
 | | Typography preset áp dụng | PostgreSQL (`TypographyPreset`) | Font (nếu tải lên): asset | ✅ |
@@ -338,6 +339,7 @@ Xuất lỗi: báo lỗi, không làm hỏng dữ liệu có cấu trúc
 | **Editor** | Comment, vùng khoanh, vẽ chú thích | PostgreSQL (hình học JSON chuẩn hóa) | Không lưu thành ảnh | 📋 chưa xác minh |
 | | Change request | PostgreSQL (`Assignment` rework + comment) | Không | 🟡 |
 | | Báo cáo Continuity/Editor (AI) | PostgreSQL (output của `AiAgentStep`) | Không | ✅ |
+| | Sinh ảnh AI thuần (Model Sheet Bible từ mô tả & Panel chương từ Script + Bible, sửa prompt) (Q45) | PostgreSQL (`AiImageDraft`, `AiWorkflowRun`, `Assets Origin = AiGenerated`) | Object storage | 🔄 (Plan 19) |
 | | Duyệt hoặc trả về | PostgreSQL (trạng thái, `AuditLog`) | Không | 🟡 |
 | **Reader / người ngoài** | Phản hồi theo chương/trang | PostgreSQL (feedback gắn với link) | Không | 📋 |
 | | Nhật ký truy cập | PostgreSQL (audit của link) | Không | 📋 |

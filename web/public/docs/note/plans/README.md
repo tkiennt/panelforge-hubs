@@ -22,6 +22,7 @@
 | 10 | [10_PLATFORM_OPS_PLAN.md](10_PLATFORM_OPS_PLAN.md) | `OPS` | Vận hành nền tảng (Admin): hạn mức dung lượng/AI do server cấp và giữ chỗ, xin tăng hạn mức, tài khoản ngân hàng nền tảng & VietQR (Q13), gỡ VIP, khoá route Admin (BR-07) | BR-07/22/32 · Q12/Q13 | Kế hoạch; chưa làm (nhánh `feature/admin-b2b`) |
 | 11 | [11_TRANSLATION_PLAN.md](11_TRANSLATION_PLAN.md) | `TRN` | Cổng dịch theo trang, lớp bóng riêng, disposition, quota, provider, duyệt và phát hành | BR-34 · TASK-10 | Đang triển khai |
 | 12 | [12_SFX_MULTILINGUAL_PLAN.md](12_SFX_MULTILINGUAL_PLAN.md) | `SFX` | SFX đa ngôn ngữ: góc nghiêng, màu/viền, vừa bóng, thay thế hay giữ gốc + chú thích theo từng SFX, AI gợi ý dịch SFX, font theo ngôn ngữ, chữ dọc CJK (khi mở CJK) | BR-34 · TASK-10.1 QĐ 5/6 · LETTERER_SPEC §4.2/§5.6 | Kế hoạch 2026-12-01; giai đoạn A gắn lượt Letterer lt-04; Q1–Q9 chờ chốt |
+| 19 | [19_EDITOR_AI_IMAGE_STUDIO_PLAN.md](19_EDITOR_AI_IMAGE_STUDIO_PLAN.md) | `AIIMG` | Luồng sản xuất ảnh thuần bằng AI: Producer bật AI cấp Series (`Series.AiImageLevel`), Writer viết Script, Editor sinh ảnh Bible từ mô tả & ảnh thuần chương từ Script + Bible rồi đối chiếu/chỉnh prompt, Producer duyệt (4-mắt) & bàn giao; gỡ sinh ảnh AI khỏi Artist | Q45 · BR-02/06/10/15 · §5.1 · §5.3 | Kế hoạch chi tiết (chưa code), lập 2026-12-06 |
 
 Hạng mục đã xong và không còn việc (Workspace, Series, thành viên, audit transactional, CAS, optimistic concurrency, event store): xem bảng M0/M1 trong plan tổng, không có plan riêng.
 

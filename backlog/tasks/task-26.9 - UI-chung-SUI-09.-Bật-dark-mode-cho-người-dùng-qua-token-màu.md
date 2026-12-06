@@ -4,7 +4,7 @@ title: '[UI chung] SUI-09. Bật dark mode cho người dùng qua token màu'
 status: In Progress
 assignee: []
 created_date: '2026-12-03T04:18:35Z'
-updated_date: '2026-12-05T09:03:11Z'
+updated_date: '2026-12-06T04:37:00Z'
 labels:
   - frontend
   - SUI
@@ -51,4 +51,6 @@ SUI-09a xong ở FE `158800b0`: `app/colorMode.ts` + `app/useColorMode.ts` (kho�
 09c đã merge theo nhóm: shell + producer `1529243a`; editor + writer `545d24d8`; artist `89b0263c`; publisher, reader, auth `ec339b56`; shared/views `2c34a20f`; shared/features `0e66c561`; shared components, app, admin `66c19444`; shared modals `c8bc8854`; letterer, shared/ui và phần sót `7c7cd53a`; thêm `49f40218` (module lucian), `7b83c141`, `52c6b4bb`. `bg-white` ngoài shared/ui còn 119 (từ 1029); class hex còn ~419, nhiều nhất shared/features 113, artist 84, publisher 36, producer 23.
 
 Còn: hết phần hex/bg-white còn lại; #5 kiểm từng role ở chế độ tối (vùng canvas giữ nền trắng); #6 bốn theme sidebar ở cả hai chế độ; #8 ảnh chụp sáng/tối từng role; rồi 09d nghiệm thu và bật cờ.
+
+FE 652c76fb: dọn bg-white còn sót ở producer/artist/editor/writer, bật mặc định dark mode trong index.html và colorMode.ts (useColorMode.test.ts 5/5 pass). Còn lại: kiểm tra trực quan & chụp ảnh sáng/tối trên trình duyệt (#5, #6, #8).
 <!-- SECTION:NOTES:END -->

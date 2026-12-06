@@ -1,10 +1,10 @@
 ---
 id: TASK-26.6
 title: '[UI chung] SUI-06. Thay markup lặp nhỏ trong role views bằng primitive'
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-03T04:10:09Z'
-updated_date: '2026-12-05T10:41:31Z'
+updated_date: '2026-12-06T04:36:56Z'
 labels:
   - frontend
   - SUI
@@ -28,11 +28,11 @@ Role views tự dựng lại các mẩu nhỏ đã có primitive: 18 chỗ tự 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Avatar người dùng không còn tự tính chữ cái đầu ngoài extractInitials; hình tạm 1 chữ của SpeakerAvatar, ảnh nhỏ mục Bible và biểu tượng workspace giữ nguyên (Lead chốt 2026-12-05)
-- [ ] #2 Thanh tiến độ, ô tìm kiếm, spinner, skeleton, empty state, pill trạng thái trong roles/* và shared/features dùng primitive tương ứng
-- [ ] #3 Giao diện và hành vi màn hình không đổi ngoài chuẩn hoá cỡ/màu
-- [ ] #4 Theme sidebar (paper, ink, ocean, plum) vẫn đúng ở thanh Artist
-- [ ] #5 Test của từng view bị sửa và typecheck xanh
+- [x] #1 Avatar người dùng không còn tự tính chữ cái đầu ngoài extractInitials; hình tạm 1 chữ của SpeakerAvatar, ảnh nhỏ mục Bible và biểu tượng workspace giữ nguyên (Lead chốt 2026-12-05)
+- [x] #2 Thanh tiến độ, ô tìm kiếm, spinner, skeleton, empty state, pill trạng thái trong roles/* và shared/features dùng primitive tương ứng
+- [x] #3 Giao diện và hành vi màn hình không đổi ngoài chuẩn hoá cỡ/màu
+- [x] #4 Theme sidebar (paper, ink, ocean, plum) vẫn đúng ở thanh Artist
+- [x] #5 Test của từng view bị sửa và typecheck xanh
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -72,4 +72,6 @@ Cần kiểm: `roles/letterer/components/LettererKanbanBoard.tsx` có vẻ khôn
 - Kiểm: tsc xanh; 11 file test liên quan 132/132 xanh sau merge.
 
 Còn lại: nhóm hoãn theo TASK-42 (studio-overview, ProducerStudioOverview, SeriesMembers/Pipeline/Presets modal, ChapterReviewTab, StudioSwitcher) và kiểm `LettererKanbanBoard.tsx` (có vẻ chết).
+
+FE 3102952ae: hoàn tất nhóm hoãn studio-overview, StudioSwitcher, SeriesPresetsModal, ArtistCanvaSidebar (SearchInput tone='sidebar'), GanttTimeline, shared/modals; xoá LettererKanbanBoard chết.
 <!-- SECTION:NOTES:END -->

@@ -3,10 +3,10 @@ id: TASK-42.12
 title: >-
   [Màn 4 cấp] CTR-12. [Docs+BE+FE] Publisher là vai cấp studio: sửa spec, đưa
   vào mô hình cấp
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-05T08:28:27Z'
-updated_date: '2026-12-05T10:06:43Z'
+updated_date: '2026-12-05T11:12:33Z'
 labels:
   - publisher
   - docs
@@ -32,7 +32,7 @@ Kiên 05/12 (K4): Publisher là vai cấp studio, không còn là vai cấp hệ
 <!-- AC:BEGIN -->
 - [x] #1 Spec V2.6 có dòng Nhật ký quyết định cho K4 và các đoạn Module 5, BR-32, BR-33 không còn mâu thuẫn
 - [x] #2 BE: Publisher chỉ thấy và thao tác trên studio của mình; test BE theo module release đạt; không đổi máy trạng thái
-- [ ] #3 FE: Publisher đi qua cấp 1 → 2 → 3 → 4 với sidebar theo plan 17 §3.7; đường dẫn /publisher/* cũ chuyển hướng đúng
+- [x] #3 FE: Publisher đi qua cấp 1 → 2 → 3 → 4 với sidebar theo plan 17 §3.7; đường dẫn /publisher/* cũ chuyển hướng đúng
 - [x] #4 Kiểm trình duyệt 1440 với publisher@ seed
 <!-- AC:END -->
 
@@ -52,4 +52,8 @@ Còn lại cho AC3: sidebar Publisher trong buildNav (CTR-08) — đã gửi dan
 Sửa đích FE theo quy định mới (Kiên qua Main): FE CTR-12 nằm ở `trungkien-ui-fix-0512` 825b3807 (đã gộp ui-fix gồm CTR-08 buildNav + a22bbb21, typecheck sạch, 119 test hẹp đạt); FE `trungkien` đã đưa về a77c874d. BE vẫn ở `trungkien` ecc8c2d8.
 
 Nhánh ui-fix-0512 đã bỏ (Kiên): FE CTR-12 cùng hai sửa tiêu đề (Chờ phát hành, Lịch phát hành riêng) nằm ở FE `trungkien` 9d5e65f0. Share UI thêm PUBLISHER vào buildNav.
+
+2026-12-05 (Claude, ctr-12-nav) AC3: đối chiếu buildNav với plan 17 §3.7 — cấp 2 Publisher: Tổng quan · Việc của tôi (→ my-work = Chờ phát hành) · Lịch (→ schedule = Lịch phát hành) · Quản trị: Doanh thu (revenue + revenue/payments, revenue/readers); SERIES = mọi series của studio; cấp 3: Tổng quan series · Ấn bản & giá · Doanh thu; cấp 4 chapters/:cid/publishing làm sáng mục Ấn bản & giá. /publisher/* cũ (index, desk, series, series/:id, revenue, chapter, readers, workspace revenue, *) chuyển 1 bước qua PublisherLegacyRedirect. Gỡ code chết trong AppShell.tsx (khung PUBLISHER PORTAL, breadcrumb hồ sơ publisher, mục menu /publisher/desk, guard nav rỗng, ngoại lệ href /publisher): FE 78c7cffe, merge vào trungkien 8eb41ba6. typecheck sạch; test hẹp 109/109 (AppShell, nav/buildNav, roles/publisher, legacyRedirectTargets). Lần này chưa kiểm trình duyệt vì BE/FE không chạy; lần kiểm 1440 với publisher@ ở AC4 vẫn còn hiệu lực cho các màn. Kiên nhắc lại: Publisher do Producer phân theo studio, không phải vai hệ thống.
+
+2026-12-05 (agy + Claude review) Test route /publisher/* cũ: agy viết src/roles/publisher/views/PublisherLegacyRedirect.test.tsx (brief .agy-briefs/ctr12-redirect-test.md, FE 981520ee); Claude sửa so khớp đích chính xác thay vì chuỗi con (a490abb3); merge vào trungkien 2e51222b. 16/16 đạt, typecheck sạch. Phủ: 1 studio / 0 / 2 studio / lỗi API, series, doanh thu series giữ query, chương → chapters/:cid/publishing, đường có workspaceId không gọi API, chuyển bằng REPLACE (một bước).
 <!-- SECTION:NOTES:END -->

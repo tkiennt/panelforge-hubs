@@ -51,7 +51,7 @@
       },
       "frontend": {
         "services": ["panelforge-fe/src/services/workspace.service.ts"],
-        "views": ["panelforge-fe/src/shared/views/WorkspaceListView.tsx"]
+        "views": ["panelforge-fe/src/shared/views/WorkspaceListView.tsx", "panelforge-fe/src/shared/views/MyWorkHubView.tsx", "panelforge-fe/src/shared/views/studio-overview/ContributorStudioOverview.tsx"]
       },
       "mobile": null
     },
