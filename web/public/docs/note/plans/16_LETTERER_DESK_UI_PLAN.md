@@ -93,6 +93,7 @@ Rút ra khi dịch thử trang 1 Ch.10 (23 câu, OpenAI): phải dịch lại 2 
 | **LTD-20** | Xung đột (ô vừa sửa nơi khác) chỉ hiện toast "Bóng này…", không ghi K mấy; nút nộp khoá với "Còn ô xung đột chưa chọn bản" | Toast và lý do khoá ghi số ô (K8), bấm để nhảy tới ô; ô xung đột có viền cảnh báo trong danh sách |
 | **LTD-21** | Gợi ý AI sai nghĩa rõ (K13 "chế độ trọng lực ngược" → "toxic black power juice"); nhãn "Gợi ý AI · Lố chữ" vẫn hiện sau khi đã dùng | Kiểm tra cấu hình "Dùng ngữ cảnh Bible" và ngữ cảnh khung gửi cho provider (BE, plan 11); ẩn khối gợi ý sau khi đã dùng |
 | **LTD-22** | Đặt chữ: dòng SFX hiện "Nhân vật: (SFX) BEEP!" (đã ghi ở LTD-09) | Gộp vào LTD-09: nhãn "SFX", không có người nói |
+| **LTD-23** (xong 2026-12-06, TASK-49) | Chế độ Dịch dày điều khiển: thanh công cụ 2–3 hàng, thẻ bóng đang chọn 4 hàng (Cách xử lý, Cỡ chữ, Áp cỡ cùng loại, Bóng nhỏ/to), thanh trên lặp Trang/tiến độ/trạng thái | Thanh công cụ một hàng với menu "Hiển thị"; thẻ bóng hai hàng + menu ⋯; một chip tiến độ chương; lý do khoá nộp bấm để nhảy tới ô |
 
 ## 10. Thứ tự làm đề xuất (cập nhật)
 
