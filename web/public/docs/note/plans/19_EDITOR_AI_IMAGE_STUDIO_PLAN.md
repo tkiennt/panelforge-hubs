@@ -2,7 +2,7 @@
 
 > **Nguồn đặc tả:** [`PANELFORGE_MASTER_SPECIFICATION_V2_6.md`](../../V2.6/PANELFORGE_MASTER_SPECIFICATION_V2_6.md) (**Q45**, BR-02, BR-06, BR-10, BR-15, §5.1, §5.3), [`DESIGN_RULES.md`](../../spec/DESIGN_RULES.md) (§1.5, §3.4, §4.9, §8, §9), [`17_CONTRIBUTOR_SCREENS_PLAN.md`](17_CONTRIBUTOR_SCREENS_PLAN.md) (§3.7), [`SIDEBAR_CONVENTION.md`](../SIDEBAR_CONVENTION.md).
 > **Repo:** `PanelForge_FA26SE251`, `panelforge-fe` (Mobile không can thiệp studio authoring).
-> **Trạng thái:** 📋 Kế hoạch chi tiết (chưa code) — Lập & chốt ngày 2026-12-06.
+> **Trạng thái:** 🚧 Gần xong — AIIMG-01, 02, 04, 06 xong; 05, 07 xong phần chính (2026-12-06). Còn lại: AIIMG-03 (ngữ cảnh kịch bản đầy đủ, Vision, Regenerate có tham chiếu), dọn Download/RunThumbnail còn mở cho Artist, AIIMG-08 (QA). Lập & chốt ngày 2026-12-06.
 
 ---
 
@@ -223,13 +223,13 @@ Hiện tại `Series Bible` chỉ hỗ trợ `Artist` upload ảnh thủ công h
 
 | Mã Task | Pha | Phạm vi | Nội dung chính |
 |---|---|---|---|
-| `AIIMG-01` | Pha 1 (BE) | `PanelForge.Domain` / `AI` / `Application` | Vá 5 lỗi P0/P1 hạ tầng (`ImageDraft` `SceneId`, `stepIndex` fallback, `References.Count`, `UseAiImageDraft` transaction + lock, trần Prompt & label Gemini). |
-| `AIIMG-02` | Pha 1 (BE) | `Bible` + `AiImages` | Mở rộng `AiImageDraft` cho `BibleEntry` (`CreateBibleAiImageDraft`, `UseBibleAiImageDraft`), giúp **Editor** sinh ảnh Model Sheet Series Bible từ mô tả & áp vào `BibleEntryRevision` (`CanonLocked`). |
+| `AIIMG-01` ✅ (BE `5345cd14`, 2026-12-06) | Pha 1 (BE) | `PanelForge.Domain` / `AI` / `Application` | Vá 5 lỗi P0/P1 hạ tầng (`ImageDraft` `SceneId`, `stepIndex` fallback, `References.Count`, `UseAiImageDraft` transaction + lock, trần Prompt & label Gemini). |
+| `AIIMG-02` ✅ (BE `830594bd`, FE `ce664b0b`, 2026-12-06) | Pha 1 (BE) | `Bible` + `AiImages` | `ai_image_drafts` nhận mục Bible (`bible_entry_id`, chapter/page/panel nullable, check constraint đúng một đích). Editor sinh Model Sheet từ mô tả của Writer + yêu cầu thêm; worker sinh không cần `AiWorkflowRun` (run bắt buộc có Chapter), lượt gọi ghi thẳng `AiUsageRecord`. "Dùng" chép ảnh vào kho Bible theo SHA và **nộp làm Concept** cho bản hiện hành (không tự khoá Canon: Editor khác xác nhận, BR-06); bản đã khoá Canon → 409. |
 | `AIIMG-03` | Pha 1 (BE) | `AiImageDraftRules` + `Regenerate` | Nối ngữ cảnh thật `ScriptLines` + `ScriptLineBibleLinks` + `BibleEntryRevision.SnapshotJson`; ép ràng buộc **ảnh thuần** (không chữ/bóng thoại); nâng cấp `Regenerate` (`EditedPrompt` + `UseParentAsReference`) + Vision Consistency trên `AiImageDraft`. |
-| `AIIMG-04` | Pha 1 (BE) | `AiImageDraftsController`, `AiWorkflowPolicy`, `Gate 1/3` | Chuyển quyền sinh ảnh sang `Editor`, chặn `Artist` (`403`), gỡ `HeldStageAsync`/`MustBeMonochrome`, mở Gate 1 trên Series bật AI không cần Artist/Letterer, mở Producer duyệt 4-mắt (BR-06) + cập nhật `ChapterLockGate` & `FinalArtwork`. |
-| `AIIMG-05` | Pha 2 (FE) | `Artist` cleanup | Gỡ toàn bộ sinh ảnh AI, `PanelAiTools`, `AiBackgroundQuestionsModal`, `pf_pending_ai_downloads_v1`; di chuyển `PanelModelSheetBlock` lên `shared/features/series-bible/`. |
-| `AIIMG-06` | Pha 2 (FE) | `Producer` UI | Cập nhật `SeriesSettingsView` (nhãn `AiImageLevel` theo Q45), `PreProductionTab` (Gate 1 không ép Artist/Letterer), và `PostProductionTab` (duyệt 4-mắt ảnh AI của Editor & yêu cầu sửa lại). |
-| `AIIMG-07` | Pha 2 (FE) | `Editor Bible AI` + `Editor AI Studio` | Thêm khối sinh Model Sheet AI ở `EditorSeriesBibleView` / `BibleEntryReviewPanel`; xây dựng tab `ai-studio` trong `EditorChapterProductionView` (bố cục 3 cột, Script + Bible, Preview/Đối chiếu/Vision, Prompt thuần & Regenerate, Chọn bản chốt, i18n VI/EN). |
+| `AIIMG-04` ✅ (BE `1669f316`, `919064fc`, `61e9b7a6`) | Pha 1 (BE) | `AiImageDraftsController`, `AiWorkflowPolicy`, `Gate 1/3` | Chỉ Editor sinh/chốt ảnh (Artist, Producer 403). Gate 1: Series bật AI bắt đầu sản xuất không cần giao Artist (không tạo lưới). Producer duyệt từng trang (`ai_page_reviews`, append-only, người sinh/chốt ảnh không tự duyệt, BR-06); Gate 3 chặn `AI_PAGES_NOT_APPROVED`. Còn mở: Download / RunThumbnail vẫn theo ô Artist. |
+| `AIIMG-05` ✅ phần chính (FE `2fec835e`) | Pha 2 (FE) | `Artist` cleanup | Đã gỡ khối nháp ảnh AI khỏi bàn Artist (`AiImageDraftsSection`, props liên quan trong `PanelAiTools`). Chưa gỡ: công cụ prompt/thumbnail, `AiBackgroundQuestionsModal`, `pf_pending_ai_downloads_v1`. |
+| `AIIMG-06` ✅ (FE `02998e7c`, `ff659659`) | Pha 2 (FE) | `Producer` UI | Một công tắc AI ở modal tạo Series và Cài đặt Series; màn `/series/:id/ai-images` của Producer: bảng tiến độ theo chương, hàng duyệt trang (Duyệt / Trả sửa kèm lý do), model ghim, số liệu dùng ảnh. Gate 1 cho Series AI không cần giao Artist. |
+| `AIIMG-07` ✅ phần chính (FE `02998e7c`, `ff659659`, `ce664b0b`) | Pha 2 (FE) | `Editor Bible AI` + `Editor AI Studio` | AI Studio là màn riêng `/series/:id/ai-images` (3 cột chương/trang/panel · ảnh + dải nháp · kịch bản/prompt/chốt/bỏ), báo trang bị Producer trả sửa; tab **Model Sheet Bible** (chọn mục, sinh, nộp làm Concept). Chưa: Vision, Regenerate có tham chiếu (AIIMG-03). |
 | `AIIMG-08` | Pha 3 (QA) | `Unit & E2E` | Chạy module tests: `run_module_tests.ps1 -Module ai,bible,chapter,consistency,release`; FE `tsc --noEmit`, `npm run i18n:check`, Vitest theo các spec bị tác động. |
 
 ### 5.2. Tiêu chí Nghiệm thu (Acceptance Criteria / DoD)
@@ -238,3 +238,109 @@ Hiện tại `Series Bible` chỉ hỗ trợ `Artist` upload ảnh thủ công h
 - **Series Bible AI:** Editor sinh được Model Sheet thuần từ mô tả → áp vào `BibleEntryRevision` → khóa `CanonLocked` → ảnh Model Sheet tự động xuất hiện trong `References` khi sinh ảnh Panel chương.
 - **Ảnh thuần & Prompt:** Mọi prompt cho Panel và Series Bible đều mang ràng buộc ảnh thuần không chữ/bong bóng thoại/SFX; `Regenerate` nhận `EditedPrompt` + `UseParentAsReference` và lưu đầy đủ `ParentDraftId` + provenance.
 - **4-mắt & Gate 1/3:** Producer khởi động sản xuất, duyệt và bàn giao chương ảnh AI thành công mà không cần phân công Artist/Letterer; hệ thống chặn tự duyệt nếu `Producer == Editor` đã tạo/chốt ảnh (BR-06).
+
+---
+
+## 6. Luồng đã triển khai (2026-12-06) & Đối chiếu kế hoạch
+
+> Ghi theo code trên `trungkien` (BE `830594bd`, FE `ce664b0b`). Mục này là luồng thật; §1–§4 là kế hoạch gốc.
+
+### 6.1. Luồng thật: Editor tạo → tự đối chiếu, sửa → chốt (nộp) → Producer duyệt / trả sửa → Producer chốt chương & bàn giao
+
+```mermaid
+flowchart TD
+    A["Producer bật AI cho Series<br/>(công tắc ở modal tạo Series / Cài đặt Series)"] --> B["Writer viết định nghĩa mục Bible<br/>+ kịch bản chương"]
+    B --> C["Editor · AI Studio · tab Model Sheet Bible<br/>sinh Model Sheet từ mô tả của Writer + yêu cầu thêm"]
+    C -->|"Nộp làm Concept"| D["Editor KHÁC xác nhận → khoá Canon (BR-06)"]
+    B --> E["Producer bắt đầu sản xuất (Gate 1)<br/>không cần giao Artist, không tạo lưới việc"]
+    D --> F
+    E --> F["Editor · AI Studio · tab Ảnh panel<br/>chương → trang → panel: Sinh ảnh / Sinh lại kèm yêu cầu"]
+    F --> G["Editor xem nháp, Bỏ hoặc Chốt làm ảnh chính<br/>(ảnh gắn vào bước vẽ Artist cuối)"]
+    G -->|"Trang đủ ảnh chốt, không còn job chạy"| H["Trang tự chuyển 'Chờ duyệt'"]
+    H --> I["Producer · màn AI sinh ảnh<br/>bảng tiến độ chương + hàng duyệt trang"]
+    I -->|"Trả sửa (bắt buộc lý do)"| J["Editor thấy lý do trên AI Studio"]
+    J --> F
+    I -->|"Duyệt (người sinh/chốt ảnh không tự duyệt)"| K["Trang 'Đã duyệt'"]
+    K -->|"Mọi trang đã duyệt"| L["Gate 3 hết chặn AI_PAGES_NOT_APPROVED<br/>Producer ApproveChapter → HandOffChapter → Publisher"]
+    G -.->|"Editor chốt lại ảnh sau khi duyệt"| H
+```
+
+Trạng thái trang (`AiPageState`): `Empty` → `InProgress` → `AwaitingReview` → `Approved` / `ChangesRequested`. Quyết định duyệt lưu append-only trong `ai_page_reviews`; chốt ảnh mới sau quyết định làm quyết định đó hết hiệu lực (trang quay về chờ duyệt), không sửa dòng cũ.
+
+### 6.2. Đối chiếu với kế hoạch
+
+| Bước kế hoạch | Kế hoạch (§1–§3) | Đã làm | Ghi chú |
+|---|---|---|---|
+| Công tắc AI | Ở cấp Series | ✅ Đúng | Một công tắc bật/tắt (bật = `DraftPerStep`), ở modal tạo Series và Cài đặt Series (quyết định của user) |
+| Vị trí AI Studio | Tab `ai-studio` trong `EditorChapterProductionView` | 🔀 Khác | Màn riêng `/series/:id/ai-images` + mục sidebar, dùng chung cho Editor và Producer (quyết định của user) |
+| Model Sheet Bible: mô tả | Editor nhập mô tả tạo hình | 🔀 Khác | Lấy định nghĩa của **Writer** (BIB-10, Q19 Writer định nghĩa mục) + **yêu cầu thêm** của Editor |
+| Model Sheet Bible: áp dụng | Editor áp vào revision và **tự khoá Canon** | 🔀 Khác | Nộp làm **Concept**; Editor khác khoá Canon (BR-06, luật sẵn có). Series chỉ có 1 Editor cần cờ `AllowSoloCreatorReview` |
+| Bible AI và `AiWorkflowRun` | Run không gắn Chapter/Scene | 🔀 Khác | Không tạo run (cột `chapter_id` của run bắt buộc, có FK); lượt gọi ghi thẳng `AiUsageRecord`, nguồn gốc ở nháp + sự kiện Concept |
+| Quyền sinh/chốt ảnh | Chỉ Editor, Artist 403 | ✅ / ⚠️ | Sinh, chốt, Model Sheet: chỉ Editor. **Còn mở:** Download, DownloadPage, RunThumbnail, AiWorkflowType.Artist vẫn theo ô Artist |
+| Ngữ cảnh prompt panel | ScriptLines + Bible links + SnapshotJson | ⏳ Chưa | Vẫn dùng ImagePrompt / hướng dẫn panel + nhân vật (AIIMG-03) |
+| Đối chiếu & sửa | Side-by-side / Vision / Regenerate có tham chiếu | ⚠️ Một phần | Có xem nháp, dải nháp, sinh lại kèm yêu cầu, sửa prompt. Chưa Vision trên nháp, chưa gửi ảnh cũ làm tham chiếu (AIIMG-03) |
+| "Gửi Producer duyệt" | Nút gửi rõ ràng | 🔀 Khác | Không có nút: trang **tự** sang "Chờ duyệt" khi đủ ảnh chốt và không còn job chạy |
+| Gate 1 | Không cần Artist/Letterer | ✅ Đúng | `pageAssignments` rỗng chỉ cho Series bật AI; không tạo lưới việc |
+| Duyệt 4-mắt | Producer duyệt/trả sửa trong `PostProductionTab` | ✅ / 🔀 | Duyệt theo **trang**, trên màn AI sinh ảnh (không ở `PostProductionTab`). Endpoint `POST /api/chapters/{id}/pages/{pageId}/ai-review` (khác tên dự kiến) |
+| Gate 3 | Đủ ảnh chốt, không còn Queued/Running, Producer đã duyệt; **cảnh báo** nháp Ready chưa quyết | ✅ / ⚠️ | Chặn `AI_PAGES_NOT_APPROVED` gồm cả 3 điều kiện. Chưa có cảnh báo nháp Ready còn treo |
+| Bàn giao | `ApproveChapter` → `HandOffChapter` | ✅ Giữ nguyên | Dùng lệnh sẵn có; `ApproveChapter` vẫn chạy kiểm nhất quán kịch bản. Chưa chạy thử đầu-cuối trên Postgres |
+| Gỡ AI khỏi Artist | Gỡ toàn bộ (§4.1) | ⚠️ Một phần | Đã gỡ khối nháp ảnh. Còn: công cụ prompt/thumbnail, `AiBackgroundQuestionsModal`, `pf_pending_ai_downloads_v1`, `PanelModelSheetBlock` chưa chuyển sang shared |
+
+### 6.3. Khoảng trống của luồng (cần quyết hoặc làm tiếp)
+1. **Thông báo:** duyệt / trả sửa trang và Model Sheet sinh xong chưa gửi thông báo; `ReviewAiPage` chưa gọi `TaskGridAutomation` nên Producer không được báo "chương đủ điều kiện chốt" như chương thường.
+2. **Nộp có chủ đích:** hiện trang tự chờ duyệt khi đủ ảnh. Nếu muốn Editor "nộp" rõ ràng (để còn thử thêm nháp trước khi Producer thấy), cần thêm hành động "Gửi duyệt trang / chương".
+3. **Series 1 Editor:** Model Sheet nộp xong không khoá Canon được nếu không bật `AllowSoloCreatorReview`.
+4. **Quyền Artist còn sót** ở Download / RunThumbnail và phần UI Artist liệt kê ở §4.1.
+5. **AIIMG-03** (ngữ cảnh kịch bản đầy đủ, Vision, sinh lại có tham chiếu) và **AIIMG-08** (chạy migration + luồng đầu-cuối trên Postgres).
+
+### 6.4. Quyết định 2026-12-06 (luồng sản xuất bằng AI) và trạng thái
+
+User chốt 8 điểm cho Series bật AI. Đã làm ở BE `625a719b`, FE `f6ec39bc` (`trungkien`), trừ điểm 8.
+
+| # | Quyết định | Trạng thái |
+|---|---|---|
+| 1 | Editor **tự khoá Canon** cho Model Sheet AI (không cần Editor thứ hai) | ✅ `ConfirmBibleEntryRevision` cho tự khoá khi Series bật AI và Concept hiện hành là nháp Model Sheet AI đã dùng (`used_bible_revision_id` + sha khớp). Audit `CANON_LOCK_SELF_APPROVED` có `aiModelSheet: true`. FE: nút "Khoá Canon" ở tab Model Sheet Bible |
+| 2 | Producer **không duyệt lại** Canon, chỉ nhận thông báo + audit | ✅ Thông báo `BibleCanonSelfLocked` cho Producer/Owner |
+| 3 | Editor **nộp cả chương**, chỉ khi mọi trang đủ ảnh chốt và không còn job chạy | ✅ `POST /api/chapters/{id}/ai-submission`; 409 nếu còn trang thiếu ảnh / đang sinh / bị trả chưa sửa. Thông báo `AiChapterSubmitted` cho Producer |
+| 4 | Sau khi nộp, ảnh **bị khoá**; Editor bấm **"Chỉnh sửa"** để rút về | ✅ Sinh / chốt nháp panel trả 409 `AI_CHAPTER_SUBMITTED` khi chương đã nộp hoặc bị trả; `POST .../ai-submission/reopen`. Duyệt cũ giữ hiệu lực ở trang không đổi ảnh |
+| 5 | Producer **trả từng trang** kèm lý do | ✅ Chỉ duyệt / trả khi chương đã nộp (409 `AI_CHAPTER_NOT_SUBMITTED`). Trả sửa báo Editor (`AiPageReturned`); chương sang `Returned` |
+| 6 | Producer **"Duyệt cả chương"**: duyệt nốt các trang rồi khoá chương (Gate 3); bàn giao vẫn riêng | ✅ `POST /api/chapters/{id}/ai-review/approve-all` (bốn mắt BR-06) rồi FE gọi `ApproveChapter` |
+| 7 | Nháp chưa dùng giữ lại, **tự bỏ khi chương được duyệt** | ✅ `ApproveChapter` của Series AI chuyển nháp `Ready` của chương sang `Discarded` (hết hạn) và báo Editor (`AiChapterApproved`) |
+| 8 | **AI sinh lời thoại + SFX** | ✅ (v1) User chọn **lớp chữ tự động**, làm **trước khi nộp**. Editor của Series AI mở bàn chữ (`letterer/desk`), nút "Tạo lớp chữ tự động" đặt mọi dòng thoại / suy nghĩ / dẫn truyện / SFX của trang thành phần tử chữ thật (cùng cấu trúc bóng hiện có, kéo thả / sửa được). Nộp chương dùng cổng nộp Lettering (đủ chữ, không tràn chưa xác nhận); lớp chữ khoá khi đã nộp. BE `48b04136`, FE `3131d1e6`. Bóng **không** do AI sinh: chữ lấy từ kịch bản, vị trí theo luật chỗ trống trong panel (user chốt 2026-12-06, không làm AI đặt bóng) |
+
+Trạng thái nộp chương (`AiChapterSubmissionState`) tính từ dòng mới nhất của bảng append-only `ai_chapter_submissions` (`Submitted` / `Reopened`): không có hoặc `Reopened` → `Editing`; `Submitted` → `Submitted`, hoặc `Returned` nếu có quyết định trả sửa sau lúc nộp. `GET /api/series/{id}/ai-progress` có thêm `submissionState`, `submittedAt`.
+
+Khoảng trống §6.3 mục 1–3 đã đóng bằng các điểm trên (thông báo hai chiều, nộp có chủ đích, Series một Editor).
+
+### 6.5. Rà soát luồng (2026-12-06) và chỗ đã sửa
+
+| # | Lỗ hổng | Sửa |
+|---|---|---|
+| 1 | Producer trả một trang rồi đổi ý duyệt trang đó: chương vẫn "bị trả", "Duyệt cả chương" bị chặn mãi | "Bị trả" tính theo quyết định **mới nhất** của từng trang sau lần nộp (BE `67337986`) |
+| 2 | Editor rút về "Chỉnh sửa" khi mọi trang đã duyệt: Producer vẫn duyệt chương (Gate 3) trong lúc Editor đang sửa | Gate 3 chặn `AI_CHAPTER_NOT_SUBMITTED` khi chương đang ở `Editing` |
+| 3 | Sửa chữ sau khi trang đã duyệt: duyệt cũ vẫn còn hiệu lực (chỉ đổi ảnh mới làm mất duyệt) | Mỗi lần nộp lưu phiên bản stream của từng trang (`ai_chapter_submissions.page_versions`, migration `AddAiChapterSubmissionPageVersions`); trang đổi phiên bản so với lần nộp trước quyết định → chờ duyệt lại |
+| 4 | Producer chỉ thấy ảnh từng panel, không thấy chữ | Hàng duyệt hiện **trang hoàn chỉnh** (ảnh chốt + lớp chữ) (FE `bea2dd90`) |
+| 5 | Rút về không báo Producer | Thông báo `AiChapterReopened` (47) |
+| 6 | Câu chữ AI Studio dùng `{{x}}` nên hiện nguyên ngoặc | Đổi sang `{x}` |
+
+Còn để ý: luồng chưa chạy đầu-cuối trên Postgres/app thật (AIIMG-08); Editor bị trả vẫn phải bấm "Chỉnh sửa" mới sửa được (có chủ đích, tránh Producer duyệt trúng lúc đang sửa).
+
+### 6.6. Làm gọn giao diện luồng AI (2026-12-06, FE `3fa83836`)
+
+- Dải 4 bước dùng chung `shared/features/ai-agents/AiChapterSteps.tsx` (Chốt ảnh → Lớp chữ → Nộp chương → Producer duyệt), nút của bước hiện tại nằm bên phải, một dòng gợi ý bên dưới. Thay cho các khung thông báo dài ở cả Editor và Producer.
+- Producer: bỏ thẻ trạng thái, khung "Ai làm gì" và bảng hạn mức/chi phí (đã có ở Cài đặt Series); trạng thái AI hiện cạnh liên kết Cài đặt. Ô lý do chỉ mở sau khi bấm "Trả sửa" → "Gửi trả sửa". Ảnh từng panel gập dưới ảnh trang hoàn chỉnh.
+- Editor: bỏ nút Chốt/Bỏ khi ảnh đã là ảnh chính, bỏ câu lặp "ảnh không có chữ"; sửa chữ cũ ("Letterer đặt lời thoại sau", "Editor khác khoá Canon").
+- Theo Lucian UX/UI và mẫu chung của web (FE `49931c71`): dải bước port từ Lucian #444 *Checkout steps* (vạch nối tô dần, dấu ✓ bật lên ở bước xong, bước hiện tại có vòng thở; thêm trạng thái "cần sửa" màu đỏ khi bị trả); dải ảnh nháp của Editor dùng chip `v1, v2…` theo Lucian #176 như bàn vẽ Artist; mục đang chọn dùng nền `studio-accent-soft` thay tím (tím chỉ cho nút AI); bảng chương của Producer dùng `DataTable`.
+- Không đổi nghiệp vụ hay API.
+
+
+### 6.7. Dịch trong series ảnh AI (2026-12-06, BE `db034944`, `6229ae25`; FE `00e9e749`)
+
+Quyết định của người dùng: series bật ảnh AI không có Letterer, nên **Editor dịch trước khi nộp chương**, chỉ các ngôn ngữ Producer đã mở (BR-34). Producer duyệt bản gốc và bản dịch cùng lúc.
+
+- Producer mở ấn bản như cũ (tab Ngôn ngữ của chương) và giao người dịch; series AI cho chọn Editor (`isTranslationAssigneeRole(role, aiSeries)`, BE `EditionWorkGuard.AssigneeErrorAsync` / `IsTranslatorRole`).
+- Editor dịch ở **bàn dịch của Letterer** (`letterer/desk?chapter=…&lang=xx`), dùng được Dịch tự động và gợi ý SFX. Màn AI sinh ảnh thêm bước **Dịch** (chỉ hiện khi có bản đã mở) và nút "Dịch EN".
+- Trang dịch sửa được khi chương AI đang ở "Đang làm"; đã nộp / bị trả thì khoá với lý do `aiSubmitted` (bấm "Chỉnh sửa" để mở lại).
+- "Nộp chương" nộp luôn mọi trang dịch chưa nộp (`AiTranslationRules.SubmitAsync`); trang do người khác dịch phải được người đó nộp trước. "Chỉnh sửa" rút các trang dịch về.
+- Producer: màn duyệt có tab Bản gốc / từng ngôn ngữ để xem trang hoàn chỉnh với lớp chữ bản dịch. Duyệt trang = duyệt luôn trang dịch; "Duyệt cả chương" duyệt chương rồi nghiệm thu các ấn bản đã đủ trang (`ApproveEdition`, tạo snapshot).
+- Không đổi DB/enum; thêm giá trị `aiSubmitted` cho `editLockReason` của trang dịch.

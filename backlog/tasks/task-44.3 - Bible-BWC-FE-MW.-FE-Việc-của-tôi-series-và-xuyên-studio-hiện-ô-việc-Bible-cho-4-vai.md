@@ -3,10 +3,10 @@ id: TASK-44.3
 title: >-
   [Bible] BWC-FE-MW. [FE] Việc của tôi (series và xuyên studio) hiện ô việc
   Bible cho 4 vai
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-05T08:05:11Z'
-updated_date: '2026-12-05T09:03:58Z'
+updated_date: '2026-12-06T06:56:35Z'
 labels:
   - bible
   - fe
@@ -35,8 +35,14 @@ New strings need both vi and en.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Artist sees "Cần vẽ concept" (rework first, with the reason); Editor sees "Chờ khoá Canon"; Writer sees "Hoàn thiện mục nháp", at both series and cross-studio level
-- [ ] #2 Each Bible row has a "Bible" chip, has no assignee or due date of its own, and opens the right entry/revision in the Bible
-- [ ] #3 The list refreshes after concept submit, lock, rework request, and draft creation
-- [ ] #4 Vitest for MyWorkView and MyWorkHubView covers the 3 roles; new strings have both vi and en
+- [x] #1 Artist sees "Cần vẽ concept" (rework first, with the reason); Editor sees "Chờ khoá Canon"; Writer sees "Hoàn thiện mục nháp", at both series and cross-studio level
+- [x] #2 Each Bible row has a "Bible" chip, has no assignee or due date of its own, and opens the right entry/revision in the Bible
+- [x] #3 The list refreshes after concept submit, lock, rework request, and draft creation
+- [x] #4 Vitest for MyWorkView and MyWorkHubView covers the 3 roles; new strings have both vi and en
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-06 FE `55c08550` feat(bible) (trungkien, tkiennt/panelforge-fe): bibleService.getBibleWorkCells; myTodos.todosFromBibleCells (bucket: Artist vẽ lại → rework, EditorLock → toReview, còn lại inProgress; key bible-<kind>-<entry>-<rev>; href = buildBibleUrl với entityId/revisionId); MyTodoList hiện chip Bible, loại ô, chương đang chờ, lý do vẽ lại; Tổng quan series: khối Artist/Writer dùng ô việc, Editor có panel editor-bible-lock trong MyWorkView. SeriesBibleView invalidate ['me','work'] và ['bible-work-cells'] sau mỗi lần refreshTrigger (nộp concept, khoá, trả sửa, tạo nháp). Vitest: myTodos, MyWorkHubView (3 vai), MyWorkView (Editor), ContributorSeriesOverview. i18n:check 100%.
+<!-- SECTION:NOTES:END -->
