@@ -7,7 +7,7 @@ status: Done
 assignee:
   - '@claude-ctr-07'
 created_date: '2026-12-05T08:02:15Z'
-updated_date: '2026-12-06T06:18:12Z'
+updated_date: '2026-12-06T06:48:59Z'
 labels:
   - qa
   - writer
@@ -33,9 +33,9 @@ Mục tiêu của plan 17 là người dùng đi từ mọi studio xuống đún
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 Đi writer@, artist@, letterer@ seed qua cấp 1 → 4 ở 1440×900, ảnh chụp mỗi cấp lưu vào side-session notes hoặc thư mục audit của hub
-- [ ] #2 Số việc của cùng một người khớp nhau ở /my-work, tổng quan studio, tổng quan series, khung chương
-- [ ] #3 Một người giữ hai vai ở hai series và thuộc hai studio được kiểm: đúng vai từng series, deep link thông báo chéo studio mở đúng đích
-- [ ] #4 Từ mỗi bàn làm việc quay về đúng chương và tab
+- [x] #2 Số việc của cùng một người khớp nhau ở /my-work, tổng quan studio, tổng quan series, khung chương
+- [x] #3 Một người giữ hai vai ở hai series và thuộc hai studio được kiểm: đúng vai từng series, deep link thông báo chéo studio mở đúng đích
+- [x] #4 Từ mỗi bàn làm việc quay về đúng chương và tab
 - [ ] #5 Lỗi phát hiện được ghi thành sub-task của TASK-42
 <!-- AC:END -->
 
@@ -45,6 +45,8 @@ Mục tiêu của plan 17 là người dùng đi từ mọi studio xuống đún
 Sửa fixture đăng nhập CTR-07 để giữ cookie trong request context và cập nhật locator/assertion theo UI hiện hành mà giữ nguyên các điều kiện nghiệm thu.
 
 Chạy riêng 26 ca với FE và API trỏ DB panelforge_ctr07. Đối chiếu từng lỗi còn lại với đặc tả, sửa nguyên nhân và chạy lại. Giữ trạng thái Done đã được đặt theo yêu cầu riêng của người dùng.
+
+C4-A2 xác nhận lỗi sản phẩm: lưới bỏ link tới bàn vẽ khi Pencil được cấu hình duyệt. Giữ điều kiện sở hữu ô, trạng thái có thể làm và yêu cầu khóa script. Phân biệt công đoạn giao được cho Artist/Letterer với bước duyệt thuần.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -68,4 +70,8 @@ Nghi lỗi cần soi khi chạy: (1) tổng quan studio + badge sidebar không c
 Lệnh chạy khi Kiên bảo (chi tiết CASES §6): BE trungkien với `ConnectionStrings__PostgreSQL` đổi `Database=panelforge_ctr07`, `ASPNETCORE_URLS=http://localhost:5077`; FE: `$env:VITE_API_URL='http://localhost:5077/api'; $env:CTR07_E2E='1'; $env:E2E_SEED_PASSWORD='<seed>'; cd panelforge-fe; npx playwright test e2e/specs/10-ctr07-four-levels.spec.ts` (tắt Vite :3000 đang trỏ BE dev trước).
 
 2026-12-06 (UTC+7) Chuyển trạng thái sang Done theo yêu cầu trực tiếp của người dùng. Các mục acceptance criteria giữ theo bằng chứng nghiệm thu đã xác minh.
+
+Đã xác nhận đăng nhập API dùng cookie HttpOnly và nhiều lần đăng nhập liên tục trả HTTP 429. Fixture giữ phiên theo vai trong worker. Đã xác minh lô đặt chữ của Letterer ở Dragonball Ch.1 đang khóa và Ch.9 có trang 1 sẵn sàng. C4-L dùng Ch.9, C4-T giữ Ch.1 và kiểm tra đường về qua nút Thoát bàn chữ.
+
+06/12/2026: Chạy toàn bộ 26 ca CTR-07 trên Chromium với API cổng 5077, FE cổng 5175 và DB panelforge_ctr07. Kết quả 26 đạt, 0 lỗi, 0 bỏ qua, không retry. Báo cáo local: panelforge-fe/test-results/ctr07-run.json. 12 ảnh ở panelforge-fe/e2e/screenshots/ctr-07/. Typecheck FE và các tệp E2E đều đạt.
 <!-- SECTION:NOTES:END -->

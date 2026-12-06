@@ -143,8 +143,8 @@ Nút "‹ Ch.N" ở `FocusWorkspaceLayout` phải về đúng `production?chapte
 | C4-W2 | artist@ (vai Writer) | Mở thẳng `/workspaces/b1000000…/series/1149835f…/script/editor?chapterId=67a5346a…` | "‹ Ch.1" | `…/b1000000…/series/1149835f…/production?chapter=67a5346a…` (studio B, không về Toei) |
 | C4-A | artist@ | Dragonball Ch.7 tab Vẽ → mở bàn vẽ (`artist/desk?chapterId=02f3a61b…&page=&stage=`) | "‹ Ch.7" | `…/ee7b76c5…/production?chapter=02f3a61b…`, tab `work` |
 | C4-A2 | artist@ | Dragonball Ch.7 tab Lưới → bấm ô của mình → bàn vẽ | "‹ Ch.7" | Về `tab=grid` của Ch.7 |
-| C4-L | letterer@ | Dragonball Ch.1 tab Đặt chữ → bàn chữ (`letterer/desk?chapter=7b636bb0…&page=`) | "‹ Ch.1" | `…/production?chapter=7b636bb0…`, tab `letter` |
-| C4-T | letterer@ | Dragonball Ch.1 tab Bản dịch → bàn dịch (`chapters/7b636bb0…/translate/en`) | "‹ Ch.1" | `…/production?chapter=7b636bb0…&tab=loc` |
+| C4-L | letterer@ | Dragonball Ch.9 tab Đặt chữ → mở trang đã giao và sẵn sàng ở bàn chữ (`letterer/desk?chapter=79b35787…&page=1`) | "Thoát bàn chữ" | `…/production?chapter=79b35787…`, tab `letter` |
+| C4-T | letterer@ | Dragonball Ch.1 tab Bản dịch → chế độ dịch của bàn chữ (`letterer/desk?chapter=7b636bb0…&lang=en`) | "Thoát bàn chữ" | `…/production?chapter=7b636bb0…&tab=loc` |
 | C4-V2 | cả 3 | Mở route chọn chương V2 `series/:sid/script`, `artist`, `letterer`, `workspace` (kèm `?chapterId=`) | — | Một bước về `production?chapter=` (giữ chương/trang) theo CTR-06 #4: `script` → `tab=script`, `artist` → `tab=work`, `letterer` → `tab=letter`, `workspace` → `tab=grid`. Editor giữ màn chọn chương cũ (không thuộc ca này) |
 
 ## 6. Lệnh chạy (khi Kiên bảo)
