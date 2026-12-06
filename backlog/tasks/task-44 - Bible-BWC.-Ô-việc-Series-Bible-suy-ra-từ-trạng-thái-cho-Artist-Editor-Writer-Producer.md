@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-05T08:04:36Z'
-updated_date: '2026-12-05T09:03:49Z'
+updated_date: '2026-12-06T06:56:37Z'
 labels:
   - bible
   - my-work
@@ -54,9 +54,15 @@ Related: the plan 17 / CTR work, run in a separate session, is changing MyWorkVi
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 Kiên has decided Q-a…Q-e in plan 18 and the decisions are recorded in the plan
-- [ ] #2 Artist, Editor, Writer and Producer each see their Bible work (by the 4 kinds in plan 18) in "Việc của tôi" at series and cross-studio level
-- [ ] #3 Bible cards on the task board are read-only, cannot be assigned, and open the right Bible entry or chapter
-- [ ] #4 The Bible count matches across the sidebar badge, Việc của tôi, the task board, and Pre-production for the same series
+- [x] #2 Artist, Editor, Writer and Producer each see their Bible work (by the 4 kinds in plan 18) in "Việc của tôi" at series and cross-studio level
+- [x] #3 Bible cards on the task board are read-only, cannot be assigned, and open the right Bible entry or chapter
+- [x] #4 The Bible count matches across the sidebar badge, Việc của tôi, the task board, and Pre-production for the same series
 - [ ] #5 No new assignment entity, no new state or role; the design-queue API used by the artist desk keeps its contract
 - [ ] #6 Subtasks BWC-BE, BWC-BE-MW, BWC-FE-MW, BWC-FE-TB and BWC-QA are Done
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-06 FE xong 44.3 (`55c08550`), 44.4 (`f9e25a3b`), 44.7 (`b507386c`); 44.5 có test đối chiếu tự động (`ec519da6`), còn chạy tay 4 vai trên local.
+<!-- SECTION:NOTES:END -->
