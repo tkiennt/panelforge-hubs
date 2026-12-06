@@ -306,8 +306,21 @@ User chốt 8 điểm cho Series bật AI. Đã làm ở BE `625a719b`, FE `f6ec
 | 5 | Producer **trả từng trang** kèm lý do | ✅ Chỉ duyệt / trả khi chương đã nộp (409 `AI_CHAPTER_NOT_SUBMITTED`). Trả sửa báo Editor (`AiPageReturned`); chương sang `Returned` |
 | 6 | Producer **"Duyệt cả chương"**: duyệt nốt các trang rồi khoá chương (Gate 3); bàn giao vẫn riêng | ✅ `POST /api/chapters/{id}/ai-review/approve-all` (bốn mắt BR-06) rồi FE gọi `ApproveChapter` |
 | 7 | Nháp chưa dùng giữ lại, **tự bỏ khi chương được duyệt** | ✅ `ApproveChapter` của Series AI chuyển nháp `Ready` của chương sang `Discarded` (hết hạn) và báo Editor (`AiChapterApproved`) |
-| 8 | **AI sinh lời thoại + SFX** | ✅ (v1) User chọn **lớp chữ tự động**, làm **trước khi nộp**. Editor của Series AI mở bàn chữ (`letterer/desk`), nút "Tạo lớp chữ tự động" đặt mọi dòng thoại / suy nghĩ / dẫn truyện / SFX của trang thành phần tử chữ thật (cùng cấu trúc bóng hiện có, kéo thả / sửa được). Nộp chương dùng cổng nộp Lettering (đủ chữ, không tràn chưa xác nhận); lớp chữ khoá khi đã nộp. BE `48b04136`, FE `3131d1e6`. Chưa có: AI nhìn ảnh để tránh mặt nhân vật khi đặt bóng (đang dùng luật chỗ trống trong khung) |
+| 8 | **AI sinh lời thoại + SFX** | ✅ (v1) User chọn **lớp chữ tự động**, làm **trước khi nộp**. Editor của Series AI mở bàn chữ (`letterer/desk`), nút "Tạo lớp chữ tự động" đặt mọi dòng thoại / suy nghĩ / dẫn truyện / SFX của trang thành phần tử chữ thật (cùng cấu trúc bóng hiện có, kéo thả / sửa được). Nộp chương dùng cổng nộp Lettering (đủ chữ, không tràn chưa xác nhận); lớp chữ khoá khi đã nộp. BE `48b04136`, FE `3131d1e6`. Bóng **không** do AI sinh: chữ lấy từ kịch bản, vị trí theo luật chỗ trống trong panel (user chốt 2026-12-06, không làm AI đặt bóng) |
 
 Trạng thái nộp chương (`AiChapterSubmissionState`) tính từ dòng mới nhất của bảng append-only `ai_chapter_submissions` (`Submitted` / `Reopened`): không có hoặc `Reopened` → `Editing`; `Submitted` → `Submitted`, hoặc `Returned` nếu có quyết định trả sửa sau lúc nộp. `GET /api/series/{id}/ai-progress` có thêm `submissionState`, `submittedAt`.
 
 Khoảng trống §6.3 mục 1–3 đã đóng bằng các điểm trên (thông báo hai chiều, nộp có chủ đích, Series một Editor).
+
+### 6.5. Rà soát luồng (2026-12-06) và chỗ đã sửa
+
+| # | Lỗ hổng | Sửa |
+|---|---|---|
+| 1 | Producer trả một trang rồi đổi ý duyệt trang đó: chương vẫn "bị trả", "Duyệt cả chương" bị chặn mãi | "Bị trả" tính theo quyết định **mới nhất** của từng trang sau lần nộp (BE `67337986`) |
+| 2 | Editor rút về "Chỉnh sửa" khi mọi trang đã duyệt: Producer vẫn duyệt chương (Gate 3) trong lúc Editor đang sửa | Gate 3 chặn `AI_CHAPTER_NOT_SUBMITTED` khi chương đang ở `Editing` |
+| 3 | Sửa chữ sau khi trang đã duyệt: duyệt cũ vẫn còn hiệu lực (chỉ đổi ảnh mới làm mất duyệt) | Mỗi lần nộp lưu phiên bản stream của từng trang (`ai_chapter_submissions.page_versions`, migration `AddAiChapterSubmissionPageVersions`); trang đổi phiên bản so với lần nộp trước quyết định → chờ duyệt lại |
+| 4 | Producer chỉ thấy ảnh từng panel, không thấy chữ | Hàng duyệt hiện **trang hoàn chỉnh** (ảnh chốt + lớp chữ) (FE `bea2dd90`) |
+| 5 | Rút về không báo Producer | Thông báo `AiChapterReopened` (47) |
+| 6 | Câu chữ AI Studio dùng `{{x}}` nên hiện nguyên ngoặc | Đổi sang `{x}` |
+
+Còn để ý: luồng chưa chạy đầu-cuối trên Postgres/app thật (AIIMG-08); Editor bị trả vẫn phải bấm "Chỉnh sửa" mới sửa được (có chủ đích, tránh Producer duyệt trúng lúc đang sửa).
