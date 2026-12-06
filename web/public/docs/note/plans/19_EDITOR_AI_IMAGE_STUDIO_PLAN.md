@@ -324,3 +324,11 @@ Khoảng trống §6.3 mục 1–3 đã đóng bằng các điểm trên (thông
 | 6 | Câu chữ AI Studio dùng `{{x}}` nên hiện nguyên ngoặc | Đổi sang `{x}` |
 
 Còn để ý: luồng chưa chạy đầu-cuối trên Postgres/app thật (AIIMG-08); Editor bị trả vẫn phải bấm "Chỉnh sửa" mới sửa được (có chủ đích, tránh Producer duyệt trúng lúc đang sửa).
+
+### 6.6. Làm gọn giao diện luồng AI (2026-12-06, FE `3fa83836`)
+
+- Dải 4 bước dùng chung `shared/features/ai-agents/AiChapterSteps.tsx` (Chốt ảnh → Lớp chữ → Nộp chương → Producer duyệt), nút của bước hiện tại nằm bên phải, một dòng gợi ý bên dưới. Thay cho các khung thông báo dài ở cả Editor và Producer.
+- Producer: bỏ thẻ trạng thái, khung "Ai làm gì" và bảng hạn mức/chi phí (đã có ở Cài đặt Series); trạng thái AI hiện cạnh liên kết Cài đặt. Ô lý do chỉ mở sau khi bấm "Trả sửa" → "Gửi trả sửa". Ảnh từng panel gập dưới ảnh trang hoàn chỉnh.
+- Editor: bỏ nút Chốt/Bỏ khi ảnh đã là ảnh chính, bỏ câu lặp "ảnh không có chữ"; sửa chữ cũ ("Letterer đặt lời thoại sau", "Editor khác khoá Canon").
+- Không đổi nghiệp vụ hay API.
+
