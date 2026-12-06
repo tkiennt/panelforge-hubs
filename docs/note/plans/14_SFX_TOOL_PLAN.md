@@ -208,6 +208,7 @@ Theo `DESIGN_RULES.md`: dùng primitive `src/shared/ui/`, icon Lucide, cam studi
 - **Không cho studio tải font lên:** rủi ro giấy phép (nhiều font comic thương mại cấm nhúng vào app/web), và server phải giữ file để Skia vẽ. Muốn thêm font thì đội thêm vào danh mục kèm bằng chứng giấy phép (Q-T11).
 - **Ứng viên font SFX** (phải kiểm `ofl/<font>/METADATA.pb` của `google/fonts` có subset `vietnamese` trước khi thêm, và kiểm bằng mắt dấu tiếng Việt trên chữ hoa):
   - Đã kiểm ở plan 12: **Bangers** (đang dùng, có `vietnamese`), **Dela Gothic One** (`japanese` + `vietnamese`).
+  - Đã thêm vào danh mục (2026-12-06, BE `c845a8f7`): **Dela Gothic One** (chỉ SFX, `latin`/`vietnamese`/`japanese`, TTF + `OFL-delagothicone.txt`). `TextStyle.Validated(language)` từ chối font thiếu hệ chữ của lớp dịch.
   - Chưa kiểm: Bungee, Luckiest Guy, Rubik Mono One, Black Ops One, Chakra Petch, Sigmar One.
   - Mục tiêu đợt đầu: 6–8 font SFX phủ các sắc thái mạnh/khối, tròn/vui, sắc/máy móc, viết tay. Font CJK khác chỉ thêm khi mở ấn bản CJK (Q5).
 - **Hệ chữ ↔ ngôn ngữ:** chọn font không có hệ chữ của ngôn ngữ thì FE cảnh báo, BE `Validated()` từ chối khi lưu bóng dịch.
@@ -303,3 +304,4 @@ BE và FE làm độc lập được nhờ **hợp đồng chốt trước trong
 | 2026-12-03 | Q-T18, TASK-14.2/14.5 | BE, FE | Đổi công thức warp: BE `a424f8a5`, FE `5f5bf392`. Sửa §3.2 |
 | 2026-12-03 | Q-T17 bỏ kho SFX | BE, FE, DB | BE `bc369916` + `f24df53b`, FE `f98fad95`. Danh mục font chuyển sang `GET /api/fonts`. Sửa §0, §3.0, §3.1, §3.3–§3.5, §3.7, §4–§6 |
 | 2026-12-04 | TASK-14.10 | hub | Ghi Q36–Q39 vào spec V2.6 |
+| 2026-12-06 | TASK-14.4, 14.8, 14.1, 14.10 | BE/FE/hub | BE `c845a8f7` font Dela Gothic One + kiểm hệ chữ theo ngôn ngữ; FE `34a8cbf3` nạp font, `43ab3637` Vitest bậc cỡ/gợi ý dòng/áp hàng loạt dừng 409, `327577f3` chế độ xem SFX ở E12 + `layerZIndex`; spec Module 2 bổ sung áp hàng loạt, thứ tự lớp, chế độ xem của Editor |
