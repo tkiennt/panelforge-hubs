@@ -18,7 +18,7 @@ Phần lớn plan đã được làm trên `feature/admin-b2b` và nhánh kho t�
 | Task | Trạng thái | Bằng chứng |
 |---|---|---|
 | OPS-01 server đặt hạn mức khi tạo Studio | ✅ Lấy từ chính sách Admin; có kho D12 thì Producer chia từ kho (thiếu → 409 `INSUFFICIENT_STUDIO_RESOURCES`) | BE `5ea5994`, `04b3001` · `CreateWorkspaceCommand.cs` |
-| OPS-02 giữ chỗ dung lượng mọi luồng ghi | ✅ Bible, bìa chương/Series/Studio, ảnh Series dùng `StorageQuota.TryReserveAsync`; AI thumbnail kiểm trước khi gọi AI, giữ chỗ thật khi lưu. C3 đã chốt theo code: file export và `thumbs/*.webp` là dữ liệu dẫn xuất, **không** tính vào dung lượng Studio (`StorageScan`) | `Assets/Common/StorageQuota.cs` |
+| OPS-02 giữ chỗ dung lượng mọi luồng ghi | ✅ Bible, bìa chương/Series/Studio, ảnh Series dùng `StorageQuota.TryReserveAsync`; AI sinh ảnh (trước đây gắn `AiAgents/RunThumbnail`, chuyển sang Editor AI Studio theo Q45 / Plan 19) kiểm còn ≥ 2 MB trước khi gọi AI, giữ chỗ thật khi lưu. C3 đã chốt theo code: file export và `thumbs/*.webp` là dữ liệu dẫn xuất, **không** tính vào dung lượng Studio (`StorageScan`) | `Assets/Common/StorageQuota.cs` |
 | OPS-03 trừ token AI nguyên tử | ✅ Giữ chỗ token trước khi gọi, chốt theo `usage`, trả phần thừa, retry khi đụng `xmin` | BE `64d6a16` · `AiUsageService.cs` |
 | OPS-04 thanh hạn mức cho Producer | ✅ `StudioGovernanceBar` đã render trong `StudioOverviewView` | FE `StudioOverviewView.tsx` |
 | OPS-05 khoá route Studio với Admin | ✅ `isRoleAllowed` chỉ cho Admin khi route khai báo rõ Admin (BR-07), có test | FE `workspaceRoleGuard.ts`, `RequireWorkspaceRole.test.tsx` |
@@ -94,7 +94,7 @@ BR-22.
 
 #### OPS-02 · Giữ chỗ dung lượng cho mọi luồng ghi file — BE ✅ (28/11)
 - [x] [BE] `Features/Assets/Common/StorageQuota.TryReserveAsync` (bỏ qua khoá CAS đã có) dùng ở bìa Series, ảnh Series, bìa Studio, bìa Chương, ảnh tham chiếu Bible; lưu xung đột `xmin` → 409.
-- [x] [BE] `RunThumbnail`: kiểm còn ≥ 2 MB trước khi gọi AI.
+- [x] [BE] Sinh ảnh AI (`AiImageDraft` / trước đây `RunThumbnail`; chuyển về Editor AI Studio theo Q45 / [Plan 19](19_EDITOR_AI_IMAGE_STUDIO_PLAN.md)): kiểm còn ≥ 2 MB trước khi gọi AI.
 - [ ] [BE] Trả lại dung lượng ảnh bị thay thế: chuyển sang OPS-22 (tính lại từ asset còn tham chiếu). Export/DownloadAsset chờ C3.
 - [x] [QA] SeriesCoverTests, SeriesImageTests, BibleReferenceAccessTests, ThumbnailTests.
 - Commit: BE `d383e3d`.

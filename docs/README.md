@@ -44,6 +44,7 @@
   - [07_READER_PLAN.md](./note/plans/07_READER_PLAN.md): Độc giả Web/Mobile, nạp ví VNĐ, mở khóa ấn bản và Series Continuous Reader (`RDR`).
   - [08_UI_QUALITY_PLAN.md](./note/plans/08_UI_QUALITY_PLAN.md): Chuẩn hóa UI/UX, chống AI slop, token thiết kế và gói cải tiến UIQ-11 (`UIQ`).
   - [09_MODERN_WEB_PLAN.md](./note/plans/09_MODERN_WEB_PLAN.md): Chuẩn nền tảng Web hiện đại, IME, ARIA và tối ưu tương tác (`MWG`).
+  - [19_EDITOR_AI_IMAGE_STUDIO_PLAN.md](./note/plans/19_EDITOR_AI_IMAGE_STUDIO_PLAN.md): Màn hình mới **Editor AI Studio** sinh ảnh thuần từ Script + Series Bible, Editor sinh ảnh Bible từ mô tả, Producer bật AI cấp Series + duyệt bàn giao, và gỡ sinh ảnh AI khỏi Artist (`AIIMG`, Q45).
 - **[SIDEBAR_CONVENTION.md](./note/SIDEBAR_CONVENTION.md)**: Quy chuẩn Sidebar Theme (`paper`, `ink`, `ocean`, `plum`) và bảo toàn CSS scoped variables.
 - **[TEAM_WORKBOARD.md](./tracking/TEAM_WORKBOARD.md)**: Bảng theo dõi tiến độ và phân công công việc của các thành viên trong nhóm.
 - **[AUDIT_LOGS.md](./tracking/AUDIT_LOGS.md)**: Nhật ký kiểm định chất lượng và audit code hệ thống.

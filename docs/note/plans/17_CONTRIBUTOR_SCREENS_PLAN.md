@@ -188,7 +188,7 @@ Phạm vi plan mở rộng từ 3 vai sáng tác ra **Producer, Editor, Writer, 
 | Quản trị | Nhân sự · Doanh thu · Cài đặt | – | – | Doanh thu |
 | SERIES | mọi series | series của tôi | series của tôi | series của studio |
 | **Cấp 3 · Series** | Tổng quan series · Sản xuất chương · Bible · Nhân sự · Doanh thu · Lưu trữ & AI | Tổng quan series · Việc của tôi (Cần duyệt) · Sản xuất chương · Bible · Nhân sự | Tổng quan series · Việc của tôi · Sản xuất chương · Bible · Nhân sự · Đọc bộ truyện | Tổng quan series · Ấn bản & giá · Doanh thu |
-| **Cấp 4 · Chương** | Khung chương chung, tab Phân công · Tiến độ · Xuất bản | Khung chung, tab Duyệt · Phân công (chỉ xem) | Khung chung, tab theo §3.5 | Khung chung, tab Ấn bản & phát hành |
+| **Cấp 4 · Chương** | Khung chương chung, tab Phân công · Tiến độ · Xuất bản | Khung chung, tab Duyệt · Phân công (chỉ xem) · **Sinh ảnh AI** (`tab=ai-studio`, chỉ hiện khi Series bật AI `Series.AiImageLevel != Off` theo Q45, [Plan 19](19_EDITOR_AI_IMAGE_STUDIO_PLAN.md); ở Cấp 3 mục `Bible` Editor cũng có sinh Model Sheet AI) | Khung chung, tab theo §3.5 | Khung chung, tab Ấn bản & phát hành |
 
 Quy tắc chung: tên nhóm và nhãn dùng một bộ khoá i18n ("Nhân sự" thay "Thành viên"/"Đội ngũ"); nút quay lại đầu sidebar luôn lên **một** cấp ("‹ Tổng quan studio" trong series, "‹ Tất cả studio" trong studio); `/profile`, `/notifications` luôn dùng sidebar cấp 1; mục sidebar dựng bằng **một** hàm thuần `buildNav({ level, role, workspaceId, seriesId, chapterId, pathname, counts })` dùng chung cho `AppShell` và `FocusWorkspaceLayout`.
 
@@ -487,3 +487,4 @@ flowchart LR
 | 2026-12-05 | Lập plan (đề xuất, chưa code). Backlog: TASK-42 (cha), TASK-42.1..42.7 = CTR-01..07, đều To Do |
 | 2026-12-05 | Kiên chốt K1–K4: mở rộng ra mọi vai (§3.7), Editor ghi "Việc của tôi", gộp Lịch, khung chương hai bước, Publisher là vai cấp studio. Thêm CTR-08..12 (TASK-42.8..42.12). |
 | 2026-12-05 | Kiên chốt Q1–Q8 (§8); Q2 gộp my-work series vào Tổng quan series, Q4 tái dùng bảng việc. Nhánh FE: bỏ `trungkien-ui-fix-0512`, merge thẳng `trungkien`. CTR-09 xong. |
+| 2026-12-05 | CTR-03 xong (FE `trungkien` a365910c, feat 7eeefc65): `/my-work` có KPI lọc, nhóm theo hạn, Hạn 14 ngày, Thông báo chưa đọc, Studio của tôi; `ContributorStudioOverview` thay `MemberSeriesPortal` cho mọi vai trừ Producer (Editor có khối Chờ bạn duyệt, Q3); Q1 đổ bộ sau đăng nhập theo số studio (`app/memberLanding.ts`). Editor có vai studio EDITOR vẫn vào `EditorStudioOverview` (để CTR-06 quyết gộp). |

@@ -532,30 +532,29 @@ flowchart TD
   SFX -.->|"code chỉ có 4 font, thiếu Dela Gothic One"| DF["FontCatalog.cs"]:::drift
 </pre>
   </div>
-  <div class="dg" data-title="AI nháp ảnh cho Artist (theo code; docs chưa mô tả)">
+  <div class="dg" data-title="Sản xuất ảnh thuần bằng AI (Q45 · Series Bible + Editor AI Studio — code hiện còn nhánh Artist cũ chờ Plan 19)">
 <pre class="mermaid">
 flowchart TD
-  A["Artist mở AI nháp ở ô đang làm"] --> LV{"Series.AiImageLevel"}
-  LV -->|"Off (mặc định)"| X1["403 AI_DISABLED"]:::ex
-  LV -->|"SuggestOnly"| SO["Chỉ xem, không gắn vào bài nộp"]:::warn
-  LV -->|"DraftPerStep"| TOOL{"Công đoạn có AiImageTool?<br/>TextToImage / LineArt / FlatColor"}
-  TOOL -->|"None"| X2["không có nút"]:::ex
-  TOOL --> Q{"Hạn mức ảnh tháng / ngày còn?"}
+  P0["Producer bật AI cấp Series (Series.AiImageLevel != Off)"] --> LV{"Series bật AI?"}
+  LV -->|"Off (mặc định)"| X1["403 AI_DISABLED · Artist vẽ tay (không sinh ảnh AI)"]:::ex
+  LV -->|"Bật"| B0["Editor mô tả tạo hình → AI sinh Model Sheet Series Bible (CanonLocked)"]:::ok
+  LV -->|"Bật"| WR["Writer viết Script (Page → Panel → ScriptLine + Bible)"]:::ok
+  B0 --> ED["Editor mở Editor AI Studio (tab=ai-studio)"]:::ok
+  WR --> ED
+  ED --> Q{"Hạn mức ảnh & dung lượng Studio còn?"}
   Q -->|"hết"| X3["429 AI_QUOTA_EXCEEDED"]:::ex
   Q -->|"đạt 80%"| W80["AiImageQuotaWarning báo Producer"]:::warn
   Q --> PEN{"Nháp chờ của panel dưới MaxPendingPerPanel?"}
   PEN -->|"vượt"| X4["409 AI_DRAFT_LIMIT, gửi lại với discardOldest"]:::ex
-  PEN --> GEN["Queued → Running → Ready / Failed"]:::ok
+  PEN --> GEN["AI đọc Script + Model Sheet Bible<br/>AiImageDraft: Queued → Running → Ready / Failed (xuất ảnh thuần)"]:::ok
   GEN -->|"prompt bị chặn"| X5["400 AI_PROMPT_BLOCKED"]:::ex
   GEN -->|"provider lỗi"| X6["503 AI_UNAVAILABLE"]:::ex
-  GEN --> USE{"Artist chọn"}
-  USE -->|"Bỏ"| DIS["Discarded"]
-  USE -->|"Dùng, nháp đã cũ"| X7["409 AI_DRAFT_OUTDATED"]:::ex
-  USE -->|"Dùng"| MARK["Phiên bản mới: IsAiSourced, HasAiLineage<br/>trang HasAiInFinal / HasUneditedAi → Reader, export"]:::ok
-  MARK --> REV{"Duyệt: còn dấu AI chưa xử lý?"}
-  REV -->|"còn"| X8["409 chặn duyệt"]:::ex
-  REV --> CLR["Editor / Producer xoá dấu một lần; ảnh AI thô không được xoá dấu"]:::ok
-  A -.-> DOC["Spec / plan chưa có mục AI nháp ảnh"]:::drift
+  GEN --> CMP{"Editor đối chiếu (Script / Bible / Vision)"}
+  CMP -->|"chưa đạt"| RE["Editor chỉnh prompt / sửa lại (Regenerate)"]:::warn
+  RE --> GEN
+  CMP -->|"đạt"| USE["Editor chọn chốt ảnh thuần vào Panel (Used)<br/>Asset Origin = AiGenerated + Provenance"]:::ok
+  USE --> PR["Producer duyệt (4-mắt BR-06) & bàn giao Publisher"]:::ok
+  ED -.-> LEG["Code hiện tại còn gắn Artist + HeldStage (chờ Plan 19)"]:::drift
 </pre>
   </div>
 </section>
@@ -1353,11 +1352,12 @@ prod:[
 ["Nộp lại khi UnderReview","Từ chối","409","Artist","TASK-38 (chưa chốt)"],
 ["Upload SHA client sai","Từ chối","400","Artist","BR-04"],
 ["File quá lớn","Từ chối","413 FILE_TOO_LARGE","Artist","OPS-25"],
-["AI nháp khi AiImageLevel = Off","Từ chối","403 AI_DISABLED","Artist","code"],
-["AI nháp khi hết hạn mức ảnh","Từ chối","429 AI_QUOTA_EXCEEDED","Artist","code"],
-["Vượt số nháp chờ mỗi panel","Từ chối, cho gửi lại với discardOldest","409 AI_DRAFT_LIMIT","Artist","code"],
-["Dùng nháp đã cũ","Từ chối","409 AI_DRAFT_OUTDATED","Artist","code"],
-["Duyệt trang còn dấu AI chưa xử lý","Từ chối","409","Editor","code"]
+["AI nháp khi Series.AiImageLevel = Off hoặc Studio tắt AI","Từ chối","403 AI_DISABLED","Editor","Q45"],
+["Artist gọi endpoint sinh ảnh AI","Từ chối (đã gỡ khỏi Artist)","403","Artist","Q45"],
+["AI nháp khi hết hạn mức ảnh","Từ chối","429 AI_QUOTA_EXCEEDED","Editor","Q45"],
+["Vượt số nháp chờ mỗi panel","Từ chối, cho gửi lại với discardOldest","409 AI_DRAFT_LIMIT","Editor","Q45"],
+["Dùng nháp đã cũ","Từ chối","409 AI_DRAFT_OUTDATED","Editor","Q45"],
+["Producer tự duyệt / Editor tự duyệt ảnh mình sinh","Từ chối theo 4-mắt BR-06","403","Producer/Editor","Q45, BR-06"]
 ],
 review:[
 ["Trả sửa thiếu panel / lớp / nhận xét","Từ chối","400","Editor","Q35"],
@@ -1501,7 +1501,7 @@ const NOTIF=[
 ["Letterer sửa trang dịch đã duyệt","Producer, Editor","PageTranslationDemoted","producer editor"],
 ["Mở ấn bản dịch","Letterer được giao","(edition opened)","letterer"],
 ["Ấn bản phát hành","Reader theo dõi","ChapterPublished","reader"],
-["AI run xong / lỗi / chờ người","Người chạy","AiRunCompleted / Failed / WaitingForHuman","writer artist letterer"],
+["AI run xong / lỗi / chờ người","Người chạy","AiRunCompleted / Failed / WaitingForHuman","writer editor letterer"],
 ["AI ảnh đạt 80% hạn mức","Producer","AiImageQuotaWarning","producer"],
 ["Export xong / lỗi","Người yêu cầu","ExportCompleted / Failed","producer"],
 ["Xin tăng quota","Admin; kết quả về Producer","QuotaIncreaseRequested / Approved / Rejected","admin producer"],
@@ -1534,7 +1534,7 @@ const DRIFT=[
 ["Owner/Producer qua mọi vai series","BR-06 four-eyes","HasSeriesRoleAsync cho Owner/Producer qua mọi vai (audit ROLE-01, chưa kiểm lại)","BR-06","WorkspaceAuthorizationService.cs:185"],
 ["Duyệt chương đồng thời","BR-11","ApproveChapter không khoá chương, có thể 500 (audit SM-3)","BR-11, đánh dấu đứt","ApproveChapterCommand.cs:17"],
 ["FinalArtwork","Q27: bản duyệt Final gần nhất","Audit: lấy bản upload mới nhất","Q27","WORKFLOW_GAP_MATRIX"],
-["AI nháp ảnh cho Artist","Spec và plan không mô tả","Code đầy đủ: AiImageLevel, AiImageTool, quota ảnh, dấu AI, chặn duyệt","Code","Series.cs:39, AiImageDraftsController"],
+["Luồng sản xuất ảnh AI (Q45)","Q45 (06/12): Producer bật AI cấp Series → Editor sinh ảnh Bible từ mô tả & ảnh thuần chương từ Script + Bible, sửa prompt → Producer duyệt (4-mắt) & bàn giao; gỡ khỏi Artist","Code hiện tại còn gắn Artist + HeldStage + chặn màu; AiImageDraftRules chưa đọc ScriptLines/BibleLinks; có 4 lỗi P0 ở AiWorkflowRun/CopilotGate/References/UseAiImageDraft","Q45, đánh dấu đứt (chờ Plan 19)","Spec Q45, 19_EDITOR_AI_IMAGE_STUDIO_PLAN.md"],
 ["Tàn dư V2 phân công","Luồng V2 đã gỡ","ApproveChapter còn đọc bảng assignments; FE còn chuỗi ASSIGNMENTS_NOT_APPROVED; MigrateAssignmentsToGrid; file SubmitStageTasksCommand.cs.n","Lưới V3","TASK-22.7"],
 ["Guide CORE_FLOWS","Editor duyệt Gate 1, Disputed / Force Rework, 402 ERR_INSUFFICIENT_FUNDS, Suspense 15 phút, unfreeze/refreeze, luồng V2","Không có trong code","Code","PANELFORGE_CORE_FLOWS_AND_EXCEPTION_HANDLING_GUIDE.md"],
 ["NS / GL kịch bản","Producer mở lại kịch bản về Draft","Q32 bỏ, Frozen vĩnh viễn","Q32","State Machine Naming L404"],
