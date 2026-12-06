@@ -3,10 +3,10 @@ id: TASK-14.9
 title: >-
   [SFX] SFXT-A1. [BE+FE] AI gợi ý phiên âm, nghĩa và chữ tương đương cho SFX khi
   dịch
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-03T04:15:54Z'
-updated_date: '2026-12-05T09:02:41Z'
+updated_date: '2026-12-06T04:06:52Z'
 labels:
   - translation
   - ai
@@ -25,14 +25,20 @@ ordinal: 163000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Dịch nhanh của TRN dịch SFX như câu thường, nên kết quả với từ tượng thanh rất kém. Đây là SFX-06 của plan 12, làm theo plan 14_SFX_TOOL_PLAN.md §3.5: dùng lại provider, quota dịch và AiSuggestion của TASK-10 (Q7), không thêm provider. Chỉ bật với provider LLM. Dùng kho SFX hệ thống (TASK-14.4) làm ngữ cảnh: mục kho khớp được ưu tiên trả trước khi sinh chữ mới.
+Dịch nhanh của TRN dịch SFX như câu thường, nên kết quả với từ tượng thanh rất kém. Làm theo plan 14 §3.5: dùng lại provider LLM (SupportsSfxHints), quota dịch và vé chấp nhận của TASK-10, không thêm provider. Đầu vào lấy từ chữ SFX gốc và dòng mô tả hành động/thuyết minh (Action/Narration) của panel trong kịch bản bộ truyện (không còn kho SFX hệ thống theo Q-T17).
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Gợi ý cho SOUND_EFFECT trả phiên âm, nghĩa ngắn, 2–3 chữ tương đương (≤ 12 ký tự) và một phương án giữ gốc + chú thích
-- [ ] #2 Đầu vào gồm chữ gốc, dòng mô tả hành động của khung và các mục từ điển khớp nếu có
-- [ ] #3 Gợi ý lưu thành AiSuggestion và không đổi bóng dịch cho tới khi Letterer bấm Dùng; quyết định ghi AiSuggestionDecision
-- [ ] #4 Tính vào quota dịch; tắt khi provider không phải LLM
-- [ ] #5 Khối gợi ý dùng màu violet; có xUnit và Vitest
+- [x] #1 Gợi ý cho SOUND_EFFECT trả phiên âm, nghĩa ngắn, 2–3 chữ tương đương (≤ 12 ký tự) và một phương án giữ gốc + chú thích
+- [x] #2 Đầu vào gồm chữ SFX gốc và dòng mô tả hành động/thuyết minh của khung từ kịch bản bộ truyện
+- [x] #3 Gợi ý chỉ hiển thị để chọn; không đổi bóng dịch cho tới khi Letterer bấm Dùng (kèm AcceptanceToken) hoặc Giữ gốc + chú thích
+- [x] #4 Tính vào quota dịch; tắt/báo lỗi khi provider không phải LLM
+- [x] #5 Khối gợi ý dùng màu violet; có xUnit (SfxHintTests, SuggestSfxCommandTests) và Vitest (SfxAiSuggest.test.tsx)
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-06: Đã rà soát và hoàn thiện cả BE + FE. BE: SuggestSfxCommand (717f0e0b, 30091611), SfxHintTests (6/6) và SuggestSfxCommandTests (4/4). FE: SfxAiSuggest.tsx + LettererTranslationMode.tsx (ef8c634a, 4dabc8dc), dọn comment kho SFX cũ, SfxAiSuggest.test.tsx (2/2).
+<!-- SECTION:NOTES:END -->

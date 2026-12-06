@@ -1,12 +1,10 @@
 ---
 id: TASK-14.8
-title: >-
-  [SFX] SFXT-I2. [FE] Ô nhập SFX ở bàn chữ, bàn dịch và màn quản lý kho của
-  Admin
+title: '[SFX] SFXT-I2. [FE] Ô nhập SFX (chữ, font, cỡ) ở bàn chữ và bàn dịch'
 status: In Progress
 assignee: []
 created_date: '2026-12-03T04:15:53Z'
-updated_date: '2026-12-05T09:02:39Z'
+updated_date: '2026-12-06T04:06:47Z'
 labels:
   - sfx
   - fe
@@ -27,17 +25,16 @@ ordinal: 162000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Sau khi có component SfxInput (TASK-14.11) và kho SFX ở BE (TASK-14.4), Letterer, người dịch và Admin cần dùng cùng một ô nhập để chọn chữ từ kho, chọn font và chỉnh cỡ. Letterer đặt SFX từ dòng kịch bản phải nhận font và bậc cỡ Writer đã chọn, không phải chỉnh lại từ đầu. Plan 14_SFX_TOOL_PLAN.md §3.0 (bậc cỡ quy ra px), §3.3 mục 1, 2, 2b, 3.
+Sau khi gỡ kho SFX hệ thống (Q-T17, 9511f57a, f98fad95), dùng component SfxInput (ô chữ thuần, chọn font lọc theo hệ chữ, cỡ S/M/L/XL) ở bảng Thuộc tính Letterer và ô dịch SFX. Bỏ màn Admin quản lý kho và khối Từ kho SFX.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [x] #1 Bảng Thuộc tính của Letterer có SfxInput: đổi chữ, chọn font, cỡ bậc S/M/L/XL và cỡ px 14..160, áp mục kho
-- [ ] #2 Đặt SFX từ dòng kịch bản dùng kiểu biến thể kho rồi ghi đè font và bậc cỡ của Writer, bậc quy ra px theo khổ trang và kẹp 14..160
+- [x] #1 Bảng Thuộc tính của Letterer có SfxInput: đổi chữ, chọn font, cỡ bậc S/M/L/XL và cỡ px 14..160
+- [ ] #2 Đặt SFX từ dòng kịch bản nhận font và bậc cỡ gợi ý của dòng kịch bản (nếu có), quy bậc ra px theo khổ trang và kẹp 14..160
 - [x] #3 Áp font hoặc kiểu cho mọi SFX của trang/chương, mỗi element một version, gặp 409 thì dừng và báo số đã áp
-- [x] #4 Ô dịch SFX dùng SfxInput, font lọc theo hệ chữ ngôn ngữ đích; khối Từ kho SFX hiện biến thể ngôn ngữ đích và chỉ ghi bóng dịch khi bấm Dùng
-- [x] #5 Màn Admin liệt kê, soạn, lưu trữ mục kho và biến thể (chữ, phiên âm, nghĩa, font, bậc cỡ)
-- [ ] #6 Vitest cho quy bậc ra px, áp hàng loạt dừng ở 409, khối Từ kho; chuỗi mới có đủ vi và en
+- [x] #4 Ô dịch SFX dùng SfxInput, font lọc theo hệ chữ ngôn ngữ đích
+- [ ] #5 Vitest cho quy bậc ra px, áp hàng loạt dừng ở 409; chuỗi mới có đủ vi và en
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -48,4 +45,6 @@ Sau khi có component SfxInput (TASK-14.11) và kho SFX ở BE (TASK-14.4), Lett
 2026-12-03 (feature/task-14-4-fe, ff2bdb42 + 8be4454e, CHƯA merge vào trungkien vì main checkout có thay đổi chưa commit của phiên khác ở src/app/AppShell.tsx): ô dịch SFX có khối 'Từ kho SFX' (tra SFX gốc, hiện cách viết ngôn ngữ đích kèm font/bậc cỡ, chỉ ghi khi bấm Dùng), chọn font SFX lọc theo hệ chữ ngôn ngữ đích, bậc S/M/L/XL; chữ+font+cỡ lưu một lần, một bước undo. Màn Admin /admin?tab=sfx-library: tìm, lọc nhóm, hiện lưu trữ, thêm/sửa mục và cách viết, lưu trữ/mở lại, báo 409. Typecheck xanh; chưa chạy test/i18n:check. Còn: #2 đặt SFX từ dòng kịch bản theo font/bậc của Writer (cần TASK-14.11), #3 áp hàng loạt, #6 Vitest.
 
 2026-12-03 (feature/task-14-4-fe d0e0537f): bảng Thuộc tính SFX có 'Áp font cho mọi SFX' và 'Áp cả kiểu' cho cả trang; mỗi bóng lưu theo version riêng, gặp 409/lỗi thì dừng, tải lại trang và báo số đã áp. Phạm vi chương chưa làm.
+
+2026-12-06: Thu hẹp AC theo Q-T17, bỏ màn Admin kho SFX và khối Từ kho SFX.
 <!-- SECTION:NOTES:END -->

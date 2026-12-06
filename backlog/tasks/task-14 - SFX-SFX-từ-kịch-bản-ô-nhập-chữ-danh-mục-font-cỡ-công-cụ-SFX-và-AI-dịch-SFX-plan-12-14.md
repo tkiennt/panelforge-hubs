@@ -1,12 +1,12 @@
 ---
 id: TASK-14
 title: >-
-  [SFX] Kho SFX hệ thống, ô nhập font/cỡ, công cụ SFX và SFX đa ngôn ngữ (plan
-  12, 14)
+  [SFX] SFX từ kịch bản/ô nhập chữ, danh mục font/cỡ, công cụ SFX và AI dịch SFX
+  (plan 12, 14)
 status: To Do
 assignee: []
 created_date: '2026-11-30T18:30:30Z'
-updated_date: '2026-12-05T09:02:22Z'
+updated_date: '2026-12-06T04:06:20Z'
 labels:
   - letterer
   - translation
@@ -32,4 +32,6 @@ Kế hoạch ở panelforge-hub/docs/note/plans/12_SFX_MULTILINGUAL_PLAN.md (com
 03/12: Đối chiếu code trungkien: giai đoạn A/B plan 12 phần lớn đã xong qua TASK-10/11 (nghiêng −45..45, 3 màu, viền, Vừa bóng, Disposition, đặt hàng loạt SFX). Còn thiếu Gloss (Q1). Lập plan 14_SFX_TOOL_PLAN.md (công cụ SFX: thư viện kiểu + từ điển, warp tham số, xem Gốc/Dịch/Song song, kiểm khi nộp, AI gợi ý SFX). Sub-task TASK-14.1..14.10, chờ Kiên chốt Q-T1..Q-T8 ở TASK-14.10.
 
 03/12 (sau): Kiên chốt kho SFX riêng, nhỏ, dùng chung cả hệ thống, trọng tâm ô nhập font và cỡ, rồi đồng ý cả Q-T3..Q-T15 (plan 14 §6): warp tham số, viền kép, rỗng ruột, giãn chữ; bỏ SFX dưới tranh, trang chú giải, phiên âm trên ảnh, tải font riêng; kho Studio/Series để sau; Reader có nút Xem bản gốc (plan 07 RDR-15). Bắt đầu từ TASK-14.4 ‖ TASK-14.11.
+
+2026-12-06: Đã rà soát và thu hẹp phạm vi theo Q-T16/Q-T17: bỏ hoàn toàn kho SFX hệ thống, SFX chỉ lấy từ dòng sfx của kịch bản bộ truyện hoặc nhập tay qua SfxInput (bàn chữ/bàn dịch). AI dịch phần SFX (TASK-14.9) đã hoàn thiện đầy đủ BE + FE.
 <!-- SECTION:NOTES:END -->
