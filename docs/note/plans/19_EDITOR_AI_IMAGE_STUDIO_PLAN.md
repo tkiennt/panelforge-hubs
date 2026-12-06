@@ -2,7 +2,7 @@
 
 > **Nguồn đặc tả:** [`PANELFORGE_MASTER_SPECIFICATION_V2_6.md`](../../V2.6/PANELFORGE_MASTER_SPECIFICATION_V2_6.md) (**Q45**, BR-02, BR-06, BR-10, BR-15, §5.1, §5.3), [`DESIGN_RULES.md`](../../spec/DESIGN_RULES.md) (§1.5, §3.4, §4.9, §8, §9), [`17_CONTRIBUTOR_SCREENS_PLAN.md`](17_CONTRIBUTOR_SCREENS_PLAN.md) (§3.7), [`SIDEBAR_CONVENTION.md`](../SIDEBAR_CONVENTION.md).
 > **Repo:** `PanelForge_FA26SE251`, `panelforge-fe` (Mobile không can thiệp studio authoring).
-> **Trạng thái:** 📋 Kế hoạch chi tiết (chưa code) — Lập & chốt ngày 2026-12-06.
+> **Trạng thái:** 🚧 Đang làm — AIIMG-01 xong (2026-12-06); AIIMG-02..08 chưa code. Lập & chốt ngày 2026-12-06.
 
 ---
 
@@ -223,7 +223,7 @@ Hiện tại `Series Bible` chỉ hỗ trợ `Artist` upload ảnh thủ công h
 
 | Mã Task | Pha | Phạm vi | Nội dung chính |
 |---|---|---|---|
-| `AIIMG-01` | Pha 1 (BE) | `PanelForge.Domain` / `AI` / `Application` | Vá 5 lỗi P0/P1 hạ tầng (`ImageDraft` `SceneId`, `stepIndex` fallback, `References.Count`, `UseAiImageDraft` transaction + lock, trần Prompt & label Gemini). |
+| `AIIMG-01` ✅ (BE `5345cd14`, 2026-12-06) | Pha 1 (BE) | `PanelForge.Domain` / `AI` / `Application` | Vá 5 lỗi P0/P1 hạ tầng (`ImageDraft` `SceneId`, `stepIndex` fallback, `References.Count`, `UseAiImageDraft` transaction + lock, trần Prompt & label Gemini). |
 | `AIIMG-02` | Pha 1 (BE) | `Bible` + `AiImages` | Mở rộng `AiImageDraft` cho `BibleEntry` (`CreateBibleAiImageDraft`, `UseBibleAiImageDraft`), giúp **Editor** sinh ảnh Model Sheet Series Bible từ mô tả & áp vào `BibleEntryRevision` (`CanonLocked`). |
 | `AIIMG-03` | Pha 1 (BE) | `AiImageDraftRules` + `Regenerate` | Nối ngữ cảnh thật `ScriptLines` + `ScriptLineBibleLinks` + `BibleEntryRevision.SnapshotJson`; ép ràng buộc **ảnh thuần** (không chữ/bóng thoại); nâng cấp `Regenerate` (`EditedPrompt` + `UseParentAsReference`) + Vision Consistency trên `AiImageDraft`. |
 | `AIIMG-04` | Pha 1 (BE) | `AiImageDraftsController`, `AiWorkflowPolicy`, `Gate 1/3` | Chuyển quyền sinh ảnh sang `Editor`, chặn `Artist` (`403`), gỡ `HeldStageAsync`/`MustBeMonochrome`, mở Gate 1 trên Series bật AI không cần Artist/Letterer, mở Producer duyệt 4-mắt (BR-06) + cập nhật `ChapterLockGate` & `FinalArtwork`. |
