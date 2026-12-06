@@ -4,7 +4,7 @@ title: '[Letterer] Gọn giao diện màn Dịch (thanh công cụ, thẻ bóng,
 status: Done
 assignee: []
 created_date: '2026-12-06T08:00:41Z'
-updated_date: '2026-12-06T08:00:49Z'
+updated_date: '2026-12-06T08:08:41Z'
 labels:
   - letterer
   - translation
@@ -27,6 +27,12 @@ Rà UI/UX chế độ Dịch của bàn chữ và gom/ẩn điều khiển rư�
 - [x] #3 Thanh trạng thái: một chip tiến độ chương, bỏ nhãn Trang và chip trạng thái trùng; lý do khoá nộp bấm để nhảy tới ô
 - [x] #4 Cột phải: ô tìm và phạm vi chung hàng, gợi ý phím chỉ trong popover phím tắt
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-06 (FE 2cbc73d5): theo yêu cầu Long Thần, danh sách bóng thu gọn (bấm thẻ mới mở ô nhập + Gợi ý dịch AI); cỡ chữ, vừa bóng, khung, đổi lớp, cách xử lý, xoá bóng gom vào một thanh công cụ chung ở đầu danh sách, chọn bóng rồi dùng.
+<!-- SECTION:NOTES:END -->
 
 ## Final Summary
 
