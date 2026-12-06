@@ -7,7 +7,7 @@ status: Done
 assignee:
   - '@claude-ctr-07'
 created_date: '2026-12-05T08:02:15Z'
-updated_date: '2026-12-06T04:06:55Z'
+updated_date: '2026-12-06T06:18:12Z'
 labels:
   - qa
   - writer
@@ -38,6 +38,14 @@ Mục tiêu của plan 17 là người dùng đi từ mọi studio xuống đún
 - [ ] #4 Từ mỗi bàn làm việc quay về đúng chương và tab
 - [ ] #5 Lỗi phát hiện được ghi thành sub-task của TASK-42
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Sửa fixture đăng nhập CTR-07 để giữ cookie trong request context và cập nhật locator/assertion theo UI hiện hành mà giữ nguyên các điều kiện nghiệm thu.
+
+Chạy riêng 26 ca với FE và API trỏ DB panelforge_ctr07. Đối chiếu từng lỗi còn lại với đặc tả, sửa nguyên nhân và chạy lại. Giữ trạng thái Done đã được đặt theo yêu cầu riêng của người dùng.
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
