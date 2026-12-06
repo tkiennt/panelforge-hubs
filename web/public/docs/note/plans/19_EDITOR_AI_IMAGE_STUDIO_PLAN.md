@@ -292,3 +292,22 @@ Trạng thái trang (`AiPageState`): `Empty` → `InProgress` → `AwaitingRevie
 3. **Series 1 Editor:** Model Sheet nộp xong không khoá Canon được nếu không bật `AllowSoloCreatorReview`.
 4. **Quyền Artist còn sót** ở Download / RunThumbnail và phần UI Artist liệt kê ở §4.1.
 5. **AIIMG-03** (ngữ cảnh kịch bản đầy đủ, Vision, sinh lại có tham chiếu) và **AIIMG-08** (chạy migration + luồng đầu-cuối trên Postgres).
+
+### 6.4. Quyết định 2026-12-06 (luồng sản xuất bằng AI) và trạng thái
+
+User chốt 8 điểm cho Series bật AI. Đã làm ở BE `625a719b`, FE `f6ec39bc` (`trungkien`), trừ điểm 8.
+
+| # | Quyết định | Trạng thái |
+|---|---|---|
+| 1 | Editor **tự khoá Canon** cho Model Sheet AI (không cần Editor thứ hai) | ✅ `ConfirmBibleEntryRevision` cho tự khoá khi Series bật AI và Concept hiện hành là nháp Model Sheet AI đã dùng (`used_bible_revision_id` + sha khớp). Audit `CANON_LOCK_SELF_APPROVED` có `aiModelSheet: true`. FE: nút "Khoá Canon" ở tab Model Sheet Bible |
+| 2 | Producer **không duyệt lại** Canon, chỉ nhận thông báo + audit | ✅ Thông báo `BibleCanonSelfLocked` cho Producer/Owner |
+| 3 | Editor **nộp cả chương**, chỉ khi mọi trang đủ ảnh chốt và không còn job chạy | ✅ `POST /api/chapters/{id}/ai-submission`; 409 nếu còn trang thiếu ảnh / đang sinh / bị trả chưa sửa. Thông báo `AiChapterSubmitted` cho Producer |
+| 4 | Sau khi nộp, ảnh **bị khoá**; Editor bấm **"Chỉnh sửa"** để rút về | ✅ Sinh / chốt nháp panel trả 409 `AI_CHAPTER_SUBMITTED` khi chương đã nộp hoặc bị trả; `POST .../ai-submission/reopen`. Duyệt cũ giữ hiệu lực ở trang không đổi ảnh |
+| 5 | Producer **trả từng trang** kèm lý do | ✅ Chỉ duyệt / trả khi chương đã nộp (409 `AI_CHAPTER_NOT_SUBMITTED`). Trả sửa báo Editor (`AiPageReturned`); chương sang `Returned` |
+| 6 | Producer **"Duyệt cả chương"**: duyệt nốt các trang rồi khoá chương (Gate 3); bàn giao vẫn riêng | ✅ `POST /api/chapters/{id}/ai-review/approve-all` (bốn mắt BR-06) rồi FE gọi `ApproveChapter` |
+| 7 | Nháp chưa dùng giữ lại, **tự bỏ khi chương được duyệt** | ✅ `ApproveChapter` của Series AI chuyển nháp `Ready` của chương sang `Discarded` (hết hạn) và báo Editor (`AiChapterApproved`) |
+| 8 | **AI sinh lời thoại + SFX** | ⏳ User chọn **lớp chữ tự động** (bóng thoại / SFX là phần tử canvas sửa được, không vẽ chữ vào ảnh). Chưa làm |
+
+Trạng thái nộp chương (`AiChapterSubmissionState`) tính từ dòng mới nhất của bảng append-only `ai_chapter_submissions` (`Submitted` / `Reopened`): không có hoặc `Reopened` → `Editing`; `Submitted` → `Submitted`, hoặc `Returned` nếu có quyết định trả sửa sau lúc nộp. `GET /api/series/{id}/ai-progress` có thêm `submissionState`, `submittedAt`.
+
+Khoảng trống §6.3 mục 1–3 đã đóng bằng các điểm trên (thông báo hai chiều, nộp có chủ đích, Series một Editor).
