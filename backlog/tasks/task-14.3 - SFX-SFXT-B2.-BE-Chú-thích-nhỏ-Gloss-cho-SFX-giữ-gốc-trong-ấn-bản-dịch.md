@@ -1,10 +1,10 @@
 ---
 id: TASK-14.3
 title: '[SFX] SFXT-B2. [BE] Chú thích nhỏ (Gloss) cho SFX giữ gốc trong ấn bản dịch'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-03T04:15:00Z'
-updated_date: '2026-12-05T09:02:31Z'
+updated_date: '2026-12-06T05:54:57Z'
 labels:
   - translation
   - sfx
@@ -27,9 +27,15 @@ Kiên đã chốt Q1 (plan 12) ngày 2026-12-01: SFX giữ gốc trong bản d�
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Bóng dịch nhận Gloss, GlossX, GlossY qua UpsertTranslationElement; Gloss chỉ hợp lệ khi Disposition là KeepOriginal và dài tối đa 40 ký tự
-- [ ] #2 Event và DTO cũ không có Gloss vẫn đọc được
-- [ ] #3 Ảnh trang theo ngôn ngữ vẽ Gloss bằng font thoại của ngôn ngữ đó, cỡ ≥ 14, mặc định ngay dưới SFX gốc khi GlossX/GlossY null
-- [ ] #4 Nộp trang dịch bị chặn khi Gloss đè vùng cấm
-- [ ] #5 xUnit cho các luật trên
+- [x] #1 Bóng dịch nhận Gloss, GlossX, GlossY qua UpsertTranslationElement; Gloss chỉ hợp lệ khi Disposition là KeepOriginal và dài tối đa 40 ký tự
+- [x] #2 Event và DTO cũ không có Gloss vẫn đọc được
+- [x] #3 Ảnh trang theo ngôn ngữ vẽ Gloss bằng font thoại của ngôn ngữ đó, cỡ ≥ 14, mặc định ngay dưới SFX gốc khi GlossX/GlossY null
+- [x] #4 Nộp trang dịch bị chặn khi Gloss đè vùng cấm
+- [x] #5 xUnit cho các luật trên
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-06: đối chiếu BE trungkien: 808d2e2f, b4b2771f (Gloss/GlossX/GlossY trên ElementState, UpsertTranslationElementCommand, SfxGloss kiểm khi nộp/duyệt trang dịch, PageImageBuilder vẽ Gloss), test SfxGlossTests. Đóng theo yêu cầu Long Thần.
+<!-- SECTION:NOTES:END -->
