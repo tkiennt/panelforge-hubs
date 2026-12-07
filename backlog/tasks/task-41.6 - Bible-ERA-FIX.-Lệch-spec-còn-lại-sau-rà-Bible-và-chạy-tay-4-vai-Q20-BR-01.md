@@ -1,10 +1,10 @@
 ---
 id: TASK-41.6
 title: '[Bible] ERA-FIX. Lệch spec còn lại sau rà Bible và chạy tay 4 vai (Q20, BR-01)'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-05T08:00:22Z'
-updated_date: '2026-12-07T05:11:44Z'
+updated_date: '2026-12-07T05:13:22Z'
 labels:
   - bible
   - era
@@ -70,3 +70,24 @@ Sửa dòng trên: #9 và nửa đầu #5 đã xong ở phiên khác (hub df4724
 
 2026-12-07 Kiên chốt không xử lý dữ liệu cũ: bỏ AC #6 (dọn DetailsJson YAMCHA/KRILLIN và kiểm DB deploy). 3 snapshot hỏng YAMCHA v3, v4 và KRILLIN v2 để nguyên, không tạo bản thay thế, không chạy truy vấn trên DB deploy. Lỗi gây hỏng đã sửa trong DTO nên dữ liệu mới không bị ảnh hưởng. Còn hai việc FE nhỏ nằm ngoài AC: panel 'Hồ sơ' ở rail trái artist desk chưa theo thời kỳ đã gắn, và form nộp concept của Artist nên để trường nội dung chỉ đọc.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Đã sửa các lệch spec Bible tìm thấy khi rà và chạy tay 4 vai ngày 05/12:
+- **Q20 (#1):** Writer xác nhận tạo hình concept, Editor thấy dấu xác nhận (FE `78a5b0e1`).
+- **Mục 2 (#2):** BE bỏ qua các trường nội dung Artist gửi khi nộp concept, giữ định nghĩa của Writer.
+- **Mục 4 (#2):** nộp lại khi đang chờ Editor vẫn được phép. Editor khoá theo sự kiện cũ thì nhận 409 (BE `9d77fecd`).
+- **#3:** Producer nhận 403 khi xoá bản sửa đổi Bible.
+- **#4:** người nói NARRATION/caption không tạo stub Nhân vật chặn Gate 1 (BE `1cf9ac22`).
+- **#5:** chuỗi era trong vi đã dịch (FE `f376d1cb`). Ô chọn bản ở Gate hiện đúng bản đang kế thừa (FE `78a5b0e1`).
+- **Docs:** sửa CODEBASE_MAP và INDEX (hub `df47247`).
+
+Kiểm chứng: test hẹp Bible + quyền 266/266 (05/12); Vitest BibleEntityDetailModal và ChapterCastEntityCard (06/12). Mình không chạy lại test khi đóng task.
+
+Kiên chốt 07/12 không xử lý dữ liệu cũ, nên AC dọn DB đã bỏ. Các snapshot hỏng YAMCHA v3, v4 và KRILLIN v2 để nguyên. DB deploy không kiểm.
+
+Hai việc FE nhỏ còn lại chuyển sang TASK-41.7:
+- panel Hồ sơ ở bàn Artist chưa theo thời kỳ đã gắn;
+- form concept của Artist chưa để trường nội dung chỉ đọc.
+<!-- SECTION:FINAL_SUMMARY:END -->
