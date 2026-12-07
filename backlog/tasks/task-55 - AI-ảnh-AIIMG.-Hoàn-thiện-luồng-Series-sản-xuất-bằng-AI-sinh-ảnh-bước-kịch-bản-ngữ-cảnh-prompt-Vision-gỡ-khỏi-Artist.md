@@ -3,9 +3,10 @@ id: TASK-55
 title: >-
   [AI ảnh] AIIMG. Hoàn thiện luồng Series sản xuất bằng AI sinh ảnh: bước kịch
   bản, ngữ cảnh prompt, Vision, gỡ khỏi Artist
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-07T04:33:55Z'
+updated_date: '2026-12-07T05:27:08Z'
 labels:
   - ai-image
   - be
@@ -40,5 +41,11 @@ Chi tiết quyết định: Plan 19 §6.8. Không đụng phần ẩn mẫu quy 
 <!-- AC:BEGIN -->
 - [ ] #1 Một chương của Series bật AI đi trọn: soạn kịch bản → duyệt kịch bản → Gate 1 → sinh và chốt ảnh → lớp chữ → nộp → Producer duyệt → bàn giao, không cần Artist hay Letterer
 - [ ] #2 Các subtask AIIMG-09, AIIMG-03, AIIMG-10, AIIMG-08 đều Done
-- [ ] #3 Plan 19 §5.1 và §6 ghi trạng thái cuối và commit liên quan
+- [x] #3 Plan 19 §5.1 và §6 ghi trạng thái cuối và commit liên quan
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-07: 55.1–55.6 Done và đã merge vào `trungkien` (BE `5eb3b164`, `2f110a68`; FE `ca59b3cd`, `3c1ae8cb`, `ad0e44bb`), chưa push. Còn 55.7: chạy đầu-cuối trên Postgres và app local. Test tích hợp Postgres trên máy này đang lỗi xác thực mật khẩu, và API/AI local đang do phiên khác chạy, nên chưa làm.
+<!-- SECTION:NOTES:END -->
