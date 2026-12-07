@@ -6,7 +6,7 @@ title: >-
 status: Done
 assignee: []
 created_date: '2026-11-30T06:40:47Z'
-updated_date: '2026-12-05T08:54:15Z'
+updated_date: '2026-12-07T05:15:32Z'
 labels:
   - translation
   - backend
@@ -55,6 +55,8 @@ Chốt lại 2026-12-02: bỏ LibreTranslateService và không chuyển Libre sa
 Đã hiển thị mức dùng/giữ chỗ theo provider trong Tài nguyên → Chi tiết Studio → Quota dịch. API nhóm theo provider + meter từ ledger. Hạn mức theo ký tự/token vẫn cấp theo Studio. Test PostgreSQL xác nhận Gemini và OpenAI dùng cùng quỹ token trong dữ liệu thử nghiệm. Kiểm thử mục tiêu: 32 backend, 10 frontend, TypeScript typecheck đạt. AC1–3 tiếp tục theo kế hoạch provider/fallback.
 
 Đã xác minh theo từng AC: primary/fallback/429/quota/retry trong unit test; thiếu/thừa/trùng/ID lạ/từ chối tính phí; PostgreSQL lưu đúng thứ tự Azure (429, không phí) → Gemini (thành công) và requestId lặp không tính thêm. 65 backend và 10 frontend đạt. Client provider dùng phản hồi HTTP giả lập. Chưa có kiểm thử gọi dịch vụ thật bằng API key; OpenAI cần model/meter khai báo. Backend commit 9190f737; frontend commit 85672643.
+
+2026-12-07 nhận từ TASK-16.2 (đã đóng): còn mở câu hỏi đơn vị đo cho OpenAI (ký tự hay token). Master Spec dòng 86 ghi 'cần chốt'; code hiện nhận cả hai meter cho OpenAI (`TranslationUsageLedger.cs:124`). Cần Kiên chốt rồi ghi vào Nhật ký quyết định.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

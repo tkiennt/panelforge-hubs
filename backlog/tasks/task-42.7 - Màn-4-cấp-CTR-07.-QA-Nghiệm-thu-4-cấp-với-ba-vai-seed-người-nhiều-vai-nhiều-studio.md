@@ -7,7 +7,7 @@ status: Done
 assignee:
   - '@claude-ctr-07'
 created_date: '2026-12-05T08:02:15Z'
-updated_date: '2026-12-06T06:48:59Z'
+updated_date: '2026-12-07T05:15:28Z'
 labels:
   - qa
   - writer
@@ -32,11 +32,11 @@ Mục tiêu của plan 17 là người dùng đi từ mọi studio xuống đún
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Đi writer@, artist@, letterer@ seed qua cấp 1 → 4 ở 1440×900, ảnh chụp mỗi cấp lưu vào side-session notes hoặc thư mục audit của hub
+- [x] #1 Đi writer@, artist@, letterer@ seed qua cấp 1 → 4 ở 1440×900, ảnh chụp mỗi cấp lưu vào side-session notes hoặc thư mục audit của hub
 - [x] #2 Số việc của cùng một người khớp nhau ở /my-work, tổng quan studio, tổng quan series, khung chương
 - [x] #3 Một người giữ hai vai ở hai series và thuộc hai studio được kiểm: đúng vai từng series, deep link thông báo chéo studio mở đúng đích
 - [x] #4 Từ mỗi bàn làm việc quay về đúng chương và tab
-- [ ] #5 Lỗi phát hiện được ghi thành sub-task của TASK-42
+- [x] #5 Lỗi phát hiện được ghi thành sub-task của TASK-42
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -74,4 +74,6 @@ Lệnh chạy khi Kiên bảo (chi tiết CASES §6): BE trungkien với `Connec
 Đã xác nhận đăng nhập API dùng cookie HttpOnly và nhiều lần đăng nhập liên tục trả HTTP 429. Fixture giữ phiên theo vai trong worker. Đã xác minh lô đặt chữ của Letterer ở Dragonball Ch.1 đang khóa và Ch.9 có trang 1 sẵn sàng. C4-L dùng Ch.9, C4-T giữ Ch.1 và kiểm tra đường về qua nút Thoát bàn chữ.
 
 06/12/2026: Chạy toàn bộ 26 ca CTR-07 trên Chromium với API cổng 5077, FE cổng 5175 và DB panelforge_ctr07. Kết quả 26 đạt, 0 lỗi, 0 bỏ qua, không retry. Báo cáo local: panelforge-fe/test-results/ctr07-run.json. 12 ảnh ở panelforge-fe/e2e/screenshots/ctr-07/. Typecheck FE và các tệp E2E đều đạt.
+
+2026-12-07 rà soát backlog: tick #1 và #5 theo bằng chứng đã có. #1: 12 ảnh writer/artist/letterer × cấp 1–4 nằm ở `panelforge-fe/e2e/screenshots/ctr-07/` (không phải thư mục audit của hub; ca kiểm ở `panelforge-hub/docs/audit/ctr-07/CASES.md`). #5: lần chạy 06/12 đạt 26/26, không phát hiện lỗi mới nên không có sub-task lỗi nào.
 <!-- SECTION:NOTES:END -->

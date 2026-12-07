@@ -1,10 +1,10 @@
 ---
 id: TASK-16.2
 title: '[Audit] Xác nhận chính sách thanh toán quota dịch'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-01T05:50:58Z'
-updated_date: '2026-12-05T08:47:15Z'
+updated_date: '2026-12-07T05:15:30Z'
 labels:
   - workflow-audit
   - needs-business-confirmation
@@ -26,7 +26,7 @@ BC-07, BC-08, BC-09. Giữ ký tự Azure/Libre, token Gemini, reset theo tháng
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Chốt tính phí lỗi/fallback và dedupe retry; Test Providers có tính quota hay không; phân bổ theo workspace hay cả package.
+- [x] #1 Chốt tính phí lỗi/fallback và dedupe retry; Test Providers có tính quota hay không; phân bổ theo workspace hay cả package.
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -36,3 +36,14 @@ Chốt 2026-12-02 · BC-07: giữ chỗ quota trước khi gọi, chỉ quyết 
 
 Chốt lại 2026-12-02: bỏ LibreTranslate khỏi danh sách provider và meter ký tự; Azure giữ meter ký tự, Gemini giữ meter token; ChatGPT/OpenAI được đưa vào kế hoạch, meter riêng chưa chốt.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+BC-07, BC-08, BC-09 đã chốt trong ghi chú ngày 02/12 và code đã làm theo:
+- **BC-07:** quota được giữ trước khi gọi provider; retry không bị tính hai lần (`TranslationUsageLedger.cs:27-60`). Usage được tính một lần, kể cả khi fallback thành công; gặp lỗi thì trả lại phần đã giữ (`TranslationOrchestrator.cs:103-171`).
+- **BC-08:** Test Providers dùng mẫu cố định, chỉ ghi log, không đụng ledger (`TranslationProviderHealthCheck.cs:20-30`).
+- **BC-09:** một quota cho mỗi workspace (`WorkspaceAiConfigs`, `LockWorkspaceAsync`). Đơn vị đo là `TranslationCharacters` / `TranslationTokens`. Provider gồm Azure, Gemini, OpenAI; không có Libre.
+
+Còn một câu hỏi chưa chốt: OpenAI tính theo ký tự hay token. Master Spec dòng 86 ghi "cần chốt", trong khi code nhận cả hai (`TranslationUsageLedger.cs:124`). Câu này đã chuyển sang TASK-10.4. Đóng theo rà soát backlog 07/12, chỉ đối chiếu code, không chạy test.
+<!-- SECTION:FINAL_SUMMARY:END -->

@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-05T08:04:36Z'
-updated_date: '2026-12-06T06:56:37Z'
+updated_date: '2026-12-07T05:17:20Z'
 labels:
   - bible
   - my-work
@@ -57,7 +57,7 @@ Related: the plan 17 / CTR work, run in a separate session, is changing MyWorkVi
 - [x] #2 Artist, Editor, Writer and Producer each see their Bible work (by the 4 kinds in plan 18) in "Việc của tôi" at series and cross-studio level
 - [x] #3 Bible cards on the task board are read-only, cannot be assigned, and open the right Bible entry or chapter
 - [x] #4 The Bible count matches across the sidebar badge, Việc của tôi, the task board, and Pre-production for the same series
-- [ ] #5 No new assignment entity, no new state or role; the design-queue API used by the artist desk keeps its contract
+- [x] #5 No new entity, state or role; Bible artist assignment is nullable columns on existing Bible tables per Q-a; design-queue API changes are additive only
 - [ ] #6 Subtasks BWC-BE, BWC-BE-MW, BWC-FE-MW, BWC-FE-TB and BWC-QA are Done
 <!-- AC:END -->
 
@@ -65,4 +65,6 @@ Related: the plan 17 / CTR work, run in a separate session, is changing MyWorkVi
 
 <!-- SECTION:NOTES:BEGIN -->
 2026-12-06 FE xong 44.3 (`55c08550`), 44.4 (`f9e25a3b`), 44.7 (`b507386c`); 44.5 có test đối chiếu tự động (`ec519da6`), còn chạy tay 4 vai trên local.
+
+2026-12-07 rà soát: AC #5 viết lại theo Q-a (giao người vẽ Bible có chính thức từ 44.6/44.7) và tick theo code: migration `20261205091733_AddBibleArtistAssignment` chỉ thêm 4 cột nullable vào `bible_entries`/`bible_entry_revisions`; `BibleRevisionStatus` vẫn Draft/ConceptSubmitted/ReworkRequired/CanonLocked; design-queue chỉ thêm trường tuỳ chọn ở cuối (`BibleDtos.cs:369-371`). AC #1 chưa đạt: plan 18 mới ghi Q-a 'Chốt 2026-12-05', Q-b..Q-e vẫn là đề xuất, header vẫn 'chưa code, chờ Kiên chốt'; code đã theo đề xuất Q-b (design-queue gồm ConceptSubmitted), Q-c (`EarliestWaitingDueDate`), Q-d làm nửa (GateBlock có làn trên bảng việc, chưa có bề mặt tổng quan series của Producer). Mô tả task và plan 18 §2 nguyên tắc 1 ('Suy ra, không giao') đã cũ so với 44.6/44.7. AC #6 chờ 44.5 QA.
 <!-- SECTION:NOTES:END -->

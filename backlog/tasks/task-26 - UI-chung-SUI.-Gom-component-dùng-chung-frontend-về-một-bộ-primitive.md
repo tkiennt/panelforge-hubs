@@ -4,7 +4,7 @@ title: '[UI chung] SUI. Gom component dùng chung frontend về một bộ primi
 status: To Do
 assignee: []
 created_date: '2026-12-03T04:08:57Z'
-updated_date: '2026-12-05T10:41:33Z'
+updated_date: '2026-12-07T05:17:21Z'
 labels:
   - frontend
   - ui
@@ -28,7 +28,7 @@ Kiểm định 2026-12-03 (fe `ab1915d7`) cho thấy FE có ba bộ primitive so
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 Các sub-task SUI-01..SUI-09 đều Done
-- [ ] #2 Chỉ còn một bộ primitive (`src/shared/ui`) và một hệ tone trạng thái
+- [x] #2 Chỉ còn một bộ primitive (`src/shared/ui`) và một hệ tone trạng thái
 - [ ] #3 Người dùng bật được dark mode và mọi màn hiển thị đúng (QĐ-3)
 - [ ] #4 Plan 13 cập nhật trạng thái và changelog khi mỗi đợt xong
 <!-- AC:END -->
@@ -44,4 +44,6 @@ Kiểm định 2026-12-03 (fe `ab1915d7`) cho thấy FE có ba bộ primitive so
 - Nhãn mục khi mở rộng: fade + trượt 6px sau 140ms, stagger theo `--i` 24ms (trần 192ms) — tham khảo Lucian #417/#040; trước đây `.pf-sb-label` có CSS nhưng không được gắn ở đâu. Trong lần nạp lại cấp thì nhãn không trượt (mục đã fade).
 - `prefers-reduced-motion` tắt hết. Giữ `SIDEBAR_THEMES`, `onChangeTheme`, popover người dùng, không đè class lên `.pf-sidebar`.
 - File: `styles/modules/sidebar-theme.css`, `styles/modules/lucian/lucian-286-sidebar-step.css`, `shared/ui/Sidebar.tsx`, `app/AppShellSidebar.tsx` (chỉ khối level/data-step). Test AppShell + ui + CollapsibleNavRail 71/71 xanh, tsc xanh. Chưa kiểm bằng mắt trên trình duyệt.
+
+2026-12-07 rà soát: tick AC #2 theo code: `src/shared/components/ui` không còn; `dashboard/` và `charts/` nằm dưới `src/shared/ui` (QĐ-4); hai bảng tone đều theo `SurfaceTone` (`shared/lib/statusTone.ts:1`, `shared/ui/dashboard/statusTokens.ts:2`). AC #1 chờ 26.7 và 26.9 (7 sub-task khác Done). AC #3 chờ 26.9 #5, #6, #8. AC #4 chưa đạt: plan 13 vẫn đánh ❌ mọi mục SUI (`13_SHARED_UI_CONSOLIDATION_PLAN.md:93-155`), changelog dừng ở 2026-12-03, chưa ghi các lần merge 09b/09c và SUI-06/07/08 vào trungkien.
 <!-- SECTION:NOTES:END -->

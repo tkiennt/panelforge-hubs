@@ -3,10 +3,10 @@ id: TASK-42
 title: >-
   [Màn 4 cấp] Đa studio → Đa series → Series → Chương, chung trải nghiệm cho mọi
   vai
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-05T08:00:17Z'
-updated_date: '2026-12-06T04:38:11Z'
+updated_date: '2026-12-07T05:15:29Z'
 labels:
   - writer
   - artist
@@ -33,9 +33,9 @@ Kiên 05/12 yêu cầu kế hoạch màn 4 cấp cho ba vai sáng tác. Theo spe
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 Kiên đã chốt Q1–Q8 trong §8 của plan 17 và kết quả được ghi vào plan
-- [ ] #2 Mọi sub-task CTR-01..07 ở trạng thái Done hoặc được Kiên chuyển đi có ghi lý do
-- [ ] #3 Số việc của cùng một người khớp nhau ở cả 4 cấp với ba vai seed
-- [ ] #4 Producer, Editor, Writer, Artist, Letterer, Publisher dùng cùng khung sidebar theo cấp như plan 17 §3.7
+- [x] #2 Mọi sub-task CTR-01..07 ở trạng thái Done hoặc được Kiên chuyển đi có ghi lý do
+- [x] #3 Số việc của cùng một người khớp nhau ở cả 4 cấp với ba vai seed
+- [x] #4 Producer, Editor, Writer, Artist, Letterer, Publisher dùng cùng khung sidebar theo cấp như plan 17 §3.7
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -99,3 +99,14 @@ Kiểm tra:
 
 2026-12-06 · Commit FE fc412364. Chạy lại bộ test AppShell/Focus, số việc/badge, Tổng quan, khung chương và bàn Letterer đạt 139/139. Bộ test bàn Artist/Writer đạt 68/68. Đã xác minh keep tab nguồn qua test mở bàn và URL quay lại.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Màn 4 cấp (Đa studio → Đa series → Series → Chương) đã xong cho mọi vai:
+- Cả 15 sub-task 42.1–42.15 đều Done. Q1–Q8 đã chốt trong plan 17.
+- Số việc khớp nhau qua 4 cấp với ba vai seed. Bằng chứng là lần chạy CTR-07 (TASK-42.7) ngày 06/12: 26/26 ca đạt trên DB `panelforge_ctr07`. Báo cáo ở `panelforge-fe/test-results/ctr07-run.json`, 12 ảnh ở `panelforge-fe/e2e/screenshots/ctr-07/`.
+- Sáu vai dùng chung một `buildNav` (`panelforge-fe/src/app/nav/buildNav.ts`). Nhánh Producer, Editor và Publisher có cấu hình riêng. Nav studio/series của Publisher ở FE `881fcf3b`.
+
+Đóng theo rà soát backlog 07/12. Mình chưa tự mở app để kiểm sidebar của sáu vai.
+<!-- SECTION:FINAL_SUMMARY:END -->
