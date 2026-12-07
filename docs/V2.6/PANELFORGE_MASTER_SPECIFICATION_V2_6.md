@@ -100,6 +100,8 @@
 >
 > Tham chiếu: Backlog `TASK-16.1`, `TASK-16.4`, `TASK-16.5`, `TASK-36` (trang màu), `TASK-37` (ghi chú nhân vật), `TASK-38` (nộp lại), `TASK-39` (quyền Crowd), `TASK-16.10` (Publisher theo Studio).
 
+> **Triển khai BR-34 ngày 2026-12-07 (TASK-16.8).** Mỗi lần nộp trang dịch lưu phiên bản canvas và dấu vân tay của các bóng dịch trong lần nộp. Editor kiểm tra lớp dịch khi duyệt. Producer kiểm tra phiên bản canvas được ghim trong snapshot khi nghiệm thu. Lớp dịch đã thay đổi phải được nộp và duyệt lại. Thay đổi chữ ở Original tiếp tục hiện cảnh báo theo BC-01. Bản duyệt cũ vẫn đọc được khi thiếu thông tin phiên bản.
+
 ## PHẦN I. TỔNG QUAN LUỒNG NGHIỆP VỤ XUYÊN SUỐT (END-TO-END MASTER WORKFLOW)
 
 ### 1.1. Sơ Đồ Kiến Trúc Luồng Tinh Gọn (Mermaid Flowchart)

@@ -1,10 +1,11 @@
 ---
 id: TASK-16
 title: '[Audit] Theo dõi triển khai sau audit workflow'
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - codex
 created_date: '2026-12-01T05:50:52Z'
-updated_date: '2026-12-07T05:17:40Z'
+updated_date: '2026-12-07T05:24:17Z'
 labels:
   - workflow-audit
 dependencies: []
@@ -24,8 +25,14 @@ IMP phases 0–9. Ưu tiên luồng dịch, UI và các điều kiện bảo v�
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Mọi IMP có task sở hữu hoặc trạng thái tùy chọn; các xác nhận BC có người chốt trước khi đổi nghiệp vụ.
+- [x] #1 Mọi IMP có task sở hữu hoặc trạng thái tùy chọn; các xác nhận BC có người chốt trước khi đổi nghiệp vụ.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Đối chiếu từng mục IMP và người chốt BC với task con và đặc tả hiện hành. Ghi nhận bằng chứng đã có, xử lý phần còn thiếu trên studio và chỉ đóng các tiêu chí đã kiểm chứng.
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
@@ -39,4 +46,14 @@ Các mục [O] giữ tùy chọn như audit. Region UI (8.5) chỉ bật khi đ�
 Sửa dòng trên: 11/15 task con Done (16.1–16.6, 16.9, 16.10, 16.12–16.14), còn mở 4 task.
 
 Sửa tiếp: IMP-6.5 có trong bảng ánh xạ (6.1/6.2/6.4/6.5 → 16.9, đã Done), nên không phải 'chưa có task sở hữu'. Nếu 16.9 đóng mà không làm ExportJob theo ngôn ngữ thì mục này vẫn là tuỳ chọn chưa làm.
+
+07/12 đối chiếu 44 IMP gồm 33 mục bắt buộc có task phụ trách và 11 mục tùy chọn. BC-01–12 đã chốt trong TASK-16.1–16.5. Cả 15 task con trực tiếp và 2 task cháu đều Done. Kiểm thử E2E bàn giao vẫn thuộc TASK-2.4.
+
+07/12 gộp origin/trungkien: TASK-16.8 và TASK-16.15 mở lại (In Progress) vì còn mục AC chi tiết chưa làm, nên task cha giữ In Progress tới khi hai task này đóng.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Đã hoàn tất điều phối sau audit. Củng cố phiên bản kịch bản và readiness, phân vai điều hướng và kiểm tra phiên bản lớp dịch ở duyệt trang, duyệt ấn bản và snapshot. Cập nhật ma trận test và tài liệu BR-34. Backend studio a6ef2bec, frontend studio 93738841. 270 ca backend và 358 ca frontend đạt, typecheck và i18n đạt. SQL migration đã kiểm tra, chưa chạy trên cơ sở dữ liệu.
+<!-- SECTION:FINAL_SUMMARY:END -->

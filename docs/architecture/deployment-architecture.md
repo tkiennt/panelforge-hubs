@@ -136,10 +136,23 @@ sudo docker compose exec -T postgres-main pg_dump -U panelforge -Fc panelforge >
 - Biến được nhúng lúc build: đổi biến xong phải **Retry deployment** bản mới nhất của tab đó.
 - `wrangler.toml` đã xoá trên nhánh `deploy` (commit `1c666591`). Nhánh `main` của FE vẫn còn file này nên biến Production trong dashboard chỉ có hiệu lực sau khi promote FE vào `main`.
 
-- Caddy đổi `/api/hubs/*` thành `/hubs/*` nên SignalR dùng chung `VITE_API_URL`.
+- Caddy giữ nguyên đường dẫn `/api/hubs/*` khi chuyển tiếp đến API. Web nối `/hubs/<tên>` vào `VITE_API_URL` đã có hậu tố `/api`, nên trình duyệt gửi được cookie `pf_access` có `Path=/api`.
 - `public/_redirects` (`/* /index.html 200`) cho SPA routing; `public/_headers` đặt COOP `same-origin-allow-popups` cho đăng nhập Google.
 - Chỉ deploy qua Git integration. Workflow `deploy-cloudflare.yml` (trỏ nhầm project `panelforge-fe`) đã xoá trên nhánh `deploy`.
 - Môi trường biến chọn ở ô `production` / `preview` trong menu Settings của project, rồi dùng **Import .env** với 2 file mẫu.
+
+### Hợp đồng sự kiện SignalR
+
+| Hub | Route | Sự kiện | Payload | Nơi phát | Nơi nghe |
+|---|---|---|---|---|---|
+| Production | `/api/hubs/production` | `ChapterChanged` | `{ chapterId, kind }` | API sau khi ghi dữ liệu chương, trang, panel, bóng thoại hoặc ô công việc. Callback AI và job nền cũng phát khi ghi thay đổi của chương. | Lưới việc, màn duyệt Editor, ArtistDesk, LetteringWorkspace và các màn readiness của chương tải lại dữ liệu liên quan. |
+| Notifications | `/api/hubs/notifications` | `NotificationsChanged` | Không có payload | `NotificationSignalPublisher` phát tín hiệu cho người dùng có thông báo thay đổi. | `NotificationBell` tải lại từ API thông báo và duy trì polling dự phòng. |
+| AI Stream | `/api/hubs/ai-stream` | `StepRecorded` | `{ runId, stepIndex, agent, round, succeeded, runStatus }` | `RecordAgentStepCommand` lưu bước AI rồi gọi `AiStreamPublisher`. | `AiAssistPanel` đọc lại run qua API để cập nhật tiến độ và kết quả bước. |
+| AI Stream | `/api/hubs/ai-stream` | `RunStatusChanged` | `{ runId, status, errorCode, errorMessage }` | `AiStreamPublisher` phát từ callback ghi bước AI hoặc job đánh dấu run quá hạn. | `AiAssistPanel` đọc lại run qua API để cập nhật trạng thái. |
+
+Trong `ChapterChanged`, `kind` là tên controller khi có, hoặc `null` với job nền. API gom các thay đổi theo chương và phát sau khi thao tác ghi đã commit.
+
+Trình duyệt xác thực bằng cookie. API kiểm tra `Origin` của kết nối hub theo cấu hình CORS và đóng kết nối khi access token hết hạn. Trước khi phát, API kiểm tra lại phiên và quyền của người nhận. Web đăng ký lại chương hoặc run đang xem và tải lại dữ liệu sau khi nối lại.
 
 ---
 

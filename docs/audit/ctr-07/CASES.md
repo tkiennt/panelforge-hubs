@@ -1,7 +1,11 @@
 # CTR-07 (TASK-42.7) · Ca nghiệm thu màn 4 cấp
 
-> Chuẩn bị ngày 2026-12-05. **Chưa chạy.** Chỉ chạy khi Kiên yêu cầu. CTR-06 (kể cả #4) đã merge FE `trungkien` `04c60f21`; test e2e CTR-07 merge ở `f0351c32`.
+> Chuẩn bị ngày 2026-12-05. CTR-06 (kể cả #4) đã merge FE `trungkien` `04c60f21`; test E2E CTR-07 merge ở `f0351c32`.
 > Plan: `docs/note/plans/17_CONTRIBUTOR_SCREENS_PLAN.md` §3, §4, §5, §8. Viewport 1440×900.
+
+Theo ghi chú TASK-42.7 ngày 06/12, lần chạy Chromium với cơ sở dữ liệu `panelforge_ctr07` đạt 26/26 ca. Các ca C2 đối chiếu số việc ở bốn cấp của Writer, Artist và Letterer, gồm cả badge và việc dịch. Ghi chú lưu vị trí báo cáo và 12 ảnh trên máy chạy nghiệm thu.
+
+Ngày 07/12, chạy lại 146 test frontend trên `studio` cho sidebar và bố cục dùng chung, tổng quan studio/series, khung chương và luồng chương Editor/Publisher. Cả 146 test đều đạt. Kết quả E2E trên vẫn là kết quả ngày 06/12.
 
 ## 0. Môi trường
 

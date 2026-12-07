@@ -3,9 +3,11 @@ id: TASK-54.3
 title: >-
   [Real-time] RT-03. [BE] Phát ChapterChanged cho mọi thay đổi trang, panel,
   bóng thoại và job nền
-status: To Do
-assignee: []
+status: Done
+assignee:
+  - '@codex'
 created_date: '2026-12-07T04:22:39Z'
+updated_date: '2026-12-07T04:52:00Z'
 labels:
   - signalr
   - be
@@ -25,10 +27,30 @@ ChapterChangeBroadcastFilter chỉ phát ChapterChanged khi route có tham số 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Thay đổi trang, panel, bóng thoại (element) và ô lưới việc đều phát ChapterChanged tới đúng nhóm chương, dù route không có chapterId
-- [ ] #2 Thay đổi do callback AI nội bộ và job nền cũng phát ChapterChanged
-- [ ] #3 Sự kiện chỉ phát sau khi thay đổi đã commit, và không bị huỷ khi client ngắt request sớm
-- [ ] #4 Request thất bại hoặc bị rollback không phát sự kiện
-- [ ] #5 Danh sách đầy đủ các controller/handler làm đổi dữ liệu chương được đối chiếu và ghi vào ghi chú task
-- [ ] #6 Test tự động phủ ít nhất: xoá trang, sửa panel, sửa bóng thoại đều phát sự kiện cho đúng chương
+- [x] #1 Thay đổi trang, panel, bóng thoại (element) và ô lưới việc đều phát ChapterChanged tới đúng nhóm chương, dù route không có chapterId
+- [x] #2 Thay đổi do callback AI nội bộ và job nền cũng phát ChapterChanged
+- [x] #3 Sự kiện chỉ phát sau khi thay đổi đã commit, và không bị huỷ khi client ngắt request sớm
+- [x] #4 Request thất bại hoặc bị rollback không phát sự kiện
+- [x] #5 Danh sách đầy đủ các controller/handler làm đổi dữ liệu chương được đối chiếu và ghi vào ghi chú task
+- [x] #6 Test tự động phủ ít nhất: xoá trang, sửa panel, sửa bóng thoại đều phát sự kiện cho đúng chương
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Theo dõi thay đổi dữ liệu chương từ API, callback và job. Xác minh sự kiện sau commit bằng ca trang, panel và bóng thoại.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Đã đối chiếu Chapters, Scenes, ScriptLines, Bible, Pages, Panels, FrameTemplates, Assets, Elements, ChapterEditions, Series.UpdateSeriesLanguages, Assignments, TaskGrid, PageComments, PreviewLinks, PublisherMonetization, Exports, AiAgents, AiImageDrafts và InternalAi.RecordAgentStep. Tác vụ nền gồm AiImageDraftWorker, AiRunSweeper và ExportWorker. AssignmentReminderWorker và ReadHeartbeatFlushWorker chỉ ghi thông báo hoặc số liệu đọc. SplitArtwork chỉ tạo đề xuất; ReplacePageLayout hoặc ApplyFrameTemplate mới ghi dữ liệu.
+
+64 kiểm thử backend đạt. Có ca xóa trang, sửa panel, sửa chữ qua repository Marten, callback RecordAgentStep, worker MarkStaleRuns, huỷ phía client sau commit, thao tác thất bại và transaction rollback. Kiểm thử rollback dùng trình quản lý transaction mô phỏng; luồng xoá trang đã được xác nhận trên PostgreSQL và Chromium cục bộ.
+<!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Gom thay đổi EF và Marten theo chương, chỉ phát sau khi lưu thành công và dùng thời hạn phát độc lập với request. Giữ hợp đồng chapterId và kind.
+<!-- SECTION:FINAL_SUMMARY:END -->
