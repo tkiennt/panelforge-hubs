@@ -1,10 +1,10 @@
 # KẾ HOẠCH Ô VIỆC SERIES BIBLE SUY RA TỪ TRẠNG THÁI (BIBLE WORK CELLS)
 
-> **Prefix:** `BWC` · **Lập ngày:** 2026-12-05 · **Trạng thái (2026-12-07):** đã code. BWC-BE, BWC-BE-MW, BWC-FE-MW, BWC-FE-TB và phần giao người vẽ (Q-a) xong; còn BWC-QA (TASK-44.5, chạy tay 4 vai). §8: Q-a đã chốt; Q-b…Q-e code đang theo đề xuất, chờ Kiên xác nhận.
+> **Prefix:** `BWC` · **Lập ngày:** 2026-12-05 · **Trạng thái (2026-12-07):** đã code. BWC-BE, BWC-BE-MW, BWC-FE-MW, BWC-FE-TB và phần giao người vẽ (Q-a) xong; còn BWC-QA (TASK-44.5, chạy tay 4 vai), TASK-44.8 (Q-c) và TASK-44.9 (Q-d). §8: Kiên đã chốt Q-a…Q-e.
 > **Yêu cầu (Kiên, qua phiên Main):** đưa Series Bible vào "ô việc" của từng vai. Chỉ lên kế hoạch, không code.
 > **Hướng đã duyệt:** không thêm entity phân công, không đổi máy trạng thái. *(Ban đầu: không phân công Bible chính thức. Q-a 2026-12-05 đổi: Editor được giao người vẽ cho mục/thời kỳ, lưu bằng cột nullable trên bảng Bible có sẵn.)* Lưới V3 chỉ dành cho sản xuất sau Gate 1. Ô việc Bible **suy ra** từ trạng thái mục Bible, áp dụng cho **mọi mục Bible** (Nhân vật, Bối cảnh, Đạo cụ), không chỉ thời kỳ.
 > **Nguồn:** Master Spec V2.6 (Module 1 §3–4, §5.2, BR-21, BR-35, BR-36, BR-38, Q16, Q20, Q34, Q40, D2, D10), plan `02_BIBLE_PLAN.md`, `15_CHARACTER_ERA_PLAN.md` (TASK-41.3 hàng đợi vẽ, TASK-41.4 danh sách thời kỳ ở Tiền sản xuất), `17_CONTRIBUTOR_SCREENS_PLAN.md` (`CTR`, mô hình `myTodos` dùng chung).
-> **Backlog:** TASK-44 (cha) · BWC-BE = TASK-44.1 · BWC-BE-MW = TASK-44.2 · BWC-FE-MW = TASK-44.3 · BWC-FE-TB = TASK-44.4 · BWC-QA = TASK-44.5 · BWC-ASSIGN-BE = TASK-44.6 · BWC-ASSIGN-FE = TASK-44.7 (Q-a).
+> **Backlog:** TASK-44 (cha) · BWC-BE = TASK-44.1 · BWC-BE-MW = TASK-44.2 · BWC-FE-MW = TASK-44.3 · BWC-FE-TB = TASK-44.4 · BWC-QA = TASK-44.5 · BWC-ASSIGN-BE = TASK-44.6 · BWC-ASSIGN-FE = TASK-44.7 (Q-a) · BWC-QC-FE = TASK-44.8 (Q-c) · BWC-QD-FE = TASK-44.9 (Q-d).
 > **Đo trên:** `PanelForge_FA26SE251` trungkien `08725612`, `panelforge-fe` trungkien `9e55a6ae`. Không sửa file nào trong hai repo code.
 
 ---
@@ -48,7 +48,7 @@ Ghi chú hiện trạng:
 
 Thêm cho người xem ngoài vai (không tính là "của tôi"): Writer và Producer thấy `ArtistDesign`/`EditorLock` ở chế độ **chỉ xem** trong Bảng việc (lọc `who=others`), để biết mục mình cần đang kẹt ở đâu.
 
-Mỗi ô mang theo **chương đang chờ** (`waitingChapterNumbers`) và **Panel dùng** (`panelUsages`) như `design-queue` hiện có, nên Artist/Editor biết ưu tiên mục nào trước. Ô không có hạn riêng; nếu Kiên đồng ý (Q-c), hạn hiển thị = hạn sớm nhất của chương đang chờ.
+Mỗi ô mang theo **chương đang chờ** (`waitingChapterNumbers`) và **Panel dùng** (`panelUsages`) như `design-queue` hiện có, nên Artist/Editor biết ưu tiên mục nào trước. Hạn của ô là hạn Editor đặt khi giao người vẽ; chưa đặt thì hiển thị hạn sớm nhất của chương đang chờ, chỉ đọc (Q-c, chốt 2026-12-07).
 
 ---
 
@@ -103,10 +103,10 @@ Không thêm bảng. *(Q-a thêm migration `20261205091733_AddBibleArtistAssignm
 | Bề mặt | Thay đổi | File |
 |---|---|---|
 | Việc của tôi · cấp series | Thay hai lần gọi `design-queue` bằng `getBibleWorkCells(seriesId, { mine: true })`; nhóm theo `kind`. Thêm khối **Chờ khoá Canon** cho Editor và **Mục nháp cần hoàn thiện** cho Writer; Artist giữ "Yêu cầu thiết kế" (chỉ `ArtistDesign`, không còn `ConceptSubmitted`) | `shared/features/collaboration/MyWorkView.tsx` (hoặc khối tách ra theo `CTR`) |
-| Việc của tôi · xuyên studio | Đọc `bibleCells` từ `/api/me/work`; dòng việc có chip "Bible", không có hạn trừ khi Q-c | `MyWorkHubView` + bộ chuẩn hoá `myTodos` của `CTR` |
+| Việc của tôi · xuyên studio | Đọc `bibleCells` từ `/api/me/work`; dòng việc có chip "Bible", hạn theo Q-c (hạn Editor đặt, không có thì hạn chương) | `MyWorkHubView` + bộ chuẩn hoá `myTodos` của `CTR` |
 | Bảng việc | Thêm cột `bible` vào `BoardColumnId`/`BOARD_COLUMNS`; `BoardTask` dựng từ ô với id `bible:<revisionId|chapterId>`, `assigneeId` rỗng; làn: `Draft`→`todo`, `ReworkRequired`→`fix`, `ConceptSubmitted`→`review`, `GateBlock`→`waiting`. Thẻ chỉ đọc, `assignRules` bỏ qua id `bible:*`; bấm → `series/:sid/bible?entry=&revision=` hoặc tab Tiền sản xuất | `shared/features/task-board/taskBoardModel.ts`, `useTaskBoardData.ts`, `TaskCard.tsx`, `assignRules` |
 | Sidebar | Badge cạnh "Series Bible" = số ô `IsMine` (cùng query) | `contributorSeriesNav` / sidebar series |
-| Tiền sản xuất (Producer) | Giữ TASK-41.4; thêm (tuỳ Q-d) danh sách `GateBlock` ở Tổng quan series/studio của Producer | `ProducerStudioOverview.tsx` hoặc tổng quan series |
+| Tiền sản xuất (Producer) | Giữ TASK-41.4; thêm danh sách `GateBlock` ở Tổng quan series của Producer (Q-d, TASK-44.9) | `ProducerStudioOverview.tsx` hoặc tổng quan series |
 
 Làm mới: invalidate query `bibleWorkCells` khi có mutation Bible (nộp concept, khoá, vẽ lại, tạo nháp, đánh dấu đám đông) và khi nhận thông báo Bible qua SignalR. Mọi chuỗi mới có vi + en.
 
@@ -149,15 +149,15 @@ Thứ tự: BWC-BE trước (ghi hợp đồng vào task), rồi BE-MW và FE-TB
 
 ---
 
-## 8. Câu hỏi mở cho Kiên
+## 8. Câu hỏi và quyết định của Kiên
 
-| # | Câu hỏi | Đề xuất |
+| # | Câu hỏi | Quyết định |
 |---|---|---|
 | **Q-a** | Có giao người vẽ cho mục Bible không? | **Chốt 2026-12-05 (Kiên): có.** Editor giao Artist của Series cho cả mục hoặc từng thời kỳ (thời kỳ ghi đè mục), có hạn tuỳ chọn. Chặn cứng: chỉ người được giao được nộp concept (403); chưa giao thì Artist nào cũng nộp. `ArtistDesign.isMine` = người được giao, hoặc mọi Artist nếu chưa giao. BE xong ở TASK-44.6 (migration `AddBibleArtistAssignment`), FE ở TASK-44.7 |
-| **Q-b** | Bản `ConceptSubmitted` có còn hiện trong hàng của Artist (để nộp lại) không? | Có, ở chế độ "Đang chờ khoá" chỉ xem, không đếm vào số việc của Artist. **Code 07/12:** `design-queue` vẫn gồm `ConceptSubmitted` (`GetBibleDesignQueueQuery.cs:46-48`); chưa đối chiếu phần "không đếm". Chờ Kiên xác nhận |
-| **Q-c** | Ô Bible có hạn không? | Hiển thị hạn sớm nhất của chương đang chờ (chỉ đọc), không lưu hạn riêng. **Code 07/12:** đã có `EarliestWaitingDueDate` trong `BibleWorkCellDto` (`BibleDtos.cs:423`); thêm hạn tuỳ chọn khi giao người vẽ theo Q-a. Chờ Kiên xác nhận |
-| **Q-d** | Producer thấy `GateBlock` ở đâu ngoài tab Tiền sản xuất? | Tổng quan series của Producer + một cột lọc trên Bảng việc; không thêm vào "Việc của tôi" của Producer. **Code 07/12:** mới có một nửa: `GateBlock` có làn trên Bảng việc (`taskBoardModel.ts:94,106`), Tổng quan series của Producer chưa hiển thị. Chờ Kiên xác nhận |
-| **Q-e** | Writer có thấy `ReworkRequired` của Artist là việc của mình không (để sửa mô tả nếu lý do vẽ lại là do mô tả sai)? | Không tính là việc của Writer; hiện chỉ xem trong khối Writer như hiện tại. **Code 07/12:** chưa đối chiếu. Chờ Kiên xác nhận |
+| **Q-b** | Bản `ConceptSubmitted` có còn hiện trong hàng của Artist (để nộp lại) không? | **Chốt 2026-12-07 (Kiên): đồng ý.** Vẫn hiện trong hàng của Artist ở chế độ "Đang chờ khoá", chỉ xem và nộp lại, không đếm vào số việc của Artist. **Code khớp:** `design-queue` gồm `ConceptSubmitted` (`GetBibleDesignQueueQuery.cs:46-48`); ô việc suy ra bản `ConceptSubmitted` thành `EditorLock`, không thành `ArtistDesign` (`GetBibleWorkCellsQuery.cs:128-141`), nên không vào số đếm của Artist |
+| **Q-c** | Ô Bible có hạn không? | **Chốt 2026-12-07 (Kiên): hạn là hạn Editor đặt khi giao người vẽ (Q-a).** Khi đặt hạn, Editor thấy hạn của chương đang chờ mục/thời kỳ đó để tham khảo. Ô việc hiển thị `assignmentDueDate ?? earliestWaitingDueDate` (`taskBoardModel.ts:103`, `myTodos.ts:295`): chưa đặt hạn thì vẫn hiện hạn chương, chỉ đọc. **Còn thiếu:** form giao người vẽ chưa hiện hạn chương để tham khảo → TASK-44.8 |
+| **Q-d** | Producer thấy `GateBlock` ở đâu ngoài tab Tiền sản xuất? | **Chốt 2026-12-07 (Kiên): đồng ý.** Tổng quan series của Producer + một cột lọc trên Bảng việc; không thêm vào "Việc của tôi" của Producer. **Code:** làn `GateBlock` trên Bảng việc đã có (`taskBoardModel.ts:94,106`); Tổng quan series của Producer còn thiếu → TASK-44.9 |
+| **Q-e** | Writer có thấy `ReworkRequired` của Artist là việc của mình không (để sửa mô tả nếu lý do vẽ lại là do mô tả sai)? | **Chốt 2026-12-07 (Kiên): không.** Mô tả nhân vật là nguyên tác do Writer quyết định, nên không bị coi là sai; khi có yêu cầu vẽ lại, Artist là người sửa. `ReworkRequired` chỉ là việc của Artist. **Code khớp:** Writer chỉ có ô `WriterComplete` cho mục nháp (`IsStub`); `ReworkRequired` suy ra thành `ArtistDesign` (`GetBibleWorkCellsQuery.cs:123-134`) |
 
 ---
 
@@ -168,3 +168,4 @@ Thứ tự: BWC-BE trước (ghi hợp đồng vào task), rồi BE-MW và FE-TB
 | 2026-12-05 | Lập plan (BE `08725612`, FE `9e55a6ae`). Kiên chốt Q-a: có giao người vẽ cho mục/thời kỳ (TASK-44.6, 44.7). |
 | 2026-12-06 | FE xong BWC-FE-MW `55c08550`, BWC-FE-TB `f9e25a3b`, BWC-ASSIGN-FE `b507386c`; test đối chiếu số đếm tự động `ec519da6`. |
 | 2026-12-07 | Cập nhật trạng thái theo rà soát backlog: header, nguyên tắc 1 và §4.2 sửa theo Q-a; §8 ghi hiện trạng code cho Q-b…Q-e. Còn BWC-QA chạy tay 4 vai và xác nhận Q-b…Q-e. |
+| 2026-12-07 | Kiên chốt Q-b (đồng ý), Q-c (hạn Editor đặt, Editor thấy hạn chương để tham khảo), Q-d (đồng ý), Q-e (mô tả là nguyên tác của Writer, Artist sửa). Q-b, Q-e code đã khớp. Phần còn thiếu: TASK-44.8 (Q-c), TASK-44.9 (Q-d). |
