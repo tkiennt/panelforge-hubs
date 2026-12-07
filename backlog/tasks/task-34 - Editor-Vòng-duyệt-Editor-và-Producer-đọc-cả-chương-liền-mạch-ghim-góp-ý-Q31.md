@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-03T07:59:37Z'
-updated_date: '2026-12-05T08:48:05Z'
+updated_date: '2026-12-07T05:09:23Z'
 labels:
   - editor
   - review
@@ -42,4 +42,6 @@ Hiện trạng: màn đọc cuộn nhiều chương có chế độ ghim (`Serie
 
 <!-- SECTION:NOTES:BEGIN -->
 05/12 tái cấu trúc backlog: thuộc TASK-5 (vòng duyệt), không đổi cha được qua MCP. Xem docs/note/BACKLOG_RESTRUCTURE_2026-12-05.md.
+
+2026-12-07 Kiên chốt: comment → rework do Editor làm (Q27 áp dụng, Editor chính, Producer dự phòng). BE hiện cho Editor gọi convert-to-rework (`PageCommentsController.cs:103-104`) là đúng; AC #3 cần sửa theo hướng này thay vì 'chỉ Producer' của Q31. Cần ghi quyết định vào Nhật ký quyết định của Master Spec cạnh Q31. Rà soát cùng ngày: AC #1 (đọc liền cả chương ở ReadTab cho Producer/Editor) đã có trong code; AC #2 (ghim góp ý ở chế độ đọc liền) chưa có.
 <!-- SECTION:NOTES:END -->

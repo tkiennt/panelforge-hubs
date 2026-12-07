@@ -4,7 +4,7 @@ title: '[Audit] Đồng bộ điều hướng và phân tách bàn Artist và Le
 status: To Do
 assignee: []
 created_date: '2026-12-01T05:51:13Z'
-updated_date: '2026-12-05T08:47:31Z'
+updated_date: '2026-12-07T05:09:24Z'
 labels:
   - workflow-audit
 dependencies: []
@@ -32,6 +32,8 @@ IMP-8.1/8.6, phần tùy chọn 8.9. TASK-3 và TASK-11 đã có các desk riên
 
 <!-- SECTION:NOTES:BEGIN -->
 03/12 kiểm code: IMP-8.6 làm dở — ArtistDeskView hết code ấn bản, Letterer vào `letterer/desk`. Còn: route `artist/desk` vẫn cho EDITOR (routes.tsx:1441-1443), route `letterer` vẫn cho ARTIST/EDITOR (routes.tsx:1209-1210). IMP-8.1 chưa làm: `workspaceRoleGuard.ts:48-56` vẫn tin `localStorage.userRole` và mặc định PRODUCER; cổng admin `routes.tsx:485-489` dùng localStorage; fallback overview `routes.tsx:917-922` không chặn.
+
+2026-12-07 Kiên chốt: tách role, `artist/desk` chỉ dành cho Artist, bỏ EDITOR khỏi route này (`routes.tsx:1550`). Không áp cho `letterer/desk`: ở series AI Editor làm chữ và dịch (Q45, `EditionWorkGuard.cs`), Artist vẫn ở letterer/desk theo BR-31. Rà soát cùng ngày: phần tách edition khỏi ArtistDeskView và chuyển Artist ở ô Letter sang bàn letterer đã xong; còn lại IMP-8.1 (`workspaceRoleGuard.ts:48-56` vẫn tin `localStorage.userRole` và mặc định PRODUCER, cổng admin ở `routes.tsx:524-528` cũng vậy).
 <!-- SECTION:NOTES:END -->
 
 ## Comments
