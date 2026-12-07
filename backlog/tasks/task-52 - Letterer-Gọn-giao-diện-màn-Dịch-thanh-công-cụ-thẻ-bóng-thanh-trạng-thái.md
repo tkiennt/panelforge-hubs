@@ -1,5 +1,5 @@
 ---
-id: TASK-49
+id: TASK-52
 title: '[Letterer] Gọn giao diện màn Dịch (thanh công cụ, thẻ bóng, thanh trạng thái)'
 status: Done
 assignee: []
