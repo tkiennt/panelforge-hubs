@@ -4,7 +4,7 @@ title: '[Bible] ERA-FIX. Lệch spec còn lại sau rà Bible và chạy tay 4 v
 status: To Do
 assignee: []
 created_date: '2026-12-05T08:00:22Z'
-updated_date: '2026-12-06T06:56:37Z'
+updated_date: '2026-12-07T05:11:44Z'
 labels:
   - bible
   - era
@@ -39,7 +39,6 @@ Found on 2026-12-05 while auditing the Series Bible against the V2.6 spec and ru
 - [x] #3 Producer gets 403 on DELETE revision
 - [x] #4 NARRATION/caption speakers do not create Character stubs that block Gate 1
 - [x] #5 vi production.json has no English strings for era; the Gate select shows the inherited revision correctly
-- [ ] #6 YAMCHA's DetailsJson is cleaned on dev, and the deploy DB has been checked
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -68,4 +67,6 @@ Sửa dòng trên: #9 và nửa đầu #5 đã xong ở phiên khác (hub df4724
 - Test hẹp Bible + quyền: 266/266.
 
 2026-12-06 FE `78a5b0e1` (trungkien): #1 Writer bấm 'Xác nhận tạo hình' trên concept đang chờ trong workbench (bibleService.endorseRevision), Editor thấy dấu đã xác nhận; #7 ô chọn thời kỳ ở Gate/cast hiện đúng bản đang kế thừa và ẩn bản cũ hơn cùng thời kỳ (visibleRevisionOptions). Vitest BibleEntityDetailModal, ChapterCastEntityCard. Còn mở: #6 (DB deploy, phiên cloud không truy cập được), panel 'Hồ sơ' ở rail trái artist desk chưa theo thời kỳ đã gắn (thấp), form nộp concept của Artist nên để trường nội dung chỉ đọc.
+
+2026-12-07 Kiên chốt không xử lý dữ liệu cũ: bỏ AC #6 (dọn DetailsJson YAMCHA/KRILLIN và kiểm DB deploy). 3 snapshot hỏng YAMCHA v3, v4 và KRILLIN v2 để nguyên, không tạo bản thay thế, không chạy truy vấn trên DB deploy. Lỗi gây hỏng đã sửa trong DTO nên dữ liệu mới không bị ảnh hưởng. Còn hai việc FE nhỏ nằm ngoài AC: panel 'Hồ sơ' ở rail trái artist desk chưa theo thời kỳ đã gắn, và form nộp concept của Artist nên để trường nội dung chỉ đọc.
 <!-- SECTION:NOTES:END -->
