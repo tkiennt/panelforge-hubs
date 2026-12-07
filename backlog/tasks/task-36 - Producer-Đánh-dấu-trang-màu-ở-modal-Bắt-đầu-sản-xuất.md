@@ -4,7 +4,7 @@ title: '[Producer] Đánh dấu trang màu ở modal Bắt đầu sản xuất'
 status: To Do
 assignee: []
 created_date: '2026-12-03T08:00:23Z'
-updated_date: '2026-12-05T08:48:12Z'
+updated_date: '2026-12-07T04:51:47Z'
 labels:
   - producer
   - pipeline
@@ -45,4 +45,6 @@ Hiện tại BE tắt Color khi format chứa "MANGA" (`SeriesPipelineFactory.cs
 03/12 Kiên chốt hướng trên, chuyển từ Draft sang To Do. Cần làm rõ khi triển khai: đổi trang màu sau khi đã bắt đầu sản xuất có được không (kịch bản Frozen sau Gate 1).
 
 05/12 tái cấu trúc backlog: liên quan TASK-16.11 (readiness Start Production), không đổi cha được qua MCP. Xem docs/note/BACKLOG_RESTRUCTURE_2026-12-05.md.
+
+2026-12-07 (TASK-53, Kiên chốt): đổi phần chốt màu 2026-12-03. Kiểu màu giờ chọn khi tạo Series (Monochrome / FullColor / ColorFirstPages với N trang đầu mỗi chương), lưu ở Series.ColorMode / ColorFirstPageCount; không đánh dấu trang màu ở modal Bắt đầu sản xuất nữa. Lưới việc chỉ sinh việc Color cho trang màu. Ghi ở Nhật ký quyết định spec Q46. BE 2080135b + 2412a36d (merge 4529c788), FE 48f16f4f (merge 68c75434) trên trungkien.
 <!-- SECTION:NOTES:END -->
