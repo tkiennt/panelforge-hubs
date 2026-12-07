@@ -1,10 +1,10 @@
 ---
 id: TASK-31
 title: '[Artist] Nộp nhiều trang qua drawer bên phải thay cho modal giữa màn'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-03T07:59:34Z'
-updated_date: '2026-12-07T05:17:17Z'
+updated_date: '2026-12-07T07:00:09Z'
 labels:
   - artist
   - fe
@@ -25,9 +25,9 @@ Nộp nhiều trang hiện mở Modal giữa màn (từ 6084a2b8, TASK-3.4), che
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Bấm nộp nhiều trang mở drawer bên phải, canvas và dải trang vẫn nhìn thấy
-- [ ] #2 Drawer giữ chọn trang và nộp như modal hiện tại, và thêm kiểm thiếu panel cho từng trang được chọn như luồng nộp một trang (hiện luồng nộp nhiều trang chưa có)
-- [ ] #3 Đóng drawer không nộp gì; chuỗi giao diện có đủ vi/en; test cũ của nộp nhiều trang được cập nhật và xanh
+- [x] #1 Bấm nộp nhiều trang mở drawer bên phải, canvas và dải trang vẫn nhìn thấy
+- [x] #2 Drawer giữ chọn trang và nộp như modal hiện tại, và thêm kiểm thiếu panel cho từng trang được chọn như luồng nộp một trang (hiện luồng nộp nhiều trang chưa có)
+- [x] #3 Đóng drawer không nộp gì; chuỗi giao diện có đủ vi/en; test cũ của nộp nhiều trang được cập nhật và xanh
 <!-- AC:END -->
 
 ## Implementation Notes

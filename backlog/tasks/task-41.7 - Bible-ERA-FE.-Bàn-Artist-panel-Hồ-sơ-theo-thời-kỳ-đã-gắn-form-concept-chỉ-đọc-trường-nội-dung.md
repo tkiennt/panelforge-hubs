@@ -3,9 +3,10 @@ id: TASK-41.7
 title: >-
   [Bible] ERA-FE. Bàn Artist: panel Hồ sơ theo thời kỳ đã gắn, form concept chỉ
   đọc trường nội dung
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-07T05:12:58Z'
+updated_date: '2026-12-07T07:00:10Z'
 labels:
   - bible
   - era
@@ -30,8 +31,8 @@ Hai lệch nhỏ còn lại sau TASK-41.6, phát hiện khi chạy tay bàn Arti
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Panel Hồ sơ ở rail trái bàn Artist hiện đúng bản thời kỳ mà chương đang gắn cho từng nhân vật, khớp với model sheet theo panel
-- [ ] #2 Nhân vật chưa gắn thời kỳ thì panel Hồ sơ hiện bản đang kế thừa, giống quy tắc của Gate/cast
-- [ ] #3 Form nộp concept của Artist hiển thị các trường nội dung của Writer ở dạng chỉ đọc; Artist chỉ thao tác được ảnh concept và phần dành cho Artist
-- [ ] #4 Chuỗi giao diện mới có đủ vi/en; có test cho hai thay đổi
+- [x] #1 Panel Hồ sơ ở rail trái bàn Artist hiện đúng bản thời kỳ mà chương đang gắn cho từng nhân vật, khớp với model sheet theo panel
+- [x] #2 Nhân vật chưa gắn thời kỳ thì panel Hồ sơ hiện bản đang kế thừa, giống quy tắc của Gate/cast
+- [x] #3 Form nộp concept của Artist hiển thị các trường nội dung của Writer ở dạng chỉ đọc; Artist chỉ thao tác được ảnh concept và phần dành cho Artist
+- [x] #4 Chuỗi giao diện mới có đủ vi/en; có test cho hai thay đổi
 <!-- AC:END -->
