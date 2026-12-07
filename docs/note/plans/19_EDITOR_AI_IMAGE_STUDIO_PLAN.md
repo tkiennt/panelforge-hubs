@@ -2,7 +2,7 @@
 
 > **Nguồn đặc tả:** [`PANELFORGE_MASTER_SPECIFICATION_V2_6.md`](../../V2.6/PANELFORGE_MASTER_SPECIFICATION_V2_6.md) (**Q45**, BR-02, BR-06, BR-10, BR-15, §5.1, §5.3), [`DESIGN_RULES.md`](../../spec/DESIGN_RULES.md) (§1.5, §3.4, §4.9, §8, §9), [`17_CONTRIBUTOR_SCREENS_PLAN.md`](17_CONTRIBUTOR_SCREENS_PLAN.md) (§3.7), [`SIDEBAR_CONVENTION.md`](../SIDEBAR_CONVENTION.md).
 > **Repo:** `PanelForge_FA26SE251`, `panelforge-fe` (Mobile không can thiệp studio authoring).
-> **Trạng thái:** 🚧 Gần xong — AIIMG-01, 02, 04, 06 xong; 05, 07 xong phần chính (2026-12-06). Còn lại: AIIMG-03 (ngữ cảnh kịch bản đầy đủ, Vision, Regenerate có tham chiếu), dọn Download/RunThumbnail còn mở cho Artist, AIIMG-08 (QA). Lập & chốt ngày 2026-12-06.
+> **Trạng thái:** 🚧 Gần xong — AIIMG-01, 02, 04, 06 xong; 05, 07 xong phần chính (2026-12-06). Còn lại (chốt 2026-12-07, §6.8): AIIMG-09 (bước Kịch bản trong luồng AI), AIIMG-03 (ngữ cảnh kịch bản đầy đủ, Vision, Regenerate có tham chiếu), AIIMG-10 (gỡ nốt AI khỏi Artist), AIIMG-08 (QA). Lập & chốt ngày 2026-12-06.
 
 ---
 
@@ -231,6 +231,8 @@ Hiện tại `Series Bible` chỉ hỗ trợ `Artist` upload ảnh thủ công h
 | `AIIMG-06` ✅ (FE `02998e7c`, `ff659659`) | Pha 2 (FE) | `Producer` UI | Một công tắc AI ở modal tạo Series và Cài đặt Series; màn `/series/:id/ai-images` của Producer: bảng tiến độ theo chương, hàng duyệt trang (Duyệt / Trả sửa kèm lý do), model ghim, số liệu dùng ảnh. Gate 1 cho Series AI không cần giao Artist. |
 | `AIIMG-07` ✅ phần chính (FE `02998e7c`, `ff659659`, `ce664b0b`) | Pha 2 (FE) | `Editor Bible AI` + `Editor AI Studio` | AI Studio là màn riêng `/series/:id/ai-images` (3 cột chương/trang/panel · ảnh + dải nháp · kịch bản/prompt/chốt/bỏ), báo trang bị Producer trả sửa; tab **Model Sheet Bible** (chọn mục, sinh, nộp làm Concept). Chưa: Vision, Regenerate có tham chiếu (AIIMG-03). |
 | `AIIMG-08` | Pha 3 (QA) | `Unit & E2E` | Chạy module tests: `run_module_tests.ps1 -Module ai,bible,chapter,consistency,release`; FE `tsc --noEmit`, `npm run i18n:check`, Vitest theo các spec bị tác động. |
+| `AIIMG-09` | Pha 2 (BE+FE) | `ai-progress` + màn AI sinh ảnh | Bước **Kịch bản** trong luồng chương AI, dùng luồng thường (§6.8). |
+| `AIIMG-10` | Pha 2 (BE+FE) | `Artist` cleanup còn sót | Gỡ nốt quyền và UI sinh ảnh AI khỏi Artist (§4.1, §6.8 mục 8). |
 
 ### 5.2. Tiêu chí Nghiệm thu (Acceptance Criteria / DoD)
 - **RBAC:** Tài khoản `Artist` nhận `403` trên mọi endpoint sinh ảnh AI; bàn vẽ Artist không còn `PanelAiTools`, `AiBackgroundQuestionsModal`, `pf_pending_ai_downloads_v1`, nhưng giữ nguyên tách khung (OpenCV) và tự kiểm Vision.
@@ -344,3 +346,26 @@ Quyết định của người dùng: series bật ảnh AI không có Letterer,
 - "Nộp chương" nộp luôn mọi trang dịch chưa nộp (`AiTranslationRules.SubmitAsync`); trang do người khác dịch phải được người đó nộp trước. "Chỉnh sửa" rút các trang dịch về.
 - Producer: màn duyệt có tab Bản gốc / từng ngôn ngữ để xem trang hoàn chỉnh với lớp chữ bản dịch. Duyệt trang = duyệt luôn trang dịch; "Duyệt cả chương" duyệt chương rồi nghiệm thu các ấn bản đã đủ trang (`ApproveEdition`, tạo snapshot).
 - Không đổi DB/enum; thêm giá trị `aiSubmitted` cho `editLockReason` của trang dịch.
+
+### 6.8. Quyết định 2026-12-07: hoàn thiện phần còn thiếu (task backlog AIIMG)
+
+Người dùng chốt: **làm nốt phần còn thiếu của Plan 19, gồm cả phần soạn kịch bản chưa có trong luồng AI; UI và logic lấy từ luồng sản xuất truyện bình thường**, không dựng màn hay luật riêng cho Series AI khi luồng thường đã có.
+
+Hiện trạng làm căn cứ (rà code `trungkien` BE `565a4c7c`, FE `05b99f09`):
+- Writer vẫn soạn kịch bản ở `ScriptEditorView`, Editor duyệt ở `ScriptReviewView`, Producer chốt Gate 1 ở `StartProductionModal`, giống Series thường. Nhưng màn AI sinh ảnh (`/series/:id/ai-images`, Editor và Producer) không biết gì về kịch bản: `GET /api/series/{id}/ai-progress` không trả trạng thái kịch bản, dải bước `AiChapterSteps` bắt đầu ở "Chốt ảnh", chương còn ở tiền sản xuất không có lối sang soạn / duyệt kịch bản.
+- Prompt ảnh panel vẫn chưa đọc dòng kịch bản và liên kết Bible của panel (AIIMG-03).
+- Artist còn sót công cụ AI (§6.3 mục 4).
+
+| # | Quyết định | Task |
+|---|---|---|
+| 1 | Luồng chương Series AI có bước **Kịch bản** đứng trước "Chốt ảnh", dùng nguyên luồng thường: Writer soạn ở `ScriptEditorView`, Editor duyệt ở `ScriptReviewView`, Producer chốt Gate 1 ở `StartProductionModal`. Không thêm màn soạn kịch bản riêng cho AI, không cho AI tự viết kịch bản trong phạm vi này | AIIMG-09 |
+| 2 | Màn AI sinh ảnh hiện trạng thái kịch bản của từng chương (lấy từ `Chapter.ScriptStatus`) và dẫn sang màn kịch bản của vai tương ứng; Editor chỉ sinh ảnh khi chương đã qua Gate 1 | AIIMG-09 |
+| 3 | Ngữ cảnh prompt panel đọc kịch bản và Bible theo cách luồng thường đang đọc cho bàn vẽ Artist (dòng kịch bản của panel, liên kết Bible, bản Bible hiệu lực của chương); cột kịch bản và khối Model Sheet trên AI Studio dùng lại component của bàn vẽ (`ArtistScriptReader`, `PanelModelSheetBlock` chuyển sang `shared/`) | AIIMG-03 |
+| 4 | Kiểm nhất quán nhân vật trên nháp dùng lại kiểm Vision của luồng thường (`ArtistVisualConsistencyPanel`, `POST /api/panels/{panelId}/check-image-consistency` làm mẫu); kết quả **chỉ cảnh báo**, không chặn Editor chốt ảnh | AIIMG-03 |
+| 5 | Sinh lại có thể gửi ảnh nháp cũ làm tham chiếu kèm yêu cầu sửa; so nháp dùng lại `AiVersionGraphModal` | AIIMG-03 |
+| 6 | Giữ nhà cung cấp hiện có (Gemini `gemini-2.5-flash-image`, dự phòng Cloudflare FLUX-1-schnell). Không thêm provider, không làm sửa vùng ảnh (inpainting) trong đợt này | — |
+| 7 | Giữ Q45: ảnh AI là thành phẩm do Editor chốt, không qua Artist | — |
+| 8 | Gỡ nốt AI khỏi Artist: Download / DownloadPage / RunThumbnail / `AiWorkflowType.Artist` trả 403 cho Artist; bàn vẽ bỏ `PanelAiTools`, `AiBackgroundQuestionsModal`, `pf_pending_ai_downloads_v1` | AIIMG-10 |
+| 9 | Nghiệm thu đầu-cuối trên Postgres và app local: Series AI từ tạo Series → kịch bản → Gate 1 → ảnh → lớp chữ → nộp → Producer duyệt → bàn giao | AIIMG-08 |
+
+Không đụng phần "ẩn mẫu quy trình khi bật AI" ở modal tạo Series: thuộc TASK-53.2.
