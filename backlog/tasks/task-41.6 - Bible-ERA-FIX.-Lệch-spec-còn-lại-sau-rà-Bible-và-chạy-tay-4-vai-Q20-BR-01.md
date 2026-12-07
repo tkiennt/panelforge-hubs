@@ -68,6 +68,8 @@ Sửa dòng trên: #9 và nửa đầu #5 đã xong ở phiên khác (hub df4724
 
 2026-12-06 FE `78a5b0e1` (trungkien): #1 Writer bấm 'Xác nhận tạo hình' trên concept đang chờ trong workbench (bibleService.endorseRevision), Editor thấy dấu đã xác nhận; #7 ô chọn thời kỳ ở Gate/cast hiện đúng bản đang kế thừa và ẩn bản cũ hơn cùng thời kỳ (visibleRevisionOptions). Vitest BibleEntityDetailModal, ChapterCastEntityCard. Còn mở: #6 (DB deploy, phiên cloud không truy cập được), panel 'Hồ sơ' ở rail trái artist desk chưa theo thời kỳ đã gắn (thấp), form nộp concept của Artist nên để trường nội dung chỉ đọc.
 
+2026-12-07: Đã truy vấn chỉ đọc PostgreSQL local. Database hiện tại không có hai ID Dragonball của YAMCHA/KRILLIN ghi ở biên bản 2026-12-05 và không có dòng khớp mẫu lỗi DetailsJson hoặc snapshot. Kết quả này không xác minh lại bản ghi trên DB dev cũ. Chưa có kết nối chỉ đọc tới DB deploy nên AC #6 vẫn mở.
+
 2026-12-07 Kiên chốt không xử lý dữ liệu cũ: bỏ AC #6 (dọn DetailsJson YAMCHA/KRILLIN và kiểm DB deploy). 3 snapshot hỏng YAMCHA v3, v4 và KRILLIN v2 để nguyên, không tạo bản thay thế, không chạy truy vấn trên DB deploy. Lỗi gây hỏng đã sửa trong DTO nên dữ liệu mới không bị ảnh hưởng. Còn hai việc FE nhỏ nằm ngoài AC: panel 'Hồ sơ' ở rail trái artist desk chưa theo thời kỳ đã gắn, và form nộp concept của Artist nên để trường nội dung chỉ đọc.
 <!-- SECTION:NOTES:END -->
 
