@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-07T06:00:51Z'
+updated_date: '2026-12-07T06:09:56Z'
 labels:
   - bible
   - frontend
@@ -34,3 +35,13 @@ Hiện trạng: Bảng việc đã có làn GateBlock (`shared/features/task-boa
 - [ ] #3 GateBlock không xuất hiện trong Việc của tôi của Producer
 - [ ] #4 Khối ẩn khi không có chương nào bị chặn; chuỗi mới có đủ vi/en và dùng primitive trong shared/ui
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-07 đã làm thử rồi hoàn tác theo yêu cầu Kiên (chưa làm). Cách làm dùng khi làm lại:
+- Màn đích: `roles/producer/views/SeriesOverviewView.tsx`, cột phải ngay dưới `panel-stage-or-readiness` (quanh dòng 1001). Không cần đổi BE.
+- Tách component mới `roles/producer/views/series-overview/BibleGateBlockPanel.tsx`: `useQuery` với đúng key của Bảng việc `['bible-work-cells', seriesId, 'all']` gọi `bibleService.getBibleWorkCells(seriesId, false)` để số liệu khớp, lọc `kind === 'GateBlock'`, sắp theo `chapterNumber`; mỗi dòng là `<button>` hiện `Ch.N · tiêu đề` và `blockerCount` mục đang chặn, bấm gọi `handleOpenPreChapter` có sẵn (mở `production?chapter=…&tab=pre`). Dùng `Panel` của `shared/ui/dashboard` (icon, count) và `InlineRetry` khi lỗi; ẩn khi không có chương bị chặn.
+- Chuỗi đặt ở `production.producerOverview.panels.*`; i18n dự án dùng `{count}` một cặp ngoặc và số nhiều qua hậu tố `_one`/`_other`.
+- `SeriesOverviewView.test.tsx` chưa mock `@/services/bible.service`; khi thêm panel phải mock `getBibleWorkCells` (mặc định `[]`), dùng `bibleCell` trong `src/test/bibleCells.ts` để dựng ô GateBlock khi viết test.
+<!-- SECTION:NOTES:END -->
