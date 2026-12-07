@@ -3,10 +3,11 @@ id: TASK-54.1
 title: >-
   [Real-time] RT-01. [BE] Ngắt kết nối hub khi hết quyền và chặn WebSocket từ
   origin lạ
-status: To Do
-assignee: []
+status: Done
+assignee:
+  - '@codex'
 created_date: '2026-12-07T04:22:36Z'
-updated_date: '2026-12-07T04:22:57Z'
+updated_date: '2026-12-07T04:51:55Z'
 labels:
   - signalr
   - be
@@ -27,8 +28,26 @@ Quyền chỉ được kiểm một lần lúc bắt tay và lúc JoinChapter/Jo
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Kết nối tới cả 3 hub bị đóng khi access token của kết nối đó hết hạn
-- [ ] #2 Khi một thành viên bị gỡ khỏi Series hoặc tài khoản bị khoá, các kết nối hub đang mở của người đó không còn nhận sự kiện của Series/chương/run liên quan
-- [ ] #3 Request tới /api/hubs/* có header Origin không nằm trong Cors:AllowedOrigins bị từ chối; request không có Origin (client không phải trình duyệt) vẫn theo luật xác thực hiện có
-- [ ] #4 Test tự động phủ: origin lạ bị từ chối, origin hợp lệ vào được, thành viên bị gỡ không còn nhận sự kiện
+- [x] #1 Kết nối tới cả 3 hub bị đóng khi access token của kết nối đó hết hạn
+- [x] #2 Khi một thành viên bị gỡ khỏi Series hoặc tài khoản bị khoá, các kết nối hub đang mở của người đó không còn nhận sự kiện của Series/chương/run liên quan
+- [x] #3 Request tới /api/hubs/* có header Origin không nằm trong Cors:AllowedOrigins bị từ chối; request không có Origin (client không phải trình duyệt) vẫn theo luật xác thực hiện có
+- [x] #4 Test tự động phủ: origin lạ bị từ chối, origin hợp lệ vào được, thành viên bị gỡ không còn nhận sự kiện
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Áp dụng kiểm tra Origin, hạn kết nối và quyền nhận sự kiện cho các hub. Kiểm thử ca thu hồi quyền và Origin.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Kiểm thử loopback xác nhận cả ba kết nối đóng khi vé xác thực hết hạn. Kiểm thử middleware phủ Origin hợp lệ, lạ, rỗng và vắng mặt. Kiểm thử EF và Chromium cục bộ xác nhận Artist bị gỡ ngừng nhận sự kiện, Editor vẫn nhận. Có kiểm thử tài khoản bị khoá và phiên bị thu hồi.
+<!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Áp dụng hạn xác thực và chính sách Origin cho cả ba hub. Kiểm tra lại phiên, tài khoản và quyền tài nguyên trước khi phát.
+<!-- SECTION:FINAL_SUMMARY:END -->

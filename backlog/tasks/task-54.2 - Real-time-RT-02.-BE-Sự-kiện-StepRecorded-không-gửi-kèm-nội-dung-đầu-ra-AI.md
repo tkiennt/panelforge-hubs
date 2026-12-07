@@ -1,9 +1,11 @@
 ---
 id: TASK-54.2
 title: '[Real-time] RT-02. [BE] Sự kiện StepRecorded không gửi kèm nội dung đầu ra AI'
-status: To Do
-assignee: []
+status: Done
+assignee:
+  - '@codex'
 created_date: '2026-12-07T04:22:37Z'
+updated_date: '2026-12-07T04:51:58Z'
 labels:
   - signalr
   - be
@@ -24,7 +26,25 @@ AiStreamPublisher gửi StepRecorded kèm outputJson cùng nhiều trường kh�
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Payload StepRecorded không còn outputJson, errorMessage chi tiết hay trường nội dung nào khác ngoài định danh và trạng thái của bước/run
-- [ ] #2 AI panel trên FE vẫn hiển thị đúng tiến độ và kết quả từng bước sau thay đổi
-- [ ] #3 Hợp đồng sự kiện mới được ghi vào tài liệu kiến trúc trong panelforge-hub/docs
+- [x] #1 Payload StepRecorded không còn outputJson, errorMessage chi tiết hay trường nội dung nào khác ngoài định danh và trạng thái của bước/run
+- [x] #2 AI panel trên FE vẫn hiển thị đúng tiến độ và kết quả từng bước sau thay đổi
+- [x] #3 Hợp đồng sự kiện mới được ghi vào tài liệu kiến trúc trong panelforge-hub/docs
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Giới hạn StepRecorded thành định danh và trạng thái. Kiểm tra nơi dùng và đồng bộ tài liệu.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Kiểm thử publisher so khớp sáu trường của StepRecorded. Kiểm thử AiAssistPanel xác nhận tải dữ liệu run qua API sau tín hiệu; bảng hợp đồng trong docs/architecture/deployment-architecture.md khớp mã.
+<!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+StepRecorded chỉ gửi runId, stepIndex, agent, round, succeeded và runStatus. AI panel lấy dữ liệu đầy đủ từ API có kiểm quyền.
+<!-- SECTION:FINAL_SUMMARY:END -->

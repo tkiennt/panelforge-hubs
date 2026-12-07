@@ -349,14 +349,16 @@ sequenceDiagram
     API->>DB: Chapter: Approved -> HandedOff
     API-->>FE: 200 OK (Handoff Complete)
 
-    %% Publisher tạo bản dựng xuất bản (Export)
-    Publisher->>FE: Bấm "Xuất bản file phát hành" (Trigger Export)
-    FE->>API: POST /api/chapters/{chapterId}/export (TargetResolution, Watermark)
+    %% Producer tạo bản xuất chương (Export)
+    Producer->>FE: Chọn mẫu và yêu cầu xuất chương
+    FE->>API: POST /api/chapters/{chapterId}/exports (PresetCode)
     API->>Worker: Đẩy tác vụ vào Background Queue (ExportJob)
     API-->>FE: 202 Accepted (JobId: "job-99182")
     
     Worker->>Worker: Flattening Layers + Ghép bóng thoại + Nén WebP
-    Worker->>DB: Cập nhật ExportJob: Completed, lưu URL file kết xuất
+    Worker->>DB: Lưu trạng thái và kết quả vào ExportJob
+    FE->>API: Poll GET /api/chapters/{chapterId}/exports khi còn job đang chạy
+    API-->>FE: Trạng thái và kết quả từng job
 ```
 
 ### 6.2 Các Hướng Xử Lý Lỗi Điển Hình
@@ -369,11 +371,7 @@ sequenceDiagram
   - Frontend hiển thị Bảng điều khiển vi phạm (Gate 3 Blocker Checklist), bấm vào dòng vi phạm sẽ nhảy thẳng đến trang/panel cần giải quyết.
 
 #### Case 6.2: Tiến Trình Xuất File Nền Bị Thất Bại (Background Export Job Crash)
-* **Mã lỗi:** Job Status `Failed` (`ERR_EXPORT_PROCESSING_FAILED`).
-* **Nguyên nhân:** Hết bộ nhớ (OOM) khi xử lý trang có độ phân giải siêu cao (> 8K), hoặc thiếu file layer gốc trên Cloudflare R2.
-* **Hướng xử lý:**
-  1. Worker tự động thử lại tối đa 3 lần (Retry Policy with Exponential Backoff).
-  2. Nếu sau 3 lần vẫn lỗi: Đánh dấu Job `Failed`, ghi log StackTrace và thông báo qua SignalR tới màn hình của Publisher kèm nút "Thử lại với độ phân giải thấp hơn (Downscale to 4K)".
+Worker đánh dấu job `Failed` kèm lý do, ghi log và lưu thông báo `ExportFailed` cho người yêu cầu. Màn xuất chương poll `GET /api/chapters/{chapterId}/exports` mỗi 3 giây khi còn job đang chạy và hiển thị kết quả của job. Người dùng có thể tạo job mới để thử lại.
 
 ---
 
@@ -466,8 +464,10 @@ sequenceDiagram
     else Hợp lệ toàn bộ
         API->>DB: PaymentTransaction: Completed
         API->>DB: Cộng số dư Wallet balance: +50.000 VNĐ
-        API->>App: Gửi SignalR Socket thông báo số dư mới
         API-->>SePay: 200 OK (Reconciled)
+        App->>API: Poll GET /api/wallet/transactions/{orderCode}/status
+        API-->>App: Trả về trạng thái đã xác nhận
+        App->>API: GET /api/wallet/me để tải lại số dư
     end
 
     %% Mở khóa đọc truyện (Paywall)
@@ -532,12 +532,12 @@ Dưới đây là bảng tổng hợp đầy đủ các mã lỗi nghiệp vụ 
 | `ERR_PRICING_MODEL_REQUIRED` | 409 | Publishing / Edition | Xuất bản khi chưa cấu hình Free hoặc Paid (D4). | Vào phần Cấu hình giá thiết lập loại truy cập và giá tiền trước khi xuất bản. |
 | `ERR_SCRIPT_VERSION_OUTDATED` | 409 | Pre-Production / Gate 1 | Kịch bản có bản nộp mới hơn bản Producer đang duyệt (Q26/SCR-41). | Tải lại trang để Producer kiểm tra phiên bản kịch bản mới nhất trước khi bấm Bắt đầu sản xuất. |
 | `ERR_CANNOT_RESTORE_APPROVED_ARTWORK` | 409 | Production / Artwork | Khôi phục bản vẽ cũ khi ô task hoặc trang đã đạt `Approved`. | Editor phải thực hiện Reopen ô task (REV-09) trước khi cho phép khôi phục bản vẽ cũ. |
-| `ERR_AI_STREAM_UNAUTHORIZED` | 401/403 | AI Copilot / Realtime | Kết nối SignalR `AiStreamHub` không có token hợp lệ hoặc không thuộc Series. | Gửi kèm cookie `pf_access` và header `X-Requested-With`; tài khoản phải là thành viên trong Series. |
+| `ERR_AI_STREAM_UNAUTHORIZED` | 401/403 | AI Copilot / Realtime | Kết nối SignalR `AiStreamHub` không có token hợp lệ hoặc không thuộc Series. | Gửi cookie `pf_access` từ origin được phép. Phiên và quyền xem run phải còn hiệu lực. |
 | `ERR_IMMUTABLE_HISTORY_VIOLATION` | 500 | Core / Persistence Guard | Cố ý thực hiện UPDATE hoặc DELETE trên bảng lịch sử bất biến. | Vi phạm `PanelForgeDbContext.EnforceAppendOnly()`. Chỉ được phép INSERT bản ghi mới, tuyệt đối không sửa lịch sử. |
 | `ERR_EDITION_NOT_PUBLISHED` | 404 | Reader / Paywall | Yêu cầu đọc ngôn ngữ chưa được phát hành chính thức. | Trả về 404 Not Found cách ly, hướng dẫn độc giả chọn ngôn ngữ đã phát hành. |
 | `ERR_INSUFFICIENT_FUNDS` | 402 | Reader / Wallet | Số dư ví tiền VNĐ của độc giả nhỏ hơn giá ấn bản. | Điều hướng độc giả sang màn hình Nạp tiền qua mã VietQR SePay. |
 | `ERR_PAYMENT_TRANSACTION_EXPIRED`| 400 | Payment / SePay | Chuyển tiền vào đơn hàng nạp đã quá thời hạn 15 phút. | Hệ thống chuyển vào mục Suspense; Admin sẽ kiểm tra và cộng tiền thủ công. |
-| `ERR_EXPORT_PROCESSING_FAILED` | 500 | Background Service | Tiến trình Render trang xuất bản bị lỗi bộ nhớ hoặc đứt file. | Kích hoạt cơ chế tự động Retry; nếu thất bại chọn nén ảnh xuống chuẩn 4K. |
+| `Failed` | Trạng thái job | Background Service | Worker gặp lỗi khi dựng hoặc lưu file xuất. | Xem lý do trên màn xuất chương rồi tạo job mới để thử lại. |
 
 ---
 
