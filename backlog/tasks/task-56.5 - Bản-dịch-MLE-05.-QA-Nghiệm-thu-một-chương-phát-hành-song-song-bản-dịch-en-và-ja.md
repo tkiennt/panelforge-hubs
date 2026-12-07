@@ -1,11 +1,12 @@
 ---
 id: TASK-56.5
 title: >-
-  [Bản dịch] MLE-05. [QA] Nghiệm thu một chương phát hành ba ngôn ngữ dịch song
-  song
+  [Bản dịch] MLE-05. [QA] Nghiệm thu một chương phát hành song song bản dịch en
+  và ja
 status: To Do
 assignee: []
 created_date: '2026-12-07T06:22:01Z'
+updated_date: '2026-12-07T06:24:58Z'
 labels:
   - translation
   - qa
@@ -28,9 +29,9 @@ Cần xác nhận trên app local với Postgres rằng các ấn bản của nh
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Một chương có 3 ngôn ngữ dịch được Producer mở trong một lần, giao 3 người dịch khác nhau
-- [ ] #2 Một ngôn ngữ bị Editor trả sửa và một ngôn ngữ bị Producer mở lại trong khi ngôn ngữ còn lại vẫn đi tiếp tới phát hành
-- [ ] #3 Dịch máy cho từng ngôn ngữ trừ quota đúng đơn vị, ghi đúng provider
+- [ ] #1 Producer mở ấn bản en và ja của một chương trong một lần, chạy cả hai cách giao: hai người dịch khác nhau, và cùng một người cho cả hai ngôn ngữ
+- [ ] #2 Ấn bản en bị Editor trả sửa rồi bị Producer mở lại trong khi ja vẫn đi tiếp tới phát hành
+- [ ] #3 Dịch máy vi→en và vi→ja trừ quota đúng đơn vị, ghi đúng provider
 - [ ] #4 Reader mua một ngôn ngữ chỉ đọc được ngôn ngữ đó trên cả web và mobile
 - [ ] #5 Kết quả chạy và lỗi tìm thấy ghi vào task; lỗi tách thành task con riêng
 <!-- AC:END -->

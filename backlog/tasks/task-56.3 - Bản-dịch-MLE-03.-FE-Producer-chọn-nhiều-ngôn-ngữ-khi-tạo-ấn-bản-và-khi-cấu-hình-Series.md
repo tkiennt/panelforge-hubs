@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-07T06:21:59Z'
+updated_date: '2026-12-07T06:24:57Z'
 labels:
   - translation
   - frontend
@@ -27,10 +28,10 @@ Màn Producer hiện chỉ chọn được một ngôn ngữ khi giao bản dị
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Cài đặt Series cho Producer chọn nhiều ngôn ngữ phát hành từ danh mục BE trả về; bị chặn bỏ ngôn ngữ thì hiện lý do từ API
-- [ ] #2 Form tạo ấn bản dịch cho chọn nhiều ngôn ngữ cùng lúc, mỗi ngôn ngữ có ô người dịch và hạn; ngôn ngữ đã mở hiện là đã mở và không chọn được
+- [ ] #1 Cài đặt Series cho Producer chọn ngôn ngữ phát hành en, ja hoặc cả hai từ danh mục BE trả về; ngôn ngữ gốc hiện cố định là tiếng Việt; bị chặn bỏ ngôn ngữ thì hiện lý do từ API
+- [ ] #2 Form tạo ấn bản dịch cho chọn nhiều ngôn ngữ cùng lúc, mỗi ngôn ngữ có ô người dịch và hạn; chọn được cùng một người cho nhiều ngôn ngữ; ngôn ngữ đã mở hiện là đã mở và không chọn được
 - [ ] #3 Lỗi từ API chỉ ra ngôn ngữ nào hỏng, không đóng form, giữ lựa chọn đã nhập
-- [ ] #4 Danh sách ấn bản của chương, bàn dịch, màn duyệt dịch của Editor và màn Publisher hiển thị đúng tên mọi ngôn ngữ mới, không còn ghi cứng vi/en
+- [ ] #4 Danh sách ấn bản của chương, bàn dịch, màn duyệt dịch của Editor và màn Publisher hiển thị đúng tiếng Nhật, không còn ghi cứng vi/en
 - [ ] #5 Chuỗi mới có đủ vi/en; dùng primitive trong shared/ui
-- [ ] #6 Test Vitest cho chọn nhiều ngôn ngữ, ngôn ngữ đã mở bị khoá và hiển thị lỗi theo ngôn ngữ
+- [ ] #6 Test Vitest cho chọn nhiều ngôn ngữ, cùng người cho nhiều ngôn ngữ, ngôn ngữ đã mở bị khoá và hiển thị lỗi theo ngôn ngữ
 <!-- AC:END -->
