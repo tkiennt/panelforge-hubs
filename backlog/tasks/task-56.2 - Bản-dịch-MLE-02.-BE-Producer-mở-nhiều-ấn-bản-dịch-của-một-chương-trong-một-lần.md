@@ -6,7 +6,7 @@ title: >-
 status: Done
 assignee: []
 created_date: '2026-12-07T06:21:58Z'
-updated_date: '2026-12-07T07:37:06Z'
+updated_date: '2026-12-07T08:06:16Z'
 labels:
   - translation
   - backend
@@ -22,7 +22,7 @@ ordinal: 391000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Producer hiện mở ấn bản dịch từng ngôn ngữ một, mỗi lần chọn một người dịch. Khi Series phát hành cả en và ja, Producer cần chọn nhiều ngôn ngữ trong một lần, mỗi ngôn ngữ kèm người dịch và hạn. Theo Master Spec Q48 (b), giao cùng một người cho nhiều ngôn ngữ hay mỗi ngôn ngữ một người là tuỳ Producer. Cần danh mục ngôn ngữ của MLE-01.
+Producer hiện mở ấn bản dịch từng ngôn ngữ một, mỗi lần chọn một người dịch. Khi Series phát hành cả en và ja, Producer cần chọn nhiều ngôn ngữ trong một lần, mỗi ngôn ngữ kèm người dịch và hạn. Theo Master Spec Q49 (b), giao cùng một người cho nhiều ngôn ngữ hay mỗi ngôn ngữ một người là tuỳ Producer. Cần danh mục ngôn ngữ của MLE-01.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
@@ -67,7 +67,7 @@ Endpoint cũ **POST /api/chapters/{chapterId}/editions/{lang}/open** giữ nguy�
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-The Producer opens several translation editions of a chapter in one request (Q48b).
+The Producer opens several translation editions of a chapter in one request (Q49b).
 
 Changes (BE 2eb1f58e, d7cb43be):
 - `OpenEditionsCommand` + `POST /api/chapters/{chapterId}/editions/open` take `{ editions: [{ languageCode, assigneeUserId, dueDate }] }`.

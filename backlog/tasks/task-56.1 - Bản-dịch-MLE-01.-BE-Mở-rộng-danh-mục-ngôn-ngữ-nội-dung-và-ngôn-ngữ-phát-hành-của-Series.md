@@ -6,7 +6,7 @@ title: >-
 status: Done
 assignee: []
 created_date: '2026-12-07T06:21:57Z'
-updated_date: '2026-12-07T07:37:04Z'
+updated_date: '2026-12-07T08:06:15Z'
 labels:
   - translation
   - backend
@@ -20,7 +20,7 @@ ordinal: 390000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Danh mục ngôn ngữ nội dung ở BE hiện chỉ có vi và en, nên Series không khai báo được tiếng Nhật và mọi API theo `lang` đều từ chối mã `ja`. Đây là nền cho các task MLE còn lại. Theo Master Spec Q48: ngôn ngữ nội dung là `vi`, `en`, `ja`; gốc luôn là `vi`; `en` và `ja` là ngôn ngữ dịch.
+Danh mục ngôn ngữ nội dung ở BE hiện chỉ có vi và en, nên Series không khai báo được tiếng Nhật và mọi API theo `lang` đều từ chối mã `ja`. Đây là nền cho các task MLE còn lại. Theo Master Spec Q49: ngôn ngữ nội dung là `vi`, `en`, `ja`; gốc luôn là `vi`; `en` và `ja` là ngôn ngữ dịch.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
@@ -63,7 +63,7 @@ Không có migration: cột ngôn ngữ là varchar, không có check constraint
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-Content languages are now vi, en, ja (Q48). vi is the fixed original; en and ja are translation languages.
+Content languages are now vi, en, ja (Q49). vi is the fixed original; en and ja are translation languages.
 
 Changes (BE d5701897, 48f49dd0):
 - `ContentLanguages` adds `ja`. `GET /api/languages` returns the catalog with names.

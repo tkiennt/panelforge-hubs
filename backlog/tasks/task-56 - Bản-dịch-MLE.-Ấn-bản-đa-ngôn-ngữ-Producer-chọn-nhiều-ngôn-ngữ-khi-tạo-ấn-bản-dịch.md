@@ -6,7 +6,7 @@ title: >-
 status: Done
 assignee: []
 created_date: '2026-12-07T06:21:06Z'
-updated_date: '2026-12-07T08:04:42Z'
+updated_date: '2026-12-07T08:06:17Z'
 labels:
   - translation
   - edition
@@ -27,7 +27,7 @@ ordinal: 389000
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Spec (BR-34, mục 7 phần mở đầu) cho mỗi cặp (Chương, Ngôn ngữ) là một ấn bản riêng, nhưng hệ thống hiện chỉ biết hai ngôn ngữ: tiếng Việt (gốc) và tiếng Anh. Nên một Series chỉ phát hành được tối đa một bản dịch, và Producer mở ấn bản dịch từng ngôn ngữ một. Studio muốn phát hành cùng chương sang thị trường Nhật thì không làm được.
 
-Quyết định của Kiên (2026-12-07, Master Spec Q48):
+Quyết định của Kiên (2026-12-07, Master Spec Q49):
 - (a) Ngôn ngữ nội dung: `vi`, `en`, `ja`.
 - (b) Khi chọn nhiều ngôn ngữ, mỗi ngôn ngữ có người dịch và hạn riêng; giao cùng một người cho nhiều ngôn ngữ hay mỗi ngôn ngữ một người là tuỳ Producer.
 - (c) Ngôn ngữ gốc của mọi Series cố định là tiếng Việt; `en` và `ja` là ngôn ngữ dịch.
@@ -55,7 +55,7 @@ Liên quan: TASK-10 (luồng dịch máy và ấn bản đã xong cho cặp vi�
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-Multilingual editions (Q48): content languages are vi/en/ja. The original is always vi. The Producer opens several translation editions at once, each language with its own translator and due date.
+Multilingual editions (Q49): content languages are vi/en/ja. The original is always vi. The Producer opens several translation editions at once, each language with its own translator and due date.
 
 Merged locally into `trungkien`, not pushed:
 - BE `785f7460`: d5701897, 2eb1f58e, 48f49dd0, ff77ffd2, 45854e4d, d7cb43be.
@@ -73,7 +73,7 @@ What changed:
 D5 and BR-06 are unchanged. Every action stays per language (proven by `MultilingualEditionsAcceptanceTests`). The quota unit is unchanged (TASK-10.4 is still open).
 
 Docs updated:
-- Master Spec: Module 2 and Q48.
+- Master Spec: Module 2 and Q49.
 - Ubiquitous Language: ContentLanguage and translation language.
 - Plan 11: translation rules and the new endpoint.
 - Plan 12: SFX-09 partly done; vertical CJK text is still deferred.
@@ -88,4 +88,6 @@ Still open:
 - One existing failure: `EditionBalloonChangeRequestTests.ApproveEdition_WhenAllPagesApproved_DoesNotRequireChapterApproved` (since a6ef2bec).
 - ESLint was not run.
 - Vertical Japanese text and SFX fonts for ja are not done.
+
+Note: the decision was renumbered from Q48 to Q49 because origin/trungkien already uses Q48 for TASK-34.
 <!-- SECTION:FINAL_SUMMARY:END -->
