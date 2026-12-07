@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-05T08:04:36Z'
-updated_date: '2026-12-07T05:17:20Z'
+updated_date: '2026-12-07T06:01:33Z'
 labels:
   - bible
   - my-work
@@ -53,12 +53,12 @@ Related: the plan 17 / CTR work, run in a separate session, is changing MyWorkVi
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Kiên has decided Q-a…Q-e in plan 18 and the decisions are recorded in the plan
+- [x] #1 Kiên has decided Q-a…Q-e in plan 18 and the decisions are recorded in the plan
 - [x] #2 Artist, Editor, Writer and Producer each see their Bible work (by the 4 kinds in plan 18) in "Việc của tôi" at series and cross-studio level
 - [x] #3 Bible cards on the task board are read-only, cannot be assigned, and open the right Bible entry or chapter
 - [ ] #4 The Bible count matches across the sidebar badge, Việc của tôi, the task board, and Pre-production for the same series
 - [x] #5 No new entity, state or role; Bible artist assignment is nullable columns on existing Bible tables per Q-a; design-queue API changes are additive only
-- [ ] #6 Subtasks BWC-BE, BWC-BE-MW, BWC-FE-MW, BWC-FE-TB and BWC-QA are Done
+- [ ] #6 Subtasks BWC-BE, BWC-BE-MW, BWC-FE-MW, BWC-FE-TB, BWC-QA, BWC-QC-FE (TASK-44.8) and BWC-QD-FE (TASK-44.9) are Done
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -71,4 +71,6 @@ Related: the plan 17 / CTR work, run in a separate session, is changing MyWorkVi
 2026-12-07: Xác minh AC #5. TASK-44.1/.2 suy ra ô việc từ trạng thái hiện hữu. TASK-44.6 chỉ lưu người vẽ trên BibleEntry/BibleEntryRevision, không thêm thực thể giao việc, trạng thái Bible hay vai mới. Đối chiếu với DTO trước 605578d7 và gọi design-queue thật ở local (One Piece): giữ toàn bộ trường cũ, thêm 3 trường phân công tuỳ chọn. 15 test BE và 29 test FE liên quan qua. Plan 18 §8 ghi Kiên chốt Q-a; Q-b đến Q-e được triển khai và mô tả trong TASK-44.1 nhưng vẫn ghi dưới cột Đề xuất, chưa có biên bản Kiên chốt nên giữ AC #1 mở. AC #6 chờ TASK-44.5.
 
 2026-12-07 — TASK-44.5 đã chạy đủ vòng local trên One Piece chương 2 với bốn vai. API series/xuyên studio khớp ID ô việc, và GateBlock khớp Tiền kỳ từ 1 về 0 khi khóa Canon. Chrome tái hiện hai lỗi: thiếu thẻ Bible trong Phân công Tiền kỳ của Editor/Producer (TASK-44.5.1) và đích mở ô Artist từ Tổng quan series thiếu revisionId (TASK-44.5.2). Mở lại AC #4 do lệch bề mặt trên luồng thật. AC #6 chờ TASK-44.5; AC #1 vẫn chờ Kiên xác nhận Q-b đến Q-e.
+
+2026-12-07 Kiên chốt Q-b…Q-e, ghi ở plan 18 §8. Q-b: đồng ý (ConceptSubmitted vẫn hiện cho Artist, chỉ xem, không đếm; code khớp vì ô việc suy ra EditorLock). Q-c: hạn là hạn Editor đặt khi giao, Editor thấy hạn chương để tham khảo; ô hiển thị assignmentDueDate ?? earliestWaitingDueDate; form giao còn thiếu hạn chương → TASK-44.8. Q-d: đồng ý; Tổng quan series Producer còn thiếu GateBlock → TASK-44.9. Q-e: mô tả nhân vật là nguyên tác của Writer, Artist sửa; code khớp (ReworkRequired chỉ là ArtistDesign). AC #1 tick; AC #6 thêm 44.8, 44.9.
 <!-- SECTION:NOTES:END -->
