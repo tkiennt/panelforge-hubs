@@ -3,8 +3,9 @@ id: TASK-34
 title: >-
   [Editor] Vòng duyệt: Editor và Producer đọc cả chương liền mạch, ghim góp ý
   (Q31)
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@codex'
 created_date: '2026-12-03T07:59:37Z'
 updated_date: '2026-12-07T05:17:18Z'
 labels:
@@ -38,6 +39,12 @@ Hiện trạng (rà soát 2026-12-07): `ReadTab` đã có chế độ đọc li�
 - [ ] #4 Chuỗi giao diện có đủ vi/en; có test cho ghim góp ý của Editor và quyền chuyển phiếu sửa
 - [ ] #5 Nhật ký quyết định của Master Spec ghi Q27 áp dụng cho chuyển góp ý thành phiếu sửa, sửa dòng Q31 cho khớp
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Tái dùng trình đọc cuộn và ghim góp ý của SeriesReader cho chương được mở từ Editor/Producer. Đồng bộ ghim về tab duyệt trang, giới hạn chuyển phiếu sửa cho Producer và chạy test liên quan.
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
