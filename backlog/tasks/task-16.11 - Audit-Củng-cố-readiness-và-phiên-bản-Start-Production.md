@@ -1,10 +1,11 @@
 ---
 id: TASK-16.11
 title: '[Audit] Củng cố readiness và phiên bản Start Production'
-status: To Do
-assignee: []
+status: Done
+assignee:
+  - codex
 created_date: '2026-12-01T05:51:23Z'
-updated_date: '2026-12-05T08:47:52Z'
+updated_date: '2026-12-07T04:34:25Z'
 labels:
   - workflow-audit
 dependencies: []
@@ -25,11 +26,25 @@ IMP-1.1/1.3/1.5; 1.2/1.4 tùy chọn. BC-04/05/06 chi phối thay đổi nghiệ
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Chỉ bắt đầu với phiên bản script dự kiến; giải thích chặn Era/Crowd bằng dữ liệu server; phủ PP-04/06/07/08.
+- [x] #1 Chỉ bắt đầu với phiên bản script dự kiến; giải thích chặn Era/Crowd bằng dữ liệu server; phủ PP-04/06/07/08.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Chặn yêu cầu Start Production thiếu ID bản nộp trước khi ghi dữ liệu. Giữ lỗi xung đột khi phiên bản đã đổi. Kiểm tra luồng modal, lý do readiness từ API, quy tắc Era và Crowd theo BC-05/06. Chạy PP-04/06/07/08 theo phạm vi.
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 03/12 kiểm code: IMP-1.1 chưa làm (`ChapterCastGate.cs:168-177,213` vẫn lùi về revision khoá mới nhất của mọi biến thể khi chưa gắn). IMP-1.3 chưa làm (`StartChapterProductionCommand.cs:30,91` vẫn cho `ExpectedSubmittedVersionId` null). IMP-1.5 làm dở: quyền Crowd tách sang TASK-39 (`BibleController.cs:516` cho Writer, Producer, Editor). Phần giải thích chặn biến thể phụ thuộc TASK-28.
+
+Kiểm tra bổ sung: chương cũ có bản đã nộp nhưng thiếu con trỏ vẫn bắt đầu được với đúng phiên bản và ghim phiên bản đó. Bộ test cuối đạt 270 ca backend Release, commit a6ef2bec.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+IMP-1.1/1.3/1.5: Gate 1 bắt buộc ID bản nộp, giữ 409 cho phiên bản đã đổi, dùng biến thể mặc định khi thiếu binding và báo bản Canon thay thế cho binding tự suy ra. Màn Producer hiển thị lý do server và tên Quần chúng được miễn khóa. TASK-39 đã áp dụng quyền Writer. Xác minh PP-04/06/07/08 bằng 44 test backend Release và 33 test frontend. Typecheck và i18n đạt.
+<!-- SECTION:FINAL_SUMMARY:END -->

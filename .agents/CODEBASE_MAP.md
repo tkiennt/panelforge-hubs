@@ -31,6 +31,10 @@
 
 ## 2. QUY TẮC ĐỊNH VỊ NHANH THEO VAI TRÒ (ROLE-BASED QUICK ROUTING)
 
+- **Bắt đầu sản xuất và kiểm tra Era** — `StartChapterProductionCommand.cs`, `ChapterCastGate.cs`, `GetChapterReadinessQuery.cs`. Web hiển thị lý do từ API ở `roles/producer/views/chapter-production/PreProductionTab.tsx`.
+- **Phân vai và bàn làm việc** — `App.tsx` tải phiên và vai từ API. `app/workspaceRoleGuard.ts`, `app/routes.tsx` và `shared/features/production/ContributorChapterFrame.tsx` áp dụng vai và điều hướng theo ô được giao.
+- **Duyệt và bàn giao bản dịch** — `Features/Chapters/Commands/Editions/`, `Features/Chapters/Common/EditionWorkGuard.cs` và `ChapterSnapshotBuilder.cs`. `PageTranslationReview.cs` lưu bản nộp theo trang, còn snapshot của `ChapterEdition` giữ phiên bản canvas để bàn giao và phát hành.
+
 ### A. `backend-expert`
 1. **Business Logic:** Mở thẳng thư mục `PanelForge_FA26SE251/src/PanelForge.Application/Features/<Domain>/Commands` hoặc `Queries`.
 2. **Entity & Enums:** Mở `PanelForge_FA26SE251/src/PanelForge.Domain/Entities/<Domain>/` hoặc `Enums/`.

@@ -3,10 +3,11 @@ id: TASK-42
 title: >-
   [Màn 4 cấp] Đa studio → Đa series → Series → Chương, chung trải nghiệm cho mọi
   vai
-status: To Do
-assignee: []
+status: Done
+assignee:
+  - codex
 created_date: '2026-12-05T08:00:17Z'
-updated_date: '2026-12-06T04:38:11Z'
+updated_date: '2026-12-07T04:34:29Z'
 labels:
   - writer
   - artist
@@ -19,6 +20,7 @@ documentation:
   - docs/note/plans/17_CONTRIBUTOR_SCREENS_PLAN.md
   - docs/V2.6/PANELFORGE_MASTER_SPECIFICATION_V2_6.md
   - docs/spec/DESIGN_RULES.md
+  - docs/audit/ctr-07/CASES.md
 priority: high
 type: feature
 ordinal: 332000
@@ -33,9 +35,9 @@ Kiên 05/12 yêu cầu kế hoạch màn 4 cấp cho ba vai sáng tác. Theo spe
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 Kiên đã chốt Q1–Q8 trong §8 của plan 17 và kết quả được ghi vào plan
-- [ ] #2 Mọi sub-task CTR-01..07 ở trạng thái Done hoặc được Kiên chuyển đi có ghi lý do
-- [ ] #3 Số việc của cùng một người khớp nhau ở cả 4 cấp với ba vai seed
-- [ ] #4 Producer, Editor, Writer, Artist, Letterer, Publisher dùng cùng khung sidebar theo cấp như plan 17 §3.7
+- [x] #2 Mọi sub-task CTR-01..07 ở trạng thái Done hoặc được Kiên chuyển đi có ghi lý do
+- [x] #3 Số việc của cùng một người khớp nhau ở cả 4 cấp với ba vai seed
+- [x] #4 Producer, Editor, Writer, Artist, Letterer, Publisher dùng cùng khung sidebar theo cấp như plan 17 §3.7
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -54,6 +56,8 @@ Phạm vi theo plan 17 §3.2–3.7. Cấp 1–2 gộp vai khi tổng hợp việ
 - UI tham chiếu: Lucian UX/UI Prompt https://lucianlabs.dev/uxui-prompt/ (#124 đo tương phản, #415 breadcrumb, #416 tabs, #439 skeleton, #440 empty state); Linear Triage https://linear.app/docs/triage và Inbox https://linear.app/docs/inbox cho danh sách ưu tiên và hành động theo dòng. Ánh xạ qua --studio-* và giữ phạm vi theme của Shell/Sidebar.
 
 Đề xuất lập từ mã frontend tại workspace ngày 06/12, ảnh có sẵn CTR-07 và SSOT. Mẫu cấp 4 là minh họa thiết kế. Cần bổ sung baseline runtime của Cấp 1–3 và biến thể vai trước khi chốt thay đổi component.
+
+Đối chiếu trạng thái CTR-01–07 và bằng chứng CTR-07; kiểm tra sidebar sáu vai theo mục 3.7 trên studio, chạy kiểm thử liên quan và cập nhật tiêu chí task cha.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -98,4 +102,14 @@ Kiểm tra:
 2026-12-06 · FE dùng chung danh sách việc mở cho cấp tài khoản/studio/series/chương và badge, gồm cả ấn bản dịch. Lưới chương mở bàn theo vai và giữ chương/trang/tab nguồn khi quay về. Breadcrumb dùng chung nhãn tab với khung chương. Đã thu gọn bộ chọn khi nhiều chương và sửa trạng thái phần việc kịch bản ở tổng quan series. Typecheck và i18n đạt. Kiểm bàn Artist/Writer 68/68 và khung chương 10/10 đạt.
 
 2026-12-06 · Commit FE fc412364. Chạy lại bộ test AppShell/Focus, số việc/badge, Tổng quan, khung chương và bàn Letterer đạt 139/139. Bộ test bàn Artist/Writer đạt 68/68. Đã xác minh keep tab nguồn qua test mở bàn và URL quay lại.
+
+07/12: CTR-01–07 đều Done, cùng 8 task con mở rộng. AC3 dựa trên các ca C2 đã đạt ở lần chạy CTR-07 ngày 06/12 (26/26). AC4 đối chiếu mục 3.7 và xác minh qua các test ứng dụng. Studio đạt 146/146 test frontend cho sidebar, FocusWorkspace, tổng quan studio/series, khung chương và các luồng Editor/Publisher. E2E chưa chạy lại trong phiên này.
+
+Sau khi tích hợp các thay đổi phân vai TASK-16.7, chạy lại bộ frontend kết hợp trên studio đạt 358/358 ca, gồm những ca điều hướng và sidebar của TASK-42. Commit frontend 93738841.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Đã nghiệm thu task cha theo quyết định Q1–Q8, trạng thái CTR-01–07, kết quả E2E CTR-07 đã ghi và kiểm thử frontend trên studio. Đủ bốn tiêu chí. Bằng chứng và điều kiện tái chạy nằm trong docs/audit/ctr-07/CASES.md.
+<!-- SECTION:FINAL_SUMMARY:END -->

@@ -1,10 +1,11 @@
 ---
 id: TASK-16.7
 title: '[Audit] Đồng bộ điều hướng và phân tách bàn Artist và Letterer'
-status: To Do
-assignee: []
+status: Done
+assignee:
+  - codex
 created_date: '2026-12-01T05:51:13Z'
-updated_date: '2026-12-05T08:47:31Z'
+updated_date: '2026-12-07T04:21:10Z'
 labels:
   - workflow-audit
 dependencies: []
@@ -25,8 +26,14 @@ IMP-8.1/8.6, phần tùy chọn 8.9. TASK-3 và TASK-11 đã có các desk riên
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Role lấy từ phiên đáng tin cậy; người có Letter cell vào bàn Letterer; thao tác edition không còn ở bàn Artist.
+- [x] #1 Role lấy từ phiên đáng tin cậy; người có Letter cell vào bàn Letterer; thao tác edition không còn ở bàn Artist.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Dùng vai từ trạng thái phiên và membership đã xác minh để chọn route; loại bỏ vai Producer mặc định và quyền Admin suy từ cache. Giữ chuyển hướng các liên kết Letter cũ và quyền truy cập theo ô được giao. Kiểm thử route guard và hai bàn làm việc.
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
@@ -46,3 +53,9 @@ Bằng chứng audit 02/12 (localhost, seed Toei Animation › Dragonball): (1) 
 
 ---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Guard chỉ dùng vai từ phiên và membership đã xác nhận. Không suy quyền Producer/Admin từ cache. Giữ điều hướng ô Letter sang bàn Letterer và chặn Editor ở bàn vẽ Artist. 157 ca route, guard, Artist và Letterer đạt. Typecheck đạt.
+<!-- SECTION:FINAL_SUMMARY:END -->

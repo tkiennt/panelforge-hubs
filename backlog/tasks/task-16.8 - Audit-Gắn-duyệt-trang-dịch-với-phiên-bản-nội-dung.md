@@ -1,10 +1,11 @@
 ---
 id: TASK-16.8
 title: '[Audit] Gắn duyệt trang dịch với phiên bản nội dung'
-status: To Do
-assignee: []
+status: Done
+assignee:
+  - codex
 created_date: '2026-12-01T05:51:15Z'
-updated_date: '2026-12-05T08:47:42Z'
+updated_date: '2026-12-07T04:31:41Z'
 labels:
   - workflow-audit
 dependencies:
@@ -26,8 +27,14 @@ IMP-4.1/4.2; 4.3/4.4 tùy chọn sau khi kiểm kê consumer. TASK-10.6 sở h�
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Kiểm tra phiên bản nguồn/lớp dịch khi duyệt nội dung; phủ TR-05–07, HP-03; dữ liệu cũ vẫn đọc được.
+- [x] #1 Kiểm tra phiên bản nguồn/lớp dịch khi duyệt nội dung; phủ TR-05–07, HP-03; dữ liệu cũ vẫn đọc được.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Gắn bản nộp với fingerprint riêng của lớp dịch. So lại ở duyệt trang, duyệt ấn bản và snapshot Producer. Giữ quy tắc BC-01 khi chỉ nội dung Original thay đổi và giữ tương thích bản duyệt cũ. Phủ TR-05–07 và HP-03 bằng kiểm thử theo module.
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
@@ -40,3 +47,9 @@ Chốt bổ sung 2026-12-02 · Ngưỡng mở quyền dịch từng trang: Penci
 
 03/12 IMP-4.3 làm một phần (BE eb13a95e, FE 72b2dc11): bỏ `SubmitEditionTranslationCommand`, endpoint `editions/{lang}/submit` và nút nộp cả ấn bản ở bàn dịch. Còn giữ endpoint duyệt cả ấn bản `editions/{lang}/review` vì FE còn gọi (ReviewView.tsx, TranslationDeskView.tsx); `ApproveEditionCommand` vẫn đòi ChapterApproved. Duyệt ấn bản thì xoá cờ IsSourceOutdated. IMP-4.1/4.2/4.4 giữ nguyên như ghi chú trước.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Bản nộp lưu phiên bản stream trang và fingerprint của lớp dịch. Duyệt trang, duyệt cả ấn bản và snapshot Producer đều kiểm tra nội dung đã nộp. Nguồn Original đổi chỉ cảnh báo theo BC-01. Migration thêm hai cột nullable để bảo toàn bản cũ. Đã chạy TR-05–07 và HP-03 trong bộ 269 test backend Release, đồng thời kiểm tra SQL migration.
+<!-- SECTION:FINAL_SUMMARY:END -->
