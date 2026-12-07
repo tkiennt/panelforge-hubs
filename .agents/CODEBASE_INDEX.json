@@ -37,8 +37,7 @@
       },
       "mobile": {
         "services": ["panelforge-mobile/lib/services/auth_service.dart"],
-        "screens": ["panelforge-mobile/lib/screens/auth/login_page.dart"],
-        "widgets": ["panelforge-mobile/lib/widgets/auth_modal_sheet.dart"]
+        "screens": ["panelforge-mobile/lib/screens/auth/login_page.dart"]
       }
     },
     "workspace": {
@@ -64,8 +63,8 @@
         "entities": ["PanelForge_FA26SE251/src/PanelForge.Domain/Entities/Content/Series.cs", "PanelForge_FA26SE251/src/PanelForge.Domain/Entities/Content/SeriesMember.cs"]
       },
       "frontend": {
-        "services": ["panelforge-fe/src/services/series.service.ts", "panelforge-fe/src/services/project.service.ts"],
-        "views": ["panelforge-fe/src/roles/producer/views/ProjectDetailView.tsx", "panelforge-fe/src/roles/producer/views/ProjectMembersView.tsx"]
+        "services": ["panelforge-fe/src/services/series.service.ts"],
+        "views": ["panelforge-fe/src/roles/producer/views/SeriesOverviewView.tsx", "panelforge-fe/src/roles/producer/views/SeriesCrewView.tsx", "panelforge-fe/src/roles/producer/views/SeriesSettingsView.tsx"]
       },
       "mobile": {
         "services": ["panelforge-mobile/lib/services/catalog_service.dart"],
@@ -82,7 +81,7 @@
       },
       "frontend": {
         "services": ["panelforge-fe/src/services/chapter.service.ts", "panelforge-fe/src/services/pipeline.service.ts", "panelforge-fe/src/services/assignment.service.ts"],
-        "views": ["panelforge-fe/src/roles/producer/views/ProducerWorkspaceView.tsx", "panelforge-fe/src/roles/editor/views/ChapterReviewView.tsx"]
+        "views": ["panelforge-fe/src/roles/producer/views/ChapterProductionView.tsx", "panelforge-fe/src/roles/editor/views/ChapterReviewView.tsx"]
       },
       "mobile": {
         "services": ["panelforge-mobile/lib/services/catalog_service.dart"],
@@ -127,7 +126,7 @@
       },
       "frontend": {
         "services": ["panelforge-fe/src/services/page.service.ts", "panelforge-fe/src/services/panel.service.ts", "panelforge-fe/src/services/element.service.ts"],
-        "views": ["panelforge-fe/src/roles/artist/views/ArtistDeskView.tsx", "panelforge-fe/src/roles/letterer/views/LetteringWorkspace.tsx"]
+        "views": ["panelforge-fe/src/roles/artist/views/ArtistDeskView.tsx", "panelforge-fe/src/roles/letterer/views/LettererDeskView.tsx"]
       },
       "mobile": null
     },
@@ -151,16 +150,14 @@
       "backend": {
         "controller": "PanelForge_FA26SE251/src/PanelForge.API/Controllers/PreviewLinksController.cs",
         "cqrs_folder": "PanelForge_FA26SE251/src/PanelForge.Application/Features/PreviewLinks",
-        "entities": ["PanelForge_FA26SE251/src/PanelForge.Domain/Entities/Publishing/PreviewLink.cs", "PanelForge_FA26SE251/src/PanelForge.Domain/Entities/Preview/PreviewFeedback.cs"]
+        "entities": ["PanelForge_FA26SE251/src/PanelForge.Domain/Entities/Preview/PreviewLink.cs", "PanelForge_FA26SE251/src/PanelForge.Domain/Entities/Preview/PreviewFeedback.cs"]
       },
       "frontend": {
         "services": ["panelforge-fe/src/services/previewLink.service.ts"],
         "views": ["panelforge-fe/src/shared/modals/PreviewLinksModal.tsx", "panelforge-fe/src/roles/editor/views/ChapterReviewView.tsx"]
       },
       "mobile": {
-        "services": ["panelforge-mobile/lib/services/preview_service.dart"],
-        "screens": ["panelforge-mobile/lib/screens/review/review_canvas_page.dart", "panelforge-mobile/lib/screens/review/review_hub_page.dart"],
-        "widgets": ["panelforge-mobile/lib/widgets/watermark_overlay.dart", "panelforge-mobile/lib/widgets/sketch_drawing_dialog.dart", "panelforge-mobile/lib/widgets/annotation_sheet.dart"]
+        "widgets": ["panelforge-mobile/lib/widgets/watermark_overlay.dart"]
       }
     },
     "catalog_and_reader": {
@@ -207,7 +204,7 @@
       },
       "frontend": {
         "services": ["panelforge-fe/src/services/export.service.ts"],
-        "views": ["panelforge-fe/src/roles/producer/views/ExportView.tsx"]
+        "views": ["panelforge-fe/src/roles/producer/components/ChapterExportPanel.tsx"]
       },
       "mobile": {
         "services": ["panelforge-mobile/lib/services/cbz_package_service.dart"],

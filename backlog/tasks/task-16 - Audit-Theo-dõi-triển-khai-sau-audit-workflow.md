@@ -1,11 +1,11 @@
 ---
 id: TASK-16
 title: '[Audit] Theo dõi triển khai sau audit workflow'
-status: In Progress
+status: Done
 assignee:
   - codex
 created_date: '2026-12-01T05:50:52Z'
-updated_date: '2026-12-07T05:24:17Z'
+updated_date: '2026-12-07T07:41:20Z'
 labels:
   - workflow-audit
 dependencies: []
@@ -50,10 +50,12 @@ Sửa tiếp: IMP-6.5 có trong bảng ánh xạ (6.1/6.2/6.4/6.5 → 16.9, đã
 07/12 đối chiếu 44 IMP gồm 33 mục bắt buộc có task phụ trách và 11 mục tùy chọn. BC-01–12 đã chốt trong TASK-16.1–16.5. Cả 15 task con trực tiếp và 2 task cháu đều Done. Kiểm thử E2E bàn giao vẫn thuộc TASK-2.4.
 
 07/12 gộp origin/trungkien: TASK-16.8 và TASK-16.15 mở lại (In Progress) vì còn mục AC chi tiết chưa làm, nên task cha giữ In Progress tới khi hai task này đóng.
+
+07/12 (claude): 15/15 task con Done (16.8 và 16.15 đóng hôm nay). Đóng task theo dõi.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-Đã hoàn tất điều phối sau audit. Củng cố phiên bản kịch bản và readiness, phân vai điều hướng và kiểm tra phiên bản lớp dịch ở duyệt trang, duyệt ấn bản và snapshot. Cập nhật ma trận test và tài liệu BR-34. Backend studio a6ef2bec, frontend studio 93738841. 270 ca backend và 358 ca frontend đạt, typecheck và i18n đạt. SQL migration đã kiểm tra, chưa chạy trên cơ sở dữ liệu.
+Mọi IMP sau audit workflow đã có task sở hữu và 15 task con đều Done. Còn mở ngoài phạm vi: kiểm tra đầu-cuối bàn giao chương theo TASK-2.4; tích hợp Postgres IMP-9.3 tùy chọn.
 <!-- SECTION:FINAL_SUMMARY:END -->
