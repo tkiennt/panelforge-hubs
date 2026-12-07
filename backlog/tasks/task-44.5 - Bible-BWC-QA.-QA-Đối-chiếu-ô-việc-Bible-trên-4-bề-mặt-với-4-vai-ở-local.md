@@ -1,10 +1,10 @@
 ---
 id: TASK-44.5
 title: '[Bible] BWC-QA. [QA] Đối chiếu ô việc Bible trên 4 bề mặt với 4 vai ở local'
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-05T08:05:14Z'
-updated_date: '2026-12-07T04:53:16Z'
+updated_date: '2026-12-07T07:08:26Z'
 labels:
   - bible
   - qa
@@ -27,8 +27,8 @@ Each subtask has its own tests, but the value of the feature is that counts and 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 After each step of the cycle, the sidebar badge, Việc của tôi (series and cross-studio), the task board and Pre-production show the same number for the right role
-- [ ] #2 Clicking a cell from each surface opens the right entry/revision or chapter
+- [x] #1 After each step of the cycle, the sidebar badge, Việc của tôi (series and cross-studio), the task board and Pre-production show the same number for the right role
+- [x] #2 Clicking a cell from each surface opens the right entry/revision or chapter
 - [x] #3 An Editor who drew the concept does not see it as their own work; a Producer has view-only access
 - [x] #4 Results and any defects are recorded in the task notes; defects become new subtasks
 <!-- AC:END -->
@@ -59,4 +59,33 @@ Hàng Artist ở Tổng quan series thiếu revisionId. Chrome xác nhận URL e
 Quyền đã xác minh trực tiếp trên series QA riêng. Đổi vai người nộp từ Artist sang Editor trong series đó: 0 ô cá nhân ở cả series và xuyên studio, 1 ô chỉ xem trong danh sách chung. Editor khác có 1 ô và khóa thành công. Người tự vẽ và Producer đều nhận 403 khi khóa. Đã phục hồi vai Artist của fixture. Ba bài kiểm thử quyền liên quan đều qua.
 
 AC #3 và #4 đã xác minh. AC #1 và #2 còn mở theo hai lỗi đã tách. Giữ dữ liệu có nhãn QA BWC trên local để đối chiếu.
+
+2026-12-07 chạy lại đối chiếu trên code đã sửa 44.5.1/44.5.2 (FE 9d43861e) cộng 44.8/44.9, bằng API và trình duyệt trong app với 4 tài khoản DevUserSeeder. Fixture mới có nhãn QA BWC 44 trên One Piece (series c5f7f25d-048a-4512-9208-60e577e2b881): chương Ch.90 a2f4eea6-ebab-4cf7-ba04-c894b60fea90 (Tiền kỳ, hạn 2027-01-15, kịch bản có thoại của 'QA BWC 44'), mục 1a2f3b6e-bfea-42fa-9433-4ba8d1c97dd0, bản mặc định fdceee2d-6c89-400c-966c-a9ee1f048211. Mục QA cũ a1978f5c… không còn trong DB.
+
+Vòng giao (Editor giao Chloe, hạn 2027-01-10) → nộp → trả sửa → nộp lại → khóa event cũ 409 → khóa event mới 200. Ở mọi bước, ID ô work-cells?mine=true trùng /me/work cho Writer/Artist/Editor/Producer; GateBlock Ch.90 = 1 = readiness BIBLE_REFERENCE_BLOCKED cho tới khi khóa, sau khóa 0.
+
+Trình duyệt:
+- Producer: khối Tổng quan 'Bible chặn Gate 1' (Ch.90, 1 mục) = làn GateBlock ở Phân công Ch.90 = Tiền kỳ '1 mục chưa xác nhận'; cả hai mở tab Tiền kỳ của Ch.90; Việc của tôi 0.
+- Editor sau nộp: sidebar Việc của tôi 2 = Series Bible 2 = API 2; thẻ EditorLock ở Phân công Ch.90 mở đúng mục/bản, 'Mở hồ sơ' có nút khóa.
+- Artist sau trả sửa: Tổng quan series 4 hàng Bible = badge 4 = API 4, hàng QA mở thẳng Chi tiết đúng revision; sau khóa 3 hàng = badge 3, không còn GateBlock.
+- Form giao của Editor hiện 'Chương đang chờ: Ch.90 · hạn chương sớm nhất 15 thg 1, 2027'.
+
+AC #1, #2 đạt. Dữ liệu QA BWC 44 giữ lại trên DB local (Ch.90 và mục, mục đã khóa Canon) để đối chiếu; xoá được khi không cần.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Đã đối chiếu ô việc Bible trên local với 4 vai qua một vòng đầy đủ: giao, nộp, trả sửa, nộp lại, khóa.
+
+Đã khớp:
+- Ở từng bước, số đếm khớp giữa badge sidebar, Việc của tôi (series và xuyên studio), Bảng việc/Phân công Tiền kỳ và Tiền kỳ.
+- Đích bấm mở đúng mục/revision hoặc chương.
+- Người tự vẽ và Producer không có quyền khóa (đã xác minh trước đó).
+
+Hai lỗi QA tìm ra đã sửa và nghiệm thu: TASK-44.5.1 (thẻ Bible trong Phân công Tiền kỳ) và TASK-44.5.2 (đích mở ô Artist thiếu revisionId).
+
+Kiểm chứng gồm test tự động bibleCountConsistency, test theo module, API so ID ô việc và trình duyệt trên fixture QA BWC 44.
+
+Lưu ý: thẻ EditorLock mở màn xem trước, cần bấm thêm 'Mở hồ sơ' để khóa. Fixture QA BWC 44 còn trên DB local.
+<!-- SECTION:FINAL_SUMMARY:END -->

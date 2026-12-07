@@ -3,10 +3,10 @@ id: TASK-44
 title: >-
   [Bible] BWC. Ô việc Series Bible suy ra từ trạng thái cho Artist, Editor,
   Writer, Producer
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-05T08:04:36Z'
-updated_date: '2026-12-07T06:01:33Z'
+updated_date: '2026-12-07T07:08:40Z'
 labels:
   - bible
   - my-work
@@ -56,9 +56,9 @@ Related: the plan 17 / CTR work, run in a separate session, is changing MyWorkVi
 - [x] #1 Kiên has decided Q-a…Q-e in plan 18 and the decisions are recorded in the plan
 - [x] #2 Artist, Editor, Writer and Producer each see their Bible work (by the 4 kinds in plan 18) in "Việc của tôi" at series and cross-studio level
 - [x] #3 Bible cards on the task board are read-only, cannot be assigned, and open the right Bible entry or chapter
-- [ ] #4 The Bible count matches across the sidebar badge, Việc của tôi, the task board, and Pre-production for the same series
+- [x] #4 The Bible count matches across the sidebar badge, Việc của tôi, the task board, and Pre-production for the same series
 - [x] #5 No new entity, state or role; Bible artist assignment is nullable columns on existing Bible tables per Q-a; design-queue API changes are additive only
-- [ ] #6 Subtasks BWC-BE, BWC-BE-MW, BWC-FE-MW, BWC-FE-TB, BWC-QA, BWC-QC-FE (TASK-44.8) and BWC-QD-FE (TASK-44.9) are Done
+- [x] #6 Subtasks BWC-BE, BWC-BE-MW, BWC-FE-MW, BWC-FE-TB, BWC-QA, BWC-QC-FE (TASK-44.8) and BWC-QD-FE (TASK-44.9) are Done
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -73,4 +73,23 @@ Related: the plan 17 / CTR work, run in a separate session, is changing MyWorkVi
 2026-12-07 — TASK-44.5 đã chạy đủ vòng local trên One Piece chương 2 với bốn vai. API series/xuyên studio khớp ID ô việc, và GateBlock khớp Tiền kỳ từ 1 về 0 khi khóa Canon. Chrome tái hiện hai lỗi: thiếu thẻ Bible trong Phân công Tiền kỳ của Editor/Producer (TASK-44.5.1) và đích mở ô Artist từ Tổng quan series thiếu revisionId (TASK-44.5.2). Mở lại AC #4 do lệch bề mặt trên luồng thật. AC #6 chờ TASK-44.5; AC #1 vẫn chờ Kiên xác nhận Q-b đến Q-e.
 
 2026-12-07 Kiên chốt Q-b…Q-e, ghi ở plan 18 §8. Q-b: đồng ý (ConceptSubmitted vẫn hiện cho Artist, chỉ xem, không đếm; code khớp vì ô việc suy ra EditorLock). Q-c: hạn là hạn Editor đặt khi giao, Editor thấy hạn chương để tham khảo; ô hiển thị assignmentDueDate ?? earliestWaitingDueDate; form giao còn thiếu hạn chương → TASK-44.8. Q-d: đồng ý; Tổng quan series Producer còn thiếu GateBlock → TASK-44.9. Q-e: mô tả nhân vật là nguyên tác của Writer, Artist sửa; code khớp (ReworkRequired chỉ là ArtistDesign). AC #1 tick; AC #6 thêm 44.8, 44.9.
+
+2026-12-07 đóng nhánh việc còn lại trong sandbox tsk-44, merge cục bộ vào trungkien (chưa push): BE e4215b67 → merge d3e8a7ca; FE 1bef32c4, 32587cdb, bcf01f60 → merge 35a92259. TASK-44.5.1/44.5.2 (FE 9d43861e đã có trên trungkien) nghiệm thu bằng trình duyệt; TASK-44.8, 44.9 xong; TASK-44.5 chạy lại đủ vòng trên fixture QA BWC 44 (One Piece Ch.90). AC #4: số đếm Bible khớp giữa badge sidebar, Việc của tôi, Bảng việc/Phân công Tiền kỳ và Tiền kỳ ở mọi bước (chi tiết trong TASK-44.5). AC #6: 9 subtask Done.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Ô việc Series Bible được suy ra từ trạng thái Bible và hiện cho Artist (cần vẽ / vẽ lại), Editor (chờ khóa Canon), Writer (hoàn thiện mục nháp) và Producer (Bible chặn Gate 1). Các ô này hiện ở Việc của tôi (series và xuyên studio), trên Bảng việc và Phân công Tiền kỳ (chỉ đọc), ở badge sidebar Series Bible, và với Producer ở khối Tổng quan series.
+
+Một nguồn dữ liệu (work-cells, /me/work) cho mọi bề mặt, nên số đếm khớp. Editor giao người vẽ cho cả mục hoặc từng thời kỳ, chỉ thêm cột nullable (Q-a). Form giao hiện chương đang chờ và hạn chương để tham khảo (Q-c). Không thêm thực thể, trạng thái hay vai mới. Các thay đổi API design-queue đều là trường tuỳ chọn thêm vào cuối.
+
+Mọi subtask 44.1–44.9 đã Done. QA local với 4 vai đi qua đủ vòng giao, nộp, trả sửa, nộp lại, khóa, và số đếm cùng đích bấm khớp nhau.
+
+Commit cuối: BE d3e8a7ca, FE 35a92259 trên trungkien, chưa push.
+
+Còn mở, ngoài phạm vi:
+- Thẻ EditorLock mở màn xem trước, cần bấm thêm 'Mở hồ sơ' để khóa.
+- Các chuỗi `{{x}}` ngoài khối assignDesign chưa sửa.
+- Fixture QA BWC 44 còn trên DB local.
+<!-- SECTION:FINAL_SUMMARY:END -->
