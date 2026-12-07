@@ -186,8 +186,9 @@ Google Fonts đã **chia font CJK thành khoảng 90–125 lát `unicode-range`*
 
 ### Giai đoạn D — Chỉ khi mở ngôn ngữ CJK (`ja`/`ko`/`zh`)
 
-#### SFX-09 · Chữ dọc CJK & font CJK — BE + FE + QA · ⏸️
+#### SFX-09 · Chữ dọc CJK & font CJK — BE + FE + QA · ⏸️ (làm một phần)
 **Phụ thuộc:** quyết định mở thêm ngôn ngữ (Q5). `ContentLanguages` thêm mã.
+**Đã làm (TASK-56, 2026-12-07, Q48):** `ja` vào `ContentLanguages`; font thoại **M PLUS Rounded 1c** (Regular/Bold, `OFL-mplusrounded1c.txt`) vào `FontCatalog` và editor FE. Lớp dịch `ja` tự đổi font thiếu chữ Nhật sang font này (`TextStyle.ForLanguage`) khi tách lớp và khi lưu. Chữ dọc, font SFX `ja` và `ko`/`zh` vẫn chưa làm: thoại `ja` hiện viết ngang.
 - [ ] [BE] `TextStyle.WritingMode` (`horizontal` | `vertical`, null = ngang). Thêm font OFL vào `AllowedFonts` (đề xuất: Dela Gothic One cho SFX `ja`/`vi`, M PLUS Rounded 1c cho thoại `ja`, Dongle cho `ko`, Black Han Sans cho SFX `ko`, ZCOOL KuaiLe cho `zh`). Kèm file `OFL-*.txt`.
 - [ ] [FE] Overlay: `writing-mode: vertical-rl; text-orientation: mixed; text-combine-upright: digits 2` (TCY). `fitFontSize`/`layoutText` thêm nhánh đo theo cột.
 - [ ] [FE] Xuất ảnh (`compositePageRenderer.ts`): Canvas 2D không vẽ được chữ dọc. Chọn một trong hai: tự đặt từng grapheme (cột phải→trái, xoay Latin 90°, bảng dấu câu theo lớp như BallonsTranslator), hoặc dùng `modern-text` (MIT) sau khi đo bundle.
@@ -245,7 +246,7 @@ Google Fonts đã **chia font CJK thành khoảng 90–125 lát `unicode-range`*
 | Q2 | Mặc định SFX trong ấn bản dịch | SFX chữ trên canvas mặc định **Thay thế**; SFX vẽ tay trên ảnh mặc định **Giữ gốc + chú thích**; chưa lấy theo Series Bible. Luôn cần người bấm |
 | Q3 | Góc nghiêng SFX | Kéo tự do −45°…45°, bước 5°, có nút về 0° |
 | Q4 | Bóng đổ / giãn chữ (SFX-08) | Không làm đợt này |
-| Q5 | Ấn bản CJK | Không cam kết trong đồ án; giữ `vi`/`en`, kiến trúc font theo ngôn ngữ chừa chỗ cho CJK (SFX-09 hoãn) |
+| Q5 | Ấn bản CJK | Không cam kết trong đồ án; giữ `vi`/`en`, kiến trúc font theo ngôn ngữ chừa chỗ cho CJK (SFX-09 hoãn). **Cập nhật 2026-12-07 (Q48):** thêm `ja`, thoại viết ngang bằng M PLUS Rounded 1c; chữ dọc vẫn hoãn |
 | Q6 | SFX vẽ tay | Quy định Artist vẽ SFX trên lớp riêng; bỏ hẳn xoá chữ bằng ML (SFX-10) |
 | Q7 | Dịch máy LibreTranslate | Dịch máy và AI đều thành gợi ý (`AiSuggestion`), người dịch chấp nhận mới ghi vào bóng — gộp vào TASK-10.7 |
 | Q8 | BR-34(2) lệch code | Sửa đặc tả theo code: mỗi ngôn ngữ có vị trí, góc, kiểu chữ riêng (ghi Q mới vào Nhật ký quyết định spec) |
