@@ -1,6 +1,6 @@
 # 23 · BỚT BADGE THỪA TRÊN GIAO DIỆN (`BDG`)
 
-> **Chuẩn:** `docs/spec/DESIGN_RULES.md` §1.5, §4.8, §9, §10 · skill `ux-microcopy` §4, §12 · `.agents/AGENTS.md` §7.2.
+> **Chuẩn:** `docs/spec/DESIGN_RULES.md` §1.5, §4.8, §9, §10 · skill `ux-microcopy` §5, §12 · `.agents/AGENTS.md` §7.2. Quy tắc badge đã chốt: DESIGN_RULES §4.11.
 > **Nối tiếp:** [22](22_UI_SLOP_AUDIT_PLAN.md) (`SLA`): plan 22 đo và chuyển lỗi, plan này là đợt sửa riêng cho badge.
 > **Song hành:**
 > - [20](20_VISUAL_HIERARCHY_CONTRAST_PLAN.md) (`VHC`): màu và tầng nền của badge thuộc VHC.
@@ -8,7 +8,7 @@
 >
 > **Lập ngày:** 2026-12-08.
 > **Đo trên:** `panelforge-fe` `trungkien` `da0c3dc2`. Không tính `*.test.*` và `src/shared/ui/`.
-> **Trạng thái:** Kế hoạch. Q1–Q6 (§6) chờ Kiên chốt. Chưa sửa mã.
+> **Trạng thái:** Q1–Q5 (§6) Kiên chốt theo đề xuất 2026-12-08. Q6 chỉ ghi nhận, chưa giao việc. BDG-01 xong (FE `npm run badge:check`, baseline 193 chỗ).
 
 ---
 
@@ -25,7 +25,7 @@ Khi mọi thứ đều được gắn nhãn thì không nhãn nào còn nổi. N
 
 ### 2.1. Số đo
 
-Quét bằng script (scratchpad `badge-survey.mjs`; BDG-01 chuyển vào repo FE). Script bắt:
+Quét lần đầu bằng script tạm (scratchpad), sau BDG-01 đo bằng `npm run badge:check` ở FE. Script bắt:
 - `<Badge>`, `<StatusBadge>`, `<CountChip>`;
 - `<span>` tự viết có `rounded-full|md` + `px-1.5..2.5` + `py-0..0.5`.
 
@@ -41,6 +41,22 @@ Cách đọc các số:
 - Đây là số chỗ trong mã, không phải số badge hiện cùng lúc. Nhiều chỗ là các nhánh loại trừ nhau, ví dụ `ScriptReviewView.tsx:850-866` có 5 badge nhưng mỗi lần chỉ hiện một.
 - Gần một nửa (184) là viên thuốc tự viết, không qua primitive.
 - 21 cụm có ≥ 3 badge trong 8 dòng mã.
+
+`badge:check` (BDG-01) đếm **373 chỗ**: không tính viên tự viết lồng trong viên khác và thẻ tự đóng, nên viên tự viết còn 163. Baseline luật cứng **193 chỗ**:
+
+| Luật | Loại | Số chỗ |
+|---|---|---|
+| `handRolled` viên tự viết | chặn | 163 |
+| `literal` chữ viết cứng | chặn | 14 |
+| `caps` chữ HOA | chặn | 10 |
+| `glyph` ký hiệu | chặn | 5 |
+| `pulse` | chặn | 1 |
+| `long` quá 4 từ | cảnh báo | 39 |
+| `steady` trạng thái bình thường | cảnh báo | 13 |
+| `dense` cụm ≥ 3 | cảnh báo | 19 |
+| `dotIcon` | cảnh báo | 0 |
+
+Trùng nhau giữa các luật (một badge có thể vừa `literal` vừa `caps`), nên tổng baseline nhỏ hơn tổng cột.
 
 File nhiều badge nhất:
 
@@ -73,11 +89,11 @@ Lỗi trang trí đi kèm badge:
 - Chấm `animate-pulse` trong badge: `BibleEntityDetailModal.tsx:2018`.
 - Chấm tự vẽ bằng `<span>` thay cho prop `dot`: `SeriesBibleView.tsx:1346-1374`.
 - Vừa chấm vừa icon trong cùng một badge.
-- `Sparkles` trong 6 badge. Phải xem lại từng chỗ có đúng là nội dung do AI sinh không (DESIGN_RULES §0.4).
+- `Sparkles` trong 6 badge. Phải xem lại từng chỗ có đúng là nội dung do AI sinh không (DESIGN_RULES §1.1 mục 4).
 
 Ước lượng: **khoảng 108 chỗ (27%) bỏ hẳn hoặc thành chữ thường** (B1–B5), cộng 184 viên tự viết cần đổi sang primitive.
 
-## 3. Quy tắc badge (đề xuất, ghi vào DESIGN_RULES ở BDG-01)
+## 3. Quy tắc badge (chốt Q1–Q4, ghi vào DESIGN_RULES §4.11 và `ux-microcopy` §5)
 
 1. **Badge chỉ cho 3 việc:**
    - trạng thái người dùng phải xử lý hoặc cần biết để chọn việc;
@@ -103,9 +119,9 @@ Lỗi trang trí đi kèm badge:
 
 ## 4. Kế hoạch theo đợt
 
-| ID | Việc | Phạm vi | Repo | Ai làm | Phụ thuộc |
+| ID | Việc | Phạm vi | Repo | Ai làm (gợi ý, Q6 chưa giao) | Phụ thuộc |
 |---|---|---|---|---|---|
-| **BDG-01** | Chốt quy tắc §3. Chuyển script quét vào repo FE:<ul><li>`scripts/check-badges.mjs` với baseline/`--prune` như `copy:check`;</li><li>luật cứng: ký hiệu, chữ HOA, tiếng Anh cứng, viên tự viết mới;</li><li>luật cảnh báo: quá số từ, >2 badge trong một cụm.</li></ul>Ghi §3 vào DESIGN_RULES (mục badge) và `ux-microcopy` §4 | hub + FE `scripts/` | [FE] | Claude | Q1–Q6 |
+| **BDG-01** ✅ | Chốt quy tắc §3. Chuyển script quét vào repo FE:<ul><li>`scripts/check-badges.mjs` với baseline/`--prune` như `copy:check`;</li><li>luật cứng: ký hiệu, chữ HOA, tiếng Anh cứng, viên tự viết mới;</li><li>luật cảnh báo: quá số từ, >2 badge trong một cụm.</li></ul>Ghi §3 vào DESIGN_RULES §4.11 và `ux-microcopy` §5 | hub + FE `scripts/` | [FE] | Claude | Q1–Q6 |
 | **BDG-02** | Sửa B5 và B3: chữ, ký hiệu, chữ HOA, câu dài (~32 chỗ). Chỉ đổi chữ và locale vi/en, không đổi bố cục | ~20 file | [FE] | agy (brief hẹp) | BDG-01 |
 | **BDG-03** | Bỏ B1 và B4 (~33 chỗ). Mỗi chỗ xem bằng mắt: còn tín hiệu nào thay thế không (nút khoá, header "Chỉ xem") | ~20 file | [FE] | Claude | BDG-01 |
 | **BDG-04** | B2 thành chữ phụ (~43 chỗ): mã, phiên bản, ngày, thể loại không lọc được | ~25 file | [FE] | agy | BDG-01 |
@@ -148,19 +164,23 @@ Chỉ chạy test của file đã sửa, theo `MODULE_TEST_EXECUTION_MATRIX.md`.
 | Đụng file VHC đang sửa (chưa commit) | Không sửa file VHC đang mở. BDG-05/06 nhường màn đó cho VHC |
 | `check-badges` báo sai làm phiền | Luật mật độ để mức cảnh báo, có baseline; chỉ luật ký hiệu, HOA và viên tự viết mới là luật cứng |
 
-## 6. Câu hỏi cần chốt
+## 6. Câu hỏi đã chốt
 
-| # | Câu hỏi | Đề xuất |
+Kiên chốt 2026-12-08: Q1–Q5 theo đề xuất. Q6 chỉ ghi vào plan, chưa giao việc cho agy hay Claude; khi bắt đầu từng đợt sẽ hỏi lại.
+
+| # | Câu hỏi | Kết luận |
 |---|---|---|
-| Q1 | Bỏ badge trạng thái bình thường ("Ổn", "Đạt thiết kế", "Hiện tại", "Đã khớp")? | **Bỏ.** Chỉ giữ ở cột trạng thái của danh sách nhiều dòng |
-| Q2 | "Chỉ xem" hiện thế nào? | **Một dòng ở header trang** (icon `Eye` + chữ phụ), các nút bị khoá kèm tooltip lý do. Bỏ badge trên từng khối |
-| Q3 | Giới hạn mật độ | **1 trạng thái + 1 số đếm** mỗi dòng hoặc header thẻ |
-| Q4 | Mã, phiên bản, ngày, thể loại | **Chữ phụ nối " · "**, mã và phiên bản `font-mono`. Thể loại ở catalog Reader chỉ là chip khi bấm được để lọc |
-| Q5 | Kiểm tra tự động | **Thêm `check-badges`** vào FE (luật cứng: ký hiệu, HOA, viên tự viết mới; còn lại cảnh báo + baseline). Gộp vào `ui:check` khi SLA-02 xong |
-| Q6 | Ai làm | **agy làm BDG-02/04/06** (cơ học, brief hẹp theo thư mục). **Claude làm BDG-01/03/05/07** (cần phán đoán) và duyệt mọi commit của agy |
+| Q1 | Bỏ badge trạng thái bình thường ("Ổn", "Đạt thiết kế", "Hiện tại", "Đã khớp")? | ✅ **Bỏ.** Chỉ giữ ở cột trạng thái của danh sách nhiều dòng |
+| Q2 | "Chỉ xem" hiện thế nào? | ✅ **Một dòng ở header trang** (icon `Eye` + chữ phụ), các nút bị khoá kèm tooltip lý do. Bỏ badge trên từng khối |
+| Q3 | Giới hạn mật độ | ✅ **1 trạng thái + 1 số đếm** mỗi dòng hoặc header thẻ |
+| Q4 | Mã, phiên bản, ngày, thể loại | ✅ **Chữ phụ nối " · "**, mã và phiên bản `font-mono`. Thể loại ở catalog Reader chỉ là chip khi bấm được để lọc |
+| Q5 | Kiểm tra tự động | ✅ **Thêm `check-badges`** vào FE (luật cứng: ký hiệu, HOA, viên tự viết mới; còn lại cảnh báo + baseline). Gộp vào `ui:check` khi SLA-02 xong |
+| Q6 | Ai làm | 📝 Chỉ ghi nhận, chưa giao. Đề xuất: **agy làm BDG-02/04/06** (cơ học, brief hẹp theo thư mục). **Claude làm BDG-01/03/05/07** (cần phán đoán) và duyệt mọi commit của agy |
 
 ## 7. Changelog
 
 | Ngày | Thay đổi |
 |---|---|
 | 2026-12-08 | Lập plan: quét 394 chỗ badge, phân loại B1–B7, đề xuất quy tắc §3, 7 đợt BDG-01..07, Q1–Q6 chờ chốt |
+| 2026-12-08 | Q1–Q5 chốt theo đề xuất; Q6 chỉ ghi nhận, chưa giao việc |
+| 2026-12-08 | BDG-01 xong: DESIGN_RULES §4.11, `ux-microcopy` §5 và checklist; FE `scripts/check-badges.mjs`, `badge-baseline.json` (193), `badge-allowlist.json`, `npm run badge:check`, dòng README |

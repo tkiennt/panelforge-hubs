@@ -121,7 +121,7 @@ Lucian ports map by meaning: `--ux-page` to `--studio-surface-0`; `--ux-surface`
 | **Body Text** | Script lines, review comments, descriptions | `text-sm text-stone-700 leading-relaxed` |
 | **Label / Table Header** | Input labels, column headers, KPI card titles | `text-sm font-semibold text-stone-800` |
 | **Helper / Subtext** | Card footnotes, timestamps, secondary metadata | `text-xs text-stone-500 leading-normal` |
-| **Badge / Pill** | Status tags, genre (`GENERAL`), `Chưa cấp quota` | `text-xs font-medium px-2.5 py-0.5 rounded-full whitespace-nowrap` |
+| **Badge / Pill** | Status tags (`Cần sửa`, `Chờ duyệt`), counts, filterable categories — see §4.11 | `text-xs font-medium px-2.5 py-0.5 rounded-full whitespace-nowrap` |
 
 ### 2.3. Iconography Guidelines
 - **Icon Family:** **Lucide Icons** exclusively. Do not mix with FontAwesome or other icon libraries.
@@ -362,6 +362,31 @@ All shared primitives below live in `src/shared/ui/`, consume only the token con
 - **Trang trống việc:** khi không có việc chờ và không series nào đang sản xuất, Tổng quan studio dùng một dòng tóm tắt (nền emerald nhạt) thay cho hai panel trống.
 - **Tên dài trên bìa screentone:** chữ thu nhỏ theo độ dài (`data-len` long > 16 ký tự, xlong > 28) thay vì bị cắt.
 - **Nhãn vai trò** dùng chung `.ws-role-badge .ws-role-{producer|editor|artist|writer|letterer|owner}` với nhãn dịch `workspace.shelf.role.*`.
+
+### 4.11. Badge: khi nào dùng (plan 23 `BDG`, chốt 2026-12-08)
+
+> Badge là tín hiệu. Khi mọi thứ đều có badge thì không badge nào còn nổi, và màn hình trông như AI dựng. Kiểm tra tự động: `npm run badge:check` (FE).
+
+1. **Badge chỉ cho 3 việc:**
+   - trạng thái người dùng phải xử lý hoặc cần biết để chọn việc (*Cần sửa*, *Quá hạn*, *Chờ duyệt*);
+   - số đếm cần chú ý;
+   - nhãn phân loại để quét hoặc lọc trong danh sách (thể loại ở catalog khi bấm được để lọc, vai trò ở danh sách thành viên).
+2. **Không dùng badge cho:**
+   - **Trạng thái bình thường.** *"Ổn"*, *"Bố cục cân đối"*, *"Đạt thiết kế"*, *"Đã khớp"*, *"Hiện tại"*, *"Đang dùng"*: không có cảnh báo đã là tín hiệu. Ngoại lệ: cột trạng thái của danh sách nhiều dòng, nơi các dòng khác trạng thái nhau.
+   - **Mã, ID, phiên bản, ngày, đơn vị tiền tệ, ngôn ngữ.** Viết thành chữ phụ `text-xs text-stone-600`, nối bằng " · ". Mã và phiên bản dùng `font-mono`.
+   - **Thông tin đã có ở tiêu đề, breadcrumb hoặc header trang:** vai trò khi cả trang đã theo vai, tên studio khi đang ở trong studio.
+   - **"Chỉ xem".** Nói một lần ở header trang (icon `Eye` + chữ phụ); nút bị khoá có tooltip nêu lý do. Không gắn badge "Chỉ xem" lên từng khối.
+3. **Chữ:**
+   - 1–3 từ (tiếng Việt tối đa 4 từ).
+   - Không câu, không động từ mệnh lệnh, không ký hiệu (✓ ⚑ ★, emoji), không chữ HOA, không chuỗi tiếng Anh viết cứng.
+   - Nhãn trạng thái lấy từ Sổ nhãn (`ux-microcopy` §12). Phần giải thích đưa vào tooltip hoặc dòng phụ.
+4. **Mật độ:** mỗi dòng hoặc header thẻ tối đa **1 badge trạng thái + 1 số đếm**. Thông tin thêm thành chữ phụ. Chú giải màu dùng chấm + chữ, không dùng badge.
+5. **Số đếm bằng 0 thì ẩn,** trừ ô số liệu chính của trang.
+6. **Hình thức:**
+   - Mỗi badge dùng `dot` hoặc `icon`, không cả hai. Icon chỉ cho cảnh báo và lỗi.
+   - Không `animate-pulse`.
+   - `Sparkles` và tông tím chỉ cho nội dung do AI sinh (§1.1 mục 4).
+7. **Luôn qua primitive:** `StatusBadge` cho trạng thái nghiệp vụ, `Badge` cho phân loại, `CountChip` cho số đếm. Không tự viết `<span className="rounded-full px-2 py-0.5 …">`.
 
 ---
 

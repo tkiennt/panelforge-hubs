@@ -48,6 +48,7 @@ Mọi chuỗi phải đạt cả bốn. Sửa theo đúng thứ tự này:
 ## 5. Nhãn trạng thái
 - Trạng thái là **badge 1–3 từ** với màu ngữ nghĩa theo DESIGN_RULES: *"Tới lượt bạn"*, *"Chờ duyệt"*, *"Cần sửa"*, *"Đã khoá"*. Không viết thành câu.
 - Không dựa vào mỗi màu sắc. Badge luôn có chữ, có thể thêm icon Lucide.
+- Chỉ gắn badge khi người dùng phải xử lý hoặc cần biết để chọn việc. Trạng thái bình thường (*"Ổn"*, *"Đã khớp"*, *"Hiện tại"*) không cần badge; mã, phiên bản, ngày viết thành chữ phụ. Mỗi dòng tối đa 1 badge trạng thái + 1 số đếm. Không ký hiệu (✓ ⚑), không chữ HOA. Đủ luật: DESIGN_RULES §4.11.
 - Tên trạng thái lấy đúng bảng thuật ngữ `panelforge-hub/docs/standards/PanelForge_Ubiquitous_Language_and_State_Glossary.md`. Không tự đặt từ đồng nghĩa: đã gọi *"Tiền sản xuất"* thì không chỗ khác gọi *"Chuẩn bị"*.
 
 ## 6. Form
@@ -159,6 +160,7 @@ Trước khi xong một task UI:
 - [ ] Nhãn cột 1–2 từ. Ô trống ghi "—".
 - [ ] Nút là `[Động từ + Danh từ]` tối đa 3 từ. Cùng hành động thì cùng nhãn. Hành động chính là nút, không phải link gạch chân.
 - [ ] Trạng thái là badge có chữ, đúng thuật ngữ chuẩn.
+- [ ] Không badge cho trạng thái bình thường, mã, phiên bản, ngày; mỗi dòng tối đa 1 badge trạng thái + 1 số đếm (`npm run badge:check`).
 - [ ] Không còn chữ đệm ("vui lòng", "bạn có thể", "thành công", "please", "click here").
 - [ ] Toast và lỗi theo công thức, có bước tiếp theo, không mã kỹ thuật.
 - [ ] Hộp xác nhận hỏi cụ thể và nút ghi hành động.
