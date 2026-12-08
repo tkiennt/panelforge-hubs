@@ -5,7 +5,7 @@
 > Plan này không thay các plan trên. Nó gom thành **một luồng chạy lại được** cho mọi vai, thêm luật mới vào `copy:check` và ghi kết quả đợt quét 2026-12-08.
 >
 > **Lập ngày:** 2026-12-08 · **Đo trên:** `panelforge-fe` `trungkien` `ec92bf64`.
-> **Trạng thái:** UCA-01..03 xong trên nhánh FE `feature/ui-copy-fe` (`cbc147a8`, `35b56b28`), fast-forward được từ `trungkien` `ec92bf64`; chưa gộp vì checkout chính đang có thay đổi chưa commit ở cùng file. UCA-04..06 còn mở.
+> **Trạng thái:** UCA-01..03 và UCA-07 xong, đã gộp vào FE `trungkien` (merge `361278c5`, UCA-07 `f8ad66b6`), chưa push. UCA-04..06 còn mở.
 
 ---
 
@@ -18,7 +18,7 @@ Chạy mỗi khi một màn đổi chữ hoặc trước khi đóng một đợt
 | Lệnh (trong `panelforge-fe`) | Bắt gì | Chặn commit? |
 |---|---|---|
 | `npm run i18n:check` | Lệch key vi/en, rồi chạy `copy:check` | Có |
-| `npm run copy:check` | Luật cứng: `aiVocab`, `techLeak`, `missingKey`, emoji, chữ hoa kiểu Title Case ở en… Luật mềm: `slashJoin`, `longTitle`, `labelAlias`, `longButton`, `exclaim` | Luật cứng: có |
+| `npm run copy:check` | Luật cứng: `aiVocab`, `techLeak`, `missingKey`, emoji, chữ hoa kiểu Title Case ở en… Luật mềm: `slashJoin`, `longTitle`, `labelAlias` (lệch Sổ nhãn `scripts/copy-labels.json`), `viTitleCase`, `longButton`, `exclaim` | Luật cứng: có |
 | `node scripts/check-copy.mjs --list <luật>` | In từng chuỗi vi phạm một luật | Không |
 | `node scripts/check-copy.mjs --jsx` | Chữ viết cứng trong JSX (không qua `t()`) để rà tay | Không |
 | `npm run ui:check` | Cỡ chữ < 12px, màu xám lạnh, gradient… | Có |
@@ -85,7 +85,7 @@ Sau đợt 1–2, `copy:check` không còn lỗi cứng nào ở 3 luật cứng
 | Admin · tổng quan | "Storage đã dùng", "AI Token tháng này", "idle timeout" | Trung bình | Đã sửa |
 | Mọi vai · việc của tôi | "Chương 1: Chuong 1: Neo Tokyo…" lặp tiền tố | Trung bình | Do dữ liệu seed có sẵn "Chuong 1:" trong tên. Sửa seed, không sửa UI |
 | Contributor · thẻ series | "Chưa có việc" kèm cả "-" và "—" | Thấp | UCA-04 |
-| Letterer · việc dịch | "Chờ thẩm định" ở danh sách dịch, "Chờ duyệt" ở thẻ việc cho cùng trạng thái | Trung bình | UCA-04 |
+| Letterer · việc dịch | "Chờ thẩm định" ở danh sách dịch, "Chờ duyệt" ở thẻ việc cho cùng trạng thái | Trung bình | Đã sửa (UCA-07) |
 | Studio hub | Nhãn "STUDIO HUB" tiếng Anh viết hoa trên bản vi | Thấp | UCA-04 |
 | Editor · duyệt chương | Test còn đòi "Cũ – cần kiểm ảnh lại" trong khi locale đã là "Ảnh cũ" (commit `543028921`) | — | Lỗi test có từ trước, chuyển cho chủ TASK-58 |
 
@@ -96,7 +96,8 @@ Sau đợt 1–2, `copy:check` không còn lỗi cứng nào ở 3 luật cứng
 | UCA-01 | Thêm `aiVocab`, `techLeak`, `missingKey`, `exclaim`, chế độ `--jsx` vào `check-copy.mjs` | Xong (`cbc147a8`) |
 | UCA-02 | Đợt 1: dọn mã máy, từ sáo, key thiếu, chữ JSX rõ ràng (~80 chuỗi, 66 key mới) | Xong (`cbc147a8`) |
 | UCA-03 | Đợt 2: lỗi thấy khi chạy trực tiếp (§4.2 dòng "Đã sửa") | Xong (`35b56b28`) |
-| UCA-04 | Thống nhất nhãn trạng thái dịch, dấu gạch ô trống, nhãn "Studio Hub" | Mở |
+| UCA-04 | Dấu gạch ô trống, nhãn "Studio Hub" | Mở |
+| UCA-07 | Một chức năng một nhãn: bổ sung Sổ nhãn (`waitingReview`, `rejected`, `completed`, `active` và các biến thể cũ), chuyển 100 chỗ lệch về nhãn chuẩn, bỏ enum trong ngoặc (`(SUBMIT)`, `(Active)`…), hạ 158 nhãn vi viết hoa từng chữ về viết hoa đầu câu, thêm luật `viTitleCase` | Xong (`f8ad66b6`) |
 | UCA-05 | Đưa 53 chuỗi JSX còn lại vào locale (thể loại series, font, tên app 2FA, gợi ý AI) | Mở |
 | UCA-06 | Giảm `slashJoin` (208) và `longTitle` (74) ở production, bible, workspace. Phần chữ của UXC-03..06 | Mở |
 
@@ -115,6 +116,24 @@ Sau đợt 1–2, `copy:check` không còn lỗi cứng nào ở 3 luật cứng
 | payload, endpoint | dữ liệu gửi đi, địa chỉ API (chỉ màn Admin) |
 | Thành công! | Đã lưu. / Đã gửi duyệt. |
 | Color, Ink, Pencil (bản vi) | Lên màu, Đi nét, Phác thảo |
+
+### 6.1. Nhãn cùng chức năng (thêm 2026-12-08, UCA-07)
+
+| Đừng viết | Viết (vi / en) |
+|---|---|
+| Chờ thẩm định, Chờ xét duyệt, Đang chờ duyệt, Pending Review | Chờ duyệt / Awaiting review |
+| Cần sửa lại, Cần chỉnh sửa, Cần sửa đổi, Needs revision | Cần sửa / Rework required |
+| Gửi yêu cầu sửa, Trả sửa, Trả về sửa, Gửi trả sửa | Yêu cầu sửa / Request changes |
+| Phê duyệt, Phê duyệt (APPROVE) | Duyệt / Approve |
+| Nộp duyệt, Nộp bài (SUBMIT), Submit for Review (nút của Artist) | Nộp / Submit |
+| Khoá chuẩn | Khoá Canon / Lock Canon |
+| Huỷ bỏ | Huỷ / Cancel |
+| Đã phân công, Chưa phân công | Đã giao, Chưa giao |
+| Đã bác, Đã Reject | Đã trả về / Rejected |
+| Mở trình soạn kịch bản, Viết | Viết kịch bản / Write script |
+| Lưu Thay Đổi, Tổng Doanh Thu | Lưu thay đổi, Tổng doanh thu |
+
+Ngoại lệ có lý do trong `copy-allowlist.json`: "Phân công" khi là tên tab/bộ lọc (danh từ), "Handoff" khi là tên menu/cột.
 
 ## 7. Ghi chú
 
