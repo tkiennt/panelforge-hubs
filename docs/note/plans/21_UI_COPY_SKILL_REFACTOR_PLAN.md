@@ -7,7 +7,7 @@
 > - Màn nào nằm trong một đợt VHC thì làm UXC cùng đợt, cùng commit, cùng người nhận, để không ai sửa một file hai lần.
 >
 > **Lập ngày:** 2026-12-08 · **Đo trên:** `panelforge-fe` nhánh `trungkien`, 21 namespace × 16.559 chuỗi mỗi ngôn ngữ. Chỉ đọc locale, test và code, **chưa sửa FE**.
-> **Trạng thái:** Q1–Q6 (§6) Kiên chốt theo đề xuất ngày 2026-12-08. UXC-01 xong. UXC-03 đã giao kèm VHC-04 cho phiên đang làm plan 20.
+> **Trạng thái:** Q1–Q6 (§6) Kiên chốt theo đề xuất ngày 2026-12-08. UXC-01 xong trên nhánh FE `feature/uxc-01-fe` (`a428496a`), **chưa gộp vào `trungkien`** vì phiên VHC đang có thay đổi chưa commit trong repo FE chính. UXC-03 đã giao kèm VHC-04 cho phiên đang làm plan 20.
 
 Nguyên tắc chung cho mọi đợt:
 - **Sửa ở chuỗi, không ở JSX.** Đổi giá trị trong `src/locales/{vi,en}/*.json`. Chỉ đổi key khi gộp nhãn trùng (§2.2). Không hardcode chuỗi mới.
@@ -106,7 +106,7 @@ Ngoài locale:
 
 ## 3. Kế hoạch theo đợt
 
-#### UXC-01 · Sổ nhãn, máy kiểm chữ, gộp luật — FE + Hub · ✅ 2026-12-08 · ưu tiên 1
+#### UXC-01 · Sổ nhãn, máy kiểm chữ, gộp luật — FE + Hub · ✅ 2026-12-08 (FE `a428496a`, chờ gộp) · ưu tiên 1
 - [x] [FE] `scripts/check-copy.mjs` + `npm run copy:check`, quét `src/locales/{vi,en}`, in số theo luật và namespace (§1.1). `i18n:check` gọi luôn `copy:check` (Q4), nên CI cũng chặn.
   - Luật cứng chặn chuỗi mới; chuỗi cũ nằm ở `scripts/copy-baseline.json` (437). `--prune` bỏ dòng đã sửa, `--list <luật>`, `--labels`.
   - Báo nhầm ở `scripts/copy-allowlist.json`, mỗi dòng có `reason`.
