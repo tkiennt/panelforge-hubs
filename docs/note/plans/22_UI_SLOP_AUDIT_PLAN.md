@@ -7,7 +7,7 @@
 > - Ngoại lệ duy nhất: tài liệu và script kiểm tra.
 >
 > **Lập ngày:** 2026-12-08 · **Đo trên:** `panelforge-fe` `trungkien` `da0c3dc2`, không tính `*.test.*`.
-> **Trạng thái:** kế hoạch; Q1–Q8 (§6) chờ Kiên chốt; chưa làm.
+> **Trạng thái:** Q1–Q8 (§6) Kiên chốt theo đề xuất 2026-12-08. SLA-01 xong.
 
 ---
 
@@ -41,7 +41,7 @@ Lỗi tài liệu và skill cần sửa, không cần chốt:
 - DESIGN_RULES §7 bắt chạy `npm run quality` (full vitest) sau mỗi lô, trái AGENTS §3.6.
 - AGENTS §7.2.5 tả `antislop-code` là "giữ code logic ngắn gọn", nhưng skill này chỉ dọn comment.
 - `antislop` R-26 cho phép `// TODO` kèm nhãn "Coming soon", trái AGENTS §7.1.2.
-- `impeccable` gọi `.agent/skills/impeccable/scripts/…`, thư mục này không tồn tại. Không có `scripts/bin/`, nên launcher sẽ tải binary từ GitHub. **Không chạy.**
+- `impeccable` ghi lệnh dạng `.agent/skills/impeccable/scripts/…`. Đây là đường dẫn dự phòng: skill tự thay bằng thư mục chứa `SKILL.md`, nên không phải lỗi. Nhưng thư mục `scripts/` không có binary, nên launcher sẽ tải từ GitHub. **Không chạy.**
 - `antislop` hỏi chế độ mỗi phiên, đọc `%APPDATA%`, ghi `anti-slop/audit-NNN.md`, cần `DESIGN.md`/`antislop.md` (không có).
 - `checklist-design` dùng công cụ Figma MCP (không có); thiếu file LICENSE.
 - `panelforge-fe/PRODUCT.md` ghi React 18 (thực tế 19), nền `#FAF8F5` (DESIGN_RULES `#FAF9F5`; plan 20 sẽ đổi tầng nền ở VHC-08).
@@ -105,12 +105,12 @@ Một mục mới trong DESIGN_RULES (§10) liệt kê luật nào của skill c
 
 ## 3. Kế hoạch theo đợt
 
-#### SLA-01 · Bảng ghi đè và sửa tài liệu — Hub · ❌ · ưu tiên 1 · **Phụ thuộc:** Kiên chốt Q1–Q8
-- [ ] [Hub] DESIGN_RULES §10 "Skill chung ở PanelForge": bảng ghi đè §2.2 theo Q1–Q8, thứ tự ưu tiên §2.1.
-- [ ] [Hub] Sửa lỗi tài liệu §1.1: mã hex §1.4, dòng `npm run quality` §7 → test hẹp theo AGENTS §3.6, `100vh` → `dvh` (Q7), AGENTS §7.2.5 tả đúng `antislop-code`, ghi ngưỡng "chữ lớn" WCAG (24px / 18,66px đậm).
-- [ ] [Hub] Sửa đường dẫn `impeccable` sang `.agents/skills/impeccable/`, ghi rõ "không chạy launcher tải binary". Ghi trong AGENTS: `antislop` chạy chế độ audit chỉ đọc, không hỏi chế độ, không ghi `anti-slop/`.
-- [ ] [Hub] Plan 20: nhãn nút theo sổ nhãn (*"Viết kịch bản"*). Báo phiên VHC.
-- [ ] [FE] `PRODUCT.md`: React 19, nền trỏ về DESIGN_RULES.
+#### SLA-01 · Bảng ghi đè và sửa tài liệu — Hub · ✅ 2026-12-08 (trừ nhãn plan 20) · ưu tiên 1
+- [x] [Hub] DESIGN_RULES §10 "Skill chung ở PanelForge": bảng ghi đè §2.2 theo Q1–Q8, thứ tự ưu tiên §2.1.
+- [x] [Hub] Sửa lỗi tài liệu §1.1: mã hex §1.4, dòng `npm run quality` §7 → test hẹp theo AGENTS §3.6, `100vh` → `dvh` §3.4 (Q7), kính mờ ở Level 3 và toolbar nổi → nền đặc (Q3), tooltip mở bằng chạm (§9.6, skill `ux-microcopy` §11), AGENTS §7.2.5 tả đúng `antislop-code` và trỏ về §10, ngưỡng "chữ lớn" WCAG ghi trong §10.
+- [x] [Hub] `impeccable`: không sửa skill (đường dẫn `.agent/…` là dự phòng hợp lệ); DESIGN_RULES §10 ghi "không chạy launcher, chỉ đọc `reference/`". `antislop` chạy chế độ audit chỉ đọc, không hỏi chế độ, không ghi `anti-slop/` (§10).
+- [ ] [Hub] Plan 20: nhãn nút theo sổ nhãn (*"Viết kịch bản"*). Plan 20 đang có thay đổi chưa commit của phiên VHC, nên **phiên VHC sửa** khi làm VHC-04/UXC-03.
+- [x] [FE] `PRODUCT.md`: React 19, màu nền và mực đúng, trỏ về DESIGN_RULES (FE `a556ba91`, nhánh `feature/uxc-01-fe`).
 
 #### SLA-02 · `ui:check`: chốt chặn trong mã — FE · ❌ · ưu tiên 2 · **Phụ thuộc:** SLA-01 · thay UIQ-07 `slop_scan.ps1`
 - [ ] [FE] `scripts/check-ui.mjs` + `npm run ui:check`, cùng kiểu `copy:check`: baseline (`ui-baseline.json`), allowlist có lý do, `--list`, `--prune`.
@@ -176,16 +176,18 @@ SLA-02 và SLA-03 làm song song được (khác file). SLA-04 nên chạy **sau
 - **R5. Launcher `impeccable` tải binary từ mạng.** Cấm chạy; chỉ đọc tài liệu tham chiếu.
 
 ## 5. Kiểm tra
-- SLA-01: DESIGN_RULES §10 có đủ Q1–Q8; `grep` không còn `.agent/skills/impeccable`.
+- SLA-01: DESIGN_RULES §10 có đủ Q1–Q8; AGENTS §7.2.5 trỏ về §10.
 - SLA-02: `ui:check` thoát 0 trên HEAD với baseline; thêm một chỗ `text-[10px]` mới thì thoát 1.
 - SLA-03: spec chạy xanh trên dữ liệu seed, xuất đủ ảnh 1440 + 390.
 - SLA-04/05: mỗi màn trong danh sách có một dòng; mỗi lỗi P0/P1 có nơi sửa.
 
 ---
 
-## 6. Câu hỏi cần Kiên chốt
+## 6. Câu hỏi đã chốt
 
-| # | Câu hỏi | Đề xuất |
+Kiên chốt cả 8 câu theo đề xuất ngày 2026-12-08. Bảng ghi đè ở DESIGN_RULES §10.
+
+| # | Câu hỏi | Quyết định |
 |---|---|---|
 | Q1 | Dấu "—" | Giữ cho ô bảng trống và khoảng ngày; cấm trong câu văn. `antislop` R-02 không áp cho ô bảng |
 | Q2 | Lucide, bộ phông, tông kem–cam bị skill gọi là "dấu hiệu AI" | Giữ nguyên theo DESIGN_RULES. Bỏ qua `antislop` R-04 và phần "AI cluster" của `impeccable` |
@@ -202,3 +204,4 @@ SLA-02 và SLA-03 làm song song được (khác file). SLA-04 nên chạy **sau
 | Ngày | Ghi chú |
 |---|---|
 | 2026-12-08 | Lập plan. Rà 8 skill, ghi 13 mâu thuẫn và 9 lỗi tài liệu (§1.1); đo lại mã FE (§1.2). Q1–Q8 chờ Kiên chốt. |
+| 2026-12-08 | Kiên chốt Q1–Q8 theo đề xuất. SLA-01 xong: DESIGN_RULES §10, sửa §1.2, §1.4, §3.4, §7, §9.6; AGENTS §7.2.5; `PRODUCT.md`. Sửa nhận định sai: đường dẫn `.agent/…` của `impeccable` là dự phòng hợp lệ. |

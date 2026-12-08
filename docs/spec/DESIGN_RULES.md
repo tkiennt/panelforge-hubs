@@ -27,7 +27,7 @@ PanelForge uses a tactile **Manga Paper & Ink / Warm Stone** foundation paired w
   - **Level 0 (Canvas Base):** `bg-[#FAF9F5]`
   - **Level 1 (Cards, Workspaces, Sections):** `bg-white border border-stone-200/80 rounded-xl shadow-xs`
   - **Level 2 (Toolbars, Sticky Headers):** `bg-white/90 backdrop-blur-md border-b border-stone-200 shadow-xs`
-  - **Level 3 (Modals, Drawers, Overlays):** `bg-white border border-stone-200 rounded-2xl shadow-xl backdrop-blur-sm`
+  - **Level 3 (Modals, Drawers, Overlays):** `bg-white border border-stone-200 rounded-2xl shadow-xl` (panel nền đặc; chỉ lớp nền phía sau modal được làm mờ, xem §10 Q3)
   - **Active Selection Highlight:** `bg-orange-50 text-orange-700 border-l-4 border-orange-500`
 
 ### 1.3. Standard Borders
@@ -36,8 +36,8 @@ PanelForge uses a tactile **Manga Paper & Ink / Warm Stone** foundation paired w
 - **Interactive Hover / Focus Border:** `hover:border-orange-300` or `focus:border-orange-500`
 
 ### 1.4. Typography Colors
-- **Primary Text (Headings, core content):** `text-stone-900` (`#171717`)
-- **Secondary Text (Subtitles, descriptions, field labels):** `text-stone-600` (`#555555`)
+- **Primary Text (Headings, core content):** `text-stone-900` (`#1C1917`)
+- **Secondary Text (Subtitles, descriptions, field labels):** `text-stone-600` (`#57534E`)
 - **Muted / Helper Text (Captions, timestamps, hints):** `text-stone-500` *(NEVER use `text-stone-300` or lighter for readable text on light backgrounds due to poor contrast)*
 
 ### 1.5. Semantic & Domain Status Colors ("Artisan Ink Pigments")
@@ -154,9 +154,9 @@ Lucian ports map by meaning: `--ux-page` to `--studio-surface-0`; `--ux-surface`
 
 ### 3.4. Standard 3-Pane Studio Workbench Layout
 Applies to `ScriptEditorView`, `ArtistDeskView`, `LetteringWorkspace`, and `ReviewView`:
-- **Viewport Container:** `h-[calc(100vh-4rem)] flex overflow-hidden bg-stone-50`.
+- **Viewport Container:** `h-[calc(100dvh-4rem)] flex overflow-hidden bg-stone-50` (`dvh`, không `vh`: thanh địa chỉ mobile không che đáy màn).
 - **Left Pane (Structure Tree / Scene List / Tool Palette):** `w-64` or `w-72` `shrink-0 border-r border-stone-200 bg-white flex flex-col overflow-y-auto`.
-- **Center Pane (Main Canvas / Script Editor / Diff Viewport):** `flex-1 relative overflow-auto flex flex-col`. Floating canvas toolbars (Zoom, Pan, Mode Switcher) must use `backdrop-blur-md bg-white/90 border border-stone-200 shadow-sm rounded-lg px-3 py-1.5`.
+- **Center Pane (Main Canvas / Script Editor / Diff Viewport):** `flex-1 relative overflow-auto flex flex-col`. Floating canvas toolbars (Zoom, Pan, Mode Switcher) must use `bg-white border border-stone-200 shadow-sm rounded-lg px-3 py-1.5` (nền đặc, không kính mờ: §10 Q3).
 - **Right Pane (Inspector / Properties / Bible Reference / Consistency Findings / Change Requests):** `w-80` or `w-96` `shrink-0 border-l border-stone-200 bg-white flex flex-col overflow-y-auto`.
 - **Artist desk (chốt 2026-12-04, cập nhật Q45 2026-12-06):** tối đa ba vùng: thanh công cụ trái (ngăn Trang/Kịch bản… đóng mặc định), trang ở giữa, một cột phải `w-72` "Khung". Cột phải là inspector của khung đang chọn: lưới ô khung (4 cột) → chi tiết khung chọn (xem/tải/gỡ) → Phiên bản ảnh (dạng filmstrip v1·v2·v3, một nút "Dùng lại bản này" cho bản đang chọn, theo Lucian UX/UI #176) → Kiểm tra thiết kế (Vision). **Đã gỡ hoàn toàn khối `AI cho panel` / sinh ảnh AI khỏi Artist (Q45).** Không thêm cột hay thanh xếp chồng dưới trang cho công cụ theo khung; Vision không có ô trống "chưa có cảnh báo". Dải trang dưới ẩn khi ngăn Trang bên trái đang mở (không lặp điều hướng trang).
 - **Editor AI Studio & Bible AI Image (chốt Q45 2026-12-06, Plan 19):** Tab `ai-studio` bên trong `EditorChapterProductionView` (bật `canvasAutoCollapse` thu gọn `ChapterRail` ở độ rộng `1024–1599px`), chỉ hiện khi **Series được Producer bật AI (`series.aiImageLevel !== 'Off'`)**. AI chỉ xuất **ảnh thuần** (không chữ, không bong bóng thoại/SFX). Bố cục 3 cột chuẩn §3.4:
@@ -401,7 +401,7 @@ Shared screens (such as the Studio Overview / Series Selection screen) must insp
 ## 7. TECHNICAL CONSTRAINTS & QUALITY GATES
 - **Preserve 100% of `data-testid` Attributes & API Contracts:** Never delete or rename existing `data-testid` attributes required by unit and integration tests.
 - **Enforce ESLint Role Boundaries:** Files inside `src/roles/<role>/` may only import from their own role folder or `src/shared/`. Cross-role imports are strictly forbidden.
-- **Mandatory Verification After Every Change Batch:** Always run `npm run quality` (`tsc --noEmit`, `eslint --max-warnings 0`, `vitest run`) and `npm run build` with 0 errors and 0 warnings.
+- **Verification After Every Change Batch:** `npm run typecheck`, `npm run i18n:check` and the tests of the touched module only (`run_module_tests.ps1`, AGENTS §3.6; never the full suite). `npm run build` before merging into `{work-branch}`.
 
 ---
 
@@ -432,7 +432,33 @@ Apply the strict copywriting ceilings from `@skill:ux-microcopy`:
 3. **Labels & Placeholders:** Labels max 1–3 words. Placeholders show format examples only (`vd: Chương 1`), never repeat the label.
 4. **Empty States:** 1 short title (2–4 words) + 1 action button. Never multi-line tutorial text.
 5. **No Internal Jargon:** Hide rule codes (`BR-11`, `SCR-12`) from user-facing UI.
-6. **Progressive Disclosure:** Move explanatory hints into hover `<Tooltip>` with a `?` icon.
+6. **Progressive Disclosure:** Move explanatory hints into a `<Tooltip>` behind a `?` icon. The tooltip opens on hover, keyboard focus and tap, so touch users can read it.
 7. **Titles & Headers:** Page and section titles are 2–4 word noun phrases ($\le 30$ chars) in sentence case; modal and drawer titles at most 6 words ($\le 40$). Never repeat context already on screen (*"trong series"*), never join two ideas with "/", never put notes in the title; counts go in a `Badge`. Table headers are 1–2 words; empty cells show "—".
 8. **One action, one label:** The same action carries the same verb label on every screen (*"Viết kịch bản"*, not *"Viết"* here and *"Làm tiếp"* there). The primary action is a button, never an underlined text link. Labels come from the label book (`panelforge-fe/scripts/copy-labels.json`, skill §12).
 9. **Machine check:** `npm run i18n:check` runs `copy:check` (`panelforge-fe/scripts/check-copy.mjs`). Hard rules (`{{x}}`, internal codes, filler, *"thành công"*, vague errors) block new strings; existing ones sit in `copy-baseline.json` until plan 21 fixes them. Length and style rules warn.
+
+---
+
+## 10. SKILL CHUNG Ở PANELFORGE (THỨ TỰ ƯU TIÊN VÀ BẢNG GHI ĐÈ)
+
+Các skill `antislop*`, `checklist-design`, `impeccable` là bản chung của bên thứ ba, viết cho mọi sản phẩm. Vài luật của chúng phạt đúng bản sắc đã chốt ở file này. Kiên chốt bảng dưới ngày 2026-12-08 (plan 22 Q1–Q8). Không sửa nội dung skill bên thứ ba; mọi ngoại lệ ghi ở đây.
+
+**Thứ tự ưu tiên:** business rules, bảo mật, dữ liệu → file này và các plan đã chốt (20, 21, 22) → `ux-microcopy` → skill chung. File này chính là "brief" mà `antislop` R-37 và `impeccable` ("the brief wins") nói tới.
+
+| Luật của skill chung | Ở PanelForge |
+|---|---|
+| `antislop` R-02: cấm "—" trong mọi chữ | **Q1.** Giữ "—" cho ô bảng trống và khoảng ngày (`1–5/12`). Cấm trong câu văn |
+| `antislop` R-04, `antislop-ui`: icon kiểu Lucide là slop; `impeccable` `new-work.md`: Playfair, Plus Jakarta, nền kem + serif + cam đất là "cụm AI" | **Q2.** Không áp dụng. Lucide, bộ phông §2 và bảng màu §1 là bản sắc đã chốt |
+| `antislop` R-10: kính mờ tối đa 1–2 phần tử | **Q3.** Kính mờ chỉ ở header dính (Level 2) và lớp nền sau modal/drawer. Thẻ, panel, toolbar nổi, chính panel modal: nền đặc |
+| `impeccable` craft-floor, `antislop` R-06: cấm eyebrow, chữ hoa giãn | **Q4.** Giữ header cột bảng chữ hoa (§4.8.5) và eyebrow sienna của `PageHeader` (§4.8.2). Bỏ eyebrow trang trí lặp lại tiêu đề trong thẻ |
+| craft-floor: cấm `border-left` màu > 1px | **Q5.** Sọc trái chỉ để báo trạng thái: tới lượt bạn, đang chọn, cảnh báo, lỗi, AI. Không dùng để trang trí |
+| `impeccable` (`typeset`, `harden`, `adapt`): thân chữ ≥ 16px; `antislop` R-11: cấm nút viên thuốc; R-29: 2–3 màu + 1 nhấn; R-14: tránh thẻ đều | **Q6.** Không áp dụng. Thân 14px, chữ phụ ≥ 12px (§2); CTA, badge `rounded-full` (§1.5); 6 màu ngữ nghĩa; thẻ đều chiều cao ở lưới (§3.2) |
+| `antislop-layoutmobile`: `dvh`, hover phải có bản chạm | **Q7.** Áp dụng. Dùng `dvh` (§3.4). Tooltip mở bằng hover, focus và chạm (§9.6) |
+| `antislop`, `antislop-human`, `contrast-check.py`: "chữ lớn" là 18px+ | Dùng ngưỡng WCAG: chữ lớn là ≥ 24px, hoặc ≥ 18,66px đậm. Chữ nhỏ hơn cần 4,5:1 |
+| `antislop` R-26: cho `// TODO` kèm nhãn "Coming soon" | Không áp dụng. AGENTS §7.1.2 cấm TODO trong module đã bàn giao |
+| `antislop`: hỏi chế độ mỗi phiên, đọc `%APPDATA%`, ghi `anti-slop/audit-NNN.md`, cần `DESIGN.md` | Chạy chế độ audit chỉ đọc, không hỏi, không ghi thư mục `anti-slop/`. `DESIGN.md` = file này |
+| `impeccable`: chạy launcher `scripts/impeccable` | Không chạy: thư mục skill không có binary, launcher sẽ tải từ GitHub. Chỉ đọc `reference/*.md`; ngữ cảnh lấy từ `panelforge-fe/PRODUCT.md` và file này |
+| `checklist-design`: gọi công cụ Figma MCP | Không có Figma. Chấm trên ảnh chụp màn hình và mã |
+| `antislop-copywriting` | Chỉ cho landing (`landing`, `landingReader`). Màn làm việc theo `ux-microcopy` |
+| Thư viện kiểm tra a11y (axe-core) | **Q8.** Chưa thêm. Plan 22 SLA-03 tự viết các kiểm tra; xét lại sau khi có kết quả đầu |
+

@@ -97,7 +97,7 @@ Mọi chuỗi phải đạt cả bốn. Sửa theo đúng thứ tự này:
   - Dùng `{param}` (một cặp ngoặc) để chèn biến, `_one`/`_other` cho số nhiều. Không ghép chuỗi bằng `+` trong JSX.
 
 ## 11. Tiết lộ dần
-- Giải thích cho người mới đặt trong `Tooltip` sau icon `?` (Lucide `CircleHelp`). Không dùng dòng chữ thường trực.
+- Giải thích cho người mới đặt trong `Tooltip` sau icon `?` (Lucide `CircleHelp`). Tooltip mở bằng hover, focus và chạm. Không dùng dòng chữ thường trực.
 - Không dùng banner chỉ để "giới thiệu". Banner chỉ cho trạng thái cần hành động: hết quota, bị chặn, xung đột.
 
 ## 12. Sổ nhãn

@@ -360,9 +360,10 @@ Nhằm tối ưu hóa tài nguyên máy và tốc độ xử lý mà vẫn đả
    - Khi xây dựng giao diện mới hoặc refactor UI, Agent tự động nạp và kiểm tra chéo với các kỹ năng trong `.agents/skills/`:
      - `@skill:antislop`: Bộ lọc mục đích cốt lõi (Purpose Test) - Mọi yếu tố hiển thị phải có mục đích rõ ràng.
      - `@skill:antislop-ui`: Kiểm tra tỷ lệ tương phản, nhịp điệu typography, loại bỏ card rác.
-     - `@skill:antislop-code`: Giữ code logic ngắn gọn, sạch sẽ, không thừa thãi.
+     - `@skill:antislop-code`: Dọn comment thừa (comment lặp tên hàm, kể bước, TODO mơ hồ, banner). Skill này không sửa logic.
      - `@skill:antislop-copywriting`: Đảm bảo từ ngữ tự nhiên, giàu tính ngữ cảnh biên kịch/họa sĩ.
      - `@skill:antislop-layoutmobile`: Đảm bảo touch targets ≥ 44x44px, không tràn ngang và thích ứng tự nhiên trên màn hình nhỏ.
+   - Các skill trên là bản chung. Luật nào mâu thuẫn với bản sắc PanelForge thì theo bảng ghi đè `docs/spec/DESIGN_RULES.md` §10 (chốt 2026-12-08).
 
 ---
 
