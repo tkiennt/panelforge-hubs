@@ -7,7 +7,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-08T10:26:23Z'
-updated_date: '2026-12-08T10:26:30Z'
+updated_date: '2026-12-08T10:34:39Z'
 labels:
   - security
   - be
@@ -53,4 +53,11 @@ Lỗ hổng mới tìm ra khi rà (đánh dấu "CÒN MỞ" trong allow-list, CH
 3. THẤP — ScriptLinesController.Create nhánh replay clientLineId không kiểm Scene thuộc chapterId → đọc được dòng thoại của scene chương khác (cần biết sceneId + lineId).
 4. THẤP — GetWorkspaceUsageQuery đếm phiên của người chỉ mới được mời; ChapterReviewRules.MemberIdsAsync gửi thông báo chương cho người Pending; GetLandingContextQuery tính lời mời Pending như studio đã tham gia.
 Sửa xong thì cập nhật lý do (multi-id) hoặc xoá dòng (member reads) tương ứng.
+
+08/12 Kiên duyệt sửa 2 lỗ TRUNG BÌNH: BE 74b310c3 (merge aca3fc1e vào trungkien, chưa push).
+- Bình luận concept (Get/Reply/Resolve): entry phải chứa revisionId trên route (e.Revisions.Any), nếu không 404.
+- SessionPolicy.ForUserAsync chỉ tính membership Status == Active; lời mời Pending/Rejected không áp hạn phiên.
+- Test mới: ConceptCommentScopeTests (4), SessionPolicyTests.PendingOrRejectedInvitation_DoesNotImposeTheStudioPolicy; cả 4 test chặn đỏ khi gỡ bản sửa. Ratchet: đổi lý do 3 dòng Bible, bỏ dòng SessionPolicy.
+- Test liên quan (Bible, Auth, SessionPolicy, ratchet) xanh. Lỗi có sẵn, không liên quan: SeriesQueryAuthorizationTests.GetSeriesById_WhenUserIsSeriesMember (NullReference, đỏ cả trước bản sửa) và test Integration Postgres (sai mật khẩu postgres ở máy này).
+Còn mở (thấp, chưa sửa): ScriptLines Create nhánh replay; GetWorkspaceUsage, ChapterReviewRules.MemberIdsAsync, GetLandingContext tính người Pending.
 <!-- SECTION:FINAL_SUMMARY:END -->
