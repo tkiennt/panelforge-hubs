@@ -297,7 +297,7 @@ Hợp đồng API (thay đổi so với OPS-42):
 | `GET /api/workspaces/resources` | Thêm `maxStudios` (null = không giới hạn) |
 | `POST /api/workspaces` | 409 `STUDIO_LIMIT_REACHED` khi đã tạo đủ số Studio của gói |
 
-`CreateWorkspaceModal` (FE `14fc7dae`): đã đủ số Studio thì hiện thông báo kèm nút "Xem gói mở Studio" và khoá nút tạo; server trả `STUDIO_LIMIT_REACHED` cũng hiện thông báo này. Còn lại: với gói Miễn phí (1 GB, 200.000 token), phần chia mặc định khi tạo Studio theo chính sách Admin có thể lớn hơn kho; người dùng giảm phần chia trong hộp tạo Studio.
+`CreateWorkspaceModal` (FE `14fc7dae`): đã đủ số Studio thì hiện thông báo kèm nút "Xem gói mở Studio" và khoá nút tạo; server trả `STUDIO_LIMIT_REACHED` cũng hiện thông báo này. Phần chia mặc định cho Studio mới (BE `1f5149d1`) = min(chính sách Admin, phần kho còn lại), cả khi client không gửi phần chia lẫn giá trị gợi ý trong `GET /api/workspaces/resources`; kho gói Miễn phí (1 GB, 200.000 token) tạo được Studio đầu tiên ngay với toàn bộ kho.
 
 ### GĐ3 · Để sau
 Tách dung lượng sản xuất và phát hành; link R2 ký trực tiếp, CDN (thuộc `RDR`). Gói thuê bao, nhiều Publisher, chia doanh thu: ngoài phạm vi (gói mở Studio một lần làm ở OPS-40).
