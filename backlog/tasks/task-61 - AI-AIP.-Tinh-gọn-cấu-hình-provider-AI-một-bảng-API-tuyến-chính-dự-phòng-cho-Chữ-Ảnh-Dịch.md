@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-08T05:41:42Z'
-updated_date: '2026-12-08T05:45:53Z'
+updated_date: '2026-12-08T05:51:15Z'
 labels:
   - be
   - fe
@@ -51,4 +51,6 @@ Plan: panelforge-hub/docs/note/plans/24_AI_PROVIDER_CONFIG_PLAN.md (đợt AIP-0
 
 <!-- SECTION:NOTES:BEGIN -->
 2026-12-08: Kiên chốt Q1–Q9 của plan 24. Q7 bỏ Azure (khác đề xuất), còn lại theo đề xuất. Đã ghi spec Q50 và gạch Azure ở khối chốt 2026-12-02. Còn của AIP-00: đo DB (Studio chọn API riêng, Series dùng Azure/Machine) và cập nhật plan 11.
+
+2026-12-08 AIP-00 xong. DB dev cục bộ (chỉ đọc): 3 Studio, 2 chọn API chữ riêng cùng một API OpenAI, 1 dựa vào API mặc định nhưng chưa có API mặc định; 0 Studio chọn API ảnh riêng; 1/9 Series có cấu hình dịch (Machine, OpenAI, không dự phòng); sổ dịch 27 dòng OpenAI theo token, 0 Azure. Plan 24 thêm quy tắc điền tuyến cho AIP-01; plan 11 thêm mục Thay đổi đích theo Q50. Chưa đo DB trên máy deploy: đo lại trước khi áp migration AIP-01.
 <!-- SECTION:NOTES:END -->

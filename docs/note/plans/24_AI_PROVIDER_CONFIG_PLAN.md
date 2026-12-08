@@ -8,7 +8,7 @@
 > **Giao diện:** `docs/spec/DESIGN_RULES.md`, badge theo §4.11. Chuỗi hiển thị song ngữ vi/en.
 >
 > **Lập ngày:** 2026-12-08.
-> **Đo trên:** BE `PanelForge_FA26SE251` `trungkien` `a6e6c2e1` · FE `panelforge-fe` `trungkien` `eef909e8`. Không đọc được DB (MCP postgres lỗi kết nối), số Studio đang chọn API riêng cần đo lại ở AIP-00.
+> **Đo trên:** BE `PanelForge_FA26SE251` `trungkien` `a6e6c2e1` · FE `panelforge-fe` `trungkien` `eef909e8`. DB đo ở AIP-00 trên Postgres dev cục bộ (`panelforge`, chỉ đọc), §2.3. Chưa đo DB trên máy deploy.
 > **Trạng thái:** Q1–Q9 (§8) Kiên chốt 2026-12-08: Q7 bỏ Azure, còn lại theo đề xuất. Chưa sửa mã BE/FE.
 > **Ngoài phạm vi:** Bảng giá gói Studio và gói mua thêm. Chỉ ghi định hướng ở §7.
 
@@ -55,6 +55,21 @@ Mục tiêu: **một nơi khai báo API, một tuyến chính + dự phòng cho 
 | Kiểu dự phòng | 3 (không có cho chữ, model cùng API cho ảnh, provider theo Series cho dịch) |
 | Ô cấu hình dịch trên mỗi Series | 8 |
 | Dòng FE màn Cấu hình AI | 2.276 + 91 |
+
+### 2.3. Số đo DB (AIP-00, dev cục bộ, 2026-12-08)
+
+| Mục | Số |
+|---|---|
+| Studio chưa xoá | 3 |
+| Studio chọn API chữ riêng | 2 (cùng một API OpenAI) |
+| Studio chọn API ảnh riêng | 0 |
+| Studio không chọn, dựa vào API mặc định | 1, nhưng **chưa có API mặc định** → Studio này hiện không gọi được AI chữ |
+| API trong bảng | 1 (OpenAI, bật, không model ảnh, không phải mặc định chữ/ảnh) |
+| Series có cấu hình dịch | 1/9 (`Machine`, chính OpenAI, không dự phòng, timeout 30, retries 1) |
+| Dòng sổ dịch | 27, đều OpenAI theo token (04–06/12). Azure: 0 |
+| `translation_provider_flags` | 0 dòng |
+
+Kết luận cho migration: bỏ chọn API theo Studio (Q1) không làm Studio nào đổi API, vì 2 Studio chọn riêng cùng dùng API duy nhất. Bỏ Azure (Q7) không chạm dữ liệu dùng thật.
 
 ## 3. Mô hình đề xuất
 
@@ -109,8 +124,8 @@ Lỗi mới:
 
 | ID | Repo | Việc | Phụ thuộc |
 |---|---|---|---|
-| AIP-00 | Docs + DB đọc | Đo trên DB: số Studio đang chọn API riêng, số Series có cấu hình dịch khác mặc định, provider dịch đang bật. Quyết định đã ghi vào Nhật ký của spec (Q50, 2026-12-08). Cập nhật plan 11 (TRN-C, đơn vị đo, Azure) trỏ sang tuyến `Translation` | ✅ Q1–Q9 chốt |
-| AIP-01 | DB | Migration `AddAiRoutes`: bảng `ai_routes`, cột `credential_id`, `is_fallback` ở hai sổ dùng AI. Điền tuyến từ dữ liệu cũ. Chỉ thêm, không xoá cột | AIP-00 |
+| AIP-00 ✅ | Docs + DB đọc | Đo DB dev (§2.3). Ghi spec Q50. Plan 11 thêm mục "Thay đổi đích theo Q50" và đánh dấu các dòng bị thay | Q1–Q9 chốt |
+| AIP-01 | DB | Migration `AddAiRoutes`: bảng `ai_routes`, cột `credential_id`, `is_fallback` ở hai sổ dùng AI. Điền tuyến từ dữ liệu cũ: `Text` = API mặc định chữ, không có thì API được nhiều Studio chọn nhất; `Image` = API mặc định ảnh, không có thì để trống; `Translation` = API của Series cấu hình dịch, không có thì bằng `Text` nếu là Gemini/OpenAI. Chạy lại trên DB deploy trước khi áp. Chỉ thêm, không xoá cột | AIP-00 |
 | AIP-02 | BE | `AiRoutes.ResolveAsync(capability)` trả danh sách chính → dự phòng. Lệnh Admin đặt tuyến, chặn tắt/xoá API đang trong tuyến. `AI_NOT_CONFIGURED`. Ghi Hợp đồng API vào task | AIP-01 |
 | AIP-03 | BE | Chữ: job gửi AI service tối đa 2 API theo thứ tự. `LlmGateway` chuyển dự phòng theo quy tắc 2–4. Ghi `is_fallback`, trả `isFallbackUsed` | AIP-02 |
 | AIP-04 | BE | Ảnh: dùng tuyến `Image`, giữ model dự phòng cùng API, đổi API theo Q3 | AIP-02 |
@@ -137,7 +152,7 @@ AIP-03, AIP-04, AIP-05 chạm ba luồng khác nhau, làm song song được. AI
 
 | Rủi ro | Cách giảm |
 |---|---|
-| Studio đang dùng API riêng mất cấu hình khi bỏ Q1 | AIP-00 đo trước. Có Studio dùng riêng thì báo Kiên trước khi gỡ, Admin chuyển API đó vào tuyến nếu cần |
+| Studio đang dùng API riêng mất cấu hình khi bỏ Q1 | DB dev: 2 Studio chọn riêng cùng một API, migration đưa API đó vào tuyến `Text` nên không đổi. Đo lại DB deploy trước AIP-01; có Studio dùng API khác nhau thì báo Kiên |
 | Dự phòng khác provider cho ra văn bản khác giọng | Chỉ chuyển khi chính lỗi, giao diện ghi rõ đã dùng dự phòng |
 | Ảnh đổi provider làm lệch nét vẽ Series | Q3: Series đã ghim model không đổi provider |
 | Dữ liệu đi qua API có chính sách lưu log khác | Quy tắc 11: hiện khai báo của cả hai API cho Producer |
@@ -178,3 +193,4 @@ Kiên chốt 2026-12-08: Q7 **bỏ Azure**, Q1–Q6, Q8, Q9 theo đề xuất. G
 |---|---|
 | 2026-12-08 | Lập plan. Bản nháp đầu là Bảng giá gói Studio; Kiên đổi hướng cùng ngày: tinh gọn provider/AI, đủ dự phòng, Bảng giá ghi chung ở §7 vì ngoài phạm vi. Đo 2 hệ provider, 3 kiểu dự phòng, 19 endpoint; đề xuất tuyến chính + dự phòng cho Chữ, Ảnh, Dịch; 10 đợt AIP-00..09; Q1–Q9 chờ chốt |
 | 2026-12-08 | Kiên chốt Q1–Q9: Q7 bỏ Azure (dịch chỉ qua Gemini/OpenAI, `Machine` gộp vào `Ai`, ngưng đơn vị ký tự), còn lại theo đề xuất. Ghi spec Q50. AIP-00 phần ghi quyết định xong, còn đo DB và cập nhật plan 11 |
+| 2026-12-08 | AIP-00 xong: đo DB dev (3 Studio, 2 chọn cùng một API OpenAI, 1 thiếu API mặc định; 1 Series dịch `Machine`/OpenAI; 0 dòng Azure). Thêm quy tắc điền tuyến cho AIP-01. Plan 11 thêm mục Q50 |
