@@ -5,7 +5,7 @@
 > Plan này không thay các plan trên. Nó gom thành **một luồng chạy lại được** cho mọi vai, thêm luật mới vào `copy:check` và ghi kết quả đợt quét 2026-12-08.
 >
 > **Lập ngày:** 2026-12-08 · **Đo trên:** `panelforge-fe` `trungkien` `ec92bf64`.
-> **Trạng thái:** UCA-01..03 và UCA-07 xong, đã gộp vào FE `trungkien` (merge `361278c5`, UCA-07 `f8ad66b6`), chưa push. UCA-04..06 còn mở.
+> **Trạng thái:** UCA-01..07 xong trên FE `trungkien` (merge `361278c5`, UCA-07 `f8ad66b6`, UCA-04..06 `b86f5b03` do agy làm, rà soát và sửa `1707e48e`), chưa push.
 
 ---
 
@@ -96,10 +96,10 @@ Sau đợt 1–2, `copy:check` không còn lỗi cứng nào ở 3 luật cứng
 | UCA-01 | Thêm `aiVocab`, `techLeak`, `missingKey`, `exclaim`, chế độ `--jsx` vào `check-copy.mjs` | Xong (`cbc147a8`) |
 | UCA-02 | Đợt 1: dọn mã máy, từ sáo, key thiếu, chữ JSX rõ ràng (~80 chuỗi, 66 key mới) | Xong (`cbc147a8`) |
 | UCA-03 | Đợt 2: lỗi thấy khi chạy trực tiếp (§4.2 dòng "Đã sửa") | Xong (`35b56b28`) |
-| UCA-04 | Dấu gạch ô trống, nhãn "Studio Hub" | Mở |
+| UCA-04 | Dấu gạch ô trống, nhãn "Studio Hub" | Xong `b86f5b03` |
 | UCA-07 | Một chức năng một nhãn: bổ sung Sổ nhãn (`waitingReview`, `rejected`, `completed`, `active` và các biến thể cũ), chuyển 100 chỗ lệch về nhãn chuẩn, bỏ enum trong ngoặc (`(SUBMIT)`, `(Active)`…), hạ 158 nhãn vi viết hoa từng chữ về viết hoa đầu câu, thêm luật `viTitleCase` | Xong (`f8ad66b6`) |
-| UCA-05 | Đưa 53 chuỗi JSX còn lại vào locale (thể loại series, font, tên app 2FA, gợi ý AI) | Mở |
-| UCA-06 | Giảm `slashJoin` (208) và `longTitle` (74) ở production, bible, workspace. Phần chữ của UXC-03..06 | Mở |
+| UCA-05 | Đưa 53 chuỗi JSX còn lại vào locale (thể loại series, font, tên app 2FA, gợi ý AI) | Xong `b86f5b03`: `--jsx` 53→30. 30 chỗ còn lại là tên riêng, email/kịch bản mẫu hoặc comment ("Tọa độ Arc"), là báo nhầm |
+| UCA-06 | Giảm `slashJoin` (208) và `longTitle` (74) ở production, bible, workspace. Phần chữ của UXC-03..06 | Xong `b86f5b03`: slashJoin vi 207→173, longTitle vi 74→72. Phần còn lại nằm ở namespace khác (writer, landing, artist) |
 
 ## 6. Từ điển: chữ AI → chữ studio
 
