@@ -433,3 +433,5 @@ Apply the strict copywriting ceilings from `@skill:ux-microcopy`:
 4. **Empty States:** 1 short title (2–4 words) + 1 action button. Never multi-line tutorial text.
 5. **No Internal Jargon:** Hide rule codes (`BR-11`, `SCR-12`) from user-facing UI.
 6. **Progressive Disclosure:** Move explanatory hints into hover `<Tooltip>` with a `?` icon.
+7. **Titles & Headers:** Page and section titles are 2–4 word noun phrases in sentence case. Never repeat context already on screen (*"trong series"*), never join two ideas with "/", never put notes in the title; counts go in a `Badge`. Table headers are 1–2 words; empty cells show "—".
+8. **One action, one label:** The same action carries the same verb label on every screen (*"Viết kịch bản"*, not *"Viết"* here and *"Làm tiếp"* there). The primary action is a button, never an underlined text link.
