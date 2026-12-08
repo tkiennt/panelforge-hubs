@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-08T05:41:42Z'
-updated_date: '2026-12-08T06:52:59Z'
+updated_date: '2026-12-08T10:08:51Z'
 labels:
   - be
   - fe
@@ -18,6 +18,19 @@ documentation:
   - docs/note/plans/24_AI_PROVIDER_CONFIG_PLAN.md
   - docs/note/plans/11_TRANSLATION_PLAN.md
   - docs/note/plans/10_PLATFORM_OPS_PLAN.md
+modified_files:
+  - >-
+    PanelForge_FA26SE251/src/PanelForge.Application/Features/AiImages/Commands/ProcessNextAiImageDraft/ProcessNextAiImageDraftCommand.cs
+  - panelforge-fe/src/roles/admin/views/modules/AIConfigurationView.tsx
+  - panelforge-fe/src/roles/admin/views/modules/ai-config/AiRoutesPanel.tsx
+  - panelforge-fe/src/roles/admin/views/modules/ai-config/AiProvidersPanel.tsx
+  - panelforge-fe/src/roles/admin/views/modules/ai-config/StudioAiPanel.tsx
+  - >-
+    panelforge-fe/src/roles/admin/views/modules/ai-config/AiUsageReportsPanel.tsx
+  - >-
+    panelforge-fe/src/roles/producer/components/SeriesTranslationSettingsPanel.tsx
+  - panelforge-fe/src/roles/producer/components/StudioAiRoutesDisclosure.tsx
+  - panelforge-fe/src/services/admin.service.ts
 priority: medium
 type: enhancement
 ordinal: 419000
@@ -36,14 +49,14 @@ Plan: panelforge-hub/docs/note/plans/24_AI_PROVIDER_CONFIG_PLAN.md (đợt AIP-0
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 Q1–Q9 của plan 24 §8 được Kiên chốt và ghi vào Nhật ký quyết định của Master Spec
-- [ ] #2 Admin khai báo mọi API AI ở một bảng duy nhất; không còn key dịch ở cấu hình máy chủ
-- [ ] #3 Mỗi chức năng Chữ, Ảnh, Dịch có một API chính và tối đa một API dự phòng do Admin đặt
+- [x] #2 Admin khai báo mọi API AI ở một bảng duy nhất; không còn key dịch ở cấu hình máy chủ
+- [x] #3 Mỗi chức năng Chữ, Ảnh, Dịch có một API chính và tối đa một API dự phòng do Admin đặt
 - [ ] #4 Lượt gọi chuyển sang dự phòng khi API chính timeout, 408, 429, 5xx, 401/403; không chuyển khi bị chặn an toàn, lỗi nội dung hoặc Studio hết hạn mức
 - [ ] #5 Một lượt dùng dự phòng chỉ trừ hạn mức một lần theo API đã trả lời
-- [ ] #6 Chức năng chưa có tuyến trả lỗi AI_NOT_CONFIGURED, không gọi provider với key rỗng
-- [ ] #7 Azure bị gỡ khỏi luồng dịch; Series đang đặt Dịch máy chạy như Dịch AI qua tuyến Dịch
-- [ ] #8 Cấu hình dịch của Series chỉ còn chiến lược (Thủ công / AI), dùng Bible và ép vừa bóng
-- [ ] #9 Màn Cấu hình AI của Admin tách thành API, Tuyến & dự phòng, Báo cáo; chuỗi hiển thị đủ vi/en
+- [x] #6 Chức năng chưa có tuyến trả lỗi AI_NOT_CONFIGURED, không gọi provider với key rỗng
+- [x] #7 Azure bị gỡ khỏi luồng dịch; Series đang đặt Dịch máy chạy như Dịch AI qua tuyến Dịch
+- [x] #8 Cấu hình dịch của Series chỉ còn chiến lược (Thủ công / AI), dùng Bible và ép vừa bóng
+- [x] #9 Màn Cấu hình AI của Admin tách thành API, Tuyến & dự phòng, Báo cáo; chuỗi hiển thị đủ vi/en
 - [ ] #10 Test BE cho chuyển dự phòng và tính hạn mức, test FE cho màn Tuyến, chạy theo module
 <!-- AC:END -->
 
@@ -75,4 +88,16 @@ Còn lại:
 3. Commit 2 nhánh và merge local vào trungkien (không push). FE main đang có nhiều file VHC chưa commit trùng file, cần kiểm tra trước khi merge.
 4. Cập nhật plan 24, plan 11, CODEBASE_MAP.
 5. Dọn worktree: rmdir junction node_modules, .agents, note trước khi `git worktree remove`.
+
+2026-12-08 AIP-01..08 xong, merge cục bộ `trungkien`, CHƯA push.
+
+BE: `3b323048` (AIP-01..06), `faabd83d` sửa test và lỗi thật: ảnh ghim model đã trả lời mà bỏ model dự phòng của API (phá Q3), nay ghim cặp `ImageModel`/`ImageFallbackModel` của API. Merge `c9e96ef4`. Test lọc `Ai|Translation|Application.Admin` (trừ Postgres): 1026/1026 xanh. 3 test Postgres tích hợp lỗi xác thực DB cục bộ (28P01), không do mã.
+
+FE: `f72a3f0f`, `60a4ebc8`, merge `01df16d0`. `AIConfigurationView` còn vỏ 3 tab; thân tách vào `roles/admin/views/modules/ai-config/` (AiProvidersPanel, StudioAiPanel, AiRoutesPanel, AiUsageReportsPanel). Tuyến lưu kèm version, 409 báo và tải lại. Gỡ AdminTranslationProviders, API mặc định, API theo Studio, nút thử provider của Producer, Azure ở services. Panel dịch Series còn Manual/Ai, dùng Bible, ép vừa bóng. Producer thấy khai báo dữ liệu API chính và dự phòng từng tuyến (StudioAiRoutesDisclosure). Câu lỗi AI_NOT_CONFIGURED, AI_PROVIDERS_UNAVAILABLE; chữ phụ "Đã dùng API dự phòng" dưới đề xuất AI (đặt trong AiAssistPanel vì SuggestionCard đang được phiên khác sửa). Typecheck 0 lỗi, i18n parity khớp; test AIConfigurationView (14, gồm 3 test màn Tuyến), admin.service, ai-agents, producer liên quan xanh.
+
+Chưa tick: #4/#5 đã code ở BE và có test cho tuyến Dịch (TranslationOrchestratorTests: chuyển dự phòng, ghi sổ một lần theo API trả lời), nhưng chưa có test riêng cho mã lỗi chuyển dự phòng của tuyến Chữ (FallbackChatClient 429/5xx/401/timeout, không chuyển khi chặn an toàn). #10 thiếu phần test đó.
+
+Lỗi có sẵn trên trungkien, không do AIP: SeriesSettingsView.test ("Ổn"), SeriesOverviewView.test (link Bảng việc), aiComponents.test (Producer view); check-copy báo 4 chuỗi notifications.center.trashError/restoreError.
+
+Còn: test chuyển dự phòng tuyến Chữ (AIP-09); chạy migration AddAiRoutes trên DB deploy (đo lại trước); commit hub (plan 24, plan 11, CODEBASE_MAP/INDEX, run_module_tests.ps1 đổi test path) chờ Kiên đồng ý.
 <!-- SECTION:NOTES:END -->

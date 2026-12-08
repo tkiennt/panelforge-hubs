@@ -136,11 +136,12 @@
       "backend": {
         "controller": "PanelForge_FA26SE251/src/PanelForge.API/Controllers/AiAgentsController.cs",
         "cqrs_folder": "PanelForge_FA26SE251/src/PanelForge.Application/Features/AiAgents",
+        "ai_routes": ["PanelForge_FA26SE251/src/PanelForge.Application/Features/AiConfig", "PanelForge_FA26SE251/src/PanelForge.Domain/Entities/Ai/AiRoute.cs"],
         "projects": ["PanelForge_FA26SE251/src/PanelForge.AI", "PanelForge_FA26SE251/src/PanelForge.AI.Contracts"]
       },
       "frontend": {
         "services": ["panelforge-fe/src/services/aiAgents.service.ts", "panelforge-fe/src/services/aiStream.service.ts", "panelforge-fe/src/services/aiStream.service.ts"],
-        "views": ["panelforge-fe/src/shared/features/ai-agents/AiAssistPanel.tsx"]
+        "views": ["panelforge-fe/src/shared/features/ai-agents/AiAssistPanel.tsx", "panelforge-fe/src/roles/admin/views/modules/AIConfigurationView.tsx", "panelforge-fe/src/roles/admin/views/modules/ai-config/AiRoutesPanel.tsx", "panelforge-fe/src/roles/admin/views/modules/ai-config/AiProvidersPanel.tsx"]
       },
       "mobile": null
     },

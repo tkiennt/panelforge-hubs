@@ -260,7 +260,7 @@ $ModuleMatrix["translation"] = @{
             "src/roles/letterer/views/LettererDeskView.test.tsx",
             "src/roles/producer/components/ProducerTranslationControls.test.tsx",
             "src/roles/editor/views/production/TranslationsTab.test.tsx",
-            "src/roles/admin/views/modules/AdminTranslationProviders.test.tsx",
+            "src/roles/admin/views/modules/AIConfigurationView.test.tsx",
             "src/roles/admin/views/modules/resources/ResourcesView.test.tsx",
             "src/roles/admin/views/modules/details/TranslationQuotaBreakdown.test.tsx",
             "src/roles/publisher/views/PublisherChapterManageView.test.tsx",

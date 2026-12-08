@@ -13,6 +13,8 @@
 
 Kiên chốt 2026-12-08. Làm ở AIP-05 (BE) và AIP-07/08 (FE). Tới khi xong, các mục TRN-B/C/D bên dưới vẫn mô tả mã hiện tại; chỗ bị thay có ghi "→ Q50".
 
+**Đã làm 2026-12-08** (merge cục bộ `trungkien`, chưa push): BE AIP-05 `3b323048` (dịch đọc tuyến `Translation`, gỡ Azure, `Machine` đọc như `Ai`), FE AIP-07/08 `f72a3f0f` (bỏ màn nhà cung cấp dịch của Admin; panel dịch Series còn chiến lược `Manual`/`Ai`, dùng Bible, ép vừa bóng; bỏ nút thử provider ở Producer). Các dòng "→ Q50" bên dưới là trạng thái hiện tại của mã.
+
 - **Bỏ Azure.** Dịch chỉ chạy qua API chữ Gemini hoặc OpenAI. Gỡ `AzureTranslationProvider` và cấu hình `TranslationProviders__*` ở máy chủ. Key chỉ khai báo ở bảng API của Admin (`ai_provider_credentials`).
 - **Tuyến Dịch thay cấu hình provider của Series.** Admin đặt một API chính và tối đa một API dự phòng ở tuyến `Translation`. Orchestrator đọc tuyến, không đọc `PrimaryProvider`, `FallbackProvider`, `AutoFallback`, `TimeoutSeconds`, `Retries` của Series nữa.
 - **Producer còn 3 ô:** chiến lược (*Thủ công* / *AI*), dùng Bible, ép vừa bóng. Series đang `Machine` đọc như `Ai`.

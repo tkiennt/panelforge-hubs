@@ -9,7 +9,7 @@
 >
 > **Lập ngày:** 2026-12-08.
 > **Đo trên:** BE `PanelForge_FA26SE251` `trungkien` `a6e6c2e1` · FE `panelforge-fe` `trungkien` `eef909e8`. DB đo ở AIP-00 trên Postgres dev cục bộ (`panelforge`, chỉ đọc), §2.3. Chưa đo DB trên máy deploy.
-> **Trạng thái:** Q1–Q9 (§8) Kiên chốt 2026-12-08: Q7 bỏ Azure, còn lại theo đề xuất. Chưa sửa mã BE/FE.
+> **Trạng thái:** Q1–Q9 (§8) Kiên chốt 2026-12-08: Q7 bỏ Azure, còn lại theo đề xuất. AIP-00..08 xong, merge cục bộ vào `trungkien` (BE `c9e96ef4`, FE `01df16d0`), chưa push. AIP-09 phần BE xong (test module ai/translation xanh); còn chạy migration AIP-01 trên DB deploy.
 > **Ngoài phạm vi:** Bảng giá gói Studio và gói mua thêm. Chỉ ghi định hướng ở §7.
 
 ---
@@ -125,15 +125,15 @@ Lỗi mới:
 | ID | Repo | Việc | Phụ thuộc |
 |---|---|---|---|
 | AIP-00 ✅ | Docs + DB đọc | Đo DB dev (§2.3). Ghi spec Q50. Plan 11 thêm mục "Thay đổi đích theo Q50" và đánh dấu các dòng bị thay | Q1–Q9 chốt |
-| AIP-01 | DB | Migration `AddAiRoutes`: bảng `ai_routes`, cột `credential_id`, `is_fallback` ở hai sổ dùng AI. Điền tuyến từ dữ liệu cũ: `Text` = API mặc định chữ, không có thì API được nhiều Studio chọn nhất; `Image` = API mặc định ảnh, không có thì để trống; `Translation` = API của Series cấu hình dịch, không có thì bằng `Text` nếu là Gemini/OpenAI. Chạy lại trên DB deploy trước khi áp. Chỉ thêm, không xoá cột | AIP-00 |
-| AIP-02 | BE | `AiRoutes.ResolveAsync(capability)` trả danh sách chính → dự phòng. Lệnh Admin đặt tuyến, chặn tắt/xoá API đang trong tuyến. `AI_NOT_CONFIGURED`. Ghi Hợp đồng API vào task | AIP-01 |
-| AIP-03 | BE | Chữ: job gửi AI service tối đa 2 API theo thứ tự. `LlmGateway` chuyển dự phòng theo quy tắc 2–4. Ghi `is_fallback`, trả `isFallbackUsed` | AIP-02 |
-| AIP-04 | BE | Ảnh: dùng tuyến `Image`, giữ model dự phòng cùng API, đổi API theo Q3 | AIP-02 |
-| AIP-05 | BE | Dịch: `TranslationOrchestrator` đọc tuyến `Translation` thay cho chính/dự phòng của Series. Gỡ Azure (Q7): `AzureTranslationProvider`, cấu hình máy chủ cho dịch, mượn key ở `AdminAiTranslationKeys`; Gemini/OpenAI dịch bằng API trong tuyến. `Machine` đọc như `Ai`. Bỏ `translation_provider_flags` khỏi luồng gọi | AIP-02 |
-| AIP-06 | BE | Gỡ đọc trường cũ: `WorkspaceAiConfig.Provider`, `ApiKeyEncrypted`, `AllowedModelsJson` (5 file), API riêng theo Studio (Q1), cờ `IsDefaultText/Image`. Gỡ 4 endpoint ở §3.2. System Health và thông báo theo quy tắc 8 | AIP-03..05 |
-| AIP-07 | FE | Admin: tách `AIConfigurationView` (2.276 dòng) thành 3 phần: **API** (danh sách, thêm/sửa/thử key), **Tuyến & dự phòng** (3 hàng Chữ, Ảnh, Dịch; mỗi hàng chọn chính và dự phòng, chữ phụ lần dùng dự phòng gần nhất), **Báo cáo** (giữ). Bỏ `AdminTranslationProviders` và chọn API theo Studio | AIP-02 |
-| AIP-08 | FE | Producer: `SeriesTranslationSettingsPanel` còn 3 ô (chiến lược, dùng Bible, ép vừa bóng). Màn AI của Studio chỉ đọc tuyến và khai báo dữ liệu của cả hai API. Câu lỗi vi/en cho `AI_NOT_CONFIGURED`, `AI_PROVIDERS_UNAVAILABLE`. Chữ phụ "Đã dùng API dự phòng" ở kết quả AI | AIP-03, AIP-05 |
-| AIP-09 | QA | BE: chuyển dự phòng đúng mã lỗi (429, 5xx, 401, timeout), không chuyển khi chặn an toàn và hết hạn mức, một lượt tính một lần, chặn tắt API trong tuyến, tuyến trống → 503. Dịch: cặp ngôn ngữ không hỗ trợ bỏ qua trước khi giữ quota. FE: màn Tuyến, panel dịch 3 ô. Chạy `run_module_tests.ps1` theo module, không chạy toàn bộ | AIP-03..08 |
+| AIP-01 ✅ | DB | Migration `AddAiRoutes`: bảng `ai_routes`, cột `credential_id`, `is_fallback` ở hai sổ dùng AI. Điền tuyến từ dữ liệu cũ: `Text` = API mặc định chữ, không có thì API được nhiều Studio chọn nhất; `Image` = API mặc định ảnh, không có thì để trống; `Translation` = API của Series cấu hình dịch, không có thì bằng `Text` nếu là Gemini/OpenAI. Chạy lại trên DB deploy trước khi áp. Chỉ thêm, không xoá cột | AIP-00 |
+| AIP-02 ✅ | BE | `AiRoutes.ResolveAsync(capability)` trả danh sách chính → dự phòng. Lệnh Admin đặt tuyến, chặn tắt/xoá API đang trong tuyến. `AI_NOT_CONFIGURED`. Ghi Hợp đồng API vào task | AIP-01 |
+| AIP-03 ✅ | BE | Chữ: job gửi AI service tối đa 2 API theo thứ tự. `LlmGateway` chuyển dự phòng theo quy tắc 2–4. Ghi `is_fallback`, trả `isFallbackUsed` | AIP-02 |
+| AIP-04 ✅ | BE | Ảnh: dùng tuyến `Image`, giữ model dự phòng cùng API, đổi API theo Q3 | AIP-02 |
+| AIP-05 ✅ | BE | Dịch: `TranslationOrchestrator` đọc tuyến `Translation` thay cho chính/dự phòng của Series. Gỡ Azure (Q7): `AzureTranslationProvider`, cấu hình máy chủ cho dịch, mượn key ở `AdminAiTranslationKeys`; Gemini/OpenAI dịch bằng API trong tuyến. `Machine` đọc như `Ai`. Bỏ `translation_provider_flags` khỏi luồng gọi | AIP-02 |
+| AIP-06 ✅ | BE | Gỡ đọc trường cũ: `WorkspaceAiConfig.Provider`, `ApiKeyEncrypted`, `AllowedModelsJson` (5 file), API riêng theo Studio (Q1), cờ `IsDefaultText/Image`. Gỡ 4 endpoint ở §3.2. System Health và thông báo theo quy tắc 8 | AIP-03..05 |
+| AIP-07 ✅ | FE | Admin: tách `AIConfigurationView` (2.276 dòng) thành 3 phần: **API** (danh sách, thêm/sửa/thử key), **Tuyến & dự phòng** (3 hàng Chữ, Ảnh, Dịch; mỗi hàng chọn chính và dự phòng, chữ phụ lần dùng dự phòng gần nhất), **Báo cáo** (giữ). Bỏ `AdminTranslationProviders` và chọn API theo Studio | AIP-02 |
+| AIP-08 ✅ | FE | Producer: `SeriesTranslationSettingsPanel` còn 3 ô (chiến lược, dùng Bible, ép vừa bóng). Màn AI của Studio chỉ đọc tuyến và khai báo dữ liệu của cả hai API. Câu lỗi vi/en cho `AI_NOT_CONFIGURED`, `AI_PROVIDERS_UNAVAILABLE`. Chữ phụ "Đã dùng API dự phòng" ở kết quả AI | AIP-03, AIP-05 |
+| AIP-09 🟡 | QA | BE: chuyển dự phòng đúng mã lỗi (429, 5xx, 401, timeout), không chuyển khi chặn an toàn và hết hạn mức, một lượt tính một lần, chặn tắt API trong tuyến, tuyến trống → 503. Dịch: cặp ngôn ngữ không hỗ trợ bỏ qua trước khi giữ quota. FE: màn Tuyến, panel dịch 3 ô. Chạy `run_module_tests.ps1` theo module, không chạy toàn bộ | AIP-03..08 |
 
 ### 5.1. Thứ tự
 
@@ -194,3 +194,4 @@ Kiên chốt 2026-12-08: Q7 **bỏ Azure**, Q1–Q6, Q8, Q9 theo đề xuất. G
 | 2026-12-08 | Lập plan. Bản nháp đầu là Bảng giá gói Studio; Kiên đổi hướng cùng ngày: tinh gọn provider/AI, đủ dự phòng, Bảng giá ghi chung ở §7 vì ngoài phạm vi. Đo 2 hệ provider, 3 kiểu dự phòng, 19 endpoint; đề xuất tuyến chính + dự phòng cho Chữ, Ảnh, Dịch; 10 đợt AIP-00..09; Q1–Q9 chờ chốt |
 | 2026-12-08 | Kiên chốt Q1–Q9: Q7 bỏ Azure (dịch chỉ qua Gemini/OpenAI, `Machine` gộp vào `Ai`, ngưng đơn vị ký tự), còn lại theo đề xuất. Ghi spec Q50. AIP-00 phần ghi quyết định xong, còn đo DB và cập nhật plan 11 |
 | 2026-12-08 | AIP-00 xong: đo DB dev (3 Studio, 2 chọn cùng một API OpenAI, 1 thiếu API mặc định; 1 Series dịch `Machine`/OpenAI; 0 dòng Azure). Thêm quy tắc điền tuyến cho AIP-01. Plan 11 thêm mục Q50 |
+| 2026-12-08 | AIP-01..06 BE (`3b323048`). Sửa test AIP còn đỏ và lỗi ghim model ảnh (pin cặp model chính/dự phòng của API, Q3) `faabd83d`: lọc ai/translation/admin 1026/1026 xanh; 3 test Postgres tích hợp chỉ lỗi xác thực DB cục bộ. AIP-07/08 FE `f72a3f0f`, `60a4ebc8`: `AIConfigurationView` còn vỏ 3 tab, phần thân tách vào `modules/ai-config/` (`AiProvidersPanel`, `StudioAiPanel`, `AiRoutesPanel`, `AiUsageReportsPanel`); tuyến lưu kèm `version`, 409 tải lại; bỏ `AdminTranslationProviders`, API mặc định, API theo Studio; panel dịch Series còn 3 ô; Producer xem khai báo dữ liệu từng tuyến (`StudioAiRoutesDisclosure`); câu lỗi `AI_NOT_CONFIGURED`, `AI_PROVIDERS_UNAVAILABLE`; chữ phụ "Đã dùng API dự phòng" dưới đề xuất AI. Merge cục bộ `trungkien` (BE `c9e96ef4`, FE `01df16d0`), chưa push |
