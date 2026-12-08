@@ -1,6 +1,7 @@
 # 04 · BÀN VẼ & ĐẶT CHỮ: LAYOUT, PENCIL, INK, LETTERING (`ART`)
 
-> **Spec:** Module 2, §1.3 (thuật toán thứ tự đọc), §6.1 mục 3 (composite nền), §6.1 mục 6 (ngôn ngữ bóng thoại), §6.2 (Ghost Pencil, Snapping, Web Worker + Presigned PUT), BR-04/13, BR-05, BR-19, BR-20, BR-27, BR-31, BR-34.
+> **Spec:** Module 2, §1.3 (thuật toán thứ tự đọc), §6.1 mục 3 (composite nền), §6.1 mục 6 (ngôn ngữ bóng thoại), §6.2 (Ghost Pencil, Snapping, Web Worker + Presigned PUT), BR-04/13, BR-05, BR-19, BR-20, BR-27, BR-31, BR-34, Q45.
+> **Cập nhật Q45 (2026-12-06):** Tính năng sinh ảnh AI (`AiImageDraft`, `RunThumbnail`, `ImagePrompt`, `PanelAiTools`) được gỡ khỏi luồng **Artist** và chuyển sang **Editor** tại [19_EDITOR_AI_IMAGE_STUDIO_PLAN.md](19_EDITOR_AI_IMAGE_STUDIO_PLAN.md). Artist chỉ giữ vẽ tay, tách khung (OpenCV/XY-cut) và tự kiểm Vision.
 > **Thay cho:** plan tổng P1-04..P1-07, P2-06, P4-02, P5-02..P5-04; UI GĐ6 + nợ ArtistDesk của `ANTI_SLOP_REFACTOR_PLAN.md`; `UI_REFACTOR_CHECKLIST` B2/B3. Các plan UI Artist/Visual Panel Uploader cũ đã xong.
 > **Repo:** `PanelForge_FA26SE251`, `panelforge-fe`.
 

@@ -8,7 +8,10 @@
 
 .PARAMETER Module
     The module name to test:
-      script | bible | assignment | artwork | review | release | reader | auth | collaboration | admin
+      script | bible | assignment | artwork | review | release | reader | auth | collaboration | admin | translation
+
+.PARAMETER NoRestore
+    Use restored dependencies for the backend test run.
 .PARAMETER Target
     Target repository to execute tests in: all | backend | frontend | mobile (default: all applicable).
 .PARAMETER OnlyDirect
@@ -35,7 +38,7 @@
 [CmdletBinding()]
 param (
     [Parameter(Mandatory = $false, Position = 0)]
-    [ValidateSet("script", "bible", "assignment", "artwork", "review", "release", "reader", "auth", "collaboration", "admin")]
+    [ValidateSet("script", "bible", "assignment", "artwork", "review", "release", "reader", "auth", "collaboration", "admin", "translation")]
     [string]$Module,
 
     [ValidateSet("all", "backend", "frontend", "mobile")]
@@ -49,7 +52,8 @@ param (
 
     [switch]$ListModules,
 
-    [switch]$DryRun
+    [switch]$DryRun,
+    [switch]$NoRestore
 )
 
 $ErrorActionPreference = "Continue"
@@ -77,7 +81,7 @@ $ModuleMatrix = @{
         }
         Frontend = @{
             DirectPaths = @("src/roles/writer", "src/services/scriptLine.service.test.ts")
-            RelatedPaths = @("src/shared/features/script-review", "src/shared/modals/RefreezeScriptModal.test.tsx", "src/shared/modals/AutoAssignScriptLinesModal.test.tsx")
+            RelatedPaths = @("src/shared/features/script-review", "src/shared/modals/RefreezeScriptModal.test.tsx")
         }
         Mobile = @{
             DirectFiles = @()
@@ -115,7 +119,7 @@ $ModuleMatrix = @{
         }
         Frontend = @{
             DirectPaths = @("src/roles/producer", "src/shared/features/pipeline-board", "src/shared/features/production-workspace", "src/services/assignment.service.test.ts", "src/services/pipeline.service.ts")
-            RelatedPaths = @("src/shared/modals/AutoAssignScriptLinesModal.test.tsx", "src/shared/modals/StartProductionModal.test.tsx")
+            RelatedPaths = @("src/shared/modals/StartProductionModal.test.tsx")
         }
         Mobile = @{
             DirectFiles = @()
@@ -241,12 +245,42 @@ $ModuleMatrix = @{
 
 # Alias mapping
 $ModuleMatrix["admin"] = $ModuleMatrix["auth"]
+$ModuleMatrix["translation"] = @{
+    Name = "11_TRANSLATION (Dich va phat hanh an ban)"
+    Description = "Provider, quota, lop dich, tham dinh va phat hanh theo ngon ngu"
+    RelatedModules = @("review", "release", "reader", "artwork")
+    Backend = @{
+        DirectFilter = "FullyQualifiedName~TranslationOrchestratorTests|FullyQualifiedName~TranslationProviderHttpTests|FullyQualifiedName~TranslationGovernance|FullyQualifiedName~TranslationPageReviewApiTests|FullyQualifiedName~TranslationsControllerTests|FullyQualifiedName~PageTranslationReviewTests|FullyQualifiedName~EditionBranchTests|FullyQualifiedName~ChapterEditionTests|FullyQualifiedName~MultilingualPublishingPostgresIntegrationTests"
+        RelatedFilter = "FullyQualifiedName~QuotaGovernanceTests|FullyQualifiedName~ChapterPublishFlowTests|FullyQualifiedName~PublicCatalogQueryTests|FullyQualifiedName~ReadershipTests|FullyQualifiedName~LetteringGateAndSeriesProgressTests|FullyQualifiedName~LetteringWarningRulesTests"
+    }
+    Frontend = @{
+        DirectPaths = @(
+            "src/roles/letterer/hooks/useTranslationDesk.test.tsx",
+            "src/roles/letterer/components/TranslationCellList.test.tsx",
+            "src/roles/letterer/views/LettererDeskView.test.tsx",
+            "src/roles/producer/components/ProducerTranslationControls.test.tsx",
+            "src/roles/editor/views/production/TranslationsTab.test.tsx",
+            "src/roles/admin/views/modules/AdminTranslationProviders.test.tsx",
+            "src/roles/admin/views/modules/resources/ResourcesView.test.tsx",
+            "src/roles/admin/views/modules/details/TranslationQuotaBreakdown.test.tsx",
+            "src/roles/publisher/views/PublisherChapterManageView.test.tsx",
+            "src/roles/publisher/modals/PublishScheduleModal.test.tsx",
+            "src/shared/features/language-edition/languageEdition.test.tsx")
+        RelatedPaths = @(
+            "src/roles/editor/views/ReviewView.test.tsx",
+            "src/shared/features/language-edition/EditionPageAssignment.test.tsx",
+            "src/roles/reader/views/ReaderChapterView.test.tsx",
+            "src/shared/features/series-reader/SeriesReaderView.test.tsx")
+    }
+    Mobile = @{ DirectFiles = @(); RelatedFiles = @() }
+    DetectPatterns = @("translation", "chapteredition", "language-edition")
+}
 
 if ($ListModules) {
     Write-Host "`n==========================================================================" -ForegroundColor Cyan
     Write-Host "   PANELFORGE MODULAR TEST MATRIX & IMPACT RADIUS MAP                      " -ForegroundColor Cyan
     Write-Host "==========================================================================" -ForegroundColor Cyan
-    foreach ($key in @("script", "bible", "assignment", "artwork", "review", "release", "reader", "auth", "collaboration")) {
+    foreach ($key in @("script", "bible", "assignment", "artwork", "review", "release", "reader", "auth", "collaboration", "translation")) {
         $m = $ModuleMatrix[$key]
         Write-Host "`n[$key] - $($m.Name)" -ForegroundColor Yellow
         Write-Host "  Mô tả: $($m.Description)" -ForegroundColor Gray
@@ -321,6 +355,8 @@ Write-Host "Chế độ kiểm thử: $(if ($IncludeRelated) { "Module chính + 
 Write-Host "Target repo   : $Target" -ForegroundColor White
 Write-Host "--------------------------------------------------------------------------`n" -ForegroundColor Gray
 
+$testsFailed = $false
+
 # 1. Backend Test Execution
 if ($Target -eq "all" -or $Target -eq "backend") {
     $beFilter = $modDef.Backend.DirectFilter
@@ -331,7 +367,8 @@ if ($Target -eq "all" -or $Target -eq "backend") {
     if (-not [string]::IsNullOrWhiteSpace($beFilter)) {
         Write-Host "[1/3] Backend .NET Unit Tests" -ForegroundColor Cyan
         $testCsProj = Join-Path $BackendRoot "test\PanelForge.UnitTests\PanelForge.UnitTests.csproj"
-        $cmdBe = "dotnet test `"$testCsProj`" --filter `"$beFilter`" -v q --nologo"
+        $restoreFlag = if ($NoRestore) { " --no-restore" } else { "" }
+        $cmdBe = "dotnet test `"$testCsProj`" --filter `"$beFilter`" -v q --nologo$restoreFlag"
 
         Write-Host "  Filter: $beFilter" -ForegroundColor Gray
         if ($DryRun) {
@@ -340,6 +377,7 @@ if ($Target -eq "all" -or $Target -eq "backend") {
             Write-Host "  Đang chạy: $cmdBe" -ForegroundColor Gray
             Invoke-Expression $cmdBe
             if ($LASTEXITCODE -ne 0) {
+                $testsFailed = $true
                 Write-Host "  [FAIL] Backend tests cho module [$Module] thất bại!" -ForegroundColor Red
             } else {
                 Write-Host "  [PASS] Backend tests cho module [$Module] thành công!" -ForegroundColor Green
@@ -367,6 +405,7 @@ if ($Target -eq "all" -or $Target -eq "frontend") {
             Write-Host "  Đang chạy: $cmdFe" -ForegroundColor Gray
             Invoke-Expression $cmdFe
             if ($LASTEXITCODE -ne 0) {
+                $testsFailed = $true
                 Write-Host "  [FAIL] Frontend tests cho module [$Module] thất bại!" -ForegroundColor Red
             } else {
                 Write-Host "  [PASS] Frontend tests cho module [$Module] thành công!" -ForegroundColor Green
@@ -394,6 +433,7 @@ if ($Target -eq "all" -or $Target -eq "mobile") {
             Write-Host "  Đang chạy: $cmdMo" -ForegroundColor Gray
             Invoke-Expression $cmdMo
             if ($LASTEXITCODE -ne 0) {
+                $testsFailed = $true
                 Write-Host "  [FAIL] Mobile tests cho module [$Module] thất bại!" -ForegroundColor Red
             } else {
                 Write-Host "  [PASS] Mobile tests cho module [$Module] thành công!" -ForegroundColor Green
@@ -403,6 +443,8 @@ if ($Target -eq "all" -or $Target -eq "mobile") {
         Write-Host "`n[3/3] Mobile Flutter Tests: Không có test liên quan trực tiếp cho module [$Module]." -ForegroundColor Gray
     }
 }
+
+if ($testsFailed) { exit 1 }
 
 Write-Host "`n==========================================================================" -ForegroundColor Cyan
 Write-Host "   Hoàn thành kiểm thử cục bộ theo module [$Module]!                     " -ForegroundColor Cyan

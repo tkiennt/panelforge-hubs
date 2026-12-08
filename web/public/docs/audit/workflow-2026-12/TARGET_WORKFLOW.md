@@ -1,6 +1,6 @@
 # Target Workflow — December 2026
 
-This is the business target from the audit brief, adjusted by Kiên's recorded decisions (backlog `TASK-10.1`). Where the brief and a decision disagree, both are shown and the item is marked **⚠ confirm** (see WORKFLOW_AUDIT §5).
+This is the target workflow, including the decisions recorded on 2026-12-02 in `TASK-10.1` and `TASK-16.1`–`TASK-16.5`. The audit records the baseline when it differs from this target.
 
 ## 1. Roles
 
@@ -10,8 +10,8 @@ This is the business target from the audit brief, adjusted by Kiên's recorded d
 | Artist | Era designs, which go to Canon Review. Pencil, with panels. Ink after Pencil approval. Optional Color. Final artwork. Revisions. | Lettering, translation or handover. |
 | Letterer | Works in the dedicated Lettering Workspace: on the Original Edition by default, and on localized editions opened by the Producer. Translates manually or automatically (machine translation is Letterer-only, decision 4). Adjusts localized bubble layout. Submits pages and editions. | Open new languages. |
 | Editor | Three mandatory gates: (1) Canon Review per Era, (2) Pencil Review, (3) Edition Review, separate for the Original and for each localized edition. Requests targeted revisions. | Approve scripts. |
-| Producer | Views and comments on scripts (non-blocking). Checks readiness. Starts production. Assigns Artist and Letterer. Opens localized editions and assigns their Letterers. Monitors quota. Hands over each approved edition. | Bypass Editor gates (⚠ confirm: the code lets the Producer approve Pencil/Letter). |
-| Publisher | Receives handed-over editions. Sets release metadata and per-edition pricing (VND only, decision 10). Publishes per edition. Sends incomplete handovers back. | Bypass editorial approval. |
+| Producer | Starts production, assigns work, and can open localized editions and assign their Letterers upfront. May approve Pencil and review Original pages, subject to BR-06. Performs final acceptance and hands over each approved edition. | Approve their own work. |
+| Publisher | For every Series within an authorized Studio, receives handed-over editions, returns individual editions, sets per-edition pricing in VND, and publishes per edition. | Act outside authorized Studios. |
 | Admin | Configures translation providers and quota. | Studio approvals. Opening editions or changing translators (decision dated 01/12). |
 
 ## 2. Flow
@@ -25,14 +25,16 @@ flowchart TD
     S2 --> RD{"Readiness (backend):<br/>script submitted AND every non-Crowd entity referenced<br/>in THAT script → valid Era → Canon Locked<br/>(empty set OK; actionable reasons)"}
     E3 --> RD
     RD -->|Start Production| PEN["Pencil (per page)"]
-    PEN --> PR{"Editor Pencil Review (per page)"}
+    PEN --> PR{"Pencil Review (Editor or Producer, per page)"}
     PR -->|Revision| PEN
-    PR -->|Approved page| INK["Ink → optional Color (monochrome skips) → Final"]
+    PR -->|Approved page| INK["Ink → Color where enabled"]
     PR -->|Approved page| OL["Original lettering (Letterer)"]
-    PR -.->|"Pencil approved on all pages (decision of 01/12(b))"| LOC
-    INK --> FIN["Final artwork (shared by all editions)"]
-    OL --> OER{"Editor Edition Review — Original"}
-    FIN --> OER
+    PR -.->|Editor approval on this page| READY{"Editor approved Pencil AND Original Letter submitted"}
+    OL -.->|Original Letterer submits this page| READY
+    READY --> L1
+    INK --> FIN["Shared artwork from the existing pipeline"]
+    OL --> OER{"Duyệt trang — Original artwork and lettering together"}
+    FIN -.->|Artwork for review| OER
     OER --> RH1["Ready for Handover (Original)"]
     subgraph LOC["Localized edition (opened by Producer only)"]
         L1["Letterer translates (manual / accept AiSuggestion)"] --> L2["Adjust per-language bubble layout"]
@@ -53,24 +55,23 @@ flowchart TD
 2. **Localized editions.**
    - Only the Producer can open one, and the API enforces it.
    - At most one active edition per chapter and language. Nothing is auto-created.
-   - Editions can be opened early: once Pencil is approved on every page (decision of 01/12(b), ⚠ the brief said "all art stages").
+   - The Producer can open an edition and assign a Letterer upfront. The assigned Letterer can work on a page once the Editor has approved that page's Pencil and the Original Letterer has submitted that page. Original page approval is not required. The earlier all-pages Pencil gate is superseded.
+   - The Letterer can copy Original bubbles into the localized layer or create localized bubbles independently.
 3. **Translation.**
    - It references the source dialogue and its version.
-   - A change to the source flags dependent translations as stale. **⚠ confirm:**
-     - Brief: stale translations must be resolved before approval or handover.
-     - Decision of 01/12: stale is informational only, because translations are independent.
+   - Ordinary changes to Original bubbles produce a warning. Reopening a chapter can explicitly require a review before handover. Changes to the localized content invalidate approval for the changed version.
    - Each edition is independent. Localized edits never mutate the Original or other editions.
    - Each language has its own balloon position, angle and style (decision 17).
 4. **Providers and quota.**
    - Admin configures providers, Producer monitors usage, Letterer uses them.
-   - Unit: characters for Azure and LibreTranslate, tokens for Gemini (decision 1).
+   - Target providers: Azure (characters), Gemini (tokens), and ChatGPT/OpenAI (model and metering pending). LibreTranslate is retired from the target scope.
    - Reset: calendar month in Asia/Ho_Chi_Minh, per studio (decision 2).
    - Lowering the limit below current usage puts the studio in Exhausted and keeps the usage (decision 3).
-   - Requests are reserved, then settled.
+   - Reserve before calling a provider. Settle once for a valid suggestion, including successful fallback. Release on failure or source-only fallback. Retries do not double-charge. Limited provider tests do not consume Studio translation quota.
    - Exhaustion never erases translations and never blocks original lettering.
    - Machine-translation and AI output are AiSuggestions that a human must accept (decision 16).
 5. **Artwork sharing.**
-   - Final page = shared Final Artwork + edition lettering.
+   - The reader output combines shared artwork from the existing pipeline with edition lettering. A separate Final stage and monochrome flag are out of scope.
    - No stale approval may stay attached to content that has changed.
 6. **Revisions.**
    - A mandatory revision request is a different thing from an advisory comment.
@@ -78,12 +79,12 @@ flowchart TD
    - Each request is routed to its target: Era / Pencil / Ink / Color / original bubble / original dialogue (also flags dependent translations) / translation / localized bubble.
    - Invalidation stays scoped: a localized fix never resets the chapter. Published snapshots are never silently overwritten. Several requests can be active at once.
 7. **Handover.**
-   - Order: Editor approval → Ready for Handover → Producer completeness check → hand over to Publisher.
+   - Order: page review → Producer final acceptance → hand over the edition to Publisher. A localized edition requires all localized pages approved and the Original chapter at `ChapterApproved`. Original handover is not a prerequisite.
    - It is per edition and idempotent, and the approval must match the current revision.
 8. **Publish.**
    - Only an authorized Publisher can publish, and only an edition that has been handed over, with its required configuration (price, preview pages) complete.
    - Pricing and publish state are per edition. Readers see only published editions.
-9. **Letterer edits an approved page** (decision 12). Allowed: the page goes back to review, and Producer + Editor are notified. ⚠ confirm whether this also applies to the Original edition.
+9. **Letterer edits an approved page.** Localized edits and authorized Original edits through page reopening send the changed version back to review and notify the Producer and Editor. Previously published snapshots are preserved.
 
 ## 4. Target state machines (summary — see STATE_MACHINE_AUDIT.md)
 
@@ -91,6 +92,6 @@ flowchart TD
 |---|---|
 | Script | Draft → Submitted → Frozen (at Start Production) |
 | Era design | Draft → Submitted → InReview → RevisionRequired ↔ Submitted → CanonLocked (→ Superseded by a newer locked version) |
-| Work item (Pencil/Ink/Color/Final) | Assigned → InProgress → Submitted → InReview → RevisionRequired → InProgress → Resubmitted → Approved |
+| Work item (Pencil/Ink/Color) | Assigned → InProgress → Submitted → InReview → RevisionRequired → InProgress → Resubmitted → Approved |
 | Edition (per language, Original included) | NotOpened (localized only) → Open → InTranslation/Lettering → Submitted → InReview → RevisionRequired → Approved → ReadyForHandover → HandedOver → Published |
 | Revision request | Open → InProgress → Resolved → Verified / Rejected (with objection/keep) |

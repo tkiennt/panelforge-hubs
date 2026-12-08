@@ -83,11 +83,11 @@ flowchart LR
 ### IMP-0.4 [M] Scope Publisher actions
 - **Priority:** P1
 - **Reason:** Any system Publisher can price or publish any studio's edition (`ChaptersController.cs:537-553`, `PublisherMonetizationController.cs:46-54`, `RequireWorkspaceRoleAttribute.cs:177-188`). Any Publisher can also `PUT chapters/{id}` (`ChaptersController.cs:204`).
-- **BE:** Add a scope check: the Publisher must be linked to the series. `HandOffChapterCommand.cs:45-65` already auto-adds workspace publishers to the series, so reuse that link. Review the `PUT chapters` handler.
+- **BE:** Check the Publisher grant on the owning Studio for handover, send-back, monetization and publish. The grant covers all Series in that Studio.
 - **FE:** None.
 - **DB:** None. The existing `SeriesMember` link is used (ASSUMED sufficient; confirm with BC-11).
 - **Depends on:** BC-11.
-- **Acceptance criteria:** A Publisher not linked to the series gets 403 on publish, monetization and `PUT chapters`.
+- **Acceptance criteria:** A Publisher without the owning Studio's grant gets 403, and a Studio Publisher can act on any of its Series without a separate Series grant.
 - **Tests:** SEC-04.
 
 ### IMP-0.5 [M] Remove the cross-tenant stage fallback in artwork upload
@@ -145,9 +145,9 @@ flowchart LR
 - **Depends on:** BC-02.
 - **Background:** Today Producers may approve Pencil and Letter cells (`TaskGridController.cs:94,101,108`), and the Letter page gate (`TaskGridRules.cs:53-67`) works as an extra Editor gate.
 - **Recommended option:**
-  - Keep Pencil as an Editor-only gate. Allow a Producer to approve only when the series has no Editor, behind an explicit flag.
-  - Treat the Letter page gate as the per-page part of the Original Edition Review, so the Editor still has 3 gate *kinds*.
-- **Tests:** AR-03, RV-08.
+  - Keep Editor and Producer approval for Pencil and Original pages, subject to BR-06. Producer retains final acceptance.
+  - Review Original artwork and Letter in one action labelled “Duyệt trang”.
+- **Tests:** Update AR-03 and RV-08 to reflect the retained Producer permission and the single page review.
 
 ### IMP-2.2 [M] Unique whole-page artwork versions
 - **Priority:** P1
@@ -206,6 +206,7 @@ flowchart LR
 - **Priority:** P2
 - **Reason:** The edition keeps only a `SourceText` snapshot (`ElementState.cs:42-44`), with no version.
 - **BE:** Store the source element's stream version (or a text hash) when branching or translating. Expose `sourceVersion` and `currentSourceVersion`.
+- **Page readiness (TASK-16.8.1):** Producer may open and assign the edition upfront. Unlock a page for its assigned Letterer when the Editor has approved its Pencil and the Original Letterer has submitted it. Apply the same condition to the read and write paths. A localized bubble may be derived from Original or created independently.
 - **DB:** None (Marten event payload). The change must be compatible with the existing event schema.
 - **Depends on:** BC-01.
 - **Tests:** TR-05.
@@ -215,7 +216,7 @@ flowchart LR
 - **BE:**
   - Store the translation-layer stream version, plus the source hash, on `PageTranslationReview` at submit and at approve.
   - `ApproveEdition` checks that the current version equals the approved one.
-  - If BC-01 is "blocking", stale pages block review approval and handover.
+  - Ordinary Original edits are warning-only. An explicit review requirement from reopening the chapter blocks handover until resolved.
 - **DB:** Add a column to `page_translation_reviews`.
 - **Tests:** TR-06, TR-07, HP-03.
 
@@ -236,7 +237,7 @@ flowchart LR
 ### IMP-5.1 [M] Provider abstraction and admin configuration
 - **Priority:** P1
 - **BE:**
-  - Add an `ITranslationProvider` per provider (LibreTranslate now; Azure and Gemini later, as decided).
+  - Target Azure, Gemini and ChatGPT/OpenAI (OpenAI model and metering to be confirmed). Remove LibreTranslate from the runtime and eligible fallback chain.
   - Add admin endpoints to enable or disable providers and to store keys encrypted, following the existing `AiProvider` key handling in `adminService`.
 - **FE:** Add a translation section to `/admin` AI configuration.
 - **Depends on:** IMP-0.3.
@@ -261,7 +262,7 @@ flowchart LR
 ### IMP-5.4 [M] Error paths
 - **Priority:** P2
 - **BE:**
-  - On provider failure, return an explicit error instead of falling back to the source text (`LibreTranslateService.cs:65-104`).
+  - Return an explicit error when no provider produces a valid suggestion. Release the reservation instead of returning source text as a translation.
   - Add an idempotency key for retries.
   - Batch requests report partial results.
   - Manual translation is always available.

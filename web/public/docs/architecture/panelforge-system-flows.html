@@ -1,0 +1,1722 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PanelForge · Sơ đồ luồng hệ thống, quyết định đã chốt, ma trận trường hợp</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF9F5;--card:#fff;--line:#E7E5E4;--line2:#F1EFEA;--ink:#1C1917;--muted:#78716C;--soft:#F5F5F4;--brand:#EA580C;--brand2:#F97316;--brandbg:#FFF7ED;
+--ok:#059669;--okbg:#ECFDF5;--warn:#B45309;--warnbg:#FFFBEB;--bad:#E11D48;--badbg:#FFF1F2;--doing:#2563EB;--doingbg:#EFF6FF;--drift:#57534E}
+*{box-sizing:border-box}html,body{margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--topH,100px) + 56px)}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 "Be Vietnam Pro",system-ui,sans-serif}
+button,select,input{font:inherit;color:inherit}
+a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px}
+code{background:var(--soft);border:1px solid var(--line2);border-radius:4px;padding:0 4px}
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:var(--card);border-bottom:1px solid var(--line)}
+.top1{display:flex;align-items:center;gap:12px;padding:10px 20px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;white-space:nowrap}
+.logo i{width:26px;height:26px;border-radius:7px;background:var(--brand);display:grid;place-items:center;color:#fff;font-style:normal;font-size:13px}
+.top1 .sub{color:var(--muted);font-size:12px}
+.sp{flex:1}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);max-width:640px;justify-content:flex-end}
+.lg{display:inline-flex;align-items:center;gap:5px}
+.sw{width:14px;height:10px;border-radius:3px;border:1.5px solid}
+.sw.ok{background:var(--okbg);border-color:var(--ok)}.sw.ex{background:var(--badbg);border-color:var(--bad)}
+.sw.dec{background:var(--brandbg);border-color:var(--brand)}.sw.warn{background:var(--warnbg);border-color:#D97706}
+.sw.drift{background:var(--soft);border-color:var(--drift);border-style:dashed}
+.top2{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 20px 9px;border-top:1px solid var(--line2);font-size:12px}
+.top2 .lbl{color:var(--muted);margin-right:2px}
+.chip{all:unset;cursor:pointer;padding:3px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:12px;color:var(--muted)}
+.chip:hover{color:var(--ink);border-color:#D6D3D1}
+.chip.on{background:var(--brandbg);border-color:var(--brand2);color:var(--brand);font-weight:600}
+.top2 select{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:3px 8px;font-size:12px}
+.reset{all:unset;cursor:pointer;color:var(--muted);font-size:12px;padding:3px 6px}.reset:hover{color:var(--ink)}
+.count{color:var(--muted)}
+/* shell */
+.app{display:grid;grid-template-columns:248px 1fr}
+.side{position:sticky;top:var(--topH,100px);height:calc(100vh - var(--topH,100px));overflow:auto;border-right:1px solid var(--line);background:var(--card);padding:12px 10px 40px}
+.side .sec{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:12px 10px 4px}
+.side a{display:flex;gap:8px;align-items:baseline;padding:5px 10px;border-radius:8px;color:var(--muted);font-weight:500;font-size:13px}
+.side a:hover{background:var(--soft);color:var(--ink);text-decoration:none}
+.side a.on{background:var(--brandbg);color:var(--brand)}
+.side a .n{font-family:"JetBrains Mono",monospace;font-size:12px;min-width:18px;color:#A8A29E}
+.side a.hide{display:none}
+main{padding:22px 30px 80px;min-width:0}
+.wrap{max-width:1320px;margin:0 auto}
+/* blocks */
+section.flow,section.block{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:22px;box-shadow:0 1px 2px rgba(28,25,23,.04)}
+section.hide{display:none}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:18px;margin:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h2 .num{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--brand);background:var(--brandbg);border-radius:6px;padding:1px 7px}
+h3{font-size:14px;margin:18px 0 8px}
+.lead{color:var(--muted);margin:6px 0 10px;max-width:980px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.tag{font-size:12px;padding:1px 8px;border-radius:99px;background:var(--soft);color:var(--muted);border:1px solid var(--line2)}
+.tag.role{background:var(--doingbg);color:var(--doing);border-color:#DBEAFE}
+.tag.mod{background:var(--soft)}
+.dchip{font-family:"JetBrains Mono",monospace;font-size:12px;padding:1px 7px;border-radius:6px;background:var(--brandbg);color:var(--brand);border:1px solid #FED7AA;cursor:pointer}
+.dchip:hover{background:#FFEDD5;text-decoration:none}
+.dchip.sup{background:var(--soft);color:var(--muted);border-color:var(--line);text-decoration:line-through}
+ul.pts{margin:6px 0 0;padding-left:18px}ul.pts li{margin:2px 0}
+.note{border-left:3px solid var(--drift);background:var(--soft);padding:8px 12px;border-radius:0 8px 8px 0;margin:10px 0;font-size:13px}
+.note.d{border-color:var(--brand);background:var(--brandbg)}
+.note b{font-weight:600}
+/* diagram */
+.dg{border:1px solid var(--line);border-radius:12px;margin:12px 0;background:#FFFEFC;position:relative}
+.dgh{display:flex;align-items:center;gap:6px;padding:7px 10px;border-bottom:1px solid var(--line2);font-size:13px}
+.dgh .t{font-weight:600}
+.dgh .k{color:var(--muted);font-size:12px}
+.zb{all:unset;cursor:pointer;min-width:26px;height:26px;display:grid;place-items:center;border:1px solid var(--line);border-radius:7px;background:var(--card);font-size:12px;padding:0 6px}
+.zb:hover{border-color:var(--brand2);color:var(--brand)}
+.zv{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted);min-width:42px;text-align:center}
+.dgb{overflow:auto;padding:14px;max-height:78vh}
+.dgb pre.mermaid{margin:0;background:none;font-family:inherit;white-space:pre}
+.dgb svg{display:block}
+.dg.full{position:fixed;inset:12px;z-index:100;margin:0;box-shadow:0 20px 60px rgba(28,25,23,.35);display:flex;flex-direction:column}
+.dg.full .dgb{max-height:none;flex:1}
+.shade{display:none;position:fixed;inset:0;background:rgba(28,25,23,.45);z-index:90}.shade.on{display:block}
+.err{color:var(--bad);font-size:12px;white-space:pre-wrap;font-family:"JetBrains Mono",monospace}
+/* tables */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--line);padding:7px 8px;position:sticky;top:var(--topH,100px);background:var(--card);z-index:1}
+.tbl td{border-bottom:1px solid var(--line2);padding:7px 8px;vertical-align:top}
+.tbl tr:hover td{background:#FFFDF8}
+.tbl tr.tgt td{background:var(--brandbg)}
+.tbl tr.sup td{color:var(--muted)}
+.tbl td.c{white-space:nowrap;font-family:"JetBrains Mono",monospace;font-size:12px}
+.tbl td.code{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--bad)}
+.st{font-size:12px;border-radius:99px;padding:0 7px;white-space:nowrap}
+.st.ok{background:var(--okbg);color:var(--ok)}.st.sup{background:var(--soft);color:var(--muted)}.st.hold{background:var(--warnbg);color:var(--warn)}
+.st.open{background:var(--warnbg);color:var(--warn)}.st.drift{background:var(--soft);color:var(--drift);border:1px dashed var(--drift)}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.tools input{border:1px solid var(--line);border-radius:8px;padding:5px 10px;min-width:280px;background:var(--card)}
+.mx h3{display:flex;gap:8px;align-items:center}
+.mx .grp{margin-bottom:18px}.mx .grp.hide{display:none}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font-size:20px}.kpi span{color:var(--muted);font-size:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:1100px){.app{grid-template-columns:1fr}.side{display:none}.grid2{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="shade" id="shade"></div>
+<header class="top">
+  <div class="top1">
+    <div class="logo"><i>P</i>PanelForge · Sơ đồ luồng hệ thống</div>
+    <span class="sub">Cập nhật 2026-12-05 · theo spec V2.6, plans 01–18, backlog, code nhánh trungkien</span>
+    <span class="sp"></span>
+    <div class="legend">
+      <span class="lg"><span class="sw ok"></span>Đường chính</span>
+      <span class="lg"><span class="sw ex"></span>Ngoại lệ / lỗi</span>
+      <span class="lg"><span class="sw dec"></span>Quyết định đã chốt [mã]</span>
+      <span class="lg"><span class="sw warn"></span>Cảnh báo, không chặn</span>
+      <span class="lg"><span class="sw drift"></span>Lệch docs ↔ code / chưa chốt</span>
+    </div>
+  </div>
+  <div class="top2">
+    <span class="lbl">Vai:</span>
+    <span id="roleChips"></span>
+    <span class="lbl" style="margin-left:10px">Module:</span>
+    <select id="modSel"><option value="">Tất cả module</option></select>
+    <button class="reset" id="resetF">Bỏ lọc</button>
+    <span class="sp"></span>
+    <span class="count" id="countF"></span>
+  </div>
+</header>
+
+<div class="app">
+<nav class="side" id="side">
+  <div class="sec">Tổng quan</div>
+  <a href="#overview"><span class="n">00</span>Toàn cảnh & cách đọc</a>
+  <div class="sec">Luồng</div>
+  <div id="tocFlows"></div>
+  <div class="sec">Tra cứu</div>
+  <a href="#decisions"><span class="n">D</span>Quyết định đã chốt</a>
+  <a href="#matrix"><span class="n">M</span>Ma trận trường hợp</a>
+  <a href="#drift"><span class="n">≠</span>Lệch docs ↔ code</a>
+  <a href="#open"><span class="n">?</span>Câu hỏi còn mở</a>
+  <a href="#sources"><span class="n">S</span>Nguồn</a>
+</nav>
+
+<main><div class="wrap">
+
+<!-- ============ OVERVIEW ============ -->
+<section class="block" id="overview">
+  <h1>Toàn cảnh luồng PanelForge</h1>
+  <p class="lead">12 luồng, mỗi luồng có đường chính và mọi nhánh ngoại lệ (trả sửa, từ chối, 400/403/409, hết hạn, giao lại, khoá, chạy đồng thời). Nhãn <span class="dchip">[Q41]</span> trên nút là mã quyết định đã chốt, bấm mã để xem nội dung. Khi docs và code khác nhau, sơ đồ đi theo code hoặc quyết định mới nhất, nút đó viền đứt và có mục trong bảng <a href="#drift">Lệch docs ↔ code</a>.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="dg" data-title="Đường đi một chương từ studio tới người đọc">
+<pre class="mermaid">
+flowchart TD
+  A["Producer tạo Studio, Series<br/>mời thành viên [D10, Q44]"]:::dec --> B["Writer soạn kịch bản<br/>Draft ↔ InReview [Q15]"]:::ok
+  A --> C["Artist vẽ concept Bible<br/>Editor khoá Canon [Q20]"]:::ok
+  B --> G1{"Gate 1<br/>Start Production"}
+  C --> G1
+  G1 -->|"409: kịch bản lệch / Bible chưa khoá"| X1["Chặn, trả danh sách lý do"]:::ex
+  G1 -->|"đạt"| P["Lưới V3: Pencil → Ink + Letter → Color<br/>chia việc theo trang / công đoạn [A1–A4]"]:::ok
+  P --> R["Editor duyệt 3 cổng trang<br/>+ ô duyệt chương [Q41, Q42]"]:::dec
+  R -->|"trả sửa theo lớp tranh / chữ"| P
+  P -->|"Pencil duyệt mở bản dịch"| T["Bản dịch: Letterer dịch, Editor duyệt trang dịch"]:::ok
+  R --> G3{"Gate 3<br/>Producer duyệt chương"}
+  G3 -->|"409 ChapterLockGate"| X2["Còn ô chưa duyệt / CR mở / impact"]:::ex
+  G3 --> H["Producer bàn giao từng ấn bản [BC-10]"]:::dec
+  T --> H
+  H --> PB["Publisher của Studio: giá, phát hành / lên lịch [D4, Q44]"]:::ok
+  PB --> RD["Reader: nạp ví VietQR, mở khoá ấn bản [D9b]"]:::ok
+</pre>
+  </div>
+  <div class="grid2">
+    <div class="note d"><b>Cách đọc mã:</b> <code>Q1–Q44, D1–D11</code> là Nhật ký quyết định của Master Spec. <code>B02-x, B03-x</code> là khối "Chốt bổ sung" 02/12 và 03/12. <code>BC-x</code> từ WORKFLOW_AUDIT. <code>A/B/C</code> từ plan 03 phân công. <code>SCR-Dx</code> plan 01. <code>TRN-x</code> quyết định bản dịch TASK-10.1. <code>SFX-Qx</code> plan 12, <code>Q-Tx</code> plan 14. <code>K1–K4</code> plan 17. <code>QĐ-x</code> plan 13.</div>
+    <div class="note"><b>Vai:</b> Studio giữ <code>Producer</code> / <code>Member</code> / <code>Publisher</code> (Q44). Vai chuyên môn Writer, Artist, Letterer, Editor (và Producer) gắn theo từng Series (D10, một vai mỗi series). Admin là vai nền tảng. Reader là User không thuộc Studio nào (D11).</div>
+  </div>
+</section>
+
+<!-- ============ F1 ============ -->
+<section class="flow" id="f-setup" data-flow="setup" data-roles="producer publisher admin reader writer artist letterer editor" data-mod="setup">
+  <h2><span class="num">01</span>Studio, Series, mời thành viên, RBAC</h2>
+  <p class="lead">Mở Studio (gói mở Studio hoặc Admin cấp), mời thành viên cấp Studio, gán vai chuyên môn theo Series, và thứ tự kiểm quyền mỗi request.</p>
+  <div class="meta" data-meta></div>
+  <div class="dg" data-title="Mở Studio, mời, gán vai">
+<pre class="mermaid">
+flowchart TD
+  U["User đăng nhập"] --> HAS{"Có CanCreateStudio?"}
+  HAS -->|"có, hoặc Admin cấp tay BR-22"| S["Tạo Studio, người tạo là Producer"]:::ok
+  HAS -->|"không"| PKG["Mua Gói mở Studio từ Ví [D11]"]:::dec
+  PKG -->|"Admin chưa đặt giá"| E0["Không bán"]:::ex
+  PKG -->|"giá vừa đổi"| E1["409 PRICE_CHANGED"]:::ex
+  PKG -->|"đã sở hữu"| E2["409 ALREADY_OWNED"]:::ex
+  PKG -->|"Ví thiếu tiền"| E3["400 kèm số tiền thiếu"]:::ex
+  PKG -->|"Admin / Publisher mua"| E4["403 không được mua"]:::ex
+  PKG -->|"thanh toán xong"| S
+  S --> SER["Producer tạo Series<br/>hướng đọc RTL / LTR / Vertical, ngôn ngữ gốc + ngôn ngữ phát hành"]:::ok
+  S --> INV["Producer / Owner mời qua email<br/>vai Studio: Producer · Member · Publisher [D10, Q44]"]:::dec
+  INV --> ACC{"Người được mời phản hồi"}
+  ACC -->|"từ chối"| REJ["WorkspaceMember Rejected"]:::ex
+  ACC -->|"chưa trả lời"| PEN["Pending, chưa có quyền"]:::warn
+  ACC -->|"chấp nhận"| ACT["Active"]:::ok
+  ACT --> SM["Producer gán vai Series: Writer / Artist / Letterer / Editor / Producer<br/>duy nhất (SeriesId, UserId) [D10]"]:::dec
+  SM -->|"người được gán là Publisher"| E5["403 Publisher không giữ vai sản xuất [Q44]"]:::ex
+  SM -->|"thành viên chưa Active"| E6["403"]:::ex
+  ACT -->|"vai Publisher"| PUB["Quyền phát hành trên mọi Series của Studio [Q44]<br/>code còn SystemRole.Publisher + StudioPublisherGrant"]:::drift
+  ACT -->|"bị xoá khỏi Studio"| RM["Mất quyền ngay; ấn bản đã phát hành giữ nguyên"]:::warn
+</pre>
+  </div>
+  <div class="dg" data-title="Thứ tự kiểm quyền mỗi request">
+<pre class="mermaid">
+flowchart LR
+  RQ["Request API"] --> AU{"Đăng nhập?"}
+  AU -->|"không"| X401["401 UNAUTHORIZED"]:::ex
+  AU --> AD{"Admin?"}
+  AD -->|"có, endpoint không AllowAdminOversight"| X403a["403 Admin chỉ làm ở /admin [B02-A]"]:::ex
+  AD -->|"không"| WM{"Thành viên Studio Active?"}
+  WM -->|"không"| X403b["403 FORBIDDEN"]:::ex
+  WM --> SR{"Vai Series đúng?<br/>series_members.role [D10]"}:::dec
+  SR -->|"sai vai"| X403c["403"]:::ex
+  SR --> SC{"Trong phạm vi được giao?<br/>Panel > Page > Chapter [BR-07]"}
+  SC -->|"ngoài phạm vi"| X403d["403, chỉ đọc"]:::ex
+  SC --> FE{"Four-eyes: duyệt ≠ người làm [BR-06]"}
+  FE -->|"vi phạm"| X403e["403"]:::ex
+  FE --> VV{"expectedVersion / xmin khớp? [BR-11]"}
+  VV -->|"lệch"| X409["409 CONFLICT, tải lại"]:::ex
+  VV --> OK["Thực thi + AuditLog cùng transaction [BR-18]"]:::ok
+  SR -.->|"audit ROLE-01"| DR["Owner/Producer qua mọi vai series<br/>có thể khoá Canon, trái BR-06"]:::drift
+</pre>
+  </div>
+</section>
+
+<!-- ============ F2 ============ -->
+<section class="flow" id="f-bible" data-flow="bible" data-roles="writer artist editor producer" data-mod="bible">
+  <h2><span class="num">02</span>Series Bible, concept, thời kỳ nhân vật, ô việc Bible</h2>
+  <p class="lead">Mỗi entry (nhân vật, địa điểm, đạo cụ) có các revision theo thời kỳ. Writer định nghĩa và chọn thời kỳ, Artist vẽ concept, Editor khoá Canon. Writer chỉ endorse mềm (Q20). Ô việc Bible được suy ra, không giao (plan 18).</p>
+  <div class="meta" data-meta></div>
+  <div class="dg" data-title="Máy trạng thái BibleRevisionStatus">
+<pre class="mermaid">
+stateDiagram-v2
+  [*] --> Draft: Writer tạo / tự tạo từ speaker mới
+  Draft --> Draft: entry còn Stub, nộp concept bị 409
+  Draft --> ConceptSubmitted: Artist nộp concept v1, SHA-256
+  ConceptSubmitted --> ConceptSubmitted: Writer endorse mềm Q20, bình luận, nộp bản mới
+  ConceptSubmitted --> ReworkRequired: Writer / Editor / Producer trả, lý do bắt buộc Q22 Q34
+  ReworkRequired --> ConceptSubmitted: Artist nộp bản mới, endorse bị xoá
+  ConceptSubmitted --> CanonLocked: Editor khoá đúng conceptEventId Q20 Q34
+  CanonLocked --> Superseded: bản thay thế cùng thời kỳ được khoá BR-01
+  Superseded --> [*]
+  class ReworkRequired ex
+  class CanonLocked dec
+  class Superseded drift
+</pre>
+  </div>
+  <div class="dg" data-title="Editor khoá Canon: các nhánh">
+<pre class="mermaid">
+flowchart TD
+  L["Editor bấm Khoá Canon"] --> V{"Gửi conceptEventId?"}
+  V -->|"thiếu"| E400["400"]:::ex
+  V --> CUR{"Là bản mới nhất đang xem?"}
+  CUR -->|"Artist vừa nộp bản mới"| E409["409, tải lại [Q34, BR-38]"]:::ex
+  CUR --> ROLE{"Editor của series?"}
+  ROLE -->|"không"| E403["403 chỉ Editor khoá [Q20]"]:::ex
+  ROLE --> SELF{"Chính người vẽ concept?"}
+  SELF -->|"có, AllowSoloCreatorReview tắt"| E403b["403 BR-06"]:::ex
+  SELF --> LOCK["CanonLocked, báo Artist + Writer [Q34]"]:::ok
+  LOCK --> SUP{"Có bản cũ cùng thời kỳ?"}
+  SUP -->|"có"| OLD["Bản cũ Superseded; chương đã qua Gate 1 giữ bản cũ [BR-01, Q24]"]:::dec
+  OLD --> CONS["BibleChangeConsistency: finding ảnh cũ thành Stale<br/>báo Writer + Editor chương bị ảnh hưởng"]:::ok
+  SUP -->|"không"| DONE["Chương đang chờ có thể qua Gate 1"]:::ok
+  RW["Trả vẽ lại"] --> RWR{"Có lý do?"}
+  RWR -->|"trống"| E400b["400"]:::ex
+  RWR --> RWOK["ReworkRequired, báo Artist [Q22]"]:::ok
+</pre>
+  </div>
+  <div class="dg" data-title="Writer tạo thời kỳ mới trong kịch bản (Q40)">
+<pre class="mermaid">
+flowchart LR
+  W["Writer: + Thời kỳ mới<br/>Tên bắt buộc, ghi chú cho Artist [Q40, B03-2]"]:::dec --> R{"Là Writer?"}
+  R -->|"không"| X0["403 [Q18]"]:::ex
+  R --> FR{"Chương đã Frozen?"}
+  FR -->|"có"| X1["409 SCRIPT_FROZEN [Q32]"]:::ex
+  FR --> DUP{"Trùng tên thời kỳ?"}
+  DUP -->|"có"| X2["409"]:::ex
+  DUP --> SER{"Chương thuộc series khác?"}
+  SER -->|"có"| X3["404"]:::ex
+  SER --> BIND{"Gắn vào"}
+  BIND -->|"chương"| BC["Tạo Draft + gắn chương cùng transaction"]:::ok
+  BIND -->|"panel"| BP["Lưu castRevisions, ghi khi Save kịch bản"]:::ok
+  BC & BP --> N["Báo các Artist của series"]:::ok
+  N --> Q["Ô ArtistDesign: Tạo hình cần vẽ, không tạo Assignment"]:::ok
+  BP -.->|"đã nộp kịch bản trước đó"| X4["Gate 1 chặn SCRIPT_DRAFT_AHEAD, Writer nộp lại"]:::ex
+</pre>
+  </div>
+  <div class="dg" data-title="Ô việc Bible suy ra (plan 18, BE TASK-44.1)">
+<pre class="mermaid">
+flowchart TD
+  D["Revision Draft / ReworkRequired<br/>entry không Stub, không Crowd"] --> AD["ArtistDesign: Cần vẽ concept<br/>của mọi Artist series, ReworkRequired lên đầu"]:::ok
+  CS["Revision ConceptSubmitted"] --> EL["EditorLock: Chờ khoá Canon<br/>Editor series trừ người vẽ"]:::ok
+  ST["Entry IsStub, không Crowd"] --> WC["WriterComplete: Hoàn thiện mục nháp<br/>hoặc đánh dấu Crowd [B03-3]"]:::ok
+  GB["Chương PreProduction có blocker Bible"] --> GBK["GateBlock: chỉ xem<br/>Producer / Editor / Writer"]:::ok
+  AD & EL & WC & GBK --> API["GET /api/series/:sid/bible/work-cells?mine=<br/>/api/me/work trả bibleCells"]
+  API -.-> QA["Giả định chưa chốt Q-a…Q-e: không người phụ trách, hạn chỉ đọc, GateBlock chỉ xem"]:::drift
+</pre>
+  </div>
+</section>
+
+<!-- ============ F3 ============ -->
+<section class="flow" id="f-script" data-flow="script" data-roles="writer editor producer" data-mod="script">
+  <h2><span class="num">03</span>Kịch bản: soạn, liên kết Bible, nộp, đóng băng</h2>
+  <p class="lead">Writer sở hữu kịch bản plain-text. Autosave chỉ ghi working copy, Save tạo ScriptVersion bất biến, Submit chụp manifest (D2). Editor và Producer chỉ góp ý theo dòng (Q33). Sau Gate 1 kịch bản Frozen vĩnh viễn (Q32); thay đổi đi vào chương sau.</p>
+  <div class="meta" data-meta></div>
+  <div class="dg" data-title="Máy trạng thái ScriptStatus">
+<pre class="mermaid">
+stateDiagram-v2
+  [*] --> Draft
+  Draft --> Draft: Autosave working copy, Save tạo ScriptVersion D9c
+  Draft --> InReview: Writer Submit, cast đủ, chụp manifest D2
+  InReview --> InReview: Writer sửa và nộp lại, Editor / Producer góp ý dòng Q33
+  InReview --> Draft: Writer recall-script
+  InReview --> Frozen: Producer Start Production Gate 1
+  Frozen --> [*]: vĩnh viễn Q32, sửa bị 409
+  class Frozen dec
+</pre>
+  </div>
+  <div class="dg" data-title="Lưu và nộp kịch bản">
+<pre class="mermaid">
+flowchart TD
+  SV["Writer bấm Lưu"] --> RV{"ExpectedRevisionId khớp?"}
+  RV -->|"lệch"| S1["409 có người lưu trước"]:::ex
+  RV --> RF{"refs trên dòng Thoại / Nghĩ?"}
+  RF -->|"có"| S2["400 chỉ highlight dòng Hành động / Dẫn / SFX [Q19]"]:::ex
+  RF --> PS["Parse dòng, (nghĩ) → Thought [SCR-D7]<br/>tính lại cast, tự tạo stub cho speaker mới [Q16]"]:::ok
+  PS --> DN["Cảnh báo mật độ 7/3/25 [SCR-D9]"]:::warn
+  PS --> VER["ScriptVersion mới, SHA-256; nội dung y hệt thì bỏ qua"]:::ok
+  SUB["Writer bấm Nộp"] --> R{"Writer của series?"}
+  R -->|"không / Producer sửa thoại"| X1["403 [BR-07]"]:::ex
+  R --> F{"Frozen?"}
+  F -->|"có"| X2["409 SCRIPT_FROZEN"]:::ex
+  F --> WC{"Còn working copy chưa Lưu?"}
+  WC -->|"có"| X3["409 UNSAVED_SCRIPT_DRAFT [D9c]"]:::ex
+  WC --> EM{"Kịch bản trống?"}
+  EM -->|"có"| X4["400 Kịch bản còn trống"]:::ex
+  EM --> CAST{"Cast đủ: không stub ngoài Crowd,<br/>mỗi entry có biến thể [Q21]"}:::dec
+  CAST -->|"thiếu"| X5["409 kèm danh sách blocker"]:::ex
+  CAST --> OK["InReview + SubmittedScriptManifest [D2]<br/>báo Editor + Producer"]:::ok
+</pre>
+  </div>
+  <div class="dg" data-title="Góp ý theo dòng (Q33, BR-37)">
+<pre class="mermaid">
+flowchart LR
+  C["Editor / Producer góp ý một dòng"] --> V{"1–2000 ký tự, đúng vai?"}
+  V -->|"rỗng / quá dài"| X1["400"]:::ex
+  V -->|"Artist / Letterer / Writer"| X2["403"]:::ex
+  V --> O["Open, báo Writer"]:::ok
+  O -->|"Writer"| FX["Fixed"]:::ok
+  O -->|"Writer, kèm trả lời"| KP["Kept, người góp ý thấy lý do"]:::ok
+  O -->|"tác giả"| WD["Withdrawn"]
+  O -->|"dòng bị xoá"| DL["Dòng đã xoá, giữ lịch sử"]
+  O -.->|"không chặn, chỉ đếm Còn X góp ý [SCR-D3]"| G1["Start Production"]:::dec
+</pre>
+  </div>
+  <div class="note"><b>Khôi phục:</b> <code>POST script-versions/:id/restore</code> tạo phiên bản n+1, không xoá (BR-08). <b>Gợi ý AI:</b> chấp nhận là ghi thẳng vào kịch bản và tự commit ScriptVersion có nguồn gợi ý; từ chối không đổi gì (Q29). Kéo thả dòng chỉ ở Draft / InReview (SCR-D10).</div>
+</section>
+
+<!-- ============ F4 ============ -->
+<section class="flow" id="f-gate1" data-flow="gate1" data-roles="producer writer" data-mod="prod">
+  <h2><span class="num">04</span>Gate 1: Start Production, readiness, chia việc, trang màu</h2>
+  <p class="lead">Chỉ Producer. Một transaction khoá chương: đóng băng kịch bản và bindings Bible, sinh lưới ô (trang × công đoạn), giao lô theo chế độ chia. Mọi kiểm tra trả 409 có lý do cụ thể.</p>
+  <div class="meta" data-meta></div>
+  <div class="dg" data-title="Kiểm tra theo thứ tự">
+<pre class="mermaid">
+flowchart TD
+  P["Producer mở modal Start Production<br/>đang xem kịch bản vX, thấy số góp ý còn mở"] --> A{"Producer của series?"}
+  A -->|"không"| X0["403"]:::ex
+  A --> CH{"Chương PreProduction?"}
+  CH -->|"không"| X1["409"]:::ex
+  CH --> SS{"ScriptStatus = InReview?"}
+  SS -->|"Draft"| X2["409 Writer chưa nộp"]:::ex
+  SS --> H{"Live hash = bản đã nộp?"}
+  H -->|"lệch"| X3["409 HASH_MISMATCH / SCRIPT_DRAFT_AHEAD<br/>Writer phải nộp lại"]:::ex
+  H --> V{"Bản đang xem = bản nộp mới nhất?"}
+  V -->|"không"| X4["409 SCRIPT_VERSION_OUTDATED kèm diff [Q26]"]:::ex
+  V --> M{"Chuỗi kế thừa trong manifest còn nguyên?"}
+  M -->|"đổi"| X5["409 SCRIPT_MANIFEST_OUTDATED [D2]"]:::ex
+  M --> B{"Mọi revision cast ngoài Crowd đã CanonLocked?<br/>chương + từng panel [Q21, Q23]"}:::dec
+  B -->|"chưa"| X6["409 BIBLE_GATE_BLOCKED, liệt kê blocker<br/>không fallback bản cũ"]:::ex
+  B --> TX{"Mục chữ: Terminology / StyleRule / PlotFact đã định nghĩa? [BC-05]"}
+  TX -->|"chưa"| X7["409"]:::ex
+  TX --> SPLIT["Bước chia việc"]:::ok
+</pre>
+  </div>
+  <div class="dg" data-title="Chia việc, trang màu, thực thi">
+<pre class="mermaid">
+flowchart TD
+  SPLIT["Chọn chế độ: theo trang / theo công đoạn / kết hợp<br/>mặc định của Series, chương ghi đè [A1–A3]"]:::dec --> EV["Chia đều theo số trang, dải liên tục, lệch ≤ 1 [A4]"]:::ok
+  EV --> CLR["Đánh dấu trang màu: cả chương / chọn trang<br/>chỉ trang đó sinh ô Color [B03-1]"]:::dec
+  CLR -.->|"code còn tắt Color theo định dạng MANGA, TASK-36"| CD["SeriesPipelineFactory"]:::drift
+  EV --> UN{"Còn trang chưa giao?"}
+  UN -->|"có"| W1["Chỉ cảnh báo [A5]; công đoạn Artist đầu cần ≥ 1 người"]:::warn
+  EV --> LT["Letter mặc định Letterer; Artist có thể nhận Letter, không bao giờ nhận dịch [A6]"]:::dec
+  EV --> ST["Giao mọi công đoạn hoặc chỉ công đoạn đầu [A7]"]:::dec
+  ST --> DU{"Mỗi dải có hạn? gợi ý từ ngày phát hành [A8]"}
+  DU -->|"thiếu"| X8["400"]:::ex
+  DU --> RUN["1 transaction, FOR UPDATE chương:<br/>Frozen + InProduction + khoá bindings + sinh lưới + giao lô<br/>lưu split_plan cho tự giao về sau"]:::ok
+  RUN -->|"hai Producer bấm cùng lúc"| X9["409 CONFLICT"]:::ex
+  RUN --> NT["Báo Writer, báo người nhận lô"]:::ok
+  RUN --> LOCK["Khoá: ChapterNumber [D9a], số trang [A9], kịch bản [Q32]"]:::dec
+</pre>
+  </div>
+</section>
+
+<!-- ============ F5 ============ -->
+<section class="flow" id="f-assign" data-flow="assign" data-roles="producer editor artist letterer" data-mod="prod">
+  <h2><span class="num">05</span>Phân công lưới V3: lô, giao lại, việc đã bắt đầu, hạn, hạn sửa</h2>
+  <p class="lead">Luồng giao việc V2 đã gỡ khỏi code (TASK-22.7), chỉ còn lưới ô <code>StageTask</code> theo trang × công đoạn, gom thành lô. Bảng <code>assignments</code> chỉ còn là lịch sử.</p>
+  <div class="meta" data-meta></div>
+  <div class="dg" data-title="Máy trạng thái ô StageTaskStatus">
+<pre class="mermaid">
+stateDiagram-v2
+  [*] --> Unassigned
+  Unassigned --> Assigned: giao lô
+  Assigned --> InProgress: bắt đầu khi công đoạn trước Approved
+  InProgress --> Submitted: nộp ô có cổng duyệt
+  InProgress --> Approved: nộp ô Ink / Color không cổng
+  Submitted --> InProgress: người làm rút lại
+  Submitted --> UnderReview: Editor mở duyệt
+  UnderReview --> Submitted: Editor nhả duyệt
+  UnderReview --> Approved: Editor / Producer duyệt, khác người làm BR-06
+  UnderReview --> ReworkRequired: trả sửa kèm hạn sửa C2
+  ReworkRequired --> InProgress: làm lại, lượt n+1
+  Approved --> ReworkRequired: mở lại trước Gate 3 Q27
+  Assigned --> Cancelled: Producer huỷ
+  Cancelled --> Assigned: hồi lại
+  class ReworkRequired ex
+  class Cancelled ex
+  class Approved ok
+</pre>
+  </div>
+  <div class="dg" data-title="Đổi người / bàn giao ô (B1–B3, ASG-11)">
+<pre class="mermaid">
+flowchart TD
+  R["Chọn ô trên lưới, Đổi người"] --> WHO{"Producer, hoặc Editor ở công đoạn mình duyệt? [B2]"}:::dec
+  WHO -->|"không"| X1["403"]:::ex
+  WHO --> G{"Chương đã qua Gate 1?"}
+  G -->|"chưa"| X2["409 Chương chưa qua Gate 1 [A10]"]:::ex
+  G --> GRP{"Nhóm ô"}
+  GRP -->|"chưa bắt đầu"| FREE["Đổi tự do"]:::ok
+  GRP -->|"đang làm"| HO{"ConfirmStartedWork?"}
+  HO -->|"chưa xác nhận"| X3["409 cần xác nhận bàn giao"]:::ex
+  HO --> RS{"Có lý do: Vắng / Chậm / Chất lượng / Khác + ghi chú?"}
+  RS -->|"thiếu"| X4["400"]:::ex
+  RS --> TK["Takeover: tiếp tục bản hiện tại / làm lại từ bản duyệt gần nhất [B3]"]:::dec
+  GRP -->|"đã nộp / đang duyệt / đã duyệt / input cũ"| LK["Khoá, tooltip lý do"]:::ex
+  FREE & TK --> RV{"ExpectedRowVersions khớp?"}
+  RV -->|"lệch"| X5["409 CONFLICT, tải lại lưới"]:::ex
+  RV --> ROLE{"Người nhận đúng vai công đoạn?"}
+  ROLE -->|"sai vai / Artist nhận dịch"| X6["409 [A6]"]:::ex
+  ROLE --> DONE["Người cũ mất quyền ghi ngay; CR mở + FlaggedPanelIds chuyển người mới [C1]<br/>báo HandedOver / TakenOver; Editor đổi thì báo Producer"]:::ok
+  DONE -->|"dryRun"| DRY["Chỉ trả kết quả từng ô, không ghi"]
+</pre>
+  </div>
+  <div class="dg" data-title="Hạn, hạn sửa, nhịp hoạt động">
+<pre class="mermaid">
+flowchart LR
+  T["Người duyệt trả sửa"] --> D{"Hạn sửa"}
+  D -->|"bỏ trống"| DEF["Mặc định +2 ngày [C2]"]:::dec
+  D -->|"ngày quá khứ"| X["400"]:::ex
+  D -->|"hợp lệ"| CR["Lưu ChangeRequest.DueDate, hạn lô giữ nguyên"]:::ok
+  DEF --> CR
+  CR --> RND{"Lượt sửa ≥ 3?"}
+  RND -->|"có"| W["ReworkLoopWarning cho Producer, không chặn [BR-40, C3]"]:::warn
+  CR --> DS["Sắp hạn / quá hạn: báo người làm"]:::ok
+  LOT["Hạn lô"] --> AC["Màu hoạt động: xanh dưới 24h · vàng 2–3 ngày · đỏ trên 3 ngày hoặc quá hạn"]:::dec
+  LOT --> ESC["Lô quá hạn: LotEscalated báo Producer"]:::warn
+  IMP["Producer mở lại ô đã duyệt"] --> IO["Ô sau thành InputOutdated, khoá giao lại<br/>Impact Review: Editor công đoạn mình / Producer tất cả [C4]"]:::dec
+</pre>
+  </div>
+</section>
+
+<!-- ============ F6 ============ -->
+<section class="flow" id="f-prod" data-flow="prod" data-roles="artist letterer editor producer" data-mod="prod">
+  <h2><span class="num">06</span>Sản xuất từng công đoạn: Pencil → Ink → Color → Letter, SFX, AI nháp ảnh</h2>
+  <p class="lead">Ba cổng trang (Q41): duyệt Pencil mở cùng lúc Ink, Letter và bản dịch; duyệt Final cần Ink/Color + Letter; rồi ô duyệt chương (Q42). Letterer chỉ có quyền chữ (BR-31).</p>
+  <div class="meta" data-meta></div>
+  <div class="dg" data-title="Một trang qua các công đoạn">
+<pre class="mermaid">
+flowchart TD
+  PE["Layout + Pencil (Artist)"] --> SUBP{"Mọi dòng kịch bản đã vào panel? [ART-03]"}
+  SUBP -->|"chưa"| X1["409"]:::ex
+  SUBP --> RP["Cổng 1: Editor duyệt Pencil [Q41]"]:::dec
+  RP -->|"trả sửa"| PE
+  RP -->|"duyệt"| OPEN["Mở cùng lúc: Ink · Letter · Bản dịch [Q41]"]:::dec
+  OPEN --> INK["Ink (Artist hoặc Inker)"]
+  OPEN --> LET["Letter (Letterer, hoặc Artist kiêm)"]
+  OPEN --> TR["Bản dịch → luồng 09"]
+  INK --> COL{"Trang màu? [B03-1]"}
+  COL -->|"có"| CLR["Color"]
+  COL -->|"không"| FIN
+  CLR --> FIN["Cổng 2: Editor duyệt Final, cần Ink/Color + Letter [Q41]"]:::dec
+  LET --> FIN
+  FIN -->|"nhánh kia chưa nộp"| X2["409 AwaitingSiblingBranch"]:::ex
+  FIN -->|"trả lớp tranh"| INK
+  FIN -->|"trả lớp chữ"| LET
+  FIN -->|"duyệt"| CHR["Cổng 3: ô duyệt chương → luồng 07 [Q42]"]:::dec
+  INK -.->|"tự lùi về Pencil khi chưa UnderReview [BR-27]"| PE
+  INK -.->|"upload Ink / Color, rollback, CR lớp tranh"| BF["Cờ kiểm bóng: Letter nộp / duyệt bị 409 tới khi ack"]:::ex
+  INK -.->|"nộp lại khi bài đang chờ [B03-4]"| SUPS["Bài cũ: đã có bản mới, không duyệt được"]:::warn
+  INK -.->|"nộp lại khi UnderReview"| X3["409 ResubmitUnderReview (TASK-38 chưa chốt)"]:::drift
+</pre>
+  </div>
+  <div class="dg" data-title="Letterer nộp trang gốc, SFX">
+<pre class="mermaid">
+flowchart TD
+  L["Letterer đặt chữ: kéo dòng từ kịch bản, SFX hàng loạt"] --> TL{"Thao tác layout / tranh?"}
+  TL -->|"có"| X0["403 Letterer chỉ letter:write [BR-31]"]:::ex
+  TL --> SFX["SFX: không kho, lấy từ dòng sfx hoặc gõ tay [Q36]<br/>cỡ S/M/L/XL = 0.025/0.04/0.06/0.085 × cao trang<br/>7 kiểu warp, xiên, viền đôi, chữ rỗng [Q37]"]:::dec
+  SFX --> FT{"Font trong danh mục OFL có chữ của ngôn ngữ? [Q39]"}
+  FT -->|"không"| X1["FE cảnh báo, BE từ chối khi lưu"]:::ex
+  FT --> SUB["Nộp trang"]
+  SUB --> SC{"Mọi lời thoại + mọi SFX kịch bản đã đặt? [LTD-U1]"}:::dec
+  SC -->|"chưa"| X2["409 Còn N lời chưa đặt"]:::ex
+  SC --> FL{"Cờ kiểm bóng còn?"}
+  FL -->|"còn"| X3["409, cần balloon-check/ack"]:::ex
+  FL --> GEO{"BR-20: bbox sau warp trong trang, TEXT_OVERFLOW (Skia BE quyết)"}
+  GEO -->|"tràn cứng"| X4["chặn"]:::ex
+  GEO -->|"SFX cách mép khung dưới 6px"| W1["Cảnh báo SFX_NEAR_PANEL_EDGE"]:::warn
+  GEO --> OKL["Submitted, chờ cổng Final"]:::ok
+  OKL -->|"trang đã Approved, sửa lại"| X5["409 PAGE_APPROVED, cần mở lại trang [B03-6]"]:::ex
+  SFX -.->|"code chỉ có 4 font, thiếu Dela Gothic One"| DF["FontCatalog.cs"]:::drift
+</pre>
+  </div>
+  <div class="dg" data-title="Sản xuất ảnh thuần bằng AI (Q45 · Series Bible + Editor AI Studio — code hiện còn nhánh Artist cũ chờ Plan 19)">
+<pre class="mermaid">
+flowchart TD
+  P0["Producer bật AI cấp Series (Series.AiImageLevel != Off)"] --> LV{"Series bật AI?"}
+  LV -->|"Off (mặc định)"| X1["403 AI_DISABLED · Artist vẽ tay (không sinh ảnh AI)"]:::ex
+  LV -->|"Bật"| B0["Editor mô tả tạo hình → AI sinh Model Sheet Series Bible (CanonLocked)"]:::ok
+  LV -->|"Bật"| WR["Writer viết Script (Page → Panel → ScriptLine + Bible)"]:::ok
+  B0 --> ED["Editor mở Editor AI Studio (tab=ai-studio)"]:::ok
+  WR --> ED
+  ED --> Q{"Hạn mức ảnh & dung lượng Studio còn?"}
+  Q -->|"hết"| X3["429 AI_QUOTA_EXCEEDED"]:::ex
+  Q -->|"đạt 80%"| W80["AiImageQuotaWarning báo Producer"]:::warn
+  Q --> PEN{"Nháp chờ của panel dưới MaxPendingPerPanel?"}
+  PEN -->|"vượt"| X4["409 AI_DRAFT_LIMIT, gửi lại với discardOldest"]:::ex
+  PEN --> GEN["AI đọc Script + Model Sheet Bible<br/>AiImageDraft: Queued → Running → Ready / Failed (xuất ảnh thuần)"]:::ok
+  GEN -->|"prompt bị chặn"| X5["400 AI_PROMPT_BLOCKED"]:::ex
+  GEN -->|"provider lỗi"| X6["503 AI_UNAVAILABLE"]:::ex
+  GEN --> CMP{"Editor đối chiếu (Script / Bible / Vision)"}
+  CMP -->|"chưa đạt"| RE["Editor chỉnh prompt / sửa lại (Regenerate)"]:::warn
+  RE --> GEN
+  CMP -->|"đạt"| USE["Editor chọn chốt ảnh thuần vào Panel (Used)<br/>Asset Origin = AiGenerated + Provenance"]:::ok
+  USE --> PR["Producer duyệt (4-mắt BR-06) & bàn giao Publisher"]:::ok
+  ED -.-> LEG["Code hiện tại còn gắn Artist + HeldStage (chờ Plan 19)"]:::drift
+</pre>
+  </div>
+</section>
+
+<!-- ============ F7 ============ -->
+<section class="flow" id="f-review" data-flow="review" data-roles="editor producer artist letterer writer" data-mod="review">
+  <h2><span class="num">07</span>Vòng duyệt Editor: trả sửa theo panel/lớp, Impact Review, ô duyệt chương</h2>
+  <p class="lead">Mỗi lỗi là một ChangeRequest theo panel + lớp (tranh/chữ) + nhận xét, vùng khoanh chỉ để hiển thị (Q35). Lỗi nhiều panel chung <code>group_id</code> (Q2). Người làm có thể Phản đối, CR vẫn Open.</p>
+  <div class="meta" data-meta></div>
+  <div class="dg" data-title="Máy trạng thái ChangeRequest">
+<pre class="mermaid">
+stateDiagram-v2
+  [*] --> Open: Editor trả sửa, mỗi panel một CR Q2 Q35
+  Open --> Open: người làm Phản đối, báo người tạo
+  Open --> Resolved: Artist / Letterer nộp bản sửa
+  Resolved --> Open: Editor thấy còn sai
+  Resolved --> Verified: Editor xác nhận / tự động khi duyệt
+  Open --> Rejected: Editor tạo CR hoặc Producer, có lý do BR-39
+  Verified --> [*]
+  Rejected --> [*]
+  class Rejected ex
+  class Verified ok
+</pre>
+  </div>
+  <div class="dg" data-title="Trả sửa và định tuyến">
+<pre class="mermaid">
+flowchart TD
+  E["Editor chọn panel + lớp Tranh/Chữ + nhận xét, vùng tuỳ chọn [Q35]"]:::dec --> V{"Đủ panelId, layer, comment, reason?"}
+  V -->|"thiếu"| X1["400 không trả sửa rỗng"]:::ex
+  V --> SELF{"Editor là người làm ô?"}
+  SELF -->|"có"| X2["403 BR-06"]:::ex
+  SELF --> VER{"Đang xem đúng submission?"}
+  VER -->|"cũ"| X3["409 StaleSubmission [BR-36]"]:::ex
+  VER --> RT{"Lớp"}
+  RT -->|"Tranh"| A["Ô tranh cuối Ink/Color → ReworkRequired<br/>bật cờ kiểm bóng cho Letterer"]:::ok
+  RT -->|"Chữ"| L["Ô Letter → ReworkRequired<br/>ô đã tự duyệt thì mở lại, báo Letterer"]:::ok
+  A & L --> N["Báo người làm + hạn sửa [C2]"]:::ok
+  N --> OBJ{"Người làm Phản đối?"}
+  OBJ -->|"có"| OB["CR vẫn Open, báo người tạo"]:::warn
+  OBJ --> CLOSE{"Đóng CR là Rejected"}
+  CLOSE -->|"người chịu trách nhiệm tự đóng"| X4["403"]:::ex
+  CLOSE -->|"Editor tạo CR / Producer, có lý do"| RJ["Rejected, không chặn duyệt"]:::ok
+</pre>
+  </div>
+  <div class="dg" data-title="Duyệt trang, mở lại, Impact Review">
+<pre class="mermaid">
+flowchart TD
+  AP["Editor bấm Duyệt"] --> H{"Ô đang bị người duyệt khác giữ?"}
+  H -->|"có"| Y1["409"]:::ex
+  H --> CRO{"Còn CR Open?"}
+  CRO -->|"có"| Y2["409 OPEN_CHANGE_REQUESTS"]:::ex
+  CRO --> BAL{"Cờ kiểm bóng?"}
+  BAL -->|"có"| Y3["409"]:::ex
+  BAL --> AIM{"Dấu AI chưa xử lý?"}
+  AIM -->|"có"| Y4["409"]:::ex
+  AIM --> SIB{"Nhánh song song đã nộp?"}
+  SIB -->|"chưa"| Y5["409 AwaitingSiblingBranch"]:::ex
+  SIB --> OK["Approved; CR Resolved tự thành Verified"]:::ok
+  OK --> RO["Mở lại trước Gate 3: Editor (Producer dự phòng), chỉ panel lỗi, có CR [Q27]"]:::dec
+  RO -->|"chương đã qua Gate 3"| Y6["409, chỉ Producer mở lại chương"]:::ex
+  RO --> IMP["Ô phía sau thành InputOutdated → Impact Review:<br/>Giữ / Làm lại, Editor công đoạn mình, Producer tất cả [C4]"]:::dec
+  IMP --> ART["Artist có thể khôi phục ảnh cũ; ảnh cuối = bản duyệt Final gần nhất [Q27]"]:::ok
+  OK -.->|"audit: FinalArtwork lấy bản upload mới nhất"| DR1["Lệch Q27"]:::drift
+  AP -.->|"UnderReview treo quá 24h tự nhả, P1 chưa làm"| BR41["BR-41"]:::drift
+</pre>
+  </div>
+  <div class="dg" data-title="Ô duyệt chương (Q42) và ghim bình luận trang (Q31)">
+<pre class="mermaid">
+flowchart LR
+  C["Editor đọc cả chương, Xác nhận duyệt chương [Q42]"]:::dec --> R{"Editor của series; nếu ô được giao thì là mình?"}
+  R -->|"không"| X1["403"]:::ex
+  R --> F{"Mọi trang đã qua Final?"}
+  F -->|"chưa"| X2["409"]:::ex
+  F --> OK["Ô duyệt chương Approved, không cần submission → mở Gate 3"]:::ok
+  PC["Ghim bình luận trang ở Studio reader [Q31]"]:::dec --> PCR{"Ai"}
+  PCR -->|"Producer / Editor / Writer"| PO["Tạo, Open"]:::ok
+  PCR -->|"Artist / Letterer"| PX["không dùng kênh này"]:::ex
+  PO -->|"Producer / Editor"| PRS["Resolved / mở lại"]
+  PO -->|"chỉ Producer"| PCV["ConvertedToRework → CR"]:::dec
+</pre>
+  </div>
+</section>
+
+<!-- ============ F8 ============ -->
+<section class="flow" id="f-release" data-flow="release" data-roles="producer publisher editor" data-mod="release">
+  <h2><span class="num">08</span>Gate 3, bàn giao ấn bản, Publisher phát hành / lên lịch / trả lại</h2>
+  <p class="lead">Chương dừng ở <code>ChapterApproved</code>; phát hành thuộc từng ấn bản (D1). Producer bàn giao từng ấn bản (BC-10). Publisher là vai Studio (Q44): đặt Free/Paid, giá, trang xem thử, phát hành ngay hoặc lên lịch.</p>
+  <div class="meta" data-meta></div>
+  <div class="dg" data-title="Máy trạng thái chương">
+<pre class="mermaid">
+stateDiagram-v2
+  [*] --> PreProduction: tạo chương
+  PreProduction --> InProduction: Gate 1 Producer
+  InProduction --> ChapterApproved: Gate 3 ChapterLockGate + Snapshot
+  ChapterApproved --> InProduction: Producer mở lại, lý do + Audit, báo nhóm
+  PreProduction --> Archived: lưu trữ D3, chương rỗng thì xoá cứng
+  InProduction --> Archived
+  ChapterApproved --> Archived: chỉ khi chưa từng phát hành
+  Archived --> PreProduction: khôi phục
+  ChapterApproved --> HandedOffAndPublished: code, Publish đổi trạng thái chương
+  class HandedOffAndPublished drift
+  class ChapterApproved dec
+</pre>
+  </div>
+  <div class="dg" data-title="Gate 3 và bàn giao">
+<pre class="mermaid">
+flowchart TD
+  G["Producer Duyệt chương"] --> C1{"Có ≥ 1 trang?"}
+  C1 -->|"không"| Z1["409 NO_PAGES"]:::ex
+  C1 --> C2{"Mọi ô + ô duyệt chương Approved?"}
+  C2 -->|"chưa"| Z2["409 TASK_GRID_NOT_APPROVED"]:::ex
+  C2 --> C3{"CR chưa đóng = 0?"}
+  C3 -->|"còn"| Z3["409 OPEN_CHANGE_REQUESTS"]:::ex
+  C3 --> C4{"Finding chặn = 0?"}
+  C4 -->|"còn"| Z4["409 BLOCKING_FINDINGS"]:::ex
+  C4 --> C5{"ImpactFlags = 0?"}
+  C5 -->|"còn"| Z5["409 IMPACT_FLAGS"]:::ex
+  C5 --> OK["ChapterApproved + ChapterSnapshot append-only<br/>ấn bản gốc Draft → Approved [D5]"]:::ok
+  C5 -.->|"trang không có ô việc"| W1["Cảnh báo PAGES_WITHOUT_WORK"]:::warn
+  OK -.->|"hai lần duyệt cùng lúc: chưa khoá chương (audit SM-3)"| Z6["có thể 500"]:::drift
+  OK --> HO["Producer bàn giao từng ấn bản [BC-10, B02-5]"]:::dec
+  HO -->|"ấn bản chưa Approved"| Z7["Chỉ bàn giao khi đã nghiệm thu"]:::ex
+  HO -->|"bấm lại"| ID["Idempotent, giữ lần đầu"]:::warn
+  HO --> NP["ChapterHandedOff báo Publisher của Studio"]:::ok
+  OK --> REO["Producer mở lại chương: lý do bắt buộc<br/>ấn bản chưa phát hành về Draft, đã phát hành giữ snapshot [BR-34]"]:::dec
+  REO -->|"không có lý do"| Z8["400"]:::ex
+</pre>
+  </div>
+  <div class="dg" data-title="Publisher phát hành">
+<pre class="mermaid">
+flowchart TD
+  P["Publisher mở ấn bản đã bàn giao"] --> R{"Publisher của Studio này? [Q44]"}:::dec
+  R -->|"không"| X1["403"]:::ex
+  R -.->|"thao tác sản xuất / duyệt / mở lại"| X5["403 [BR-32]"]:::ex
+  R --> M["Đặt Free / Paid, giá VNĐ nguyên, số trang xem thử [D4]"]
+  M -->|"Paid giá ≤ 0, giá lẻ, xem thử ≥ tổng trang"| X2["400"]:::ex
+  M -->|"Producer thử đặt giá"| X2b["403 chỉ Publisher [BR-33]"]:::ex
+  M -->|"đổi sau phát hành"| AU["Bắt buộc lý do + Audit; người đã mua không đổi"]:::dec
+  M --> CF{"Giá đã cấu hình? không có mặc định Free [D4]"}
+  CF -->|"chưa"| X3["chặn Publish / Schedule"]:::ex
+  CF --> ORI{"Ấn bản gốc đã bàn giao?"}
+  ORI -->|"chưa"| X4["chặn"]:::ex
+  ORI --> ACT{"Phát hành ngay / Lên lịch"}
+  ACT -->|"ngay"| PUB["Published, trỏ current_published_snapshot<br/>Reader thấy; báo ChapterPublished"]:::ok
+  ACT -->|"lịch, ấn bản gốc"| SCH["publishAt tương lai; Huỷ lịch → Approved"]:::ok
+  ACT -->|"lịch, ấn bản dịch"| X6["code chặn, GAP-01"]:::drift
+  P --> SB["Trả lại ấn bản kèm lý do → báo Producer (EditionSentBack)"]:::drift
+  SB -->|"không lý do / chưa bàn giao / đã phát hành"| X7["lỗi"]:::ex
+  PUB -->|"mở lại ấn bản đã phát hành"| X8["code chặn (D1); spec: soạn Draft mới, snapshot cũ vẫn phục vụ"]:::drift
+  PUB -->|"hai thao tác đồng thời"| X9["409 xmin"]:::ex
+</pre>
+  </div>
+</section>
+
+<!-- ============ F9 ============ -->
+<section class="flow" id="f-trn" data-flow="trn" data-roles="producer letterer editor publisher admin" data-mod="trn">
+  <h2><span class="num">09</span>Bản dịch đa ngôn ngữ: ấn bản, hạn, dịch AI và quota, duyệt trang dịch, SFX</h2>
+  <p class="lead">Producer mở ấn bản và giao Letterer. Trang dịch mở khi Pencil trang đó được duyệt (Q41), độc lập với Letter gốc. Dịch máy chỉ là gợi ý, Letterer bấm Dùng mới ghi (TRN-16). Editor duyệt từng trang dịch, Producer nghiệm thu ấn bản.</p>
+  <div class="meta" data-meta></div>
+  <div class="dg" data-title="Máy trạng thái ấn bản (code: EditionStatus + cờ)">
+<pre class="mermaid">
+stateDiagram-v2
+  [*] --> Draft: tạo sẵn từ ngôn ngữ phát hành, chưa mở
+  Draft --> Draft: Producer mở ấn bản, giao Letterer, hạn tuỳ chọn
+  Draft --> InReview: nộp trang dịch đầu tiên
+  InReview --> Draft: Editor trả / rút khi hết trang Submitted
+  InReview --> EditorApproved: mọi trang dịch Approved
+  EditorApproved --> InReview: sửa trang đã duyệt TRN-12
+  EditorApproved --> Approved: Producer nghiệm thu Q41
+  Approved --> Approved: bàn giao / Publisher trả lại kèm lý do
+  Approved --> Draft: Producer mở lại
+  Approved --> Published: Publisher phát hành
+  Published --> [*]
+  class EditorApproved drift
+  class Approved dec
+</pre>
+  </div>
+  <div class="dg" data-title="Mở ấn bản, mở trang">
+<pre class="mermaid">
+flowchart TD
+  O["Producer mở ấn bản ngôn ngữ L + giao người + hạn [TRN-15, B02-2]"]:::dec --> R{"Là Producer?"}
+  R -->|"không, kể cả Admin"| X1["403 [TRN-A01]"]:::ex
+  R --> L{"L thuộc ngôn ngữ series?"}
+  L -->|"không"| X2["400"]:::ex
+  L --> AS{"Người nhận là Letterer của series? [TRN-11]"}
+  AS -->|"không"| X3["lỗi, Artist không nhận dịch [A6]"]:::ex
+  AS --> OP{"Ấn bản đã mở / không ở Draft?"}
+  OP -->|"có"| X4["Ấn bản đã được mở"]:::ex
+  OP --> OK["OpenedAt + assignee + DueDate; báo Letterer"]:::ok
+  OK --> RA["Đổi người: chỉ khi đã mở và đang Draft"]:::warn
+  OK --> PG{"Trang có Pencil đã duyệt? [Q41]"}:::dec
+  PG -->|"chưa"| LK["Khoá: Chờ Pencil duyệt"]:::ex
+  PG -->|"rồi"| ED["Letterer ghi được trang đó (tranh khoá) [TRN-13]"]:::ok
+  PG -.->|"plan 11, TASK-10.1, mock còn ghi: + Letter gốc đã nộp"| DR["code EditionWorkGuard theo Q41"]:::drift
+  ED -->|"không phải người được giao"| X5["403"]:::ex
+</pre>
+  </div>
+  <div class="dg" data-title="Gợi ý dịch AI: giữ chỗ quota, fallback, chấp nhận">
+<pre class="mermaid">
+sequenceDiagram
+  autonumber
+  actor L as Letterer
+  participant FE as Bàn dịch
+  participant BE as API
+  participant Q as Sổ quota
+  participant P as Provider
+  L->>FE: Gợi ý AI cho trang
+  FE->>BE: POST auto-translate với pageId, requestId
+  alt không phải người được giao, hoặc trang chưa mở
+    BE-->>FE: 403
+  else requestId đã settle
+    BE-->>FE: 409, giữ phí cũ, không trừ lần hai
+  end
+  BE->>Q: Giữ chỗ cận trên theo requestId, attempt
+  alt mọi provider hết quota
+    Q-->>BE: Exhausted
+    BE-->>FE: 429 QUOTA_EXCEEDED
+  else còn quota
+    BE->>P: Lô tối đa 25 bóng, 5000 ký tự
+    alt provider 429, tắt, hoặc hết quota
+      BE->>P: Chuyển provider dự phòng nếu series bật
+    else timeout hoặc 5xx
+      BE->>P: Thử lại trong giới hạn của series
+    end
+    alt lỗi hoặc kết quả hỏng
+      BE->>Q: Nhả chỗ, không tính phí
+      BE-->>FE: 503
+    else thành công
+      BE->>Q: Settle một lần
+      BE-->>FE: Gợi ý + acceptanceToken 30 phút
+    end
+  end
+  Note over FE: Chưa ghi gì vào lớp dịch, giữ 25 phút trong phiên
+  L->>FE: Dùng, có thể sửa trước
+  FE->>BE: PUT phần tử dịch + expectedVersion + token
+  alt token hết hạn, đã dùng, hoặc nguồn đổi
+    BE-->>FE: 409
+  else hợp lệ
+    BE-->>FE: Lưu, ghi AiSuggestionDecision
+  end
+</pre>
+  </div>
+  <div class="dg" data-title="Nộp trang dịch, duyệt, nghiệm thu">
+<pre class="mermaid">
+flowchart TD
+  S["Letterer nộp trang dịch"] --> D{"Mọi bóng có disposition?<br/>Translated · KeepOriginal + lý do · NotApplicable + lý do [TRN-5, B02-8]"}:::dec
+  D -->|"còn Pending"| X1["409 kèm danh sách bóng"]:::ex
+  D --> OV{"Tràn cứng / chữ ra ngoài khung / đè vùng đọc?"}
+  OV -->|"có"| X2["chặn, không bỏ qua được [TRN-6]"]:::ex
+  OV --> GL{"Gloss SFX ≤ 40 ký tự, ngoài vùng cấm? [Q38]"}
+  GL -->|"không"| X3["chặn"]:::ex
+  GL --> CF{"Còn ô xung đột chưa chọn bản?"}
+  CF -->|"có"| X4["chặn: Còn ô xung đột [LTD-20]"]:::ex
+  CF --> OK["Trang Submitted → Editor duyệt"]:::ok
+  OK -->|"trả, kèm nhận xét"| RW["ReworkRequired → Letterer sửa"]:::ex
+  OK -->|"duyệt"| AP["Approved"]:::ok
+  AP -->|"Letterer sửa lại trang đã duyệt"| DM["Mất Approved, ấn bản về duyệt, báo Producer + Editor [TRN-12]"]:::dec
+  DM -.->|"code đưa trang về InProgress, mục tiêu là chờ duyệt (C-05)"| DMD["lệch"]:::drift
+  AP --> ALL{"100% trang dịch Approved + mọi trang gốc qua Final? [Q41]"}:::dec
+  ALL -->|"chưa"| X5["chặn nghiệm thu"]:::ex
+  ALL --> PA["Producer nghiệm thu → Approved + snapshot → bàn giao → luồng 08"]:::ok
+  SRC["Bản gốc đổi"] --> WS["Chỉ cảnh báo bản dịch [BC-01]; mở lại chương → cờ IsSourceOutdated"]:::warn
+</pre>
+  </div>
+  <div class="dg" data-title="SFX trong ấn bản dịch">
+<pre class="mermaid">
+flowchart LR
+  SFX["Bóng SFX trong ấn bản L<br/>mặc định: SFX chữ → Dịch, SFX vẽ tay → Giữ + gloss [SFX-Q2]"]:::dec --> T["Dịch SFX → vẽ bản dịch, ẩn SFX gốc"]:::ok
+  SFX --> K["Giữ gốc + gloss ≤ 40 → SFX gốc + chú thích [Q38]"]:::ok
+  SFX --> N["Không áp dụng + lý do → SFX gốc, không gloss"]:::ok
+  SFX --> PD["Pending → không nộp được"]:::ex
+  SFX --> AI["Gợi ý AI SFX: chỉ provider LLM, trừ quota dịch, ghi khi bấm Dùng [Q38]"]:::dec
+  AI -->|"provider Azure"| AX["không có gợi ý"]:::ex
+  K --> RD["Reader có nút Xem bản gốc; không in phiên âm, không trang glossary [Q-T6, Q-T7, Q-T8]"]:::dec
+</pre>
+  </div>
+  <div class="note"><b>Quota dịch:</b> Azure đếm ký tự, Gemini đếm token, OpenAI chưa chốt meter (TRN-1, TASK-16.2). Kỳ là tháng lịch giờ Asia/Ho_Chi_Minh (TRN-2). Hạ hạn mức dưới mức đã dùng → Exhausted, chặn yêu cầu mới, không xoá bản dịch (TRN-3). Hạn mức <code>null</code> hoặc 0 là không giới hạn (TRN-Q0). Test provider không tốn quota (BC-07..09). Hết quota không chặn đặt chữ bản gốc.</div>
+</section>
+
+<!-- ============ F10 ============ -->
+<section class="flow" id="f-reader" data-flow="reader" data-roles="reader admin publisher producer" data-mod="reader">
+  <h2><span class="num">10</span>Export, Preview link, Reader đọc và mở khoá, ví VietQR/SePay, TK ngân hàng nền tảng, 2FA</h2>
+  <p class="lead">Reader mua theo từng ấn bản ngôn ngữ, không có quyền chéo ngôn ngữ (D9b). Tiền thật VNĐ (Q11), không VIP (Q4). Nạp ví vào TK nền tảng (Q13), TK do Admin quản lý có 2FA (Q43, Q44).</p>
+  <div class="meta" data-meta></div>
+  <div class="grid2">
+  <div class="dg" data-title="Export CBZ / PDF / JSON">
+<pre class="mermaid">
+flowchart TD
+  E["Producer xuất CBZ ComicInfo RTL / PDF / JSON provenance"] --> S{"Chương đã qua Gate 3, ấn bản gốc?"}
+  S -->|"chưa"| X1["409"]:::ex
+  S --> J["ExportJob Queued → Processing"]:::ok
+  J --> C["Completed, báo ExportCompleted"]:::ok
+  J --> F["Failed, báo ExportFailed"]:::ex
+  J --> CA["Cancelled"]
+  E -.->|"Publisher tải export"| X2["403"]:::ex
+  E -.-> NQ["Export không tính quota [OPS-C3]"]:::dec
+</pre>
+  </div>
+  <div class="dg" data-title="Preview link + feedback">
+<pre class="mermaid">
+flowchart TD
+  P["Tạo Preview link: email người nhận, hạn"] --> H{"Hạn ≤ 72h? [BR-16]"}
+  H -->|"vượt"| X1["code cho tối đa 720h, mặc định 72h"]:::drift
+  H --> L["Link + watermark chéo + signed URL 10 phút [BR-09]"]:::ok
+  L --> O{"Người mở"}
+  O -->|"sai email"| X2["403"]:::ex
+  O -->|"hết hạn / đã thu hồi"| X3["Trang hết hạn"]:::ex
+  O --> FB["Feedback: New → Noted / NeedsChange"]:::ok
+  L -.->|"phát hành chương không tự thu hồi link"| X4["audit gap"]:::drift
+</pre>
+  </div>
+  </div>
+  <div class="dg" data-title="Reader đọc và mở khoá chương">
+<pre class="mermaid">
+sequenceDiagram
+  autonumber
+  actor R as Reader
+  participant API as Catalog API
+  participant W as Ví
+  R->>API: GET chương với lang L
+  alt ấn bản L chưa phát hành hoặc không có
+    API-->>R: 404 EDITION_NOT_PUBLISHED, không fallback
+  else Published
+    API-->>R: Trang xem thử miễn phí
+  end
+  R->>API: Mở trang trả phí N+1
+  alt chưa mở khoá
+    API-->>R: 403, kiểm phía server
+  end
+  R->>API: Mở khoá ấn bản L
+  alt đã mở trước đó
+    API-->>R: 200, không trừ tiền
+  else số dư thiếu
+    API-->>R: 400 kèm số tiền thiếu
+  else đủ tiền
+    API->>W: Trừ giá hiện tại, ghi append-only
+    API-->>R: Quyền đọc vĩnh viễn, chỉ ngôn ngữ L
+  end
+  Note over R,API: Thành viên Studio, Publisher, Admin đọc miễn phí. Mobile còn fallback vi (PUB-05)
+</pre>
+  </div>
+  <div class="dg" data-title="Nạp ví VietQR + SePay webhook">
+<pre class="mermaid">
+sequenceDiagram
+  autonumber
+  actor R as Reader
+  participant API
+  participant BANK as TK nền tảng
+  participant SP as SePay
+  participant AD as Admin
+  R->>API: Tạo lệnh nạp
+  API-->>R: VietQR + mã PF, Pending
+  R->>BANK: Chuyển khoản kèm mã
+  BANK->>SP: Giao dịch đến
+  SP->>API: POST webhook, header Apikey
+  alt sai Apikey
+    API-->>SP: 401
+  else SePay chưa cấu hình
+    API-->>SP: 503
+  else không mã, không thấy lệnh, đã xử lý, trả hai lần, sai TK, thiếu tiền
+    API-->>SP: 200 Ignored, không cộng ví
+  else khớp
+    API->>API: Approved, cộng ví, kể cả lệnh đã Expired
+    API-->>SP: 200
+  end
+  opt không tự khớp
+    AD->>API: Duyệt hoặc từ chối tay theo Q44
+  end
+  Note over API,AD: Lệch code - duyệt tay vẫn chỉ Publisher
+</pre>
+  </div>
+  <div class="dg" data-title="Đổi TK ngân hàng nền tảng, 2FA">
+<pre class="mermaid">
+flowchart LR
+  B["Đổi TK ngân hàng nền tảng"] --> R{"Admin? [Q43, Q44]"}:::dec
+  R -->|"không"| X1["403"]:::ex
+  R --> T{"Đã bật 2FA?"}
+  T -->|"chưa"| X2["403"]:::ex
+  T --> C{"TOTP / mã khôi phục đúng?"}
+  C -->|"sai"| X3["400"]:::ex
+  C --> OK["Thêm bản ghi append-only + Audit 4 số cuối"]:::ok
+  R -.->|"code vẫn cho Publisher + Admin"| DR["PlatformPaymentsController"]:::drift
+</pre>
+  </div>
+</section>
+
+<!-- ============ F11 ============ -->
+<section class="flow" id="f-nav" data-flow="nav" data-roles="producer writer artist letterer editor publisher admin reader" data-mod="nav">
+  <h2><span class="num">11</span>Điều hướng màn 4 cấp theo vai</h2>
+  <p class="lead">Cấp 1–2 gộp mọi vai của tôi (mỗi dòng có chip vai). Cấp 3–4 đúng một vai series (D10). Lùi luôn đúng một cấp. Plan 17, TASK-42.</p>
+  <div class="meta" data-meta></div>
+  <div class="dg" data-title="Từ đăng nhập tới bàn làm việc">
+<pre class="mermaid">
+flowchart TD
+  LG["Đăng nhập"] --> RL{"Vai"}
+  RL -->|"Admin"| ADM["/admin [B02-A]"]
+  RL -->|"Reader, không Studio [D11]"| CAT["/catalog"]
+  RL -->|"Thành viên Studio"| Q1{"Có việc ở ≥ 2 studio? (Q1 chưa chốt)"}:::drift
+  Q1 -->|"có"| L1["Cấp 1 · Đa studio /my-work<br/>KPI, việc theo hạn, chip vai, Studio của tôi"]:::ok
+  Q1 -->|"không"| L2
+  L1 --> L2["Cấp 2 · Studio /workspaces/:ws<br/>gộp vai trong studio, bảng Series của tôi"]:::ok
+  L2 --> L3["Cấp 3 · Series overview<br/>đúng 1 vai series, khối riêng theo vai"]:::ok
+  L3 --> L4["Cấp 4 · Chương production?chapter=&tab=<br/>khung chung [K3]"]:::dec
+  L4 --> DK["Bàn làm việc: script/editor · artist/desk · letterer/desk · translate/:lang"]:::ok
+  DK -->|"‹ Ch.N giữ chapter + tab"| L4
+  L4 -->|"lùi 1 cấp"| L3
+  L3 -->|"lùi 1 cấp"| L2
+  L2 --> PUBL["Publisher: Chờ phát hành · Lịch phát hành · Doanh thu [K4]"]:::dec
+  L2 --> EDL["Editor: mục Việc của tôi mở màn Cần duyệt [K1]"]:::dec
+  L2 --> SCH["Một StudioScheduleView cho mọi vai [K2]"]:::dec
+  DK -->|"Letterer mở artist/desk"| RD["Chuyển sang letterer/desk [BR-31]"]:::warn
+</pre>
+  </div>
+  <div class="dg" data-title="Deep link từ thông báo">
+<pre class="mermaid">
+flowchart LR
+  N["Bấm thông báo"] --> A{"Có AssignmentId?"}
+  A -->|"có"| D["Bàn làm việc của ô"]
+  A -->|"không"| B{"BibleEntryId?"}
+  B -->|"có"| BB["bible?entry="]
+  B -->|"không"| C{"ChapterId?"}
+  C -->|"có"| CC["production?chapter=&tab=mine"]
+  C -->|"không"| S{"SeriesId?"}
+  S -->|"có"| SS["Series overview"]
+  S -->|"không"| MW["/my-work"]
+  D & BB & CC & SS --> RR["Studio lấy theo series của đối tượng; vai từ verifiedSeriesRole, không từ localStorage"]:::dec
+</pre>
+  </div>
+  <h3>Thanh bên theo vai (plan 17 §3.7)</h3>
+  <table class="tbl" id="navTbl"></table>
+</section>
+
+<!-- ============ F12 ============ -->
+<section class="flow" id="f-notif" data-flow="notif" data-roles="producer writer artist letterer editor publisher admin reader" data-mod="notif">
+  <h2><span class="num">12</span>Thông báo: ai nhận gì ở mỗi sự kiện</h2>
+  <p class="lead">Mọi submit, nộp lại, góp ý, trả sửa, duyệt, khoá đều tạo Notification trong cùng transaction với thay đổi trạng thái (BR-36.3). Bảng dưới theo <code>NotificationType</code> trong code; lọc theo vai sẽ chỉ còn dòng vai đó nhận.</p>
+  <div class="meta" data-meta></div>
+  <div class="dg" data-title="Nhóm sự kiện theo người nhận">
+<pre class="mermaid">
+flowchart LR
+  subgraph EV["Sự kiện"]
+    e1["Nộp / nộp lại kịch bản"]
+    e2["Nộp concept"]
+    e3["Trả concept"]
+    e4["Khoá Canon"]
+    e5["Nộp ô có cổng"]
+    e6["Duyệt / trả sửa ô"]
+    e7["Lượt sửa ≥ 3, lô quá hạn, ô stale"]
+    e8["Bàn giao ấn bản"]
+    e9["Publisher trả lại"]
+    e10["Sửa trang dịch đã duyệt"]
+    e11["Tạo thời kỳ"]
+  end
+  e1 --> EDI["Editor"]
+  e1 --> PRO["Producer"]
+  e2 --> EDI
+  e3 --> ART["Artist"]
+  e4 --> ART
+  e4 --> WRI["Writer"]
+  e5 --> EDI
+  e6 --> WRK["Người làm ô"]
+  e7 --> PRO
+  e8 --> PUB["Publisher của Studio"]
+  e9 --> PRO
+  e10 --> PRO
+  e10 --> EDI
+  e11 --> ART
+</pre>
+  </div>
+  <table class="tbl" id="notifTbl"></table>
+</section>
+
+<!-- ============ DECISIONS ============ -->
+<section class="block" id="decisions">
+  <h2><span class="num">D</span>Quyết định đã chốt</h2>
+  <p class="lead">Gom từ Nhật ký quyết định của Master Spec, khối Chốt bổ sung 02/12 và 03/12, plan 01/03/12/13/14/16/17, TASK-10.1 và các task backlog. Dòng gạch là quyết định đã bị thay thế, giữ lại để truy vết.</p>
+  <div class="tools"><input id="decQ" placeholder="Tìm mã, nội dung, nguồn…"><select id="decSt"><option value="">Mọi trạng thái</option><option value="ok">Đang hiệu lực</option><option value="sup">Đã thay thế</option><option value="hold">Hoãn / giai đoạn sau</option></select><span class="count" id="decCount"></span></div>
+  <table class="tbl" id="decTbl"></table>
+</section>
+
+<!-- ============ MATRIX ============ -->
+<section class="block mx" id="matrix">
+  <h2><span class="num">M</span>Ma trận trường hợp để kiểm thủ công</h2>
+  <p class="lead">Mỗi luồng: điều kiện → kết quả mong đợi → mã lỗi / thông báo. Mã theo code hiện tại; chỗ docs khác ghi ở cột Nguồn.</p>
+  <div id="mxBody"></div>
+</section>
+
+<!-- ============ DRIFT ============ -->
+<section class="block" id="drift">
+  <h2><span class="num">≠</span>Lệch docs ↔ code</h2>
+  <p class="lead">Sơ đồ đi theo cột "Sơ đồ theo". Kiểm code ở BE <code>trungkien</code> và FE <code>trungkien-ui-fix-0512</code> ngày 2026-12-05.</p>
+  <table class="tbl" id="driftTbl"></table>
+</section>
+
+<!-- ============ OPEN ============ -->
+<section class="block" id="open">
+  <h2><span class="num">?</span>Câu hỏi còn mở</h2>
+  <p class="lead">Chưa có quyết định. Cột "Mặc định / đang làm" là phương án plan đề xuất hoặc code đang chạy theo.</p>
+  <table class="tbl" id="openTbl"></table>
+</section>
+
+<section class="block" id="sources">
+  <h2><span class="num">S</span>Nguồn đã đối chiếu</h2>
+  <ul class="pts">
+    <li><code>panelforge-hub/docs/V2.6/PANELFORGE_MASTER_SPECIFICATION_V2_6.md</code>: Nhật ký quyết định (dòng 15–99), §5.1 ma trận quyền, §5.2 máy trạng thái, BR-01…BR-41.</li>
+    <li><code>docs/standards/</code>: State Machine Naming Standards, Ubiquitous Language & State Glossary, System Definitions.</li>
+    <li><code>docs/architecture/</code>: Core flows & exception handling guide, core-flows / workflow sequence diagrams (một số đoạn đã cũ, xem bảng lệch).</li>
+    <li><code>docs/audit/workflow-2026-12/</code>: TARGET_WORKFLOW, STATE_MACHINE_AUDIT, WORKFLOW_AUDIT (BC-01…12), WORKFLOW_GAP_MATRIX.</li>
+    <li><code>docs/note/plans/</code> 01–18, đặc biệt 03 phân công, 11 bản dịch, 12/14 SFX, 15 thời kỳ, 16 bàn Letterer, 17 màn 4 cấp, 18 ô việc Bible.</li>
+    <li>Backlog <code>panelforge-hub/backlog/tasks</code>: TASK-10.1, 14.x, 16.x, 22.x, 36–39, 41.x, 42.x, 44.x.</li>
+    <li>Code BE <code>PanelForge.Domain/Enums</code>, <code>Application/Common/Result.cs</code>, TaskGridController, AssignStageTaskLotsCommand, RequestStageTaskChangesCommand, ChapterEdition, PlatformPaymentsController, SePayWebhookController, AiImageDraftsController, NotificationType.</li>
+  </ul>
+</section>
+
+</div></main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>
+/* ---------- data ---------- */
+const ROLES=[["producer","Producer"],["writer","Writer"],["artist","Artist"],["letterer","Letterer"],["editor","Editor"],["publisher","Publisher"],["admin","Admin"],["reader","Reader"]];
+const MODS={setup:"Studio & quyền",bible:"Bible",script:"Kịch bản",prod:"Sản xuất",review:"Duyệt",release:"Phát hành",trn:"Bản dịch",reader:"Reader & thanh toán",nav:"Điều hướng",notif:"Thông báo"};
+const FLOWS={setup:"01 Studio, Series, RBAC",bible:"02 Bible & thời kỳ",script:"03 Kịch bản",gate1:"04 Gate 1",assign:"05 Phân công lưới V3",prod:"06 Sản xuất công đoạn",review:"07 Vòng duyệt Editor",release:"08 Gate 3 & Publisher",trn:"09 Bản dịch",reader:"10 Export, Reader, ví",nav:"11 Màn 4 cấp",notif:"12 Thông báo"};
+const FLOWMOD={setup:"setup",bible:"bible",script:"script",gate1:"prod",assign:"prod",prod:"prod",review:"review",release:"release",trn:"trn",reader:"reader",nav:"nav",notif:"notif"};
+const SP="Spec · Nhật ký",S02="Spec · Chốt bổ sung 02/12",S03="Spec · Chốt bổ sung 03/12";
+/* [code, nội dung, ngày, nguồn, flows, trạng thái ok|sup|hold] */
+const DEC=[
+["Q1","Gộp trạng thái Locked vào ChapterApproved","2026-11-12",SP,"release","ok"],
+["Q2","Lỗi trải nhiều panel tạo nhiều ChangeRequest, gom chung group_id","2026-11-12",SP,"review","ok"],
+["Q3","Báo cáo Gross Revenue để giai đoạn sau","2026-11-12",SP,"release","hold"],
+["Q4","Không có VIP hay gói thuê bao","2026-11-12",SP,"reader","ok"],
+["Q5","Mỗi chương có Scene mặc định ẩn; scene_id vẫn NOT NULL","2026-11-12",SP,"script","ok"],
+["Q6","Token mua theo gói cố định (đã thay bằng Q11)","2026-11-12",SP,"reader","sup"],
+["Q7","Publisher đặt xem thử và giá từng ấn bản; Producer duyệt Gate 3 và bàn giao; chỉ Producer mở lại","2026-11-15 / 11-26",SP,"release","ok"],
+["Q8","Producer và Publisher của Workspace xem lượt đọc, doanh thu (phạm vi Publisher theo Q44)","2026-11-26",SP,"release","ok"],
+["Q9","Ngôn ngữ bóng theo cấu hình Series; Reader chọn ngôn ngữ đọc","2026-11-12",SP,"trn reader","ok"],
+["Q10","Producer duyệt từng ngôn ngữ, giá theo ngôn ngữ, đọc đúng ngôn ngữ đã mua; khái niệm ChapterEdition","2026-11-12",SP,"trn release","ok"],
+["Q11","Không token; tiền thật VNĐ, một loại tiền, không quy đổi","2026-11-12",SP,"reader","ok"],
+["Q12","Một Publisher → nhiều Publisher cấp theo Studio (IMP-0.4) → thay bằng Q44","2026-12-03",SP,"setup release","sup"],
+["Q13","Nạp ví vào TK ngân hàng nền tảng; doanh thu Workspace tính từ giao dịch mở khoá","2026-11-12",SP,"reader","ok"],
+["Q14","Ấn bản dịch: Editor Reviewed → Producer Approved → Publisher Published","2026-11-15",SP,"trn","ok"],
+["Q15","ScriptStatus riêng Draft ↔ InReview → Frozen; Save = commit bất biến; Submit = push; Producer bấm Start","2026-11-13",SP,"script","ok"],
+["Q16","Bible gắn theo chương, kịch bản plain-text, tên entry bất biến, tự khớp speaker, stub tự tạo, Gate 1 chỉ kiểm Canon","2026-11-14",SP,"bible script","ok"],
+["Q17","Chỉ Writer highlight tham chiếu (phần duyệt thiết kế thay bằng Q19, Q20)","2026-11-14",SP,"bible","ok"],
+["Q18","Chỉ Writer đổi biến thể cho chương; lựa chọn kế thừa sang chương sau","2026-11-14",SP,"bible","ok"],
+["Q19","Writer quản lý cast chương: highlight (Hành động, Dẫn, SFX), Crowd, định nghĩa stub, biến thể, đổi tên stub một lần","2026-11-14",SP,"bible script","ok"],
+["Q20","Editor xác nhận = CanonLocked; bỏ WriterEndorsed; Producer chỉ đọc + Start Production; concept bất biến có số và SHA-256","2026-11-14",SP,"bible","ok"],
+["Q21","Hai chốt Bible: Submit cần cast đủ; Start chặn tới khi biến thể dùng có bản CanonLocked","2026-11-14",SP,"bible script gate1","ok"],
+["Q22","Producer cũng được yêu cầu vẽ lại (ReworkRequired), nhận xét bắt buộc","2026-11-14",SP,"bible","ok"],
+["Q23","Chương gắn đúng phiên bản; kế thừa xuôi; panel có stage riêng; Gate 1 chặn bản chưa khoá, không fallback","2026-11-14",SP,"bible gate1","ok"],
+["Q24","Kế thừa theo chuỗi thay thế (bản khoá mới nhất); lựa chọn của Writer nằm trong hash ScriptVersion","2026-11-14",SP,"bible script","ok"],
+["Q25","Đề xuất AI là ScriptVersion AiProposal, chấp nhận từng dòng (thay bằng Q29)","2026-11-14",SP,"script","sup"],
+["Q26","Start Production gửi bản Producer đang xem; có bản mới hơn → 409 kèm diff","2026-11-14",SP,"gate1","ok"],
+["Q27","Editor (Producer dự phòng) mở lại trang Approved trước Gate 3, chỉ panel lỗi; ảnh cuối = bản duyệt gần nhất","2026-11-14",SP,"review","ok"],
+["Q28","Dịch trong hệ thống ở bước Lettering, không upload ảnh dịch; Gate 2 chỉ cần bản gốc","2026-11-14",SP,"trn","ok"],
+["D1","Phát hành thuộc ChapterEdition; chương dừng ở ChapterApproved; ChapterHandedOff là sự kiện","2026-11-15",SP,"release","ok"],
+["D2","SubmittedScriptManifest đóng băng khi nộp; Gate 1 trả 409 nếu chuỗi kế thừa đổi","2026-11-15",SP,"script gate1","ok"],
+["D3","Xoá cứng chỉ với chương PreProduction rỗng; còn lại Archived; chương từng phát hành không bao giờ xoá","2026-11-15",SP,"release","ok"],
+["D4","Phải chọn Free/Paid trước khi phát hành; Paid: giá > 0, xem thử < tổng; không mặc định Free","2026-11-15",SP,"release","ok"],
+["D5","Ấn bản gốc Draft → Approved ở Gate 3; EditorApproved đổi tên Reviewed","2026-11-15",SP,"release trn","ok"],
+["D6","Tách PageReviewStatus khỏi PanelStageProgress; trang Approved là suy ra","2026-11-15",SP,"prod review","ok"],
+["D7","Cơ chế ngôn ngữ nâng cao (Retired, override theo ngôn ngữ): giai đoạn sau","2026-11-15",SP,"trn","hold"],
+["D8","Công thức chồng 15% (thay bằng Q35)","2026-11-15",SP,"review","sup"],
+["D9a","ChapterNumber thập phân, khoá từ InProduction","2026-11-15",SP,"script gate1","ok"],
+["D9b","Reader mua theo ấn bản; lang chưa phát hành → 404 EDITION_NOT_PUBLISHED, không fallback","2026-11-15",SP,"reader","ok"],
+["D9c","Autosave chỉ ghi working copy; Save tạo ScriptVersion; Submit trỏ bản đã lưu mới nhất","2026-11-15",SP,"script","ok"],
+["D10","Vai chuyên môn gắn theo Series; Studio chỉ Member/Producer; mọi kiểm quyền đọc vai Series","2026-11-27",SP,"setup nav","ok"],
+["D11","Reader = User không Studio; Gói mở Studio mua một lần từ Ví, Admin đặt giá, giá đổi → 409","2026-11-28",SP,"setup reader","ok"],
+["Q29","Chấp nhận gợi ý AI ghi thẳng vào kịch bản và tự commit ScriptVersion ghi nguồn; từ chối không đổi gì","2026-11-28",SP,"script","ok"],
+["Q30","Dịch máy là bản nháp prefill, miễn AiSuggestion (thay bằng TRN-16 / SFX-Q7)","2026-11-28",SP,"trn","sup"],
+["Q31","Ghim bình luận trang: Producer, Editor, Writer tạo; Producer, Editor đóng/mở; chỉ Producer chuyển thành rework","2026-11-28",SP,"review","ok"],
+["Q32","Kịch bản khoá cứng sau Gate 1, Frozen là trạng thái cuối; bỏ unfreeze/refreeze","2026-11-28",SP,"script gate1","ok"],
+["Q33","Writer sở hữu kịch bản; Editor/Producer chỉ góp ý; Fixed/Kept/Withdraw; recall-script","2026-11-28",SP,"script","ok"],
+["Q34","Trả concept cần lý do; chỉ Editor khoá, gửi đúng bản (thiếu 400, lệch 409); thông báo theo sự kiện","2026-11-28",SP,"bible","ok"],
+["Q35","CR cần panel + lớp + nhận xét; vùng tuỳ chọn; Phản đối giữ Open; cảnh báo Producer từ lượt 3","2026-11-28",SP,"review","ok"],
+["Q36","Không có kho SFX; SFX từ dòng sfx hoặc gõ tay; cỡ S/M/L/XL theo chiều cao trang","2026-12-03",SP,"prod trn","ok"],
+["Q37","Hình dạng SFX: 7 warp, cong, xiên, thon, giãn chữ, viền đôi, chữ rỗng; không bóng đổ, không SFX dưới tranh","2026-12-03",SP,"prod","ok"],
+["Q38","SFX khi dịch: giữ gốc + gloss ≤ 40 ký tự; không phiên âm; AI SFX chỉ LLM, trừ quota dịch","2026-12-03",SP,"trn","ok"],
+["Q39","Danh mục font OFL cố định qua GET /api/fonts; 6–8 font SFX có tiếng Việt; BE từ chối font thiếu chữ","2026-12-03",SP,"prod trn","ok"],
+["Q40","Thời kỳ nhân vật là biến thể; Writer tạo nháp trong kịch bản; vẽ qua hàng đợi Bible, báo Artist series","2026-12-04",SP,"bible","ok"],
+["Q41","Ba cổng trang; duyệt Pencil mở Ink + Letter + bản dịch; Final trả theo lớp; nghiệm thu ấn bản dịch khi trang gốc qua Final","2026-12-04",SP,"prod review trn","ok"],
+["Q42","Ô duyệt cả chương của Editor, không submission; cần mọi trang qua Final; mở Gate 3","2026-12-04",SP,"review release","ok"],
+["Q43","TK ngân hàng nền tảng: chỉ Admin (theo Q44), đổi cần 2FA, append-only, Audit","2026-12-05",SP,"reader","ok"],
+["Q44","Publisher là vai Studio (WorkspaceRole.Publisher), mời qua email; bỏ SystemRole.Publisher, StudioPublisherGrant; VietQR chuyển Admin","2026-12-05",SP,"setup release reader nav","ok"],
+["B02-1","Producer được duyệt Pencil và trang gốc, vẫn theo BR-06","2026-12-02",S02,"review","ok"],
+["B02-2","Producer mở ấn bản dịch và giao việc ngay từ đầu","2026-12-02",S02,"trn","ok"],
+["B02-3","Letterer dịch trang khi Pencil được Editor duyệt","2026-12-02",S02,"trn","ok"],
+["B02-4","Bản dịch có nội dung và hình học độc lập theo ngôn ngữ","2026-12-02",S02,"trn","ok"],
+["B02-5","Bàn giao, trả lại, giá, phát hành theo từng ấn bản; ấn bản gốc không cần bàn giao trước","2026-12-02",S02,"release trn","ok"],
+["B02-6","Crowd áp xuyên thời kỳ; stage Final ngoài phạm vi","2026-12-02",S02,"bible","ok"],
+["B02-7","Bỏ LibreTranslate; provider mục tiêu Azure, Gemini, OpenAI","2026-12-02",S02,"trn","ok"],
+["B02-8","Nộp bản dịch: mọi bóng Dịch / Giữ gốc + lý do / Không dịch + lý do; Pending hoặc tràn cứng chặn","2026-12-02",S02,"trn","ok"],
+["B02-A","Admin chỉ làm việc trong /admin (TASK-20)","2026-12-02","TASK-20","setup nav","ok"],
+["B03-1","Trang màu: Producer đánh dấu trong modal Start; chỉ trang đó có ô Color (TASK-36)","2026-12-03",S03,"gate1 prod","ok"],
+["B03-2","Thông tin nhân vật chỉ là ghi chú ArtistNotes, bỏ trường Age (TASK-37)","2026-12-03",S03,"bible","ok"],
+["B03-3","Chỉ Writer bật/tắt Crowd (TASK-39)","2026-12-03",S03,"bible","ok"],
+["B03-4","Artist nộp lại khi bài đang chờ; bài cũ thành đã có bản mới (TASK-38)","2026-12-03",S03,"prod","ok"],
+["B03-5","Bản gốc đổi chỉ cảnh báo bản dịch; mở lại chương đánh dấu ấn bản cần kiểm; sửa bản dịch đã duyệt cần duyệt lại","2026-12-03",S03,"trn","ok"],
+["B03-6","Letterer sửa trang gốc đã duyệt qua mở lại trang; báo Editor + Producer; snapshot đã phát hành giữ tới khi bản mới phát hành (BC-03)","2026-12-03",S03,"prod review","ok"],
+["BC-01","Bản gốc đổi không chặn bản dịch, chỉ cảnh báo","2026-12-02","WORKFLOW_AUDIT","trn","ok"],
+["BC-02","Editor duyệt Letter một lần trong Duyệt trang; Producer vẫn duyệt Pencil / trang gốc và nghiệm thu","2026-12-02","WORKFLOW_AUDIT","review","ok"],
+["BC-04","Kịch bản Frozen sau Gate 1; thay đổi đi vào chương sau","2026-12-02","WORKFLOW_AUDIT","script","ok"],
+["BC-05","Terminology / StyleRule / PlotFact chỉ cần định nghĩa để qua Gate 1","2026-12-02","WORKFLOW_AUDIT","gate1","ok"],
+["BC-06","Crowd thuộc đối tượng, xuyên mọi thời kỳ","2026-12-02","WORKFLOW_AUDIT","bible","ok"],
+["BC-07","Quota giữ chỗ trước khi gọi, settle một lần kể cả fallback thành công","2026-12-02","WORKFLOW_AUDIT","trn","ok"],
+["BC-08","Test provider không tốn quota","2026-12-02","WORKFLOW_AUDIT","trn","ok"],
+["BC-09","Một sổ quota dịch cho mỗi workspace","2026-12-02","WORKFLOW_AUDIT","trn","ok"],
+["BC-10","Bàn giao, trả lại, giá, phát hành theo từng ấn bản","2026-12-02","WORKFLOW_AUDIT","release","ok"],
+["BC-12","Stage Final và cờ đơn sắc ngoài phạm vi (phần Color mở lại 03/12)","2026-12-02","WORKFLOW_AUDIT","prod","ok"],
+["A1","Chế độ chia là mặc định của Series, chương ghi đè được","2026-12-03","Plan 03 §2B","gate1 assign","ok"],
+["A2","Chia theo trang, theo công đoạn hoặc kết hợp","2026-12-03","Plan 03 §2B","gate1 assign","ok"],
+["A3","Kết hợp: trang cho công đoạn Artist, công đoạn cho Letter","2026-12-03","Plan 03 §2B","gate1 assign","ok"],
+["A4","Chia đều theo số trang, dải liên tục, lệch tối đa 1","2026-12-03","Plan 03 §2B","gate1 assign","ok"],
+["A5","Trang chưa giao chỉ cảnh báo","2026-12-03","Plan 03 §2B","gate1 assign","ok"],
+["A6","Letter mặc định Letterer; Artist có thể nhận Letter, không nhận dịch","2026-12-03","Plan 03 §2B","gate1 assign trn","ok"],
+["A7","Giao mọi công đoạn hoặc chỉ công đoạn đầu","2026-12-03","Plan 03 §2B","gate1 assign","ok"],
+["A8","Hạn gợi ý từ ngày phát hành; mọi dải phải có hạn","2026-12-03","Plan 03 §2B","gate1 assign","ok"],
+["A9","Chia sau khi kịch bản Frozen; không thêm/bớt trang sau Gate 1","2026-12-03","Plan 03 §2B","gate1 assign","ok"],
+["A10","Không giao việc sản xuất trước Gate 1, không có kế hoạch nháp","2026-12-03","Plan 03 §2B","gate1 assign","ok"],
+["B1","Ô đang làm đổi người qua luồng bàn giao có lý do","2026-12-03","Plan 03 §2B","assign","ok"],
+["B2","Editor được đổi người ở công đoạn mình duyệt; Producer được báo","2026-12-03","Plan 03 §2B","assign","ok"],
+["B3","Người mới mặc định tiếp tục bản hiện tại, hoặc làm lại từ bản duyệt gần nhất","2026-12-03","Plan 03 §2B","assign","ok"],
+["C1","ChangeRequest đi theo người được giao mới","2026-12-03","Plan 03 §2B","assign review","ok"],
+["C2","Người trả sửa đặt hạn sửa, gợi ý +2 ngày","2026-12-03","Plan 03 §2B","assign review","ok"],
+["C3","Cảnh báo Producer từ lượt sửa thứ 3","2026-12-03","Plan 03 §2B","assign review","ok"],
+["C4","Editor quyết Giữ / Làm lại khi Impact Review ở công đoạn của mình","2026-12-03","Plan 03 §2B","assign review","ok"],
+["C5","Cờ theo panel làm sau","2026-12-03","Plan 03 §2B","assign","hold"],
+["SCR-D1","Bỏ stage Script khỏi pipeline","2026-11-12","Plan 01","script","ok"],
+["SCR-D3","Góp ý mở không chặn Gate 1, chỉ hiện số","2026-11-14","Plan 01","script gate1","ok"],
+["SCR-D4","Writer sửa và nộp lại khi đang InReview","2026-11-13","Plan 01","script","ok"],
+["SCR-D5","Bỏ ChapterScript","2026-11-12","Plan 01","script","ok"],
+["SCR-D7","Speaker kèm (nghĩ) thành dòng Thought","2026-11-13","Plan 01","script","ok"],
+["SCR-D8","Không cú pháp tắt trong kịch bản","2026-11-13","Plan 01","script","ok"],
+["SCR-D9","Cảnh báo mật độ 7/3/25 chỉ là cảnh báo","2026-11-13","Plan 01","script","ok"],
+["SCR-D10","Kéo thả dòng chỉ ở Draft / InReview","2026-11-13","Plan 01","script","ok"],
+["SCR-D11","Kịch bản plain-text, không link Bible bằng cú pháp","2026-11-14","Plan 01","script","ok"],
+["SCR-D13","Không giữ tương thích ngược dữ liệu cũ","2026-11-14","Plan 01","script","ok"],
+["TRN-1","Quota đếm ký tự (Azure), token (Gemini); không quy đổi, không đếm đôi","2026-11-30","TASK-10.1","trn","ok"],
+["TRN-2","Kỳ quota là tháng lịch, reset 00:00 ngày 1 giờ Asia/Ho_Chi_Minh, theo studio","2026-11-30","TASK-10.1","trn","ok"],
+["TRN-3","Hạ hạn mức dưới mức đã dùng: Exhausted, chặn yêu cầu mới, không xoá bản dịch","2026-11-30","TASK-10.1","trn","ok"],
+["TRN-4","Chỉ Letterer chạy dịch tự động; Producer chỉ test provider","2026-11-30","TASK-10.1","trn","ok"],
+["TRN-5","Mọi bóng cần disposition hợp lệ, không còn Pending","2026-11-30","TASK-10.1","trn","ok"],
+["TRN-6","Tràn cứng chặn nộp và duyệt bản dịch, không có nút bỏ qua","2026-11-30","TASK-10.1","trn","ok"],
+["TRN-7","Đã cấu hình giá do BE suy ra, không phải checkbox","2026-11-30","TASK-10.1","trn release","ok"],
+["TRN-9","Producer nghiệm thu ấn bản dịch (điều kiện sửa theo Q41)","2026-11-30","TASK-10.1","trn","ok"],
+["TRN-10","Chỉ VNĐ","2026-11-30","TASK-10.1","trn release","ok"],
+["TRN-11","Người nhận ấn bản phải là Letterer của series","2026-11-30","TASK-10.1","trn","ok"],
+["TRN-12","Sửa trang dịch đã duyệt: mất Approved, báo Producer + Editor; snapshot đã phát hành không bị ghi đè","2026-11-30","TASK-10.1","trn","ok"],
+["TRN-13","Mở ấn bản: thấy mọi trang, tranh khoá","2026-11-30","TASK-10.1","trn","ok"],
+["TRN-14","Mở ấn bản trước khi bản gốc phát hành","2026-11-30","TASK-10.1","trn","ok"],
+["TRN-15","Producer giao người dịch; chỉ người được giao ghi, nộp, rút","2026-11-30","TASK-10.1","trn","ok"],
+["TRN-16","Dịch máy và AI đều là AiSuggestion, phải chấp nhận mới ghi","2026-12-01","TASK-10.1","trn","ok"],
+["TRN-17","Vị trí, góc, kiểu bóng riêng theo ngôn ngữ","2026-12-01","TASK-10.1","trn","ok"],
+["TRN-A01","Admin không mở ấn bản, không đổi người dịch","2026-12-01","TASK-10.1","trn","ok"],
+["TRN-Q0","Hạn mức null hoặc 0 là không giới hạn","2026-12-04","TASK-10.1","trn","ok"],
+["TRN-KEY","Khoá API server ưu tiên; thiếu thì dùng credential Cấu hình AI của Admin","2026-12-04","TASK-10.1","trn","ok"],
+["SFX-Q1","Gloss là trường riêng ≤ 40 ký tự trên bóng KeepOriginal","2026-12-01","Plan 12 §5","trn","ok"],
+["SFX-Q2","Mặc định: SFX chữ → Dịch, SFX vẽ tay → Giữ + gloss; luôn cần người bấm","2026-12-01","Plan 12 §5","trn","ok"],
+["SFX-Q3","Xoay -45..45°, bước 5°","2026-12-01","Plan 12 §5","prod","ok"],
+["SFX-Q5","Không cam kết CJK, giữ vi/en","2026-12-01","Plan 12 §5","trn","ok"],
+["SFX-Q6","Artist vẽ SFX lớp riêng, bỏ xoá chữ bằng ML","2026-12-01","Plan 12 §5","prod","ok"],
+["SFX-Q7","Dịch máy và AI đều là AiSuggestion","2026-12-01","Plan 12 §5","trn","ok"],
+["SFX-Q8","Vị trí, góc, kiểu theo từng ngôn ngữ","2026-12-01","Plan 12 §5","trn","ok"],
+["SFX-Q9","FE fit chỉ ở FE, lệch ±1px chấp nhận; BE quyết tràn","2026-12-01","Plan 12 §5","prod trn","ok"],
+["Q-T1","Kho SFX hệ thống nhỏ do Admin sửa (thay bằng Q-T17)","2026-12-03","Plan 14 §6","prod","sup"],
+["Q-T3","Warp tham số: 7 dạng, cong, xiên","2026-12-03","Plan 14 §6","prod","ok"],
+["Q-T4","Có viền đôi và chữ rỗng","2026-12-03","Plan 14 §6","prod","ok"],
+["Q-T5","Không SFX dưới tranh","2026-12-03","Plan 14 §6","prod","ok"],
+["Q-T6","Không trang glossary SFX","2026-12-03","Plan 14 §6","trn","ok"],
+["Q-T7","Reader có nút Xem bản gốc","2026-12-03","Plan 14 §6","reader trn","ok"],
+["Q-T8","Không in phiên âm lên ảnh","2026-12-03","Plan 14 §6","trn","ok"],
+["Q-T10","Có giãn chữ, vẫn không bóng đổ","2026-12-03","Plan 14 §6","prod","ok"],
+["Q-T11","Studio không upload font; chỉ danh mục OFL","2026-12-03","Plan 14 §6","prod","ok"],
+["Q-T14","Tỷ lệ cỡ 0.025 / 0.04 / 0.06 / 0.085 (trang dọc dùng chiều cao khung)","2026-12-03","Plan 14 §6","prod","ok"],
+["Q-T15","6–8 font SFX có subset tiếng Việt, gồm Bangers, Dela Gothic One","2026-12-03","Plan 14 §6","prod","ok"],
+["Q-T16","Writer không có điều khiển font/cỡ SFX","2026-12-04","Plan 14 §6","script prod","ok"],
+["Q-T17","Không có kho SFX trong DB (ghi vào spec là Q36)","2026-12-03","Plan 14 §6","prod","ok"],
+["Q-T18","Công thức biên độ warp chung FE, BE, export","2026-12-03","Plan 14 §6","prod","ok"],
+["LTD-U1","Mọi SFX kịch bản phải đặt trước khi nộp trang","2026-12-04","Plan 16","prod","ok"],
+["LTD-U2","Danh sách chữ của Letterer chỉ có thoại và SFX","2026-12-04","Plan 16","prod","ok"],
+["LTD-U3","Gộp Hành động + Dẫn truyện thành Lời dẫn (Narration)","2026-12-04","Plan 16","script","ok"],
+["K1","Editor: mục Việc của tôi, màn tên Cần duyệt; không bảng việc riêng","2026-12-05","Plan 17 §3.7","nav","ok"],
+["K2","Một StudioScheduleView cho mọi vai; bỏ EditorScheduleView","2026-12-05","Plan 17 §3.7","nav","ok"],
+["K3","Khung chương chung làm hai bước: vai sáng tác trước, Producer/Editor sau","2026-12-05","Plan 17 §3.7","nav","ok"],
+["K4","Publisher là vai cấp Studio (= Q44)","2026-12-05","Plan 17 §3.7","nav setup release","ok"],
+["QĐ-1","Xoá 9 component Lucian không dùng","2026-12-03","Plan 13 §4","nav","ok"],
+["QĐ-2","Giữ cả Tabs và SegTabs","2026-12-03","Plan 13 §4","nav","ok"],
+["QĐ-3","Cho phép dark mode, mặc định Light","2026-12-03","Plan 13 §4","nav","ok"],
+["QĐ-4","Giữ hai bộ chart; xoá dashboard/LineChart","2026-12-03","Plan 13 §4","nav","ok"],
+["UIQ-11","Artist desk tự bắt đầu ô, bỏ nút Bắt đầu làm; đăng nhập về /workspaces (mở lại bởi plan 17 Q1)","2026-11-27","Plan 08","nav prod","ok"],
+["T41.6-2","Artist nộp concept giữ định nghĩa Name/Description của Writer","2026-12-05","TASK-41.6","bible","ok"],
+["OPS-C3","Export không tính vào quota","—","Plan 10","reader","ok"]
+];
+/* matrix: flow -> rows [điều kiện, kết quả, mã, vai, nguồn] */
+const MX={
+setup:[
+["User không CanCreateStudio, Admin chưa đặt giá gói","Không hiện nút mua","không bán","Reader","D11"],
+["Mua gói khi giá vừa đổi","Từ chối, hiện giá mới","409 PRICE_CHANGED","Reader","D11"],
+["Mua gói lần hai","Từ chối","409 ALREADY_OWNED","Reader","D11"],
+["Ví không đủ tiền mua gói","Từ chối, báo số tiền thiếu","400","Reader","BR-33"],
+["Mua gói thành công","Tạo Studio, người mua là Producer","200","Reader","D11"],
+["Mời email làm Publisher, người được mời chấp nhận","Thành viên Studio vai Publisher","200","Producer","Q44 (code chưa làm)"],
+["Người được mời từ chối","WorkspaceMember Rejected, không quyền","—","Producer","—"],
+["Gán vai series cho người còn Pending","Từ chối","403","Producer","D10"],
+["Gán vai sản xuất cho Publisher","Từ chối","403","Producer","Q44"],
+["Gán hai vai trong cùng series","Từ chối, unique (SeriesId, UserId)","409","Producer","D10"],
+["Admin gọi API Studio không AllowAdminOversight","Từ chối","403","Admin","BR-07"],
+["Artist ghi vào trang không được giao","Từ chối, chỉ đọc","403","Artist","BR-07"],
+["Hai người sửa cùng bản ghi","Người sau nhận xung đột, tải lại","409 CONFLICT","Mọi vai","BR-11"],
+["Xoá thành viên Publisher","Mất quyền ngay; ấn bản đã phát hành giữ","—","Producer","Spec M5"]
+],
+bible:[
+["Artist nộp concept cho entry còn Stub","Từ chối","409","Artist","Spec M1"],
+["Artist nộp concept v1","ConceptSubmitted, báo Editor series","200","Artist","Q34"],
+["Writer endorse concept","Ghi endorse mềm, không đổi trạng thái","200","Writer","Q20 (FE chưa có nút)"],
+["Trả concept không lý do","Từ chối","400","Writer/Editor/Producer","Q34"],
+["Trả concept có lý do","ReworkRequired, báo Artist","200","Writer/Editor/Producer","Q22"],
+["Editor khoá không gửi conceptEventId","Từ chối","400","Editor","Q34"],
+["Editor khoá bản cũ trong khi Artist vừa nộp bản mới","Từ chối, tải lại","409","Editor","BR-38"],
+["Editor khoá concept do chính mình vẽ","Từ chối trừ AllowSoloCreatorReview","403","Editor","BR-06"],
+["Artist / Writer bấm khoá","Từ chối","403","Artist/Writer","Q20"],
+["Khoá bản thay thế cùng thời kỳ","Bản cũ Superseded; chương đã Gate 1 giữ bản cũ; finding cũ Stale","200","Editor","BR-01, Q24"],
+["Writer tạo thời kỳ trùng tên","Từ chối","409","Writer","Q40"],
+["Tạo thời kỳ cho chương đã Frozen","Từ chối","409 SCRIPT_FROZEN","Writer","Q32"],
+["Tạo thời kỳ với chương của series khác","Từ chối","404","Writer","Plan 15"],
+["Xoá entry đang được chương gắn","Từ chối","409","Writer","BR-35"],
+["Tạo entry trùng normalized_name","Từ chối","409","Writer","BR-35"],
+["Bật Crowd bởi Producer/Editor","Từ chối","403","Producer/Editor","B03-3 (chưa kiểm code)"],
+["Ô việc: entry ConceptSubmitted","Hiện EditorLock cho Editor trừ người vẽ, không hiện là việc Artist","—","Editor","Plan 18 (Q-b giả định)"]
+],
+script:[
+["Lưu khi ExpectedRevisionId cũ","Từ chối","409","Writer","BR-11"],
+["Lưu dòng Thoại có refs highlight","Từ chối","400","Writer","Q19"],
+["Lưu nội dung không đổi","Không tạo phiên bản mới","200","Writer","Plan 01"],
+["Nộp khi còn working copy chưa lưu","Từ chối","409 UNSAVED_SCRIPT_DRAFT","Writer","D9c"],
+["Nộp kịch bản trống","Từ chối","400 Kịch bản còn trống","Writer","Plan 01"],
+["Nộp khi còn stub ngoài Crowd hoặc entry thiếu biến thể","Từ chối kèm danh sách","409","Writer","Q21"],
+["Nộp hợp lệ","InReview, chụp manifest, báo Editor + Producer","200","Writer","D2"],
+["Writer recall","InReview → Draft","200","Writer","Q33"],
+["Producer sửa thoại","Từ chối","403","Producer","BR-07"],
+["Sửa kịch bản sau Gate 1","Từ chối","409 SCRIPT_FROZEN","Writer","Q32"],
+["Góp ý rỗng hoặc > 2000 ký tự","Từ chối","400","Editor/Producer","Plan 01"],
+["Artist góp ý dòng","Từ chối","403","Artist","Q33"],
+["Writer đóng góp ý Kept kèm trả lời","Người góp ý thấy lý do","200","Writer","Q33"],
+["Xoá dòng có góp ý","Góp ý chuyển Dòng đã xoá","—","Writer","BR-37"],
+["Khôi phục phiên bản cũ","Tạo phiên bản n+1","200","Writer","BR-08"]
+],
+gate1:[
+["Không phải Producer bấm Start","Từ chối","403","Writer/Editor","Spec §5.1"],
+["Chương không ở PreProduction","Từ chối","409","Producer","NS M4"],
+["Kịch bản Draft (chưa nộp)","Từ chối","409","Producer","Q15"],
+["Writer sửa sau khi nộp (live ≠ submitted)","Từ chối, Writer phải nộp lại","409 HASH_MISMATCH / SCRIPT_DRAFT_AHEAD","Producer","Spec M5"],
+["Producer xem v3, Writer đã nộp v4","Từ chối kèm diff","409 SCRIPT_VERSION_OUTDATED","Producer","Q26"],
+["Chương trước khoá bản thay thế làm đổi kế thừa","Từ chối","409 SCRIPT_MANIFEST_OUTDATED","Producer","D2"],
+["Một nhân vật trong cast chưa CanonLocked","Từ chối, liệt kê blocker, không fallback","409 BIBLE_GATE_BLOCKED","Producer","Q21, Q23"],
+["Nhân vật chỉ Crowd chưa có concept","Không chặn","200","Producer","BR-21"],
+["Dải trang thiếu hạn","Từ chối","400","Producer","A8"],
+["Còn trang chưa giao","Chỉ cảnh báo","200","Producer","A5"],
+["Còn góp ý Open","Chỉ hiện số trong modal","200","Producer","SCR-D3"],
+["Hai Producer bấm cùng lúc","Một thành công, một xung đột","409 CONFLICT","Producer","BR-11"],
+["Start hợp lệ","Frozen, InProduction, khoá bindings, sinh lưới, giao lô, báo Writer","200","Producer","Q32"],
+["Sửa ChapterNumber sau Start","Từ chối","409","Producer","D9a"]
+],
+assign:[
+["Giao lô trước Gate 1","Từ chối","409 Chương chưa qua Gate 1","Producer","A10"],
+["Editor đổi người ô ngoài công đoạn mình duyệt","Từ chối","403","Editor","B2"],
+["Đổi người ô đang làm, chưa xác nhận","Từ chối, yêu cầu xác nhận bàn giao","409","Producer","B1"],
+["Đổi người ô đang làm, thiếu lý do / Khác không ghi chú","Từ chối","400","Producer","B1"],
+["Đổi người ô đã nộp / đang duyệt / đã duyệt","Không chọn được, tooltip lý do","—","Producer","ASG-11"],
+["RowVersion của ô đã đổi","Từ chối, tải lại lưới","409 CONFLICT","Producer","BR-11"],
+["Giao bản dịch cho Artist","Từ chối","409","Producer","A6"],
+["Đổi người ô ReworkRequired","CR mở và cờ panel chuyển người mới","200","Producer","C1"],
+["Bàn giao thành công","Người cũ mất quyền ghi; báo cả hai; Editor đổi thì báo Producer","200","Producer/Editor","B2"],
+["Bắt đầu ô khi công đoạn trước chưa Approved","Không bắt đầu được","409","Artist","NS Assignment"],
+["Trả sửa với hạn trong quá khứ","Từ chối","400","Editor","C2"],
+["Trả sửa không đặt hạn","Hạn = hôm nay + 2 ngày","200","Editor","C2"],
+["Lượt sửa thứ 3","Cảnh báo Producer, không chặn","ReworkLoopWarning","Producer","BR-40"],
+["Ô không hoạt động 3 ngày / quá hạn","Hiện đỏ trên lưới","—","Producer","Plan 03"],
+["dryRun giao lô","Chỉ trả kết quả từng ô","200","Producer","ASG-11"]
+],
+prod:[
+["Nộp Pencil khi còn dòng chưa vào panel","Từ chối","409","Artist","ART-03"],
+["Editor duyệt Pencil","Mở Ink, Letter, bản dịch trang đó","200","Editor","Q41"],
+["Artist tự lùi về Pencil khi Ink UnderReview","Từ chối","409","Artist","BR-27"],
+["Artist tự lùi về Pencil hợp lệ","Pencil ReworkRequired, bật cờ kiểm bóng, nhắc Letterer","200","Artist","BR-27"],
+["Letterer nộp khi cờ kiểm bóng còn","Từ chối tới khi ack","409","Letterer","ART-06"],
+["Letterer dùng công cụ layout/tranh","Từ chối","403","Letterer","BR-31"],
+["Nộp trang gốc còn SFX kịch bản chưa đặt","Từ chối","409 Còn N lời chưa đặt","Letterer","LTD-U1"],
+["SFX cách mép khung 3px","Cảnh báo, vẫn nộp được","SFX_NEAR_PANEL_EDGE","Letterer","BR-20"],
+["Chữ tràn cứng","Chặn nộp","TEXT_OVERFLOW","Letterer","BR-20"],
+["Font thiếu chữ ngôn ngữ","BE từ chối khi lưu","400","Letterer","Q39"],
+["Sửa trang gốc đã Approved","Từ chối, cần mở lại trang","409 PAGE_APPROVED","Letterer","B03-6"],
+["Duyệt Final khi Letter chưa nộp","Từ chối","409 AwaitingSiblingBranch","Editor","Q41"],
+["Nộp lại khi bài đang chờ (Submitted)","Bài cũ thành đã có bản mới","200","Artist","B03-4"],
+["Nộp lại khi UnderReview","Từ chối","409","Artist","TASK-38 (chưa chốt)"],
+["Upload SHA client sai","Từ chối","400","Artist","BR-04"],
+["File quá lớn","Từ chối","413 FILE_TOO_LARGE","Artist","OPS-25"],
+["AI nháp khi Series.AiImageLevel = Off hoặc Studio tắt AI","Từ chối","403 AI_DISABLED","Editor","Q45"],
+["Artist gọi endpoint sinh ảnh AI","Từ chối (đã gỡ khỏi Artist)","403","Artist","Q45"],
+["AI nháp khi hết hạn mức ảnh","Từ chối","429 AI_QUOTA_EXCEEDED","Editor","Q45"],
+["Vượt số nháp chờ mỗi panel","Từ chối, cho gửi lại với discardOldest","409 AI_DRAFT_LIMIT","Editor","Q45"],
+["Dùng nháp đã cũ","Từ chối","409 AI_DRAFT_OUTDATED","Editor","Q45"],
+["Producer tự duyệt / Editor tự duyệt ảnh mình sinh","Từ chối theo 4-mắt BR-06","403","Producer/Editor","Q45, BR-06"]
+],
+review:[
+["Trả sửa thiếu panel / lớp / nhận xét","Từ chối","400","Editor","Q35"],
+["Editor trả sửa ô của chính mình","Từ chối","403","Editor","BR-06"],
+["Trả sửa trên submission cũ","Từ chối","409","Editor","BR-36"],
+["Trả lớp chữ khi ô Letter đã tự duyệt","Mở lại ô Letter, báo Letterer","200","Editor","Q41"],
+["Trả lớp tranh","Ô tranh cuối ReworkRequired, bật cờ kiểm bóng","200","Editor","BR-27"],
+["Duyệt khi còn CR Open","Từ chối","409 OPEN_CHANGE_REQUESTS","Editor","BR-39"],
+["Duyệt khi ô bị Editor khác giữ","Từ chối","409","Editor","code"],
+["Duyệt khi có CR Resolved","CR tự thành Verified","200","Editor","NS"],
+["Người làm Phản đối CR","CR vẫn Open, báo người tạo","200","Artist/Letterer","Q35"],
+["Người chịu trách nhiệm tự Rejected CR","Từ chối","403","Artist","BR-39"],
+["Producer Rejected CR có lý do","Rejected, không chặn duyệt","200","Producer","BR-39"],
+["Mở lại trang Approved trước Gate 3","Chỉ panel lỗi về sửa, ô sau InputOutdated","200","Editor/Producer","Q27"],
+["Mở lại trang sau Gate 3","Từ chối","409","Editor","Q27"],
+["Xác nhận duyệt chương khi còn trang chưa qua Final","Từ chối","409","Editor","Q42"],
+["Editor không được giao ô duyệt chương bấm xác nhận","Từ chối","403","Editor","Q42"],
+["Artist tạo ghim bình luận trang","Không có quyền","403","Artist","Q31"],
+["Editor chuyển ghim thành rework","Từ chối, chỉ Producer","403","Editor","Q31"]
+],
+release:[
+["Gate 3 chương không có trang","Từ chối","409 NO_PAGES","Producer","BR-12"],
+["Gate 3 còn ô chưa Approved","Từ chối kèm danh sách trang","409 TASK_GRID_NOT_APPROVED","Producer","BR-12"],
+["Gate 3 còn CR chưa đóng","Từ chối","409 OPEN_CHANGE_REQUESTS","Producer","BR-12"],
+["Gate 3 còn finding chặn","Từ chối","409 BLOCKING_FINDINGS","Producer","BR-12"],
+["Gate 3 còn impact flag","Từ chối","409 IMPACT_FLAGS","Producer","BR-12"],
+["Gate 3 hợp lệ","ChapterApproved, snapshot, ấn bản gốc Approved","200","Producer","D5"],
+["Bàn giao ấn bản chưa Approved","Từ chối","lỗi","Producer","BC-10"],
+["Bàn giao lần hai","Giữ lần đầu","200","Producer","code"],
+["Publisher Studio khác mở ấn bản","Từ chối","403","Publisher","Q44"],
+["Publisher sửa nội dung / duyệt / mở lại","Từ chối","403","Publisher","BR-32"],
+["Producer đặt giá","Từ chối","403","Producer","BR-33"],
+["Paid với giá 0 hoặc giá lẻ","Từ chối","400","Publisher","D4"],
+["Xem thử ≥ tổng trang","Từ chối","400","Publisher","D4"],
+["Phát hành khi chưa đặt Free/Paid","Chặn","lỗi","Publisher","D4"],
+["Đổi giá sau phát hành không lý do","Từ chối","400","Publisher","D4"],
+["Lên lịch ấn bản dịch","Code chặn","400/409 GAP-01","Publisher","lệch spec"],
+["Huỷ lịch khi giờ đã qua","Từ chối","lỗi","Publisher","code"],
+["Publisher trả lại không lý do","Từ chối","lỗi","Publisher","code (spec chưa chốt)"],
+["Producer mở lại chương không lý do","Từ chối","400","Producer","Spec M4"],
+["Mở lại chương có ấn bản đã phát hành","Ấn bản chưa phát hành về Draft, đã phát hành giữ snapshot","200","Producer","BR-34"],
+["Xoá chương đã từng phát hành","Không cho, chỉ Archived","409","Producer","D3"],
+["Hai Publisher phát hành cùng lúc","Một thành công","409","Publisher","BR-11"]
+],
+trn:[
+["Admin mở ấn bản","Từ chối","403","Admin","TRN-A01"],
+["Giao ấn bản cho Artist","Từ chối","lỗi","Producer","TRN-11, A6"],
+["Mở ấn bản đã mở","Từ chối","Ấn bản đã được mở","Producer","code"],
+["Đổi người khi ấn bản không ở Draft","Từ chối","lỗi","Producer","code"],
+["Ghi trang dịch khi Pencil chưa duyệt","Khoá trang, lý do Chờ Pencil duyệt","403","Letterer","Q41"],
+["Người không được giao gọi auto-translate","Từ chối","403","Letterer/Writer","TRN-4"],
+["Hết quota mọi provider","Từ chối","429 QUOTA_EXCEEDED","Letterer","TRN-3"],
+["Provider chính trả 429","Chuyển provider dự phòng nếu bật","200","Letterer","BC-07"],
+["Provider trả kết quả hỏng","Nhả quota, không tính phí","503","Letterer","BC-07"],
+["Gọi lại cùng requestId đã settle","Không trừ lần hai","409","Letterer","BC-07"],
+["Dùng gợi ý với token quá 30 phút","Từ chối","409","Letterer","TRN-16"],
+["Dùng gợi ý khi nguồn đã đổi","Từ chối","409","Letterer","TRN-16"],
+["Nộp trang còn bóng Pending","Từ chối kèm danh sách","409","Letterer","TRN-5"],
+["KeepOriginal không lý do","Từ chối","400","Letterer","TRN-5"],
+["Gloss SFX 45 ký tự","Chặn nộp","400","Letterer","Q38"],
+["Nộp trang dịch tràn cứng","Chặn, không bỏ qua","409","Letterer","TRN-6"],
+["Editor trả trang dịch","ReworkRequired + nhận xét, báo Letterer","200","Editor","TRN"],
+["Letterer sửa trang dịch đã duyệt","Mất Approved, báo Producer + Editor","PageTranslationDemoted","Letterer","TRN-12"],
+["Nghiệm thu khi còn trang gốc chưa qua Final","Từ chối","409","Producer","Q41"],
+["Bản gốc đổi sau khi dịch xong","Chỉ cảnh báo","—","Letterer","BC-01"],
+["Hạ hạn mức dưới mức đã dùng","Exhausted, chặn yêu cầu mới","—","Admin","TRN-3"],
+["Hạn mức null hoặc 0","Không giới hạn","—","Admin","TRN-Q0"],
+["Cấu hình dịch series với expectedVersion cũ","Từ chối","409","Producer","code"]
+],
+reader:[
+["Đọc lang chưa phát hành","Không fallback","404 EDITION_NOT_PUBLISHED","Reader","D9b"],
+["Mở trang trả phí chưa mua","Từ chối phía server","403","Reader","BR-33"],
+["Mở khoá khi ví thiếu","Từ chối kèm số tiền thiếu","400","Reader","BR-33"],
+["Mở khoá lần hai","Không trừ tiền","200","Reader","RDR-13"],
+["Mua vi rồi đọc en","Chưa có quyền","403","Reader","D9b"],
+["Thành viên Studio đọc chương trả phí","Miễn phí","200","Writer…","BR-33"],
+["Webhook SePay sai Apikey","Từ chối","401","—","code"],
+["Webhook trùng giao dịch","Bỏ qua","200 Ignored AlreadyProcessed","—","OPS-12"],
+["Webhook thiếu tiền","Bỏ qua, không cộng ví","200 Ignored AmountTooLow","—","code"],
+["Tiền đến sau khi lệnh Expired","Vẫn Approved, cộng ví","200","—","code"],
+["Đổi TK ngân hàng chưa bật 2FA","Từ chối","403","Admin","Q43"],
+["Đổi TK ngân hàng sai TOTP","Từ chối","400","Admin","Q43"],
+["Publisher đổi TK ngân hàng","Theo Q44 phải 403; code hiện cho phép","403 (mục tiêu)","Publisher","lệch code"],
+["Mở preview link sai email","Từ chối","403","—","BR-16"],
+["Mở preview link hết hạn","Trang hết hạn","—","—","BR-16"],
+["Publisher tải export","Từ chối","403","Publisher","MRG-04"],
+["Export lỗi","ExportFailed, báo người yêu cầu","—","Producer","code"]
+],
+nav:[
+["Thành viên có việc ở 2 studio đăng nhập","Vào cấp 1 /my-work","—","Writer/Artist/Letterer","Q1 (mặc định, chưa chốt)"],
+["Thành viên chỉ 1 studio","Vào cấp 2 studio đó","—","Mọi vai","Q1 (mặc định)"],
+["Admin đăng nhập","Vào /admin","—","Admin","B02-A"],
+["Reader không Studio","Vào /catalog","—","Reader","D11"],
+["Letterer mở artist/desk","Chuyển sang letterer/desk","—","Letterer","BR-31"],
+["Bấm ‹ Ch.N trên bàn làm việc","Về cấp 4 đúng chương và tab","—","Mọi vai","Plan 17"],
+["Thông báo có AssignmentId","Mở bàn làm việc của ô","—","Mọi vai","Plan 17"],
+["Thông báo thuộc studio khác studio đang mở","Chuyển studio theo series của đối tượng","—","Mọi vai","Plan 17"],
+["Editor mục Việc của tôi","Mở màn Cần duyệt","—","Editor","K1"],
+["Truy cập /publisher/* cũ","Chuyển hướng về cấu trúc 4 cấp","—","Publisher","Q44 (code chưa làm)"]
+],
+notif:[
+["Writer nộp kịch bản","Editor + Producer nhận","—","Writer","Spec M1"],
+["Editor góp ý dòng","Writer nhận ScriptCommentAdded","—","Editor","code"],
+["Artist nộp concept","Editor series nhận ConceptSubmitted","—","Artist","Q34"],
+["Editor khoá Canon","Artist + Writer nhận CanonLocked","—","Editor","Q34"],
+["Writer tạo thời kỳ","Artist series nhận VariantCreated","—","Writer","Q40"],
+["Nộp ô có cổng","Người duyệt nhận AssignmentSubmitted","—","Artist/Letterer","code"],
+["Trả sửa","Người làm nhận ChangesRequested","—","Editor","code"],
+["Lượt sửa 3","Producer nhận ReworkLoopWarning","—","Editor","BR-40"],
+["Bàn giao ấn bản","Publisher Studio nhận ChapterHandedOff","—","Producer","code"],
+["Publisher trả ấn bản","Producer nhận EditionSentBack","—","Publisher","code"],
+["Gate 3 duyệt chương","Không gửi ChapterReadyForPublication (đã bỏ)","—","Producer","TASK-2.2"],
+["Thông báo và thay đổi trạng thái","Cùng transaction; lỗi ghi thông báo thì huỷ cả thao tác","—","—","BR-36.3"]
+]};
+const MXROLES={setup:"producer admin reader publisher",bible:"writer artist editor producer",script:"writer editor producer",gate1:"producer writer",assign:"producer editor artist letterer",prod:"artist letterer editor",review:"editor producer artist letterer writer",release:"producer publisher",trn:"producer letterer editor admin publisher",reader:"reader admin publisher producer",nav:"producer writer artist letterer editor publisher admin reader",notif:"producer writer artist letterer editor publisher"};
+/* notifications [sự kiện, người nhận, type, roles nhận] */
+const NOTIF=[
+["Writer nộp / nộp lại kịch bản","Editor, Producer của series","(script submit)","editor producer"],
+["Góp ý dòng kịch bản","Writer","ScriptCommentAdded","writer"],
+["Writer đóng góp ý Fixed / Kept","Người góp ý","(script comment)","editor producer"],
+["Start Production","Writer; người nhận lô","AssignmentAssigned","writer artist letterer"],
+["Nộp concept / nộp lại","Editor của series","ConceptSubmitted","editor"],
+["Trả concept","Artist của phiên bản","ConceptReworkRequested","artist"],
+["Khoá Canon","Artist, Writer","CanonLocked","artist writer"],
+["Bình luận / trả lời concept","Người trong luồng bình luận","ConceptCommentAdded / Replied","writer artist editor"],
+["Tạo thời kỳ mới","Mọi Artist của series","VariantCreated","artist"],
+["Bible đổi ảnh hưởng chương","Writer, Editor","BibleChangeAffectsChapters","writer editor"],
+["Giao / bỏ giao ô","Người làm","AssignmentAssigned / Unassigned","artist letterer"],
+["Nộp ô có cổng","Người duyệt","AssignmentSubmitted","editor producer"],
+["Duyệt, trả sửa, ô sẵn sàng, sắp hạn, quá hạn","Người làm","AssignmentApproved / ChangesRequested / Ready / DueSoon / Overdue","artist letterer"],
+["Lượt sửa ≥ 3","Producer","ReworkLoopWarning","producer"],
+["Lô quá hạn, ô stale, chương sẵn khoá, tự giao bỏ qua, cần giao lại","Producer","LotEscalated / CellsStale / ChapterReadyToLock / AutoAssignSkipped / NeedsReassign","producer"],
+["Bàn giao ô","Người cũ và người mới; Editor đổi thì báo Producer","HandedOver / TakenOver / HandoverByEditor","artist letterer producer"],
+["CR Resolved / mở lại","Người tạo CR","ChangeRequestResolved / Reopened","editor producer"],
+["CR sắp hạn / quá hạn","Người chịu trách nhiệm","ChangeRequestDueSoon / Overdue","artist letterer"],
+["Phản đối CR","Người tạo CR","ChangeRequestObjected","editor producer"],
+["Ghim bình luận trang thêm / giải quyết / mở lại","Người trong luồng","PageCommentAdded / Resolved / Reopened","producer editor writer"],
+["Producer mở lại chương","Nhóm sản xuất chương","ChapterReopened","writer artist letterer editor"],
+["Bàn giao ấn bản","Publisher của Studio","ChapterHandedOff","publisher"],
+["Publisher trả lại ấn bản","Producer","EditionSentBack","producer"],
+["Letterer sửa trang dịch đã duyệt","Producer, Editor","PageTranslationDemoted","producer editor"],
+["Mở ấn bản dịch","Letterer được giao","(edition opened)","letterer"],
+["Ấn bản phát hành","Reader theo dõi","ChapterPublished","reader"],
+["AI run xong / lỗi / chờ người","Người chạy","AiRunCompleted / Failed / WaitingForHuman","writer editor letterer"],
+["AI ảnh đạt 80% hạn mức","Producer","AiImageQuotaWarning","producer"],
+["Export xong / lỗi","Người yêu cầu","ExportCompleted / Failed","producer"],
+["Xin tăng quota","Admin; kết quả về Producer","QuotaIncreaseRequested / Approved / Rejected","admin producer"],
+["Duyệt chương (Gate 3)","Không ai: ChapterReadyForPublication khai báo nhưng không gửi","ChapterReadyForPublication","publisher"],
+["UnderReview treo > 24h","Editor đang giữ (BR-41, P1 chưa làm)","—","editor"]
+];
+/* drift [mục, docs nói, code / mới nhất, sơ đồ theo, nguồn] */
+const DRIFT=[
+["Publisher","Q44 / K4: vai Studio WorkspaceRole.Publisher, mời email","Code còn SystemRole.Publisher + StudioPublisherGrant; WorkspaceRole.Publisher [Obsolete]; FE còn /publisher/*","Q44 (đánh dấu đứt)","RequireWorkspaceRoleAttribute.cs:175, AppShell.tsx:429, TASK-42.12"],
+["Duyệt VietQR tay, TK ngân hàng","Q43 + Q44: chỉ Admin, 2FA","approve/reject chỉ Publisher; bank account Publisher + Admin","Q44","PlatformPaymentsController.cs:50,59,72,79"],
+["Q43 và Q44 về VietQR","Q43 ghi đối soát VietQR vẫn ở Publisher","Q44 (cùng ngày, sau) chuyển sang Admin; K4 ghi rõ ghi đè Q43","Q44","Spec dòng 73–74"],
+["GL / IMM / spec §6.1.5","Publisher là vai hệ thống, một tài khoản, cấu hình ngân hàng","Đã thay bởi Q44","Q44","Glossary, SYSTEM_DEFINITIONS"],
+["Trạng thái chương","Bàn giao là sự kiện, chương dừng ChapterApproved","ChapterStatus có HandedOffAndPublished=3, Publish đổi trạng thái chương","Spec, nút code đánh dấu đứt","Enums/ChapterStatus"],
+["Trạng thái ấn bản","Q14/D5: Reviewed + reviewed_by","EditionStatus còn EditorApproved, không reviewed_by; bàn giao là cờ","Code","Enums/EditionStatus"],
+["Lên lịch ấn bản dịch","Publisher phát hành ngay hoặc lên lịch mọi ấn bản","Code chặn lịch cho ấn bản dịch (GAP-01)","Code, đánh dấu đứt","PublishEditionCommand"],
+["Mở lại ấn bản Published","Spec: soạn Draft mới, snapshot cũ vẫn phục vụ","Code ném lỗi khi Reopen Published","Code","ChapterEdition.Reopen"],
+["Ngưỡng mở trang dịch","Plan 11, TASK-10.1 (02/12), mock: Pencil duyệt + Letter gốc đã nộp","Q41 (04/12) và code: chỉ cần Pencil duyệt","Q41","EditionWorkGuard.cs:233"],
+["Điều kiện nghiệm thu ấn bản dịch","TASK-10.1 #9: bản gốc ChapterApproved","Q41 + code: mọi trang gốc qua Final","Q41","ApproveEditionCommand.cs:75"],
+["Dịch máy","Spec Q30: bản nháp prefill, miễn AiSuggestion","TRN-16 / SFX-Q7 / code: AiSuggestion + acceptanceToken","TRN-16",""],
+["BR-19, M5 §1","Dịch sau ChapterApproved","Q41: song song từ khi Pencil duyệt","Q41","Spec"],
+["Trang màu","B03-1: Producer đánh dấu trong modal Start","Code còn tắt Color khi định dạng có MANGA","B03-1, đánh dấu đứt","SeriesPipelineFactory.cs:68, TASK-36"],
+["Font SFX","Q39: 6–8 font SFX có tiếng Việt","FontCatalog có 4 font, thiếu Dela Gothic One; BE chưa từ chối font thiếu chữ","Q39, đánh dấu đứt","FontCatalog.cs:22"],
+["Kho SFX trong backlog","Q36: không kho","TASK-14, 14.4, 14.8 vẫn mô tả kho SFX hệ thống","Q36","backlog"],
+["Nộp lại khi UnderReview","B03-4 chỉ nói bài đang chờ","Code trả 409 ResubmitUnderReview","Code (câu hỏi mở)","SubmitStageTasksCommand.cs:66"],
+["Preview link","BR-16: tối đa 72h; brief cũ: 7 ngày","Code mặc định 72h, tối đa 720h","Spec, đánh dấu đứt","PreviewLinkRules.cs:12"],
+["Thông báo duyệt chương","Enum ghi gửi Publisher","ChapterReadyForPublication không còn được gửi","Code","NotificationType"],
+["Writer endorse","Q20: Writer endorse mềm","BE có endpoint, FE không gọi","Spec","TASK-41.6 #1"],
+["Hạn ấn bản dịch","Plan 17 Q5, mock: ấn bản chưa có hạn","ChapterEdition.DueDate đã có trong BE","Code","ChapterEdition.cs"],
+["Trang dịch đã duyệt bị sửa","Mục tiêu: về chờ duyệt","Code đưa về InProgress, phải nộp lại","Code, đánh dấu đứt","PageTranslationReview (C-05)"],
+["Owner/Producer qua mọi vai series","BR-06 four-eyes","HasSeriesRoleAsync cho Owner/Producer qua mọi vai (audit ROLE-01, chưa kiểm lại)","BR-06","WorkspaceAuthorizationService.cs:185"],
+["Duyệt chương đồng thời","BR-11","ApproveChapter không khoá chương, có thể 500 (audit SM-3)","BR-11, đánh dấu đứt","ApproveChapterCommand.cs:17"],
+["FinalArtwork","Q27: bản duyệt Final gần nhất","Audit: lấy bản upload mới nhất","Q27","WORKFLOW_GAP_MATRIX"],
+["Luồng sản xuất ảnh AI (Q45)","Q45 (06/12): Producer bật AI cấp Series → Editor sinh ảnh Bible từ mô tả & ảnh thuần chương từ Script + Bible, sửa prompt → Producer duyệt (4-mắt) & bàn giao; gỡ khỏi Artist","Code hiện tại còn gắn Artist + HeldStage + chặn màu; AiImageDraftRules chưa đọc ScriptLines/BibleLinks; có 4 lỗi P0 ở AiWorkflowRun/CopilotGate/References/UseAiImageDraft","Q45, đánh dấu đứt (chờ Plan 19)","Spec Q45, 19_EDITOR_AI_IMAGE_STUDIO_PLAN.md"],
+["Tàn dư V2 phân công","Luồng V2 đã gỡ","ApproveChapter còn đọc bảng assignments; FE còn chuỗi ASSIGNMENTS_NOT_APPROVED; MigrateAssignmentsToGrid; file SubmitStageTasksCommand.cs.n","Lưới V3","TASK-22.7"],
+["Guide CORE_FLOWS","Editor duyệt Gate 1, Disputed / Force Rework, 402 ERR_INSUFFICIENT_FUNDS, Suspense 15 phút, unfreeze/refreeze, luồng V2","Không có trong code","Code","PANELFORGE_CORE_FLOWS_AND_EXCEPTION_HANDLING_GUIDE.md"],
+["NS / GL kịch bản","Producer mở lại kịch bản về Draft","Q32 bỏ, Frozen vĩnh viễn","Q32","State Machine Naming L404"],
+["BR-33(3)","Ấn bản chưa cấu hình là Free","D4: không có mặc định","D4","Spec"],
+["Archived → InProduction","NS, GL có","Spec chỉ cho Archived → PreProduction","Spec",""],
+["Reader mobile","D9b: không fallback ngôn ngữ","Mobile fallback cứng vi","D9b","PUB-05"]
+];
+/* open [mã, câu hỏi, mặc định / đang làm, nguồn, flows] */
+const OPEN=[
+["P17-Q1","Thành viên không phải Producer đăng nhập vào đâu?","Việc ở ≥ 2 studio → /my-work, còn lại overview studio","Plan 17 §8","nav"],
+["P17-Q2","Vào series mở overview mới hay Việc của tôi?","Overview","Plan 17 §8","nav"],
+["P17-Q3","Editor series X và Artist series Y cùng studio xem gì?","Một màn gộp + khối Chờ bạn duyệt","Plan 17 §8","nav"],
+["P17-Q4","Cấp 3–4 hiện việc người khác tới mức nào?","Tên + trạng thái + hạn, chỉ đọc","Plan 17 §8","nav"],
+["P17-Q5","Hạn cho ấn bản dịch","Có; BE đã có DueDate, cần API/UI","Plan 17 §8","nav trn"],
+["P17-Q6","Artist, Letterer có mục Đọc series?","Có, chỉ chương đã duyệt","Plan 17 §8","nav"],
+["P17-Q7","Gỡ /workspaces/:ws/overview và bộ chọn chương V2 cho vai sáng tác?","Có, giữ redirect","Plan 17 §8","nav"],
+["P17-Q8","Khối thông báo trên /my-work","5 chưa đọc, trang đầy đủ giữ nguyên","Plan 17 §8","nav notif"],
+["Q-a","Ô Bible có người phụ trách (hiển thị)?","Chưa; nếu cần thêm PreferredArtistUserId","Plan 18 §8 (BE đang theo mặc định)","bible"],
+["Q-b","ConceptSubmitted còn trong hàng đợi Artist?","Có, chỉ đọc chờ khoá, không đếm","Plan 18 §8","bible"],
+["Q-c","Ô Bible có hạn?","Hạn sớm nhất của chương đang chờ, chỉ đọc, không lưu","Plan 18 §8","bible"],
+["Q-d","Producer thấy GateBlock ở đâu?","Series overview + cột lọc trên bảng việc","Plan 18 §8","bible gate1"],
+["Q-e","ReworkRequired của Artist có là việc Writer?","Không, chỉ đọc trong khối Writer","Plan 18 §8","bible"],
+["HND-04","Publisher có được trả lại ấn bản không?","Code có SendBack kèm lý do; quyết định 11-15 ghi Publisher không trả","Audit / Spec","release"],
+["TASK-36","Đổi trang màu sau Gate 1 được không?","Chưa quyết","TASK-36","gate1 prod"],
+["TASK-38","Nộp lại khi đang UnderReview; xử lý các bản cũ","Code trả 409","TASK-38","prod"],
+["TASK-16.2","Model và meter OpenAI cho dịch máy","Cấu hình phía server","TASK-16.2","trn"],
+["C-03","Điều kiện mở ấn bản dịch theo chương hay theo trang","Code mở trang theo Pencil từng trang","Audit C-03","trn"],
+["C-05","Trang gốc / trang dịch đã duyệt bị sửa về trạng thái nào","Code: InProgress","Audit C-05","trn prod"],
+["REV-05","Chế độ so sánh khi duyệt (side-by-side, swipe, onion-skin, pixel diff)","Chưa quyết","Plan 05","review"],
+["RDR-05","Mục RDR-05 Reader (đã hoãn)","Hoãn","Plan 07","reader"],
+["RDR-15","Quyền xem bản gốc khi mua ấn bản dịch","Có nút Xem bản gốc (Q-T7), quyền chưa chốt","Plan 07","reader"],
+["Q3","Báo cáo Gross Revenue: sửa ghi đè hay append-only","Đề xuất append-only","Spec M5 §3B","release"],
+["BR-41","UnderReview treo > 24h tự nhả","P1, chưa làm","Spec","review"],
+["LTD-04","Nút Nộp trang tắt kèm lý do hay nộp có xác nhận","Tắt kèm lý do","Plan 16","prod"],
+["LTD-19","SFX được phóng hộp tới +40% khi sửa lố","Đã làm +40%, chưa chốt chính thức","Plan 16","trn"],
+["LTD-05/10/16","Dải thumbnail, hàng nút icon, tự thu menu trên bàn chữ","Theo đề xuất plan","Plan 16","prod"],
+["Q-T14b","Bậc cỡ SFX có hợp trang webtoon dọc","Thử trên trang thật rồi chỉnh","Plan 14","prod"],
+["P02-4","Màn Bible chi tiết dạng sheet hay toàn màn","Chưa quyết","Plan 02","bible"],
+["BC-05b","Mục chữ Bible có cần CanonLocked","Hiện chỉ cần định nghĩa (BC-05)","Audit","gate1"],
+["draft-3/6/8","Hiển thị dung lượng series, nhãn thời kỳ, định dạng onboarding","Nháp backlog","Backlog drafts","nav"]
+];
+const NAVROWS=[
+["L1","Việc của tôi · Thông báo · Studio · Hồ sơ","như Producer","như Producer","Studio được mời"],
+["L2 ①","Tổng quan","Tổng quan","Tổng quan","Tổng quan"],
+["L2 ② Việc của tôi","Bảng việc","Màn Cần duyệt [K1]","Việc của tôi","Chờ phát hành"],
+["L2 ③④","Lịch","Lịch [K2]","Bảng việc · Lịch","Lịch phát hành"],
+["L2 quản trị","Nhân sự · Doanh thu · Cài đặt","—","—","Doanh thu"],
+["L2 danh sách series","Mọi series","Series của tôi","Series của tôi","Mọi series của Studio"],
+["L3","Tổng quan · Sản xuất chương · Bible · Nhân sự · Doanh thu · Lưu trữ & AI","Tổng quan · Cần duyệt · Sản xuất chương · Bible · Nhân sự","Tổng quan · Việc của tôi · Sản xuất chương · Bible · Nhân sự · Đọc series","Tổng quan · Ấn bản & giá · Doanh thu"],
+["L4","Khung chung: Phân công · Tiến độ · Phát hành","Khung chung: Duyệt · Phân công (chỉ đọc)","Tab theo vai: mine · loc (Letterer) · grid · script · pipe · read","Khung chung: Ấn bản & phát hành"]
+];
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const roleName=r=>(ROLES.find(x=>x[0]===r)||[r,r])[1];
+const decById={};DEC.forEach(d=>decById[d[0]]=d);
+const stLabel={ok:"Hiệu lực",sup:"Đã thay thế",hold:"Hoãn"};
+
+/* sidebar */
+const toc=$("#tocFlows");
+$$("section.flow").forEach(s=>{const a=document.createElement("a");a.href="#"+s.id;a.dataset.flow=s.dataset.flow;
+  a.innerHTML=`<span class="n">${s.querySelector(".num").textContent}</span>${esc(s.querySelector("h2").childNodes[1].textContent)}`;toc.appendChild(a)});
+
+/* meta per flow: roles, module, decisions referenced */
+$$("section.flow").forEach(s=>{
+  const f=s.dataset.flow,m=s.querySelector("[data-meta]");
+  const roles=s.dataset.roles.split(" ").map(r=>`<span class="tag role">${roleName(r)}</span>`).join("");
+  const txt=s.textContent;
+  const codes=DEC.filter(d=>d[4].split(" ").includes(f)||new RegExp("\\[[^\\]]*\\b"+d[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b").test(txt)).map(d=>d[0]);
+  const chips=[...new Set(codes)].map(c=>`<a class="dchip${decById[c][5]==="sup"?" sup":""}" href="#d-${c}" title="${esc(decById[c][1])}">${c}</a>`).join(" ");
+  const n=(MX[f]||[]).length;
+  m.innerHTML=`<span class="tag mod">${MODS[s.dataset.mod]}</span>${roles}${n?`<a class="tag" href="#mx-${f}">Ma trận: ${n} trường hợp</a>`:""}<div style="flex-basis:100%;height:2px"></div><span class="tag" style="background:none;border:0;padding-left:0">Quyết định liên quan:</span> ${chips}`;
+});
+
+/* decision table */
+function renderDec(){
+  const q=$("#decQ").value.trim().toLowerCase(),st=$("#decSt").value,mod=$("#modSel").value;
+  let n=0;
+  const rows=DEC.filter(d=>{
+    if(st&&d[5]!==st)return false;
+    if(mod&&!d[4].split(" ").some(f=>FLOWMOD[f]===mod))return false;
+    if(q&&!d.join(" ").toLowerCase().includes(q))return false;return true;
+  }).map(d=>{n++;return `<tr id="d-${d[0]}" class="${d[5]==="sup"?"sup":""}"><td class="c">${d[0]}</td><td>${esc(d[1])}</td><td class="c">${d[2]}</td><td>${esc(d[3])}</td><td>${d[4].split(" ").map(f=>`<a href="#f-${f==="gate1"||f==="assign"?f:f}">${esc(FLOWS[f].slice(0,2))}</a>`).join(" ")}</td><td><span class="st ${d[5]}">${stLabel[d[5]]}</span></td></tr>`}).join("");
+  $("#decTbl").innerHTML=`<thead><tr><th>Mã</th><th>Nội dung</th><th>Ngày</th><th>Nguồn</th><th>Luồng</th><th>Trạng thái</th></tr></thead><tbody>${rows}</tbody>`;
+  $("#decCount").textContent=`${n} / ${DEC.length} quyết định`;
+}
+$("#decQ").addEventListener("input",renderDec);$("#decSt").addEventListener("change",renderDec);
+
+/* matrix */
+$("#mxBody").innerHTML=Object.keys(MX).map(f=>`<div class="grp" id="mx-${f}" data-flow="${f}" data-roles="${MXROLES[f]}" data-mod="${FLOWMOD[f]}"><h3><a href="#f-${f}">${esc(FLOWS[f])}</a><span class="tag">${MX[f].length} trường hợp</span></h3>
+<table class="tbl"><thead><tr><th>#</th><th>Điều kiện</th><th>Kết quả mong đợi</th><th>Mã / thông báo</th><th>Vai thao tác</th><th>Nguồn</th></tr></thead><tbody>${MX[f].map((r,i)=>`<tr><td class="c">${i+1}</td><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="code">${esc(r[2])}</td><td>${esc(r[3])}</td><td>${linkCodes(r[4])}</td></tr>`).join("")}</tbody></table></div>`).join("");
+function linkCodes(s){return esc(s).replace(/\b([A-Z]{1,4}-?[A-Z]?\d+[a-z]?(?:\.\d+)?|Q-T\d+|D\d+[abc]?|K\d)\b/g,m=>decById[m]?`<a class="dchip" href="#d-${m}">${m}</a>`:m)}
+
+/* drift, open, nav, notif */
+$("#driftTbl").innerHTML=`<thead><tr><th>Mục</th><th>Docs nói</th><th>Code / mới nhất</th><th>Sơ đồ theo</th><th>Vị trí</th></tr></thead><tbody>${DRIFT.map(d=>`<tr><td><b>${esc(d[0])}</b></td><td>${linkCodes(d[1])}</td><td>${linkCodes(d[2])}</td><td><span class="st drift">${esc(d[3])}</span></td><td class="mono">${esc(d[4])}</td></tr>`).join("")}</tbody>`;
+$("#openTbl").innerHTML=`<thead><tr><th>Mã</th><th>Câu hỏi</th><th>Mặc định / đang làm</th><th>Nguồn</th><th>Luồng</th></tr></thead><tbody>${OPEN.map(o=>`<tr data-mod="${o[4].split(" ").map(f=>FLOWMOD[f]).join(" ")}"><td class="c">${o[0]}</td><td>${esc(o[1])}</td><td><span class="st open">${esc(o[2])}</span></td><td>${esc(o[3])}</td><td>${o[4].split(" ").map(f=>`<a href="#f-${f}">${FLOWS[f].slice(0,2)}</a>`).join(" ")}</td></tr>`).join("")}</tbody>`;
+$("#navTbl").innerHTML=`<thead><tr><th>Cấp</th><th>Producer</th><th>Editor</th><th>Writer / Artist / Letterer</th><th>Publisher</th></tr></thead><tbody>${NAVROWS.map(r=>`<tr>${r.map((c,i)=>i?`<td>${esc(c)}</td>`:`<td class="c">${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+$("#notifTbl").innerHTML=`<thead><tr><th>Sự kiện</th><th>Người nhận</th><th>NotificationType</th></tr></thead><tbody>${NOTIF.map(n=>`<tr data-roles="${n[3]}"><td>${esc(n[0])}</td><td>${esc(n[1])}</td><td class="mono">${esc(n[2])}</td></tr>`).join("")}</tbody>`;
+
+/* kpis */
+const nDiag=$$("pre.mermaid").length,nCase=Object.values(MX).reduce((a,b)=>a+b.length,0);
+$("#kpis").innerHTML=[[12,"luồng"],[nDiag,"sơ đồ"],[DEC.length,"quyết định gom được"],[nCase,"trường hợp kiểm thủ công"],[DRIFT.length+" / "+OPEN.length,"lệch docs / câu hỏi mở"]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+
+/* filters */
+const sel=new Set();
+$("#roleChips").innerHTML=ROLES.map(r=>`<button class="chip" data-r="${r[0]}">${r[1]}</button>`).join(" ");
+Object.entries(MODS).forEach(([k,v])=>{const o=document.createElement("option");o.value=k;o.textContent=v;$("#modSel").appendChild(o)});
+$("#roleChips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const r=b.dataset.r;sel.has(r)?sel.delete(r):sel.add(r);b.classList.toggle("on");applyF()});
+$("#modSel").addEventListener("change",()=>{applyF();renderDec()});
+$("#resetF").addEventListener("click",()=>{sel.clear();$$("#roleChips .chip").forEach(b=>b.classList.remove("on"));$("#modSel").value="";applyF();renderDec()});
+function match(el){const mod=$("#modSel").value;if(mod&&el.dataset.mod&&!el.dataset.mod.split(" ").includes(mod))return false;
+  if(sel.size&&el.dataset.roles&&!el.dataset.roles.split(" ").some(r=>sel.has(r)))return false;return true}
+function applyF(){let shown=0;
+  $$("section.flow").forEach(s=>{const ok=match(s);s.classList.toggle("hide",!ok);if(ok)shown++;const a=toc.querySelector(`[data-flow="${s.dataset.flow}"]`);a&&a.classList.toggle("hide",!ok)});
+  $$("#mxBody .grp").forEach(g=>g.classList.toggle("hide",!match(g)));
+  $$("#notifTbl tbody tr").forEach(t=>t.style.display=match(t)?"":"none");
+  $$("#openTbl tbody tr").forEach(t=>t.style.display=match(t)?"":"none");
+  $("#countF").textContent=(sel.size||$("#modSel").value)?`Đang hiện ${shown}/12 luồng`:"";
+}
+
+/* active toc */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$(".side a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}}),{rootMargin:"-120px 0px -70% 0px"});
+$$("section[id]").forEach(s=>io.observe(s));
+window.addEventListener("hashchange",()=>{$$("tr.tgt").forEach(t=>t.classList.remove("tgt"));const t=document.getElementById(location.hash.slice(1));if(t&&t.tagName==="TR")t.classList.add("tgt")});
+
+/* ---------- mermaid ---------- */
+const CLS_FLOW=`
+classDef ok fill:#ECFDF5,stroke:#059669,color:#064E3B
+classDef ex fill:#FFF1F2,stroke:#E11D48,color:#881337
+classDef dec fill:#FFF7ED,stroke:#EA580C,stroke-width:2px,color:#7C2D12
+classDef warn fill:#FFFBEB,stroke:#D97706,color:#78350F
+classDef drift fill:#F5F5F4,stroke:#57534E,stroke-dasharray:5 3,color:#292524`;
+const CLS_STATE=`
+classDef ok fill:#ECFDF5,stroke:#059669,color:#064E3B
+classDef ex fill:#FFF1F2,stroke:#E11D48,color:#881337
+classDef dec fill:#FFF7ED,stroke:#EA580C,color:#7C2D12
+classDef drift fill:#F5F5F4,stroke:#57534E,color:#292524`;
+mermaid.initialize({startOnLoad:false,securityLevel:"loose",theme:"base",
+  themeVariables:{fontFamily:"Be Vietnam Pro, system-ui, sans-serif",fontSize:"14px",primaryColor:"#FFFFFF",primaryBorderColor:"#A8A29E",primaryTextColor:"#1C1917",lineColor:"#78716C",secondaryColor:"#FAF9F5",tertiaryColor:"#F5F5F4",
+    actorBkg:"#FFF7ED",actorBorder:"#EA580C",signalColor:"#57534E",noteBkgColor:"#FFFBEB",noteBorderColor:"#D97706",labelBoxBkgColor:"#FFF1F2",labelBoxBorderColor:"#E11D48",clusterBkg:"#FAF9F5",clusterBorder:"#E7E5E4",edgeLabelBackground:"#FFFFFF"},
+  flowchart:{htmlLabels:true,curve:"basis",padding:10,nodeSpacing:34,rankSpacing:42},
+  sequence:{useMaxWidth:false,wrap:true,width:180},state:{useMaxWidth:false}});
+
+let errCount=0;
+async function renderAll(){
+  try{await Promise.all([document.fonts.load('14px "Be Vietnam Pro"'),document.fonts.load('600 14px "Be Vietnam Pro"')]);await document.fonts.ready}catch(e){}
+  const pres=$$("pre.mermaid");
+  for(let i=0;i<pres.length;i++){
+    const pre=pres[i];let src=pre.innerHTML.replace(/<br\s*\/?>/gi,"<br/>").replace(/&quot;/g,'"').replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&").trim();
+    const first=src.split("\n")[0];
+    if(/^flowchart/.test(first))src=first+CLS_FLOW+"\n"+src.slice(first.length);
+    else if(/^stateDiagram/.test(first))src=first+CLS_STATE+"\n"+src.slice(first.length);
+    const dg=pre.closest(".dg"),body=document.createElement("div");body.className="dgb";
+    try{const {svg}=await mermaid.render("mmd"+i,src);body.innerHTML=svg}
+    catch(e){errCount++;body.innerHTML=`<div class="err">Lỗi cú pháp Mermaid: ${esc(e.message||e)}</div>`;console.error("Mermaid",dg.dataset.title,e)}
+    pre.replaceWith(body);setupZoom(dg,body);
+  }
+  document.body.dataset.rendered=String(pres.length);document.body.dataset.errors=String(errCount);
+}
+function setupZoom(dg,body){
+  const h=document.createElement("div");h.className="dgh";
+  h.innerHTML=`<span class="t">${esc(dg.dataset.title||"")}</span><span class="sp"></span><span class="k">Ctrl + lăn chuột để phóng</span><button class="zb" data-z="-">−</button><span class="zv">100%</span><button class="zb" data-z="+">+</button><button class="zb" data-z="fit">Vừa khung</button><button class="zb" data-z="1">100%</button><button class="zb" data-z="full">Toàn màn hình</button>`;
+  dg.insertBefore(h,body);
+  const svg=body.querySelector("svg");if(!svg)return;
+  const vb=(svg.getAttribute("viewBox")||"0 0 800 600").split(/\s+/).map(Number);const W=vb[2],H=vb[3];
+  svg.removeAttribute("width");svg.removeAttribute("height");svg.style.maxWidth="none";svg.style.height="auto";
+  let s=1;const zv=h.querySelector(".zv");
+  const set=v=>{s=Math.max(.2,Math.min(4,v));svg.style.width=(W*s)+"px";zv.textContent=Math.round(s*100)+"%"};
+  const fit=()=>{const w=body.clientWidth-28;set(Math.min(1.15,w/W))};
+  const init=()=>{const w=body.clientWidth-28;set(Math.min(1,Math.max(.8,w/W)))};
+  init();
+  h.addEventListener("click",e=>{const z=e.target.closest(".zb")?.dataset.z;if(!z)return;
+    if(z==="+")set(s*1.2);else if(z==="-")set(s/1.2);else if(z==="1")set(1);else if(z==="fit")fit();
+    else if(z==="full"){const on=!dg.classList.contains("full");dg.classList.toggle("full",on);$("#shade").classList.toggle("on",on);e.target.textContent=on?"Đóng":"Toàn màn hình";requestAnimationFrame(fit)}});
+  body.addEventListener("wheel",e=>{if(!e.ctrlKey)return;e.preventDefault();set(s*(e.deltaY<0?1.1:1/1.1))},{passive:false});
+}
+$("#shade").addEventListener("click",()=>{$$(".dg.full").forEach(d=>d.querySelector('[data-z="full"]').click())});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#shade").click()});
+
+const setTop=()=>document.documentElement.style.setProperty("--topH",$(".top").offsetHeight+"px");setTop();window.addEventListener("resize",setTop);
+renderDec();applyF();renderAll();
+</script>
+</body>
+</html>

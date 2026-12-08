@@ -465,7 +465,9 @@ sequenceDiagram
     Reader->>Bank: Chuyển khoản 50.000 VNĐ qua ứng dụng ngân hàng
     Bank->>API: Webhook: Nhận tiền thành công (TransactionConfirmed)
     API->>DB: Cộng 50.000 VNĐ vào Ví độc giả (wallets append-only)
-    API-)App: SignalR: Nạp tiền thành công, số dư mới 50.000 VNĐ
+    App->>API: Poll GET /api/wallet/transactions/{orderCode}/status
+    API-->>App: Trả về trạng thái đã xác nhận
+    App->>API: GET /api/wallet/me để tải số dư mới
 
     %% 4. Mở khóa ấn bản
     Note over Reader,DB: 4. Mở khóa ấn bản ngôn ngữ bằng tiền trong Ví

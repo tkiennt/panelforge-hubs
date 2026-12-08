@@ -54,16 +54,95 @@
 - [ ] `WorkflowBoardView.tsx`: gỡ số viết cứng ("99.4% AI Continuity", "3.2 hrs / page", "1.4 hrs avg") và Sparkles không phải AI (phần chung ở UIQ-01).
 - [ ] (Tuỳ chọn) Thanh tải công việc Artist trong `CreateAssignmentModal` dùng số việc mở thật từ API.
 
-#### ASG-07 · Chặn việc sản xuất trước Gate 1 — BE + FE · ❌ · rà soát 2026-11-13
+#### ASG-07 · Chặn việc sản xuất trước Gate 1 — BE + FE · ✅ · lưới V3 (BE 218bc8b6, FE dc4ada53), V2 (BE 830a61f8)
 - **Lỗi:** `Chapter.IsContentEditable` gồm cả `PreProduction`; `CreateAssignment`, `CreateAssignmentPlan`, `CreateBulkAssignment`, `StartAssignment` chỉ kiểm `AssignmentRules.ChapterNotEditableReason` (`AssignmentRules.cs:14`) → Producer giao được việc Artist/Letterer/Editor và Artist bắt đầu vẽ khi kịch bản còn `Draft`, bỏ qua Gate 1.
-- [ ] [BE] Thêm `AssignmentRules.ProductionNotStartedReason(chapter)`: việc vai Artist / Letterer / Editor (stage Layout, Pencil, Ink, Lettering, Review) chỉ tạo và bắt đầu được khi `Status == InProduction` → 409 "Chương chưa qua Gate 1 (Bắt đầu sản xuất)". Áp vào 4 handler trên và `SubmitChapterManuscriptCommand`.
-- [ ] [BE] Quyết định khi kịch bản bị mở lại (`InProduction` + `ScriptStatus.Draft`): việc đang làm vẫn tiếp tục (không chặn), chỉ cảnh báo; ghi rõ trong comment.
-- [ ] [BE] Test: chương `PreProduction` → tạo việc Artist 409; sau Bắt đầu sản xuất → 201.
-- [ ] [FE] `CreateAssignmentModal` / Kanban: chương `PreProduction` ẩn nút giao việc sản xuất, hiện gợi ý "Chờ Producer bắt đầu sản xuất".
+- [x] [BE] Thêm `AssignmentRules.ProductionNotStartedReason(chapter)`: việc vai Artist / Letterer / Editor (stage Layout, Pencil, Ink, Lettering, Review) chỉ tạo và bắt đầu được khi `Status == InProduction` → 409 "Chương chưa qua Gate 1 (Bắt đầu sản xuất)". Áp vào 4 handler trên và `SubmitChapterManuscriptCommand`.
+- [x] [BE] Quyết định khi kịch bản bị mở lại (`InProduction` + `ScriptStatus.Draft`): việc đang làm vẫn tiếp tục (không chặn), chỉ cảnh báo; ghi rõ trong comment.
+- [x] [BE] Test: chương `PreProduction` → tạo việc Artist 409; sau Bắt đầu sản xuất → 201.
+- [x] ~~[FE] `CreateAssignmentModal` / Kanban~~ (FE không còn màn tạo việc V2; nút Bắt đầu nhận 409 từ BE): chương `PreProduction` ẩn nút giao việc sản xuất, hiện gợi ý "Chờ Producer bắt đầu sản xuất".
 - **DoD:** không thể có việc sản xuất nào trên chương chưa qua Gate 1. Khi ASG-01 xong, việc Page được tạo ngay trong Gate 1.
+- **Chốt 2026-12-03 (A10):** chặn cả đường lưới V3 (`AssignStageTaskLotsCommand`, bảng Phân công, `TaskGridBoard`): chương chưa qua Gate 1 thì lưới chỉ xem, không giao. **Không có kế hoạch nháp.**
+
+#### ASG-08 · Sửa lỗi chọn người và giữ yêu cầu sửa khi đổi người — BE + FE · ✅ · BE bb13f51a, FE 666c80fe
+- [x] [FE] Danh sách người nhận lấy theo vai trò Series (người giữ vai trò của Series + Producer của studio), không theo vai trò Workspace: `StartProductionModal`, `TaskGridBoard` (chọn nhiều cột khác vai trò, dropdown đổi người). Bảng Phân công đã đúng (`seriesAssignableMembers`).
+- [x] [FE] Bảng Phân công (`TaskAssignForm`) hỏi xác nhận khi đổi người cho ô đang làm hoặc đang sửa, thay vì gửi `confirmStartedWork: true` không hỏi.
+- [x] [BE] Đổi người cho ô `ReworkRequired`: chuyển ChangeRequest còn mở sang người mới (`ChangeRequest.TransferTo`), giữ `FlaggedPanelIds` và trạng thái Cần sửa (hiện `StageTask.AssignTo` xoá danh sách panel và đưa ô về Assigned; người mới bấm "Đã sửa" bị 403).
+- **DoD:** người không thuộc Series không hiện trong mọi ô chọn; người mới nhận ô đang sửa thấy đúng panel cần sửa và đóng được yêu cầu sửa.
+
+#### ASG-09 · Gate 1 chia việc theo mode — BE + FE · ✅ · BE 2b140c5e, FE eefca18f
+- [x] Mode: **Theo trang** (các công đoạn Artist dùng chung người và cách chia), **Theo công đoạn** (mỗi công đoạn một người, cả chương), **Kết hợp** (từng công đoạn tự chọn danh sách người).
+- [x] Chia đều tự động theo **số trang**, dải trang **liền nhau**, không đều thì lệch tối đa 1 trang (10 trang / 3 người = 4/3/3); vẫn cho sửa dải tay.
+- [x] Xem trước bảng trang × công đoạn × người, số trang và số việc đang mở của từng người; trang chưa có người chỉ **cảnh báo**, không chặn.
+- [x] Letter mặc định giao Letterer của Series; Artist được chọn nhận Letter nhưng **không bao giờ nhận việc dịch** (dịch không phải công đoạn lưới, Gate 1 không giao).
+- [x] Hạn gợi ý theo ngày phát hành, sửa được; mọi lô tạo ở Gate 1 có hạn.
+- [x] Cho chọn giao hết các công đoạn hay chỉ công đoạn đầu (phần sau R1 tự giao); mặc định giao hết.
+- [x] Gate 1 chỉ chạy khi kịch bản đã khoá; sau Gate 1 không thêm/xoá trang (kịch bản không đổi nên không có trang mới phải chia lại).
+- [x] [BE] `StartChapterProductionCommand` nhận `StageAssignments` (công đoạn, người, dải trang, hạn) thay cho `PageAssignments` chung; đường cũ vẫn chạy. Công đoạn cấp chương bị từ chối.
+- **Ghi chú:** FE bắt buộc công đoạn Artist đầu có ít nhất một người; trang khác còn trống chỉ cảnh báo. Hạn gợi ý: cộng dồn số ngày ước tính của công đoạn (mặc định 3), co giãn để công đoạn cuối xong đúng ngày phát hành. Mode chưa lưu vào Series/chương (ASG-10).
+
+#### ASG-10 · Lưu kế hoạch chia việc và cho R1 theo kế hoạch — BE + FE · ✅ · BE 77a28f1c, FE 145af4da
+- [x] Mode và cách chia đặt mặc định ở Series, từng chương được đổi khi qua Gate 1; lưu lại cùng chương.
+- [x] R1 (`TaskGridAutomation.AssignNextStagesAsync`) giao công đoạn sau theo kế hoạch của chương; thêm chế độ "giữ người của công đoạn" cho mode Theo công đoạn (hiện chỉ có KeepPageOwner / BalanceOnly theo cài đặt Studio).
+- **Ghi chú:** cột mới `series.default_split_mode`, `chapters.split_mode`, `chapters.split_plan` (jsonb), migration `20261203130000_AddChapterSplitPlan` (chưa áp vào DB dev). Mode mặc định của Series lưu từ hộp Gate 1 (tích "Lưu làm mặc định"), không có màn cài đặt riêng. R1 đi theo kế hoạch trước, người trong kế hoạch rời Series thì về chế độ Studio. Chế độ Studio mới `KeepStageHolder`.
+
+#### ASG-11 · Lưới cho biết việc nào đổi được và quy trình bàn giao — BE + FE · ✅ · BE 3eab5e8f, FE 18c5d68e + 32cc7c66
+- [x] Ba nhóm ô trên lưới: **chưa làm** (Chưa giao / Đã giao chưa bắt đầu: đổi tự do), **đang làm** (Đang làm / Cần sửa: đổi qua bàn giao), **khoá** (Đã nộp, Đang duyệt, Đã duyệt, Đầu vào đã đổi: rê chuột thấy lý do và việc cần làm). Lọc "Chỉ ô chưa bắt đầu"; tích cả cột tự bỏ ô khoá và báo số ô bỏ qua.
+- [x] Ô đang làm hiện: người, ngày bắt đầu, **hoạt động gần nhất** (sự kiện trang của người đó ở lớp công đoạn), số panel đã có ảnh / tổng, hạn, vòng sửa và số yêu cầu sửa mở. Màu: xanh có hoạt động trong 24 giờ, vàng 2–3 ngày không động, đỏ quá 3 ngày hoặc quá hạn.
+- [x] Ngăn chi tiết ô: bản đang làm (chưa nộp), bản nộp gần nhất kèm góp ý, yêu cầu sửa còn mở.
+- [x] Hộp **Chuyển giao**: người mới (đúng vai trò Series, kèm số việc đang gánh), lý do bắt buộc (nghỉ / chậm / chất lượng / khác), cách tiếp nhận (**mặc định làm tiếp bản hiện tại**, hoặc làm lại từ bản đã duyệt của công đoạn trước, bản cũ vẫn giữ trong lịch sử), hạn mới, ghi chú bàn giao.
+- [x] Sau chuyển giao: người cũ mất quyền ghi ngay (lần lưu canvas kế tiếp bị chặn, báo đã chuyển), cả hai nhận thông báo, ô tách sang lô mới, ghi lịch sử ai chuyển, từ ai sang ai, lý do.
+- [x] "Chuyển cả lô": ô chưa bắt đầu chuyển thẳng, ô đang làm xác nhận một lần, ô đã nộp bỏ qua và báo lại.
+- [x] Quyền: Producer chuyển mọi ô; **Editor chuyển ô ở công đoạn mình duyệt**, Producer được báo.
+- [x] [BE] `dryRun` trả kết quả theo từng ô (đổi / cần xác nhận / khoá + lý do).
+- **Ghi chú:** bàn giao đi qua `POST /task-grid/lots` (`reassign` + `reason`, `note`, `takeover`); ô đang làm bắt buộc lý do, Khác cần ghi chú. "Làm lại" thêm phiên bản artwork mới của công đoạn, trỏ cùng Asset với bản mới nhất của công đoạn vẽ tiền đề (bản dở vẫn trong lịch sử); không đụng lớp canvas. Editor = Editor của Series, "công đoạn mình duyệt" = công đoạn có cổng duyệt. Nhật ký `HANDOVER_STAGE_TASKS` / `REASSIGN_STAGE_TASKS`. Hoạt động gần nhất lấy max(bắt đầu, đổi trạng thái ô, lần tải ảnh của công đoạn trên trang), **chưa tính sửa element canvas**. Lọc "Chỉ ô chưa bắt đầu" là làm mờ ô khác. Bỏ ô khoá + báo số ô bỏ qua làm ở "Chuyển cả lô"; nút "Chọn cột" vẫn chỉ chọn ô chưa giao. Ngăn chi tiết ô ghép ảnh bản đang làm từ artwork của công đoạn tải sau lần nộp gần nhất (chưa vẽ lớp chữ) và liệt kê yêu cầu sửa Open/Resolved của ô (`GET .../change-requests?stageTaskId=`).
+
+#### ASG-12 · Cải thiện luồng sửa bài — BE + FE · ✅ · BE 12d63966 + 22061964, FE 547ce5ef
+- [x] Người trả sửa **chọn hạn sửa** khi gửi yêu cầu sửa (gợi ý +2 ngày), lưu vào hạn của ChangeRequest, không đổi hạn lô.
+- [x] Từ vòng sửa thứ 3 (`ReworkRound` ≥ 3) báo Producer.
+- [x] Impact Review: Editor quyết Giữ / Làm lại ở công đoạn mình duyệt; Producer vẫn quyết mọi ô; lưu ai quyết.
+- [x] Thẻ trên bảng hiện "Sửa lần N · số yêu cầu mở · hạn sửa".
+- [ ] (Sau) Mở lại vài panel thì chỉ gắn cờ đầu vào đã đổi cho ô sau có chứa các panel đó, không cả trang.
+- **Ghi chú:** hạn sửa gửi qua `reworkDueDate` của `POST .../request-changes`, lưu vào `ChangeRequest.DueDate`; lưới và danh sách việc của Series trả hạn sớm nhất của yêu cầu còn mở (`reworkDueDate`) và `reworkRound`. Mở lại ô đã duyệt chưa nhận hạn sửa (không tạo yêu cầu sửa). Báo Producer từ vòng 3 đã có sẵn (BR-40). Impact Review: `resolve-impact` mở cho Editor ở công đoạn có cổng duyệt, Producer được báo, nhật ký `RESOLVE_IMPACT_REVIEW`; gợi ý AI Smart Ripple vẫn chỉ Producer.
+
+## 2B. Quyết định chia việc (chốt 2026-12-03)
+
+| # | Câu hỏi | Chốt |
+|---|---|---|
+| A1 | Mode lưu ở đâu | Series đặt mặc định, từng chương được đổi |
+| A2 | Chia đều theo gì | Số trang; không đều thì lệch tối đa 1 trang |
+| A3 | Kiểu dải trang | Liền nhau |
+| A4 | Mode Kết hợp | Có |
+| A5 | Sót trang ở Gate 1 | Chỉ cảnh báo |
+| A6 | Letter | Mặc định Letterer; Artist được nhận Letter, không được nhận việc dịch |
+| A7 | Gate 1 giao gì | Cho chọn hết / công đoạn đầu; mặc định hết |
+| A8 | Hạn ở Gate 1 | Gợi ý theo ngày phát hành, sửa được |
+| A9 | Trang thêm sau khi chia | Không xảy ra: chia sau khi khoá kịch bản, không đổi kịch bản |
+| A10 | Giao trước Gate 1 | Chặn, không có nháp |
+| B1 | Đổi người khi đang làm | Được, qua quy trình bàn giao (ASG-11) |
+| B2 | Ai được đổi | Producer; Editor ở công đoạn mình duyệt |
+| B3 | Bài dở dang | Mặc định làm tiếp; cho chọn làm lại từ đầu |
+| C1 | Yêu cầu sửa khi đổi người | Chuyển sang người mới, giữ panel cần sửa |
+| C2 | Hạn sửa | Người trả sửa chọn, gợi ý +2 ngày |
+| C3 | Sửa nhiều lần | Báo Producer từ vòng 3 |
+| C4 | Impact Review | Editor quyết ở công đoạn mình duyệt; Producer quyết tất cả |
+| C5 | Phạm vi cờ ảnh hưởng | Theo panel, làm sau |
+
+Đã có sẵn, không cần làm: ô công đoạn sau chỉ bắt đầu được khi ô công đoạn trước cùng trang đã duyệt (`TaskGridRules.PrerequisitesApproved`).
 
 ## 3. Changelog
 
 | Ngày | Task | Trạng thái | Nhánh / Commit | Ghi chú |
 |---|---|---|---|---|
 | 2026-11-12 | — | Lập kế hoạch | — | Từ plan tổng P1-02/P1-03/P5-01 và V2.5 Phase 3 |
+| 2026-12-03 | ASG-07..12 | Lập kế hoạch | — | Kiên chốt mode chia việc, bàn giao, sửa bài (mục 2B); backlog TASK-22 (.1 ASG-08, .2 ASG-07, .3 ASG-09, .4 ASG-10, .5 ASG-11, .6 ASG-12) |
+| 2026-12-03 | ASG-08 | ✅ | trungkien · BE `bb13f51a`, FE `666c80fe` | Người nhận theo vai trò Series; xác nhận đổi người việc đang làm; yêu cầu sửa và panel cần sửa đi theo người mới |
+| 2026-12-03 | ASG-07 | 🟡 | trungkien · BE `218bc8b6`, FE `dc4ada53` | Lưới V3 chặn giao lô trước Gate 1 (409, kể cả dryRun), lưới chỉ xem; đường V2 (`CreateAssignment`…) chưa chặn |
+| 2026-12-03 | ASG-09 | ✅ | trungkien · BE `2b140c5e`, FE `eefca18f` | Gate 1 nhận `StageAssignments`; modal 3 mode (Theo trang / Theo công đoạn / Kết hợp), chia đều dải liền nhau, hạn theo ngày phát hành, xem trước và cảnh báo trang trống; TASK-22.3 |
+| 2026-12-03 | ASG-10 | ✅ | trungkien · BE `77a28f1c`, FE `145af4da` | Lưu mode + kế hoạch ở chương, mặc định ở Series; R1 theo kế hoạch kèm hạn; chế độ Giữ người của công đoạn; TASK-22.4 |
+| 2026-12-03 | ASG-11 | ✅ | trungkien · BE `3eab5e8f`, FE `18c5d68e`, `32cc7c66` | Bàn giao có lý do + cách tiếp nhận, Editor ở công đoạn có cổng duyệt, dryRun từng ô, chuyển cả lô, màu hoạt động, ngăn chi tiết hiện bản đang làm + yêu cầu sửa mở; TASK-22.5 |
+| 2026-12-03 | ASG-12 | ✅ | trungkien · BE `12d63966`, `22061964`, FE `547ce5ef` | Hạn sửa trên yêu cầu sửa, Editor xử lý Impact Review, thẻ bảng việc hiện vòng sửa · yêu cầu mở · hạn sửa; TASK-22.6 |
+| 2026-12-03 | ASG-V2 | ✅ | trungkien · BE `f8d473b9`, FE `17bd1b14`, `12fe912d`, `8931d55a`, `892df43e` | Gỡ luồng giao việc V2 (Assignment/Submission): bỏ endpoint tạo/kế hoạch/nộp/duyệt/chuyển giao và màn FE tương ứng; luật dùng chung (quyền, cổng AI, khoá chương, tiến độ, bộ đếm, nhắc hạn) chỉ đọc lưới. Bảng `assignments` giữ làm lịch sử; TASK-22.7 |
+| 2026-12-03 | ASG-07/11/12 | 🔧 | trungkien · BE `4159eda8`, FE `26955ddc`, `19b9568d` | Kiểm tra luồng trên trình duyệt: form giao việc ở Bảng việc hỏi lý do bàn giao và bỏ ô khoá; đổi hạn ô đang làm cùng người không còn bị coi là bàn giao và không mất trạng thái Đang làm; màn duyệt trang của Editor chọn hạn sửa, BE mặc định +2 ngày; mục Phân công trước Gate 1 không còn báo đủ công đoạn theo check trang |
+| 2026-12-03 | ASG-07 | ✅ | trungkien · BE `830a61f8` | Đường V2 chặn việc sản xuất trước Gate 1: `CreateAssignment`, `CreateAssignmentPlan`, `CreateBulkAssignment` (qua `AssignmentBatchPlanner`), `StartAssignment` trả 409 cho công đoạn Artist / Letterer / Editor khi chương còn `PreProduction`; `SubmitChapterManuscript` chặn luôn. Việc kịch bản của Writer không bị chặn. FE không cần đổi |
+| 2026-12-03 | ASG-09/10/12 | 🔧 | trungkien · BE `efbcb767`, FE `e150e8bb` | Rà modal giao việc theo luồng: Gate 1 luôn gửi đủ kế hoạch mọi công đoạn kể cả khi "Chỉ giao công đoạn đầu" (trước đây kế hoạch các công đoạn sau bị mất) và bắt buộc có hạn từng dải (FE + BE 400); hạn gợi ý theo ngày địa phương; Tự giao trên Bảng việc theo kế hoạch của chương, luôn gợi ý hạn (mặc định 3 ngày/công đoạn, ảnh hưởng cả hạn R1), chặn xác nhận khi thiếu hạn, Artist nhận được Letter (A6); hạn sửa ở mọi chỗ trả sửa (duyệt chương, duyệt trang, thẻ việc); quyền lưới theo vai trò Series |
+| 2026-12-03 | ASG-07 | 🔧 | trungkien · FE `d15756fa` | `GridTab` chỉ còn xem (bỏ khung chọn ô + giao việc cũ, giao việc qua Bảng việc); xoá `AutoAssignScriptLinesModal` và `pageService.autoAssignScriptLines` không còn dùng; màn đọc chương của Writer gửi hạn sửa |

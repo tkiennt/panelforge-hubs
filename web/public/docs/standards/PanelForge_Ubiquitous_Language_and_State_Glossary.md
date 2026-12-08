@@ -3,7 +3,7 @@
 > **Dự án:** PanelForge Manga Production Platform (`FA26SE251` / `GFA26SE140`)  
 > **Mục đích:** Thiết lập từ vựng chuẩn hóa duy nhất (Single Source of Truth) giữa **Mã nguồn (.NET, React, Flutter)**, **Tài liệu đồ án (Report 3 SRS, Report 4 SDD)**, và **Văn bản cam kết Hội đồng (BM04 Review 2)**.  
 > **Áp dụng:** Giải quyết triệt để lỗi dùng sai trạng thái, lẫn lộn giữa thực thể cha - con, và không đồng nhất danh từ.  
-> **Tài liệu bổ trợ chuyên sâu:** Xem [Quy chuẩn Đặt tên State Machine & Khung Chuẩn Hóa](file:///d:/FPT-STUDY/10_FALL-2026/SEP490/Report/02_Reports/PanelForge_State_Machine_Naming_Standards.md) (Ánh xạ ngữ pháp Parts of Speech, Casing, XState v5 `dot.case`, Guards/Actions).
+> **Tài liệu bổ trợ chuyên sâu:** Xem [Quy chuẩn Đặt tên State Machine & Khung Chuẩn Hóa](./PanelForge_State_Machine_Naming_Standards.md) (Ánh xạ ngữ pháp Parts of Speech, Casing, XState v5 `dot.case`, Guards/Actions).
 
 ---
 
@@ -31,14 +31,14 @@ Theo hướng dẫn chuyên đề Workflow của Trường (*slide W03, W07, W13
 
 | Thuật ngữ Tiếng Anh | Tiếng Việt chuẩn | Phạm vi | Mô tả trách nhiệm |
 |---|---|---|---|
-| **Administrator** | Quản trị viên hệ thống | Toàn hệ thống | Quản lý tài khoản (bao gồm duy nhất 1 tài khoản Publisher toàn hệ thống, Q12), tài khoản ngân hàng nền tảng (Q13), cấp quyền tạo Studio, quota AI. Không can thiệp nội dung. |
-| **Producer** | Giám đốc sản xuất / Chủ Studio | Workspace / Series | Quản lý workspace, tạo Series, đóng băng kịch bản (Gate 1, *Bắt đầu sản xuất*); chỉ đọc Series Bible ngoài quyền yêu cầu vẽ lại concept (Q20, Q22), giao việc Page/Panel, nghiệm thu chương (Gate 3) và bàn giao cho Publisher (Quyết định 2026-11-15: Producer bàn giao, Publisher phát hành; mở lại InProduction vẫn do Producer). Có quyền chuyển đổi bình luận trang (Pinned Page Comments) thành yêu cầu làm lại (Rework). Kịch bản khoá cứng sau Gate 1, không mở lại kịch bản (Q32). |
+| **Administrator** | Quản trị viên hệ thống | Toàn hệ thống | Quản lý tài khoản, tài khoản ngân hàng nền tảng, đối soát VietQR, quyền tạo Studio và quota AI (Q44). Không can thiệp nội dung. |
+| **Producer** | Giám đốc sản xuất / Chủ Studio | Workspace / Series | Quản lý workspace, tạo Series, bật/tắt công tắc cho phép dùng AI sinh ảnh ở **cấp Series** (`Series.AiImageLevel`, Q45), tạo chương, đóng băng kịch bản (Gate 1, *Bắt đầu sản xuất*); chỉ đọc Series Bible ngoài quyền yêu cầu vẽ lại concept (Q20, Q22), giao việc Page/Panel, **duyệt ảnh AI thuần của Editor (tuân thủ 4-mắt BR-06, Q45)**, nghiệm thu chương (Gate 3) và bàn giao cho Publisher (Quyết định 2026-11-15: Producer bàn giao, Publisher phát hành; mở lại InProduction vẫn do Producer). Có quyền chuyển đổi bình luận trang (Pinned Page Comments) thành yêu cầu làm lại (Rework). Kịch bản khoá cứng sau Gate 1, không mở lại kịch bản (Q32). |
 | **Member** | Thành viên Studio | Workspace | Thành viên nội bộ của Studio chưa phân công chuyên môn cụ thể hoặc tham gia chung; khi vào từng Series sẽ được gán vai trò chuyên môn (`SeriesRole`). |
 | **Writer** | Tác giả kịch bản | Series (gán qua `series_members`) | Độc quyền sáng tác kịch bản (`Page -> Panel -> Content`), bôi đen tham chiếu Bible, gắn cờ Quần chúng, viết định nghĩa mục nháp, đổi biến thể theo chương khi cần (mặc định tự đề xuất, Q22), góp ý / yêu cầu vẽ lại concept Bible (Q19, Q20). |
-| **Artist** | Họa sĩ (Chì / Mực) | Series (gán qua `series_members`) | Vẽ Concept Art Bible, thực hiện Pencil & Ink trên Page được giao (mặc định có cả `graphic:write` và `letter:write` theo BR-31). Khi kiêm nhiệm công đoạn Lettering, được miễn gate tải ảnh và kiểm tra bóng thoại vector (BR-19, BR-31). Bàn vẽ tự động kích hoạt `InProgress` khi mở (UIQ-11). |
+| **Artist** | Họa sĩ (Chì / Mực) | Series (gán qua `series_members`) | Vẽ Concept Art Bible, dựng khung Frame Template, tách khung tranh (OpenCV/XY-cut), thực hiện Pencil & Ink vẽ tay trên Page được giao (mặc định có cả `graphic:write` và `letter:write` theo BR-31) và tự kiểm thiết kế bằng Vision. **Đã gỡ hoàn toàn tính năng sinh ảnh AI khỏi Artist (Q45).** Khi kiêm nhiệm công đoạn Lettering, được miễn gate tải ảnh và kiểm tra bóng thoại vector (BR-19, BR-31). Bàn vẽ tự động kích hoạt `InProgress` khi mở (UIQ-11). |
 | **Letterer** | Người đặt thoại & SFX | Series (gán qua `series_members`) | Vai trò phụ việc tùy chọn (`letter:write` only): bố trí Position Record bóng thoại `{x,y,w,h}`, nội dung đa ngôn ngữ và SFX. |
-| **Editor** | Biên tập viên | Series (gán qua `series_members`) | Xác nhận concept Series Bible = khoá Canon (Q20); duyệt Gate 2 (`CompositeUnderReview`), chọn Panel đích tạo Change Request (sinh nhiều CR chung `group_id` nếu nhiều Panel; bỏ ngưỡng 15% theo Q35), duyệt bản dịch `ChapterEdition`. Hỗ trợ chế độ đọc truyện tranh liên tục (Series Continuous Reader) và Comic Review Mode (UIQ-11o). |
-| **Publisher** | Đối tác phát hành (1 tài khoản duy nhất) | Publisher Portal | Xem/tải gói bàn giao & PreviewLink chỉ đọc; cấu hình tài khoản ngân hàng (không duyệt thanh toán VietQR); **quy định thương mại** (Free/Trả phí, `price_vnd`, `free_preview_pages`) và chọn phát hành ngay hoặc hẹn giờ theo từng ấn bản ngôn ngữ (Quyết định 2026-11-15: Publisher phát hành ấn bản sau bàn giao; không có lệnh trả về/từ chối bàn giao; không sửa nội dung sản xuất). Phát hành/hẹn giờ hỗ trợ tra cứu trực tiếp theo `editionId` (D1, BR-34). |
+| **Editor** | Biên tập viên | Series (gán qua `series_members`) | Xác nhận concept Series Bible = khoá Canon (Q20); duyệt Gate 2 (`CompositeUnderReview`), chọn Panel đích tạo Change Request (sinh nhiều CR chung `group_id` nếu nhiều Panel; bỏ ngưỡng 15% theo Q35), duyệt bản dịch `ChapterEdition`. Trên các Series được Producer bật AI (Q45): **độc quyền dùng AI sinh ảnh Model Sheet Series Bible dựa vào mô tả của Editor và dùng Editor AI Studio để sinh ảnh thuần cho chương từ Script + Series Bible, đối chiếu và chỉnh prompt sửa lại** rồi gửi Producer duyệt. Hỗ trợ chế độ đọc truyện tranh liên tục (Series Continuous Reader) và Comic Review Mode (UIQ-11o). |
+| **Publisher** | Thành viên phụ trách phát hành | Studio được mời (Q44) | Xem gói bàn giao, trả ấn bản về Producer kèm lý do, đặt giá và số trang xem thử, rồi phát hành hoặc hẹn giờ theo `editionId`. Quyền áp dụng cho các Series thuộc Studio đã cấp vai. |
 | **External Reviewer** | Người đánh giá bên ngoài | Ngoài nền tảng | Nhận link xem thử có watermark (`PreviewLink`), gửi nhận xét trước ngày xuất bản. Không có tài khoản WS. |
 | **Reader** | Độc giả | Web Catalog / Mobile Reader | Đăng ký tài khoản `User`, chọn ngôn ngữ đọc, nạp Ví VNĐ (`wallets`) và mở khóa từng ấn bản ngôn ngữ (`edition_entitlements`). |
 
@@ -70,6 +70,8 @@ Theo hướng dẫn chuyên đề Workflow của Trường (*slide W03, W07, W13
 | **AllowSoloCreatorReview** | Series | Cấu hình cho phép tác giả độc lập (solo creator) tự duyệt concept/kịch bản của chính mình, ngoại lệ cho nguyên tắc 4 mắt. |
 | **PageReviewStatus** / **PanelStageProgress** | Page / Panel | Tách bạch trạng thái duyệt cấp Trang (`Draft`, `Reviewing`, `Approved`, `ChangesRequested`) và tiến độ kỹ thuật cấp Khung ảnh (`InProgress`, `Submitted`, `InReview`, `ChangesRequested`, `Approved`). Trang đạt Approved ⇔ 100% Panel Approved (D6). |
 | **ChapterEdition** | Chapter × Lang | Ấn bản theo từng ngôn ngữ (`original_language` / `release_languages`) với trạng thái xuất bản và giá VNĐ riêng (Q9, Q10). |
+| **ContentLanguage** (Ngôn ngữ nội dung) | Series / ChapterEdition | Ngôn ngữ của chữ trong truyện, khác ngôn ngữ giao diện. Chỉ gồm `vi` (Tiếng Việt, ngôn ngữ gốc cố định), `en` (English) và `ja` (日本語 / Tiếng Nhật); danh mục ở `GET /api/languages` (Q49). |
+| **Ngôn ngữ dịch** (Translation language) | Series | Ngôn ngữ trong `release_languages` khác ngôn ngữ gốc: `en`, `ja`. Producer mở nhiều ngôn ngữ dịch của một chương trong một lần, mỗi ngôn ngữ có người dịch và hạn riêng; sau đó mỗi ấn bản đi riêng theo D5 (Q49). |
 | **Scene (Ẩn dưới DB)** | Chapter | Một Scene mặc định ẩn do hệ thống tạo cho mỗi Chapter (`scene_id` NOT NULL dưới DB theo D2); không hiển thị trên UI kịch bản và đã bỏ `ChapterScript` (D5). |
 | **PanelContent** | Panel | Đơn vị nội dung trong Panel (`ACTION_DIRECTION`, `DIALOGUE/THOUGHT`, `NARRATION`, `SFX`), chữ thuần; thoại ghi tên người nói `speaker_label`. Liên kết Bible: người nói tự khớp/tự tạo, lời dẫn do Writer bôi đen tham chiếu; gom ở Danh sách thực thể chương (Q16). |
 | **Page** | Chapter | Một trang truyện vật lý trong chương; chứa một hoặc nhiều khung tranh (Panel). |
@@ -113,6 +115,12 @@ stateDiagram-v2
 
 ---
 
+> **Hiện trạng code (BE `120b359d`, 2026-11-29), khác quyết định D1/D3 và đang chờ chốt:**
+> - Enum `ChapterStatus`: `PreProduction = 0`, `InProduction = 1`, `ChapterApproved = 2`, `HandedOffAndPublished = 3`. Không có `Archived`.
+> - `HandOff()` giữ `ChapterApproved` và ghi `IsHandedOff`, `HandedOffAt`, `HandedOffById`.
+> - Khi Publisher phát hành hoặc hẹn giờ, `Publish()` chuyển chương sang `HandedOffAndPublished`. Reader chỉ thấy chương khi `PublishedAt` đã tới. Trạng thái này không mở lại được.
+> - Xoá chương còn sửa được là xoá mềm. Code chưa có lệnh lưu trữ hoặc khôi phục chương.
+
 ### 3.1.b. ChapterEditionStatus (Vòng đời Ấn bản Ngôn ngữ — Quyết định 2026-11-15 (D1, D4, D5))
 *Thực thể: `ChapterEdition` — Người quyết định: `Letterer/Translator` (nộp bản dịch), `Editor` (duyệt Reviewed), `Producer` (duyệt Approved), `Publisher` (cấu hình giá, phát hành/hẹn giờ Published)*
 
@@ -140,6 +148,12 @@ stateDiagram-v2
 > **ĐIỂM SỬA QUAN TRỌNG:** Loại bỏ hoàn toàn chữ `Locked` khỏi vòng đời Chapter. Không đưa `Frozen` hay `InProgress` vào `ChapterStatus`!
 
 ---
+
+> **Hiện trạng code (BE `120b359d`, 2026-11-29), khác quyết định D1/D5 và đang chờ chốt:**
+> - Enum là `EditionStatus`: `Draft = 0`, `InReview = 1`, `EditorApproved = 2`, `Approved = 3`, `Published = 4`. Chưa đổi `EditorApproved` thành `Reviewed`, chưa lưu `reviewed_by` và `reviewer_role`.
+> - Con trỏ snapshot là `CurrentSnapshotId`. Code chưa có `EditionSnapshot` riêng.
+> - Ấn bản gốc được phát hành hoặc hẹn giờ cùng chương. Hẹn giờ ấn bản dịch chưa được hỗ trợ và trả 409 (GAP-01).
+> - Ấn bản đã `Published` không mở lại được.
 
 ### 3.2. ScriptStatus (Vòng đời Kịch bản trên Chapter — Q15)
 *Thực thể: `Chapter.ScriptStatus` — Quyết định: `Writer` (gửi / hủy gửi), `Producer` (bắt đầu sản xuất / mở lại)*
@@ -227,6 +241,12 @@ stateDiagram-v2
 
 ---
 
+> **Hiện trạng code (BE `120b359d`, 2026-11-29):**
+> - `AssignmentStatus` (V2) có giá trị 1–7, không có `Cancelled`. Huỷ việc là ghi `CancelReason` rồi xoá mềm, không áp dụng cho việc đã `Approved`.
+> - Lưới giao việc V3 dùng `StageTaskStatus`: `Unassigned`, `Assigned`, `InProgress`, `Submitted`, `UnderReview`, `Approved`, `ReworkRequired`, `Cancelled` (0–7).
+> - Ở V3, nộp ô không phải cổng duyệt thì ô chuyển thẳng sang `Approved`. Nộp ô cổng duyệt thì chuyển sang `Submitted`.
+> - Theo Q32, kịch bản không đổi sau Gate 1. Nhánh `Approved → ReworkRequired` do kịch bản đổi trong sơ đồ là nội dung cũ, không áp dụng.
+
 ### 3.5. Phân Định Tiến Độ Panel và Duyệt Trang (Quyết định 2026-11-15 (D6))
 *Thực thể: `PanelStageProgress` (cấp Khung) & `PageReviewStatus` (cấp Trang)*
 
@@ -256,11 +276,16 @@ stateDiagram-v2
 
 ---
 
-### 3.7. AI Workflow & Suggestion Status
-*Thực thể: `AiWorkflowRun` & `AiSuggestion` — Module AI*
+> **Hiện trạng code lưới V3 (BE `120b359d`, 2026-11-29):**
+> - Lệnh duyệt bị chặn khi còn phiếu `Open`. Phiếu `Resolved` không chặn và được chuyển sang `Verified` trong lệnh duyệt (BR-39.4). Xác nhận phiếu riêng lẻ không duyệt ô.
+> - Cờ kiểm tra bóng thoại chặn duyệt mọi ô cấp trang, nhưng lúc nộp chỉ được kiểm tra ở ô Lettering. Ô Color vẫn nộp được khi còn cờ (TASK-9).
+
+### 3.7. AI Workflow, Image Draft & Suggestion Status
+*Thực thể: `AiWorkflowRun`, `AiSuggestion` & `AiImageDraft` — Module AI / Editor AI Studio (Q45)*
 
 - **AiRunStatus:** `Queued` $\rightarrow$ `Running` $\rightarrow$ `WaitingForHuman` (chờ người) / `Completed` (hoàn tất) / `Failed` (thất bại) / `Interrupted` (bị gián đoạn).
 - **AiSuggestionStatus:** `Pending` $\rightarrow$ `Accepted` (chấp nhận, tạo revision) / `Rejected` (từ chối, không đổi gì) / `ChangesRequested` (yêu cầu sửa).
+- **AiImageDraftStatus (Editor AI Studio, Q45):** `Queued` (trong hàng đợi) $\rightarrow$ `Running` (đang gọi provider ảnh) $\rightarrow$ `Ready` (sẵn sàng để Editor đối chiếu/chỉnh prompt sửa lại) / `Failed` (thất bại); từ `Ready` $\rightarrow$ `Used` (Editor chọn chốt vào panel, gửi Producer duyệt theo BR-06) / `Discarded` (loại bỏ).
 
 ---
 

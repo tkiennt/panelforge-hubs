@@ -195,6 +195,12 @@ stateDiagram-v2
 
 ---
 
+> **Hiện trạng code (BE `120b359d`, 2026-11-29), khác quyết định D1/D3 và đang chờ chốt:**
+> - Enum `ChapterStatus`: `PreProduction = 0`, `InProduction = 1`, `ChapterApproved = 2`, `HandedOffAndPublished = 3`. Không có `Archived`.
+> - `HandOff()` giữ `ChapterApproved` và ghi `IsHandedOff`, `HandedOffAt`, `HandedOffById`.
+> - Khi Publisher phát hành hoặc hẹn giờ, `Publish()` chuyển chương sang `HandedOffAndPublished`. Reader chỉ thấy chương khi `PublishedAt` đã tới. Trạng thái này không mở lại được.
+> - Xoá chương còn sửa được là xoá mềm. Code chưa có lệnh lưu trữ hoặc khôi phục chương.
+
 ### 5.1.b. Chapter Edition Lifecycle (`ChapterEditionStatus`, Quyết định 2026-11-15 (D1, D4, D5))
 - **Thực thể sở hữu:** `ChapterEdition` (Ấn bản ngôn ngữ: bản gốc hoặc bản dịch)
 - **Người quyết định:** `Translator/Letterer` (nộp bản dịch), `Editor` (thẩm định bản dịch), `Producer` (duyệt ấn bản), `Publisher` (cấu hình giá, phát hành/hẹn giờ)
@@ -243,6 +249,12 @@ stateDiagram-v2
   - `makePublic`: Bật cờ công khai trên Catalog API và gửi thông báo cho Reader.
 
 ---
+
+> **Hiện trạng code (BE `120b359d`, 2026-11-29), khác quyết định D1/D5 và đang chờ chốt:**
+> - Enum là `EditionStatus`: `Draft = 0`, `InReview = 1`, `EditorApproved = 2`, `Approved = 3`, `Published = 4`. Chưa đổi `EditorApproved` thành `Reviewed`, chưa lưu `reviewed_by` và `reviewer_role`.
+> - Con trỏ snapshot là `CurrentSnapshotId`. Code chưa có `EditionSnapshot` riêng.
+> - Ấn bản gốc được phát hành hoặc hẹn giờ cùng chương. Hẹn giờ ấn bản dịch chưa được hỗ trợ và trả 409 (GAP-01).
+> - Ấn bản đã `Published` không mở lại được.
 
 ### 5.2. Script Lifecycle (`ScriptStatus`, Q15, Q32)
 - **Thực thể sở hữu:** `Chapter.ScriptStatus` (+ `ScriptVersion` bất biến cho mỗi lần lưu)
@@ -341,6 +353,12 @@ stateDiagram-v2
 
 ---
 
+> **Hiện trạng code (BE `120b359d`, 2026-11-29):**
+> - `AssignmentStatus` (V2) có giá trị 1–7, không có `Cancelled`. Huỷ việc là ghi `CancelReason` rồi xoá mềm, không áp dụng cho việc đã `Approved`.
+> - Lưới giao việc V3 dùng `StageTaskStatus`: `Unassigned`, `Assigned`, `InProgress`, `Submitted`, `UnderReview`, `Approved`, `ReworkRequired`, `Cancelled` (0–7).
+> - Ở V3, nộp ô không phải cổng duyệt thì ô chuyển thẳng sang `Approved`. Nộp ô cổng duyệt thì chuyển sang `Submitted`.
+> - Theo Q32, kịch bản không đổi sau Gate 1. Nhánh `Approved → ReworkRequired` do kịch bản đổi trong sơ đồ là nội dung cũ, không áp dụng.
+
 ### 5.5. Quality Control: Submissions & Change Requests
 - **`SubmissionStatus`:**
   - States: `Pending` $\rightarrow$ `Approved` / `Rejected` / `Superseded` (bị thay thế khi có bản nộp mới).
@@ -350,6 +368,10 @@ stateDiagram-v2
   - Events: `cr.issue`, `cr.resolve`, `cr.verify`, `cr.dismiss`.
 
 ---
+
+> **Hiện trạng code lưới V3 (BE `120b359d`, 2026-11-29):**
+> - Lệnh duyệt bị chặn khi còn phiếu `Open`. Phiếu `Resolved` không chặn và được chuyển sang `Verified` trong lệnh duyệt (BR-39.4). Xác nhận phiếu riêng lẻ không duyệt ô.
+> - Cờ kiểm tra bóng thoại chặn duyệt mọi ô cấp trang, nhưng lúc nộp chỉ được kiểm tra ở ô Lettering. Ô Color vẫn nộp được khi còn cờ (TASK-9).
 
 ### 5.6. AI Multi-Agent Workflow Runs
 - **`AiRunStatus` (Vòng đời tiến trình AI):**

@@ -19,7 +19,7 @@ param(
     [Parameter(Mandatory = $true)][string]$Worktree,
     [string]$Task,
     [string]$TaskFile,
-    [string]$Model = 'gemini-3.8-flash-medium',
+    [string]$Model = 'Gemini 4 Hydrogen (Medium)',
     # 'auto' = first Claude Sonnet (else any Claude) listed by `agy models` for the signed-in account; '' = no fallback.
     [string]$FallbackModel = 'auto',
     [string]$Base = 'trungkien',
@@ -75,8 +75,12 @@ $script:convId = $null
 function Invoke-AgyRun([string[]]$RunArgs) {
   $script:final = $null
   Push-Location $Worktree
+  # agy prints status lines ("root agent idle; waiting for background tasks") on stderr;
+  # under EAP=Stop PowerShell 5.1 turns those into a terminating error and kills the run.
+  $prevEap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
   try {
-    & $agy @RunArgs | ForEach-Object {
+    & $agy @RunArgs 2>&1 | ForEach-Object {
+        if ($_ -is [System.Management.Automation.ErrorRecord]) { Write-Host "$_" -ForegroundColor DarkYellow; return }
         $line = "$_"
         [IO.File]::AppendAllText($jsonl, $line + "`n", $utf8)
         if (-not $line.StartsWith('{')) { return }
@@ -99,7 +103,7 @@ function Invoke-AgyRun([string[]]$RunArgs) {
         }
         elseif ($ev.event -eq 'result') { $script:final = $ev.result }
     }
-  } finally { Pop-Location }
+  } finally { $ErrorActionPreference = $prevEap; Pop-Location }
 }
 
 Invoke-AgyRun $agyArgs

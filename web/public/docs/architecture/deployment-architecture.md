@@ -92,8 +92,8 @@ sudo ./deploy.sh --force                         # cả 2 môi trường
 File trong `deploy/staging` đổi (compose, Caddyfile, deploy.sh) thì VM **không tự nhận**. Phải chạy lại bootstrap với nhánh chứa bản mới:
 
 ```bash
-cd /opt/panelforge/src-main && sudo git fetch origin deploy \
-  && sudo git show FETCH_HEAD:deploy/staging/bootstrap.sh > /root/panelforge-bootstrap.sh \
+cd /opt/panelforge/src-main && sudo git fetch -q origin deploy \
+  && sudo git show origin/deploy:deploy/staging/bootstrap.sh | sudo tee /root/panelforge-bootstrap.sh > /dev/null \
   && sudo bash /root/panelforge-bootstrap.sh deploy
 ```
 
@@ -136,10 +136,23 @@ sudo docker compose exec -T postgres-main pg_dump -U panelforge -Fc panelforge >
 - Biến được nhúng lúc build: đổi biến xong phải **Retry deployment** bản mới nhất của tab đó.
 - `wrangler.toml` đã xoá trên nhánh `deploy` (commit `1c666591`). Nhánh `main` của FE vẫn còn file này nên biến Production trong dashboard chỉ có hiệu lực sau khi promote FE vào `main`.
 
-- Caddy đổi `/api/hubs/*` thành `/hubs/*` nên SignalR dùng chung `VITE_API_URL`.
+- Caddy giữ nguyên đường dẫn `/api/hubs/*` khi chuyển tiếp đến API. Web nối `/hubs/<tên>` vào `VITE_API_URL` đã có hậu tố `/api`, nên trình duyệt gửi được cookie `pf_access` có `Path=/api`.
 - `public/_redirects` (`/* /index.html 200`) cho SPA routing; `public/_headers` đặt COOP `same-origin-allow-popups` cho đăng nhập Google.
 - Chỉ deploy qua Git integration. Workflow `deploy-cloudflare.yml` (trỏ nhầm project `panelforge-fe`) đã xoá trên nhánh `deploy`.
 - Môi trường biến chọn ở ô `production` / `preview` trong menu Settings của project, rồi dùng **Import .env** với 2 file mẫu.
+
+### Hợp đồng sự kiện SignalR
+
+| Hub | Route | Sự kiện | Payload | Nơi phát | Nơi nghe |
+|---|---|---|---|---|---|
+| Production | `/api/hubs/production` | `ChapterChanged` | `{ chapterId, kind }` | API sau khi ghi dữ liệu chương, trang, panel, bóng thoại hoặc ô công việc. Callback AI và job nền cũng phát khi ghi thay đổi của chương. | Lưới việc, màn duyệt Editor, ArtistDesk, LetteringWorkspace và các màn readiness của chương tải lại dữ liệu liên quan. |
+| Notifications | `/api/hubs/notifications` | `NotificationsChanged` | Không có payload | `NotificationSignalPublisher` phát tín hiệu cho người dùng có thông báo thay đổi. | `NotificationBell` tải lại từ API thông báo và duy trì polling dự phòng. |
+| AI Stream | `/api/hubs/ai-stream` | `StepRecorded` | `{ runId, stepIndex, agent, round, succeeded, runStatus }` | `RecordAgentStepCommand` lưu bước AI rồi gọi `AiStreamPublisher`. | `AiAssistPanel` đọc lại run qua API để cập nhật tiến độ và kết quả bước. |
+| AI Stream | `/api/hubs/ai-stream` | `RunStatusChanged` | `{ runId, status, errorCode, errorMessage }` | `AiStreamPublisher` phát từ callback ghi bước AI hoặc job đánh dấu run quá hạn. | `AiAssistPanel` đọc lại run qua API để cập nhật trạng thái. |
+
+Trong `ChapterChanged`, `kind` là tên controller khi có, hoặc `null` với job nền. API gom các thay đổi theo chương và phát sau khi thao tác ghi đã commit.
+
+Trình duyệt xác thực bằng cookie. API kiểm tra `Origin` của kết nối hub theo cấu hình CORS và đóng kết nối khi access token hết hạn. Trước khi phát, API kiểm tra lại phiên và quyền của người nhận. Web đăng ký lại chương hoặc run đang xem và tải lại dữ liệu sau khi nối lại.
 
 ---
 
@@ -152,6 +165,16 @@ sudo docker compose exec -T postgres-main pg_dump -U panelforge -Fc panelforge >
 5. Promote theo quy trình nhóm (`dev` → `main` qua `promote_branch.ps1`), theo dõi `journalctl -fu panelforge-deploy`.
 
 ---
+
+## 6B. Dự phòng (backup ngoài VM + host dự phòng)
+
+Mọi thứ của BE nằm trên 1 VM, nên có 3 lớp dự phòng (chi tiết và các bước: `PanelForge_FA26SE251/deploy/standby/README.md`):
+
+| Lớp | Cách làm | Khi nào dùng |
+|---|---|---|
+| A. Backup ngoài VM | `deploy/staging/backup-offsite.sh`, timer `panelforge-backup` 02:00 giờ VN: dump `pg_main` → R2 `panelforge-backup/db/`, khoá Data Protection → `dp/`, ảnh → bucket `panelforge-assets-standby` (cùng khoá object với AssetStorage R2). Giữ 14 ngày. | Luôn chạy; cần biến `R2_*` trong `.env` |
+| B. BE dự phòng | Render Blueprint `deploy/standby/render.yaml` (API + AI + Postgres 17, build từ `main`, ảnh đọc từ bucket R2); `deploy/standby/restore.sh db <url>` nạp dump mới nhất | Chỉ tạo khi VM sập |
+| C. FE dự phòng | Netlify build `main` theo `panelforge-fe/netlify.toml`, cùng biến `VITE_*`; domain thêm vào Firebase Authorized domains và `MAIN_FE_ORIGIN_2` (CORS) | Khi Cloudflare Pages lỗi, hoặc trỏ sang BE dự phòng |
 
 ## 7. Giới hạn đã biết
 

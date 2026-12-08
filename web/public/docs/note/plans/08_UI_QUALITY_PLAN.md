@@ -182,7 +182,7 @@ Kiểm tra trước khi gộp: `npm run typecheck`, `npm run i18n:check`, `npm r
 
 ## 6. Văn phong & thuật ngữ chuẩn
 
-**Độ dài:** nút 2–3 từ (≤ 18 ký tự) · tiêu đề bảng/modal 4–6 từ (≤ 40) · nhãn form 1–3 từ (≤ 25) · toast/banner ≤ 100 ký tự.
+**Độ dài:** theo skill `ux-microcopy` (nguồn duy nhất từ 2026-12-08, plan 21 Q2): tiêu đề trang/section 2–4 từ (≤ 30 ký tự), tiêu đề modal/drawer ≤ 6 từ (≤ 40), nút 1–3 từ (≤ 18), nhãn form 1–3 từ. `npm run copy:check` cảnh báo khi vượt.
 
 | Thuật ngữ | Dùng |
 |---|---|
