@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-08T05:41:42Z'
-updated_date: '2026-12-08T10:08:51Z'
+updated_date: '2026-12-08T16:33:06Z'
 labels:
   - be
   - fe
@@ -51,13 +51,13 @@ Plan: panelforge-hub/docs/note/plans/24_AI_PROVIDER_CONFIG_PLAN.md (đợt AIP-0
 - [x] #1 Q1–Q9 của plan 24 §8 được Kiên chốt và ghi vào Nhật ký quyết định của Master Spec
 - [x] #2 Admin khai báo mọi API AI ở một bảng duy nhất; không còn key dịch ở cấu hình máy chủ
 - [x] #3 Mỗi chức năng Chữ, Ảnh, Dịch có một API chính và tối đa một API dự phòng do Admin đặt
-- [ ] #4 Lượt gọi chuyển sang dự phòng khi API chính timeout, 408, 429, 5xx, 401/403; không chuyển khi bị chặn an toàn, lỗi nội dung hoặc Studio hết hạn mức
-- [ ] #5 Một lượt dùng dự phòng chỉ trừ hạn mức một lần theo API đã trả lời
+- [x] #4 Lượt gọi chuyển sang dự phòng khi API chính timeout, 408, 429, 5xx, 401/403; không chuyển khi bị chặn an toàn, lỗi nội dung hoặc Studio hết hạn mức
+- [x] #5 Một lượt dùng dự phòng chỉ trừ hạn mức một lần theo API đã trả lời
 - [x] #6 Chức năng chưa có tuyến trả lỗi AI_NOT_CONFIGURED, không gọi provider với key rỗng
 - [x] #7 Azure bị gỡ khỏi luồng dịch; Series đang đặt Dịch máy chạy như Dịch AI qua tuyến Dịch
 - [x] #8 Cấu hình dịch của Series chỉ còn chiến lược (Thủ công / AI), dùng Bible và ép vừa bóng
 - [x] #9 Màn Cấu hình AI của Admin tách thành API, Tuyến & dự phòng, Báo cáo; chuỗi hiển thị đủ vi/en
-- [ ] #10 Test BE cho chuyển dự phòng và tính hạn mức, test FE cho màn Tuyến, chạy theo module
+- [x] #10 Test BE cho chuyển dự phòng và tính hạn mức, test FE cho màn Tuyến, chạy theo module
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -100,4 +100,8 @@ Chưa tick: #4/#5 đã code ở BE và có test cho tuyến Dịch (TranslationO
 Lỗi có sẵn trên trungkien, không do AIP: SeriesSettingsView.test ("Ổn"), SeriesOverviewView.test (link Bảng việc), aiComponents.test (Producer view); check-copy báo 4 chuỗi notifications.center.trashError/restoreError.
 
 Còn: test chuyển dự phòng tuyến Chữ (AIP-09); chạy migration AddAiRoutes trên DB deploy (đo lại trước); commit hub (plan 24, plan 11, CODEBASE_MAP/INDEX, run_module_tests.ps1 đổi test path) chờ Kiên đồng ý.
+
+2026-12-08 AIP-09 phần tuyến Chữ: `TextRouteFallbackTests` (BE `4005b6a3`, merge cục bộ `trungkien` `1739bb2c`, chưa push). 21 test: 401/403/408/429/500/503, timeout, mất kết nối, mạch mở thì chuyển dự phòng, chỉ 401/403 bật PrimaryAuthFailed; 400, 404, chặn an toàn không chuyển và trả lỗi gốc; lượt đã chuyển gọi thẳng dự phòng; huỷ lượt không chuyển; không có dự phòng thì lỗi nổi lên; lượt dự phòng ghi sổ một lần theo API trả lời (credential, provider, model, IsFallback, giữ chỗ 4.000 token trả một lần); cả hai API hỏng → AI_PROVIDERS_UNAVAILABLE. Lọc Ai|Translation (trừ Postgres) 1036/1036 xanh. Còn: chạy migration AddAiRoutes trên DB deploy.
+
+2026-12-08 Chỉ còn Gemini + OpenAI (Kiên: Gemini chính, OpenAI phụ). Gỡ Cloudflare (validator, model picker, endpoint GetAiProviderModels, seed ảnh, Account ID). Thêm OpenAiImageGenerator (images/generations, images/edits multipart) để OpenAI làm dự phòng tuyến Ảnh. Sửa dự phòng chậm: API chính có dự phòng không retry, 429 cooldown bỏ qua ngay; dịch lỗi tạm thời sang dự phòng ngay. Sửa ghi sổ IsRouteFallback khi API dự phòng được đẩy lên. BE 6976d5e9, FE 12a2eb69, merge cục bộ trungkien, chưa push. Test lọc 573/573 + 286/286, FE 16/16. Còn: Admin đặt tuyến deploy Gemini chính + OpenAI dự phòng (model ảnh OpenAI vd gpt-image-2), xoá API Cloudflare cũ; mã lỗi moderation của OpenAI chưa đối chiếu thật; chạy migration AddAiRoutes trên DB deploy.
 <!-- SECTION:NOTES:END -->

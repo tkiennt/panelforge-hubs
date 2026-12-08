@@ -75,7 +75,7 @@ Kết luận cho migration: bỏ chọn API theo Studio (Q1) không làm Studio 
 
 ### 3.1. Một tuyến cho mỗi chức năng
 
-Admin khai báo API ở **một bảng** (`ai_provider_credentials`: Gemini, Cloudflare, OpenAI). Bỏ Azure (Q7), dịch chỉ chạy qua LLM. Rồi đặt **tuyến** cho từng chức năng:
+Admin khai báo API ở **một bảng** (`ai_provider_credentials`: chỉ Gemini và OpenAI; Cloudflare gỡ 2026-12-08, dòng cũ còn trong bảng bị bỏ qua khi chọn tuyến). Bỏ Azure (Q7), dịch chỉ chạy qua LLM. Rồi đặt **tuyến** cho từng chức năng:
 
 | Chức năng | Chính | Dự phòng | Ghi chú |
 |---|---|---|---|
@@ -111,10 +111,10 @@ Lỗi mới:
 1. Thứ tự cố định: chính rồi dự phòng. Không quay vòng, không thử lại chính sau khi đã sang dự phòng trong cùng lượt.
 2. **Chuyển dự phòng khi** (Q4): timeout, HTTP 408, 429, 5xx, circuit breaker của API chính đang mở, 401/403 (key hỏng).
 3. **Không chuyển khi:** bị chặn an toàn, lỗi đầu vào (400 do nội dung), Studio hết hạn mức của PanelForge, provider không dịch được cặp ngôn ngữ (bỏ qua provider đó trước khi giữ quota, như hiện tại).
-4. Retry cùng API giữ như cũ (Polly), chỉ sau khi hết retry mới sang dự phòng.
+4. Tuyến có dự phòng: API chính **không retry**, lỗi tạm thời đầu tiên chuyển ngay sang dự phòng (trước đây Polly retry API chính tới khoảng 4,5 phút mới chuyển). API chính đang nghỉ sau 429 thì lượt sau bỏ qua nó ngay. Tuyến không có dự phòng và chính API dự phòng vẫn retry như cũ. Dịch: lỗi tạm thời ở API chính sang dự phòng ngay, cùng `requestId`.
 5. Hạn mức (Q5): một lượt người dùng tính **một lượt**. Token tính theo API đã trả lời. Lần thử lỗi không trừ token. Dịch giữ cách giữ chỗ theo `requestId` + `attempt` của TRN.
 6. Ảnh: thử model dự phòng cùng API trước. Đổi sang API dự phòng chỉ theo Q3. Series đã ghim model thì ghi lại model mới khi đổi.
-7. Mỗi lượt ghi API đã dùng và `is_fallback`. Kết quả trả về client có `isFallbackUsed` để giao diện hiện một dòng chữ phụ, không badge.
+7. Mỗi lượt ghi API đã dùng và `is_fallback`. `is_fallback` theo vai của API trong tuyến (`IsRouteFallback`), kể cả khi API chính không dùng được và API dự phòng được đẩy lên trả lời ngay từ đầu. Kết quả trả về client có `isFallbackUsed` để giao diện hiện một dòng chữ phụ, không badge.
 8. Admin được báo (Q8): API chính lỗi 401/403 thì gửi thông báo cho mọi Admin, tối đa một lần mỗi giờ mỗi API. System Health thêm tín hiệu "Dùng dự phòng 24 giờ" theo chức năng.
 9. Không có tuyến → `AI_NOT_CONFIGURED`. Không tự lấy API bất kỳ đang bật.
 10. API đang nằm trong tuyến không tắt hay xoá được. Admin đổi tuyến trước. 409 kèm tên tuyến.
@@ -195,3 +195,4 @@ Kiên chốt 2026-12-08: Q7 **bỏ Azure**, Q1–Q6, Q8, Q9 theo đề xuất. G
 | 2026-12-08 | Kiên chốt Q1–Q9: Q7 bỏ Azure (dịch chỉ qua Gemini/OpenAI, `Machine` gộp vào `Ai`, ngưng đơn vị ký tự), còn lại theo đề xuất. Ghi spec Q50. AIP-00 phần ghi quyết định xong, còn đo DB và cập nhật plan 11 |
 | 2026-12-08 | AIP-00 xong: đo DB dev (3 Studio, 2 chọn cùng một API OpenAI, 1 thiếu API mặc định; 1 Series dịch `Machine`/OpenAI; 0 dòng Azure). Thêm quy tắc điền tuyến cho AIP-01. Plan 11 thêm mục Q50 |
 | 2026-12-08 | AIP-01..06 BE (`3b323048`). Sửa test AIP còn đỏ và lỗi ghim model ảnh (pin cặp model chính/dự phòng của API, Q3) `faabd83d`: lọc ai/translation/admin 1026/1026 xanh; 3 test Postgres tích hợp chỉ lỗi xác thực DB cục bộ. AIP-07/08 FE `f72a3f0f`, `60a4ebc8`: `AIConfigurationView` còn vỏ 3 tab, phần thân tách vào `modules/ai-config/` (`AiProvidersPanel`, `StudioAiPanel`, `AiRoutesPanel`, `AiUsageReportsPanel`); tuyến lưu kèm `version`, 409 tải lại; bỏ `AdminTranslationProviders`, API mặc định, API theo Studio; panel dịch Series còn 3 ô; Producer xem khai báo dữ liệu từng tuyến (`StudioAiRoutesDisclosure`); câu lỗi `AI_NOT_CONFIGURED`, `AI_PROVIDERS_UNAVAILABLE`; chữ phụ "Đã dùng API dự phòng" dưới đề xuất AI. Merge cục bộ `trungkien` (BE `c9e96ef4`, FE `01df16d0`), chưa push |
+| 2026-12-08 | Gỡ Cloudflare, chỉ còn Gemini và OpenAI (Kiên: Gemini chính, OpenAI phụ). Thêm sinh ảnh OpenAI (`OpenAiImageGenerator`: `images/generations` khi không có ảnh tham chiếu, `images/edits` multipart khi có; model mẫu `gpt-image-2`) để OpenAI làm dự phòng tuyến Ảnh. Bỏ endpoint Admin lấy danh sách model Cloudflare (`GetAiProviderModels`), seed ảnh, trường Account ID trên màn API. Sửa dự phòng chậm: API chính có dự phòng không retry. Sửa ghi sổ: API dự phòng được đẩy lên vẫn ghi `is_fallback`. BE `6976d5e9`, FE `12a2eb69`; merge cục bộ `trungkien`, chưa push. Test lọc AI/AiConfig/Translation/AiImage/Copilot 573/573, Consistency/Series/Thumbnail/Bible 286/286; FE AI config 16/16. Còn: Admin đặt tuyến deploy Gemini chính + OpenAI dự phòng; cột `account_id`, `seed` giữ, không đọc |
