@@ -299,6 +299,25 @@ Hợp đồng API (thay đổi so với OPS-42):
 
 `CreateWorkspaceModal` (FE `14fc7dae`): đã đủ số Studio thì hiện thông báo kèm nút "Xem gói mở Studio" và khoá nút tạo; server trả `STUDIO_LIMIT_REACHED` cũng hiện thông báo này. Phần chia mặc định cho Studio mới (BE `1f5149d1`) = min(chính sách Admin, phần kho còn lại), cả khi client không gửi phần chia lẫn giá trị gợi ý trong `GET /api/workspaces/resources`; kho gói Miễn phí (1 GB, 200.000 token) tạo được Studio đầu tiên ngay với toàn bộ kho. Gói Miễn phí nhận một lần cho mỗi tài khoản (BE `2beb6d1a`): đã có kho hoặc đã có audit `STUDIO_PLAN_FREE_CLAIMED` thì trả `ALREADY_OWNED` (409), kể cả sau khi Admin thu hồi quyền tạo Studio.
 
+#### OPS-44 · Tài khoản Studio nhận tiền mở khoá và dashboard tiền (spec Q52) — DB + BE + FE ✅ (09/12, BE `f82b300e` `336962ec`, FE `6b236533` `74b93a4b`)
+Kiên chốt 09/12: tách cấu hình tài khoản Admin và Studio; Producer/Owner cấu hình, Publisher chỉ xem; tiền mở khoá vào thẳng tài khoản Studio.
+- [x] [DB] Bảng `studio_bank_accounts` (append-only, theo `workspace_id`), cột `payment_transactions.paid_to_studio`. Migration `AddStudioBankAccounts` (chưa chạy trên máy deploy).
+- [x] [BE] `CreateTopup` đơn mở khoá dùng tài khoản Studio nếu đã khai (`paid_to_studio = true`). Duyệt / từ chối tay: tiền vào tài khoản Studio chỉ Producer/Owner Studio, tiền vào tài khoản nền tảng chỉ Admin (`StudioBank.ReviewDeniedReasonAsync`). Quyền theo Studio kiểm trong handler (một người có thể là Publisher ở Studio này, Producer ở Studio khác). Tổng hợp giao dịch thêm `studioAccountRevenueVnd`, `pendingStudioCount`, `byLanguage`.
+- [x] [FE] `shared/features/payments`: `StudioBankAccountCard`, `PaymentLedger`, `StudioPaymentsView` ở `/workspaces/:id/revenue/payments` cho Producer và Publisher (thay `PublisherBankSettingsView` gọi API nền tảng chỉ Admin và bị 403). Admin tab Thanh toán có sổ giao dịch toàn nền tảng. Doanh thu Publisher hiện thêm doanh thu theo ngôn ngữ ấn bản; đổi giá ấn bản đang hẹn giờ bắt buộc lý do như máy chủ.
+- [x] [QA] BE Payments, Publisher, ApiSecurityRatchet, ChapterPublishFlow (184/184). FE payments, publisher, Admin PaymentSettings, StudioRevenueView (52/52). `controllers.service.test.ts` (elementService) lỗi sẵn, không liên quan.
+
+Hợp đồng API:
+
+| Endpoint | Thay đổi |
+|---|---|
+| `GET /api/workspaces/{id}/payments/bank-account` | Mới. `{ current \| null, history[], canEdit }`; Producer/Owner hoặc Publisher của Studio |
+| `PUT /api/workspaces/{id}/payments/bank-account` | Mới. Body như tài khoản nền tảng (`bankBin, bankName, accountNo, accountName, twoFactorCode`); chỉ Producer/Owner, 403 khi chưa bật 2FA |
+| `GET /api/workspaces/{id}/payments` | Bỏ vai toàn cục `Publisher,Admin`: Admin, Producer/Owner, Publisher của Studio. Item thêm `paidToStudio`; summary thêm `studioAccountRevenueVnd`, `pendingStudioCount`, `byLanguage[]` |
+| `POST /api/workspaces/{id}/payments/{tx}/approve\|reject` | Bỏ `[Authorize(Roles=Admin)]`: handler kiểm theo nơi tiền về (403 khi sai người) |
+| `GET /api/platform/payments` | Summary thêm các trường như trên |
+
+Còn mở: màn Doanh thu Studio của Producer (`StudioRevenueView`, `SeriesRevenueView`) vẫn đọc `revenuePending.adapter` (chưa nối API doanh thu); API doanh thu theo thời gian chưa tách ngôn ngữ; chưa có đặt giá hàng loạt theo Series / ngôn ngữ (spec không bắt buộc).
+
 ### GĐ3 · Để sau
 Tách dung lượng sản xuất và phát hành; link R2 ký trực tiếp, CDN (thuộc `RDR`). Gói thuê bao, nhiều Publisher, chia doanh thu: ngoài phạm vi (gói mở Studio một lần làm ở OPS-40).
 
