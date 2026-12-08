@@ -19,19 +19,19 @@ Thứ tự ưu tiên: trung thực → tách file lớn → quét token → i18n
 
 Nợ còn lại: `StudioOverviewView` 1023 dòng, `LandingPageView` 3619 dòng (UIQ-03); `ArtistDeskView` (ART-12).
 
-## 2. Mốc đo (2026-11-11, `trungkien`, không tính `*.test.tsx`)
+## 2. Mốc đo (`trungkien`, không tính `*.test.tsx`)
 
-| Chỉ số | Hiện tại | Mục tiêu |
-|---|---|---|
-| FE `.tsx` > 400 dòng | 29 file > 840 dòng, lớn nhất 4760 | View ≤ 600, component ≤ 400 |
-| Chữ < 12px (`text-[8..11.5px]`) | 1209 chỗ / 122 file | 0 |
-| Màu lệch bảng (zinc, slate, gray, indigo, pink, purple, sky, cyan) | nặng nhất `SeriesBibleView` 134, `ArtworkPanel` 97, `ChapterReviewView` 97, `LetteringWorkspace` 93 | 0 (violet chỉ cho AI) |
-| File dùng `backdrop-blur` | 81 | Chỉ toolbar dính, modal |
-| File dùng `useTranslation` | 15 / 227 | Toàn bộ view, modal |
-| Em dash trong `.tsx` | 92 | 0 trong chữ hiển thị |
-| Mobile `.dart` > 400 dòng | 11, lớn nhất `login_page.dart` 1443 | Màn hình < 500, widget < 350 |
-| Mobile `fontSize` < 12 | 73 | 0 |
-| Mobile `Color(0x..)` ngoài theme | 8 file | 0 |
+| Chỉ số | 2026-11-11 | 2026-12-08 (`ui:check` baseline) | Mục tiêu |
+|---|---|---|---|
+| FE `.tsx` > 600 dòng | 29 file > 840 dòng, lớn nhất 4760 | **87** file > 600 dòng (`longTsx`) | View <= 600, component <= 400 |
+| Chữ < 12px (`text-[8..11.5px]`) | 1209 chỗ / 122 file | **30** chỗ / 15 file (`smallText`) | 0 |
+| Màu lệch bảng (`slate/gray/zinc/neutral` · `indigo/pink/purple/sky/cyan/fuchsia/red`) | nặng nhất `SeriesBibleView` 134, `ArtworkPanel` 97, `ChapterReviewView` 97, `LetteringWorkspace` 93 | **185** / 9 file (`offPaletteNeutral`) · **490** / 66 file (`offPaletteAccent`) | 0 (violet chỉ cho AI) |
+| File dùng `backdrop-blur` | 81 | **24** chỗ / 21 file (`backdropBlur`) | Chỉ header dính, nền sau modal |
+| File dùng `useTranslation` | 15 / 227 | — (xem `i18n:check`) | Toàn bộ view, modal |
+| Emoji / `<div|span onClick>` / `fixed inset-0` | — | **113** emoji (27 file) · **68** `div|span onClick` (48 file) · **6** overlay (5 file) | 0 |
+| Mobile `.dart` > 400 dòng | 11, lớn nhất `login_page.dart` 1443 | — | Màn hình < 500, widget < 350 |
+| Mobile `fontSize` < 12 | 73 | — | 0 |
+| Mobile `Color(0x..)` ngoài theme | 8 file | — | 0 |
 
 ## 3. Task
 
@@ -76,11 +76,9 @@ Nợ còn lại: `StudioOverviewView` 1023 dòng, `LandingPageView` 3619 dòng (
 - [ ] `NotificationCenterView`: tab lọc (Giao việc, Duyệt, Hệ thống), "Đánh dấu đã đọc tất cả", chấm chưa đọc.
 - [ ] `UserProfileView`: thông tin, studio tham gia, bật 2FA, đổi mật khẩu.
 
-#### UIQ-07 · Chốt chặn chống tái phát — FE + tooling · ❌ · cũ GĐ12
-- [ ] ESLint `no-restricted-syntax` chặn `text-[8px]..text-[11px]` và `zinc-`, `slate-`, `gray-`, `indigo-`, `pink-`, `purple-` trong className.
-- [ ] Script `.agents/scripts/slop_scan.ps1` in đúng các chỉ số mục 2.
-- [ ] Thêm checklist mục 5 vào mẫu mô tả merge.
-- [ ] `max-lines` 600 (warning) cho `src/roles/**/views`.
+#### UIQ-07 · Chốt chặn chống tái phát — FE + tooling · ✅ Chuyển sang SLA-02 (`npm run ui:check`) · cũ GĐ12
+- [x] Đã thay `slop_scan.ps1` bằng `npm run ui:check` (`scripts/check-ui.mjs` + `ui-baseline.json` + `ui-allowlist.json`), chặn vi phạm mới của `smallText`, `offPaletteNeutral`, `nonLucideIcon`, `gradientText`, `glowShadow`, `clickableDivSpan`, `customOverlay`, `emoji`, `fakeMetric`; gắn vào `npm run quality` và CI (plan 22 SLA-02).
+- [ ] Gộp thêm luật `bg-orange-6xx` / `border-dashed` ngoài `src/shared/ui/` (UIQ-10e) và ESLint `max-lines` 600 nếu cần.
 
 #### UIQ-08 · Kiểm định cuối — FE · ❌ · UI checklist Phase 4
 - [ ] `typecheck`, `eslint --max-warnings 0`, `npm run build` sạch (test khi user yêu cầu).

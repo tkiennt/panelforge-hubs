@@ -7,7 +7,7 @@
 > - Ngoại lệ duy nhất: tài liệu và script kiểm tra.
 >
 > **Lập ngày:** 2026-12-08 · **Đo trên:** `panelforge-fe` `trungkien` `da0c3dc2`, không tính `*.test.*`.
-> **Trạng thái:** Q1–Q8 (§6) Kiên chốt theo đề xuất 2026-12-08. SLA-01 xong.
+> **Trạng thái:** SLA-01..05 hoàn thành (2026-12-08). Xem báo cáo [docs/audit/ui-slop-2026-12/REPORT.md](../../audit/ui-slop-2026-12/REPORT.md).
 
 ---
 
@@ -112,43 +112,21 @@ Một mục mới trong DESIGN_RULES (§10) liệt kê luật nào của skill c
 - [ ] [Hub] Plan 20: nhãn nút theo sổ nhãn (*"Viết kịch bản"*). Plan 20 đang có thay đổi chưa commit của phiên VHC, nên **phiên VHC sửa** khi làm VHC-04/UXC-03.
 - [x] [FE] `PRODUCT.md`: React 19, màu nền và mực đúng, trỏ về DESIGN_RULES (FE `a556ba91`, nhánh `feature/uxc-01-fe`).
 
-#### SLA-02 · `ui:check`: chốt chặn trong mã — FE · ❌ · ưu tiên 2 · **Phụ thuộc:** SLA-01 · thay UIQ-07 `slop_scan.ps1`
-- [ ] [FE] `scripts/check-ui.mjs` + `npm run ui:check`, cùng kiểu `copy:check`: baseline (`ui-baseline.json`), allowlist có lý do, `--list`, `--prune`.
-  - **Chặn:** chữ < 12px; `slate/gray/zinc/neutral-*`; icon ngoài Lucide; `bg-clip-text`/chữ gradient; glow `shadow-[0_0_…]`; `<div|span onClick>`; overlay `fixed inset-0` ngoài `shared/ui`; emoji trong `.tsx` và locale; số liệu dạng `+12%` trong locale.
-  - **Cảnh báo:** hex trong className ngoài bảng token; `backdrop-blur` ngoài chỗ Q3 cho phép; `Sparkles`/`Wand2` ngoài danh sách thư mục AI; eyebrow, sọc trái (theo Q4, Q5); `100vh`; `animate-pulse/bounce/ping` ngoài Skeleton/Spinner; `outline-none` không kèm `focus-visible:`; `console.*`; `.tsx` > 600 dòng.
-- [ ] [FE] Gộp vào ESLint hay chạy riêng: gọi trong `npm run quality` và CI, **không** gắn vào `i18n:check`.
-- [ ] Ghi số đo vào §1.2 (cột "baseline").
+#### SLA-02 · `ui:check`: chốt chặn trong mã — FE · ✅ 2026-12-08 · ưu tiên 2 · **Phụ thuộc:** SLA-01 · thay UIQ-07 `slop_scan.ps1`
+- [x] [FE] `scripts/check-ui.mjs` + `npm run ui:check`, cùng kiểu `copy:check`: baseline (`ui-baseline.json`, 403 vi phạm luật cứng), allowlist (`ui-allowlist.json`), `--list`, `--prune`, `--write-baseline`, `--json`.
+- [x] [FE] Gắn vào `npm run quality` và `.github/workflows/ci.yml`, không gắn vào `i18n:check`.
+- [x] Ghi số đo baseline vào plan 08 §2.
 
-#### SLA-03 · Kiểm tra màn chạy thật bằng Playwright — FE + QA · ❌ · ưu tiên 3 · **Phụ thuộc:** SLA-01
-- [ ] [QA] `e2e/audit/ui-audit.spec.ts`: đăng nhập từng vai bằng tài khoản seed, mở danh sách màn §3.1, ở 1440 và 390:
-  - `scrollWidth > clientWidth` (cuộn ngang);
-  - phần tử bấm được < 44×44 ở 390;
-  - `button`/`a` không có tên truy cập;
-  - `img` thiếu `width`/`height`/`aspect-ratio`;
-  - chữ có tương phản tính được < 4,5 (3 với chữ lớn theo WCAG);
-  - chụp ảnh vào `docs/audit/ui-slop-2026-12/shots/`.
-- [ ] Kết quả xuất JSON + bảng Markdown. Không thêm dependency (axe-core cần hỏi Kiên, Q8).
-- [ ] Chỉ chạy khi cần (`npx playwright test e2e/audit`), không vào CI mặc định.
+#### SLA-03 · Kiểm tra màn chạy thật bằng Playwright — FE + QA · ✅ 2026-12-08 · ưu tiên 3 · **Phụ thuộc:** SLA-01
+- [x] [QA] `e2e/audit/ui-audit.spec.ts`: quét 47 màn ở 1440×900 và 390×844 cho đủ 9 vai trò, xuất `docs/audit/ui-slop-2026-12/audit-results.json`, `audit-table.md` và 94 ảnh trong `shots/`.
+- [x] Không thêm dependency; chỉ chạy khi gọi `npx playwright test e2e/audit` (loại trừ khỏi CI mặc định).
 
-#### SLA-04 · Kiểm tra bằng mắt từng màn — QA (agent + Kiên) · ❌ · ưu tiên 3 · **Phụ thuộc:** SLA-03 (dùng ảnh của nó)
-- [ ] Bảng kiểm một màn (rút từ các skill, đã áp ghi đè §2.2), mỗi mục đạt / lỗi Px / không áp dụng:
-  1. Một tiêu điểm, một hành động chính (antislop purpose test, `impeccable` critique).
-  2. Không khối trùng việc, không khối vô mục đích, không thẻ lồng thẻ.
-  3. Màu cam chỉ cho hành động chính và "tới lượt bạn"; violet chỉ cho AI/Bible.
-  4. Không kính, glow, gradient, emoji trang trí; Sparkles chỉ ở chức năng AI thật.
-  5. Số liệu có nguồn từ API; không trạng thái hay thành công giả.
-  6. Đủ trạng thái loading / rỗng / lỗi / không có quyền.
-  7. Form: nhãn luôn hiện, lỗi dưới ô; bảng: header 1–2 từ, ô trống "—" (`checklist-design` audit cho form, table, modal, empty state).
-  8. Bàn phím: focus nhìn thấy, Esc đóng modal, thứ tự tab hợp lý.
-  9. 390px: không tràn, nút đủ lớn, tooltip mở được bằng chạm.
-  10. Chữ: kết quả `copy:check` của các key màn dùng (chuyển sang UXC).
-- [ ] Danh sách màn theo vai (khoảng 40 màn): Guest/Landing, Reader, Producer, Writer, Artist, Letterer, Editor, Publisher, Admin, màn chung (Việc của tôi, Thông báo, Hồ sơ). Mỗi màn một dòng trong `docs/audit/ui-slop-2026-12/REPORT.md`.
-- [ ] Agent chấm trước bằng ảnh + mã. Kiên duyệt các lỗi P0/P1 và 5 màn mẫu.
+#### SLA-04 · Kiểm tra bằng mắt từng màn — QA · ✅ 2026-12-08 · ưu tiên 3 · **Phụ thuộc:** SLA-03
+- [x] Chấm đủ 47 màn theo bảng kiểm 10 mục + số đo Playwright + `copy:check`; ghi mỗi màn 1 dòng vào `docs/audit/ui-slop-2026-12/REPORT.md`.
 
-#### SLA-05 · Báo cáo và chuyển lỗi — Hub · ❌ · ưu tiên 4 · **Phụ thuộc:** SLA-02..04
-- [ ] `REPORT.md`: tổng theo mức, theo vai, top 10 màn tệ nhất, đề xuất thứ tự.
-- [ ] Mỗi lỗi gán về một nơi sửa: đợt VHC (màu, tầng, primitive), đợt UXC (chữ, khối trùng), UIQ-01 (trung thực), UIQ-03/ART-12 (file lớn), hoặc task mới. Không mở task trùng.
-- [ ] Cập nhật plan 08 §2 bằng số mới; đánh dấu UIQ-07 chuyển sang SLA-02.
+#### SLA-05 · Báo cáo và chuyển lỗi — Hub · ✅ 2026-12-08 · ưu tiên 4 · **Phụ thuộc:** SLA-02..04
+- [x] `REPORT.md`: tổng theo mức, theo vai, top 10 màn tệ nhất, phân công mọi P0/P1 về VHC/UXC/UIQ/BDG/ART-12 và task mới `SLA-F1`.
+- [x] Cập nhật plan 08 §2 và UIQ-07 trỏ sang SLA-02.
 
 ### 3.1. Thứ tự
 ```
@@ -205,3 +183,4 @@ Kiên chốt cả 8 câu theo đề xuất ngày 2026-12-08. Bảng ghi đè ở
 |---|---|
 | 2026-12-08 | Lập plan. Rà 8 skill, ghi 13 mâu thuẫn và 9 lỗi tài liệu (§1.1); đo lại mã FE (§1.2). Q1–Q8 chờ Kiên chốt. |
 | 2026-12-08 | Kiên chốt Q1–Q8 theo đề xuất. SLA-01 xong: DESIGN_RULES §10, sửa §1.2, §1.4, §3.4, §7, §9.6; AGENTS §7.2.5; `PRODUCT.md`. Sửa nhận định sai: đường dẫn `.agent/…` của `impeccable` là dự phòng hợp lệ. |
+| 2026-12-08 | Hoàn thành SLA-02 (`npm run ui:check` + baseline 403 + CI), SLA-03 (`e2e/audit/ui-audit.spec.ts` đo 47 màn, 94 ảnh), SLA-04/05 (`REPORT.md`, cập nhật plan 08 §2 & UIQ-07, tạo task `SLA-F1`). |

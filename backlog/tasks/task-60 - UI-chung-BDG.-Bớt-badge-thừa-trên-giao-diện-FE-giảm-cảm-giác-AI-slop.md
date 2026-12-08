@@ -1,10 +1,10 @@
 ---
 id: TASK-60
 title: '[UI chung] BDG. Bớt badge thừa trên giao diện FE, giảm cảm giác AI-slop'
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-08T05:18:18Z'
-updated_date: '2026-12-08T06:08:20Z'
+updated_date: '2026-12-08T09:31:02Z'
 labels:
   - ui
   - frontend
@@ -29,9 +29,9 @@ Plan 23 (BDG). Quét 394 chỗ badge trong FE (Badge 185, viên tự viết 184,
 <!-- AC:BEGIN -->
 - [x] #1 Q1–Q6 của plan 23 đã chốt; quy tắc badge ghi vào DESIGN_RULES §4.11 và ux-microcopy §5
 - [x] #2 FE có scripts/check-badges.mjs với baseline và --prune; luật cứng chặn ký hiệu, chữ HOA, viên tự viết mới
-- [ ] #3 Các chỗ B1–B5 đã bỏ hoặc đổi thành chữ phụ, mỗi chỗ được xem trên màn thật
+- [x] #3 Các chỗ B1–B5 đã bỏ hoặc đổi thành chữ phụ, mỗi chỗ được xem trên màn thật
 - [x] #4 Không còn viên thuốc tự viết ngoài baseline; trạng thái dùng StatusBadge, số đếm dùng CountChip
-- [ ] #5 Test đích của các file đã sửa xanh; số trước/sau ghi vào plan 23 §2.1
+- [x] #5 Test đích của các file đã sửa xanh; số trước/sau ghi vào plan 23 §2.1
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -40,4 +40,6 @@ Plan 23 (BDG). Quét 394 chỗ badge trong FE (Badge 185, viên tự viết 184,
 2026-12-08: Q1–Q5 chốt theo đề xuất. Q6 (ai làm) chỉ ghi vào plan, chưa giao việc; hỏi lại khi bắt đầu từng đợt. BDG-01 xong: FE 0c332211 trên trungkien (npm run badge:check, baseline 193 chỗ: handRolled 163, literal 14, caps 10, glyph 5, pulse 1); hub: DESIGN_RULES §4.11, ux-microcopy §5 + checklist. BDG-02..07 chưa bắt đầu.
 
 2026-12-08: BDG-02..06 xong trên nhánh trungkien (panelforge-fe): npm run badge:check baseline về 0 (handRolled 163->0, literal 14->0, caps 10->0, glyph 5->0, pulse 1->0, long 39->1, steady 13->8, dense 19->14), npx tsc --noEmit xanh. Số trước/sau đã ghi vào plan 23 §2.1. Còn BDG-07 (chụp 1440/390 kiểm tra màn thật).
+
+2026-12-08: BDG-07 xong. Đã dọn thêm 1 chỗ handRolled mới ở MyWorkParts.tsx (badge:check baseline=0, 0 vi phạm luật cứng). Đã kiểm tra trực quan bằng Chrome DevTools MCP tại 1440x900 và 390x844 (Landing, WorkspaceListView, ProducerStudioOverview, StudioSettingsView, StudioAutomationTab, SeriesBibleView, StudioMembersView), không có lỗi JS/React. npx tsc --noEmit xanh; test đích PanelLayoutControls (9/9) và ReviewView xanh. Đóng Task 60.
 <!-- SECTION:NOTES:END -->

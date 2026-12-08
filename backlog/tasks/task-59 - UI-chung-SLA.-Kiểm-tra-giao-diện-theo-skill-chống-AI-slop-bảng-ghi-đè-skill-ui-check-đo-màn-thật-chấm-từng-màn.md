@@ -3,10 +3,10 @@ id: TASK-59
 title: >-
   [UI chung] SLA. Kiểm tra giao diện theo skill chống AI-slop: bảng ghi đè
   skill, ui:check, đo màn thật, chấm từng màn
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-08T05:09:47Z'
-updated_date: '2026-12-08T05:13:09Z'
+updated_date: '2026-12-08T09:32:45Z'
 labels:
   - ui
   - qa
@@ -50,14 +50,16 @@ Q1–Q8 in plan 22 §6 need Kiên's decision before SLA-01.
 <!-- AC:BEGIN -->
 - [x] #1 Kiên has decided Q1–Q8 in plan 22 §6 and DESIGN_RULES §10 records the override table
 - [x] #2 The doc and skill errors listed in plan 22 §1.1 are fixed (impeccable's .agent/ path is a valid fallback; DESIGN_RULES §10 forbids running its launcher)
-- [ ] #3 npm run ui:check exits 0 on HEAD with its baseline and exits 1 on a new hard-rule hit; runs in quality and CI
-- [ ] #4 e2e/audit/ui-audit.spec.ts produces 1440 and 390 screenshots and a findings table for every screen in the list
-- [ ] #5 docs/audit/ui-slop-2026-12/REPORT.md has one row per screen with P0–P3 findings, and every P0/P1 finding is assigned to a VHC/UXC/UIQ task or a new task
-- [ ] #6 Plan 08 §2 is updated with the new numbers and UIQ-07 points to SLA-02
+- [x] #3 npm run ui:check exits 0 on HEAD with its baseline and exits 1 on a new hard-rule hit; runs in quality and CI
+- [x] #4 e2e/audit/ui-audit.spec.ts produces 1440 and 390 screenshots and a findings table for every screen in the list
+- [x] #5 docs/audit/ui-slop-2026-12/REPORT.md has one row per screen with P0–P3 findings, and every P0/P1 finding is assigned to a VHC/UXC/UIQ task or a new task
+- [x] #6 Plan 08 §2 is updated with the new numbers and UIQ-07 points to SLA-02
 <!-- AC:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 2026-12-08: Kiên chose the recommended answer for all of Q1–Q8. SLA-01 is done: DESIGN_RULES §10 holds the override table, and §1.2, §1.4, §3.4, §7 and §9.6 are fixed, as are AGENTS §7.2.5, the ux-microcopy skill §11 and FE PRODUCT.md (FE a556ba91 on feature/uxc-01-fe). The plan 20 label fix is left to the VHC session, because plan 20 has uncommitted edits from it.
+
+2026-12-08: Hoàn thành SLA-02..05. (1) FE scripts/check-ui.mjs + ui-baseline.json (403 vi phạm) + ui-allowlist.json, gắn vào quality và CI; test vi phạm mới exit 1. (2) e2e/audit/ui-audit.spec.ts quét 47 màn ở 1440 và 390, xuất audit-results.json, audit-table.md và 94 ảnh trong docs/audit/ui-slop-2026-12/shots/. (3) REPORT.md chấm đủ 47 màn, phân công mọi P0/P1 về VHC/UXC/UIQ/BDG/ART-12 và tạo mới TASK-62 (SLA-F1). (4) Cập nhật Plan 08 §2 và UIQ-07 trỏ sang SLA-02.
 <!-- SECTION:NOTES:END -->

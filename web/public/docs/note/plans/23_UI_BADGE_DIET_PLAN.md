@@ -187,3 +187,4 @@ Kiên chốt 2026-12-08: Q1–Q5 theo đề xuất. Q6 chỉ ghi vào plan, chư
 | 2026-12-08 | Q1–Q5 chốt theo đề xuất; Q6 chỉ ghi nhận, chưa giao việc |
 | 2026-12-08 | BDG-01 xong: DESIGN_RULES §4.11, `ux-microcopy` §5 và checklist; FE `scripts/check-badges.mjs`, `badge-baseline.json` (193), `badge-allowlist.json`, `npm run badge:check`, dòng README |
 | 2026-12-08 | BDG-02..06 xong: dọn toàn bộ `handRolled` (163→0), `literal` (14→0), `caps` (10→0), `glyph` (5→0), `pulse` (1→0), `long` (39→1), `steady` (13→8), `dense` (19→14); `badge:check` baseline còn **0**; `tsc --noEmit` xanh |
+| 2026-12-08 | BDG-07 xong: xử lý nốt `MyWorkParts.tsx` (`handRolled` về 0); kiểm tra trực quan qua Chrome DevTools MCP ở 1440×900 và 390×844 trên Landing, `WorkspaceListView`, `ProducerStudioOverview`, `StudioSettingsView`, `StudioAutomationTab`, `SeriesBibleView`, `StudioMembersView` (không lỗi render JS/React); hoàn thành Task 60 |

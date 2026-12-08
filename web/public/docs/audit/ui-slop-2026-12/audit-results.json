@@ -1,0 +1,3741 @@
+[
+  {
+    "id": "01-guest-landing",
+    "name": "Landing Page",
+    "url": "/",
+    "role": "Guest",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 49,
+          "samples": [
+            "a(\"PanelForge\") 125x28",
+            "a(\"Khám phá\") 93x28",
+            "button(\"Thể loại\") 97x28",
+            "a(\"Mở Studio & Bảng giá\") 173x28",
+            "input.h-9.w-full.rounded-full 224x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 9,
+          "samples": [
+            "\"Mua gói & Mở Studio\" (1.07 < 4.5)",
+            "\"Manga RTL\" (1.00 < 4.5)",
+            "\"Webtoon dọc\" (1.04 < 4.5)",
+            "\"Manga RTL\" (1.08 < 4.5)",
+            "\"Manga RTL\" (1.01 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/01-guest-landing-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 35,
+          "samples": [
+            "a(\"PanelForge\") 125x28",
+            "button[nav-open-studio](\"Mở Studio\") 107x36",
+            "button.grid.size-9.place-items-center 36x36",
+            "button(\"Xem bảng giá\") 96x20",
+            "button(\"Mở khoá trọn bộ\") 132x20"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 9,
+          "samples": [
+            "\"Mua gói & Mở Studio\" (1.07 < 4.5)",
+            "\"Manga RTL\" (1.00 < 4.5)",
+            "\"Webtoon dọc\" (1.04 < 4.5)",
+            "\"Manga RTL\" (1.08 < 4.5)",
+            "\"Manga RTL\" (1.01 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/01-guest-landing-390.png"
+      }
+    ]
+  },
+  {
+    "id": "02-guest-login",
+    "name": "Login",
+    "url": "/login",
+    "role": "Guest",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/login",
+        "scrollWidth": 1425,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 56,
+          "samples": [
+            "a(\"PanelForge\") 125x28",
+            "a(\"Khám phá\") 93x28",
+            "button(\"Thể loại\") 97x28",
+            "a(\"Mở Studio & Bảng giá\") 173x28",
+            "input.h-9.w-full.rounded-full 224x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 10,
+          "samples": [
+            "\"Mua gói & Mở Studio\" (1.07 < 4.5)",
+            "\"Manga RTL\" (1.00 < 4.5)",
+            "\"Webtoon dọc\" (1.04 < 4.5)",
+            "\"Manga RTL\" (1.08 < 4.5)",
+            "\"Manga RTL\" (1.01 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/02-guest-login-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/login",
+        "scrollWidth": 375,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 42,
+          "samples": [
+            "a(\"PanelForge\") 125x28",
+            "button[nav-open-studio](\"Mở Studio\") 107x36",
+            "button.grid.size-9.place-items-center 36x36",
+            "button(\"Xem bảng giá\") 96x20",
+            "button(\"Mở khoá trọn bộ\") 132x20"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 10,
+          "samples": [
+            "\"Mua gói & Mở Studio\" (1.07 < 4.5)",
+            "\"Manga RTL\" (1.00 < 4.5)",
+            "\"Webtoon dọc\" (1.04 < 4.5)",
+            "\"Manga RTL\" (1.08 < 4.5)",
+            "\"Manga RTL\" (1.01 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/02-guest-login-390.png"
+      }
+    ]
+  },
+  {
+    "id": "03-guest-register",
+    "name": "Register",
+    "url": "/register",
+    "role": "Guest",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/register",
+        "scrollWidth": 1425,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 61,
+          "samples": [
+            "a(\"PanelForge\") 125x28",
+            "a(\"Khám phá\") 93x28",
+            "button(\"Thể loại\") 97x28",
+            "a(\"Mở Studio & Bảng giá\") 173x28",
+            "input.h-9.w-full.rounded-full 224x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 10,
+          "samples": [
+            "\"Mua gói & Mở Studio\" (1.07 < 4.5)",
+            "\"Manga RTL\" (1.00 < 4.5)",
+            "\"Webtoon dọc\" (1.04 < 4.5)",
+            "\"Manga RTL\" (1.08 < 4.5)",
+            "\"Manga RTL\" (1.01 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/03-guest-register-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/register",
+        "scrollWidth": 375,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 48,
+          "samples": [
+            "a(\"PanelForge\") 125x28",
+            "button[nav-open-studio](\"Mở Studio\") 107x36",
+            "button.grid.size-9.place-items-center 36x36",
+            "button(\"Xem bảng giá\") 96x20",
+            "button(\"Mở khoá trọn bộ\") 132x20"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 10,
+          "samples": [
+            "\"Mua gói & Mở Studio\" (1.07 < 4.5)",
+            "\"Manga RTL\" (1.00 < 4.5)",
+            "\"Webtoon dọc\" (1.04 < 4.5)",
+            "\"Manga RTL\" (1.08 < 4.5)",
+            "\"Manga RTL\" (1.01 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/03-guest-register-390.png"
+      }
+    ]
+  },
+  {
+    "id": "04-guest-terms",
+    "name": "Terms",
+    "url": "/terms",
+    "role": "Guest",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/terms",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 15,
+          "samples": [
+            "a(\"PanelForge\") 127x28",
+            "button[lang-btn-vi](\"VI\") 32x24",
+            "button[lang-btn-en](\"EN\") 37x24",
+            "a(\"Về trang chủ\") 111x20",
+            "a(\"1.Dịch vụ\") 220x20"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 3,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"10\" (4.10 < 4.5)",
+            "\"11\" (4.10 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/04-guest-terms-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/terms",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 4,
+          "samples": [
+            "a(\"PanelForge\") 127x28",
+            "button[lang-btn-vi](\"VI\") 32x24",
+            "button[lang-btn-en](\"EN\") 37x24",
+            "a(\"Về trang chủ\") 111x20"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 3,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"10\" (4.10 < 4.5)",
+            "\"11\" (4.10 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/04-guest-terms-390.png"
+      }
+    ]
+  },
+  {
+    "id": "05-guest-catalog",
+    "name": "Public Catalog",
+    "url": "/catalog",
+    "role": "Guest",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/catalog",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 25,
+          "samples": [
+            "a(\"PanelForge\") 129x32",
+            "a(\"Truyện\") 87x36",
+            "a(\"Bảng giá\") 99x36",
+            "button(\"Đăng nhập\") 103x34",
+            "button(\"Trang chủ\") 83x40"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 14,
+          "samples": [
+            "\"Truyện\" (3.56 < 4.5)",
+            "\"Bảng giá\" (4.12 < 4.5)",
+            "\"Đăng nhập\" (3.56 < 4.5)",
+            "\"Xem tất cả\" (3.36 < 4.5)",
+            "\"Hoàn thành\" (3.49 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/05-guest-catalog-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/catalog",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 25,
+          "samples": [
+            "a(\"PanelForge\") 32x32",
+            "a(\"Truyện\") 36x36",
+            "a(\"Bảng giá\") 36x36",
+            "button(\"Đăng nhập\") 103x34",
+            "button(\"Trang chủ\") 83x40"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 14,
+          "samples": [
+            "\"Truyện\" (3.56 < 4.5)",
+            "\"Bảng giá\" (4.12 < 4.5)",
+            "\"Đăng nhập\" (3.56 < 4.5)",
+            "\"Xem tất cả\" (3.36 < 4.5)",
+            "\"Hoàn thành\" (3.49 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/05-guest-catalog-390.png"
+      }
+    ]
+  },
+  {
+    "id": "06-guest-pricing",
+    "name": "Pricing",
+    "url": "/catalog/pricing",
+    "role": "Guest",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/catalog/pricing",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 4,
+          "samples": [
+            "a(\"PanelForge\") 129x32",
+            "a(\"Truyện\") 87x36",
+            "a(\"Bảng giá\") 99x36",
+            "button(\"Đăng nhập\") 103x34"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 3,
+          "samples": [
+            "\"Truyện\" (4.12 < 4.5)",
+            "\"Bảng giá\" (3.56 < 4.5)",
+            "\"Đăng nhập\" (3.56 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/06-guest-pricing-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/catalog/pricing",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 4,
+          "samples": [
+            "a(\"PanelForge\") 32x32",
+            "a(\"Truyện\") 36x36",
+            "a(\"Bảng giá\") 36x36",
+            "button(\"Đăng nhập\") 103x34"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 3,
+          "samples": [
+            "\"Truyện\" (4.12 < 4.5)",
+            "\"Bảng giá\" (3.56 < 4.5)",
+            "\"Đăng nhập\" (3.56 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/06-guest-pricing-390.png"
+      }
+    ]
+  },
+  {
+    "id": "09-reader-library",
+    "name": "Reader Library",
+    "url": "/catalog/library",
+    "role": "Reader",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/catalog/library",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 13,
+          "samples": [
+            "a(\"PanelForge\") 129x32",
+            "a(\"Truyện\") 87x36",
+            "a(\"Bảng giá\") 99x36",
+            "a(\"Thư viện\") 96x36",
+            "a(\"Ví\") 58x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 7,
+          "samples": [
+            "\"Truyện\" (4.12 < 4.5)",
+            "\"Bảng giá\" (4.12 < 4.5)",
+            "\"Thư viện\" (3.56 < 4.5)",
+            "\"Ví\" (4.12 < 4.5)",
+            "\"Thông báo\" (4.12 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/09-reader-library-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/catalog/library",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 13,
+          "samples": [
+            "a(\"PanelForge\") 32x32",
+            "a(\"Truyện\") 36x36",
+            "a(\"Bảng giá\") 36x36",
+            "a(\"Thư viện\") 36x36",
+            "a(\"Ví\") 36x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 7,
+          "samples": [
+            "\"Truyện\" (4.12 < 4.5)",
+            "\"Bảng giá\" (4.12 < 4.5)",
+            "\"Thư viện\" (3.56 < 4.5)",
+            "\"Ví\" (4.12 < 4.5)",
+            "\"Thông báo\" (4.12 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/09-reader-library-390.png"
+      }
+    ]
+  },
+  {
+    "id": "10-reader-wallet",
+    "name": "Reader Wallet",
+    "url": "/catalog/wallet",
+    "role": "Reader",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/catalog/wallet",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 18,
+          "samples": [
+            "a(\"PanelForge\") 129x32",
+            "a(\"Truyện\") 87x36",
+            "a(\"Bảng giá\") 99x36",
+            "a(\"Thư viện\") 96x36",
+            "a(\"Ví\") 58x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 6,
+          "samples": [
+            "\"Truyện\" (4.12 < 4.5)",
+            "\"Bảng giá\" (4.12 < 4.5)",
+            "\"Thư viện\" (4.12 < 4.5)",
+            "\"Ví\" (3.56 < 4.5)",
+            "\"Thông báo\" (4.12 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/10-reader-wallet-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/catalog/wallet",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 18,
+          "samples": [
+            "a(\"PanelForge\") 32x32",
+            "a(\"Truyện\") 36x36",
+            "a(\"Bảng giá\") 36x36",
+            "a(\"Thư viện\") 36x36",
+            "a(\"Ví\") 36x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 6,
+          "samples": [
+            "\"Truyện\" (4.12 < 4.5)",
+            "\"Bảng giá\" (4.12 < 4.5)",
+            "\"Thư viện\" (4.12 < 4.5)",
+            "\"Ví\" (3.56 < 4.5)",
+            "\"Thông báo\" (4.12 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/10-reader-wallet-390.png"
+      }
+    ]
+  },
+  {
+    "id": "11-reader-notifications",
+    "name": "Reader Notifications",
+    "url": "/catalog/notifications",
+    "role": "Reader",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/catalog/notifications",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 13,
+          "samples": [
+            "a(\"PanelForge\") 129x32",
+            "a(\"Truyện\") 87x36",
+            "a(\"Bảng giá\") 99x36",
+            "a(\"Thư viện\") 96x36",
+            "a(\"Ví\") 58x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 6,
+          "samples": [
+            "\"Truyện\" (4.12 < 4.5)",
+            "\"Bảng giá\" (4.12 < 4.5)",
+            "\"Thư viện\" (4.12 < 4.5)",
+            "\"Ví\" (4.12 < 4.5)",
+            "\"Thông báo\" (3.56 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/11-reader-notifications-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/catalog/notifications",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 13,
+          "samples": [
+            "a(\"PanelForge\") 32x32",
+            "a(\"Truyện\") 36x36",
+            "a(\"Bảng giá\") 36x36",
+            "a(\"Thư viện\") 36x36",
+            "a(\"Ví\") 36x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 6,
+          "samples": [
+            "\"Truyện\" (4.12 < 4.5)",
+            "\"Bảng giá\" (4.12 < 4.5)",
+            "\"Thư viện\" (4.12 < 4.5)",
+            "\"Ví\" (4.12 < 4.5)",
+            "\"Thông báo\" (3.56 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/11-reader-notifications-390.png"
+      }
+    ]
+  },
+  {
+    "id": "12-reader-profile",
+    "name": "Reader Profile",
+    "url": "/catalog/profile",
+    "role": "Reader",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/catalog/profile",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 24,
+          "samples": [
+            "a(\"PanelForge\") 129x32",
+            "a(\"Truyện\") 87x36",
+            "a(\"Bảng giá\") 99x36",
+            "a(\"Thư viện\") 96x36",
+            "a(\"Ví\") 58x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 7,
+          "samples": [
+            "\"Truyện\" (4.12 < 4.5)",
+            "\"Bảng giá\" (4.12 < 4.5)",
+            "\"Thư viện\" (4.12 < 4.5)",
+            "\"Ví\" (4.12 < 4.5)",
+            "\"Thông báo\" (4.12 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/12-reader-profile-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/catalog/profile",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 24,
+          "samples": [
+            "a(\"PanelForge\") 32x32",
+            "a(\"Truyện\") 36x36",
+            "a(\"Bảng giá\") 36x36",
+            "a(\"Thư viện\") 36x36",
+            "a(\"Ví\") 36x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 7,
+          "samples": [
+            "\"Truyện\" (4.12 < 4.5)",
+            "\"Bảng giá\" (4.12 < 4.5)",
+            "\"Thư viện\" (4.12 < 4.5)",
+            "\"Ví\" (4.12 < 4.5)",
+            "\"Thông báo\" (4.12 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/12-reader-profile-390.png"
+      }
+    ]
+  },
+  {
+    "id": "13-shared-workspaces",
+    "name": "Workspace List",
+    "url": "/workspaces",
+    "role": "Producer/Shared",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/workspaces",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 47,
+          "samples": [
+            "button[sidebar-rail-toggle-btn].pf-sb-action.w-8.h-8 32x32",
+            "a(\"Việc của tôi\") 231x36",
+            "a(\"Thông báo1\") 231x36",
+            "a(\"Tất cả studio\") 231x36",
+            "a(\"STUDIO 0612›\") 231x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 3,
+          "samples": [
+            "blob:http://localhost:3000/f35",
+            "blob:http://localhost:3000/7c0",
+            "blob:http://localhost:3000/1f4"
+          ]
+        },
+        "lowContrast": {
+          "count": 9,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)",
+            "\"Tạo Studio mới\" (1.06 < 4.5)",
+            "\"Chưa có series\" (1.08 < 4.5)",
+            "\"1 thành viên\" (1.08 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/13-shared-workspaces-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/workspaces",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 39,
+          "samples": [
+            "button[appshell-hamburger-btn].md:hidden.p-2.-ml-2 36x36",
+            "button[account-header-brand](\"PanelForge\") 121x28",
+            "button[lang-btn-vi](\"VI\") 32x24",
+            "button[lang-btn-en](\"EN\") 37x24",
+            "button[notification-bell](\"1\") 36x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 3,
+          "samples": [
+            "blob:http://localhost:3000/f35",
+            "blob:http://localhost:3000/7c0",
+            "blob:http://localhost:3000/1f4"
+          ]
+        },
+        "lowContrast": {
+          "count": 9,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)",
+            "\"Tạo Studio mới\" (1.06 < 4.5)",
+            "\"Chưa có series\" (1.08 < 4.5)",
+            "\"1 thành viên\" (1.08 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/13-shared-workspaces-390.png"
+      }
+    ]
+  },
+  {
+    "id": "14-shared-my-work",
+    "name": "My Work Hub",
+    "url": "/my-work",
+    "role": "Producer/Shared",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/my-work",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 42,
+          "samples": [
+            "button[sidebar-rail-toggle-btn].pf-sb-action.w-8.h-8 32x32",
+            "a(\"Việc của tôi\") 231x36",
+            "a(\"Thông báo1\") 231x36",
+            "a(\"Tất cả studio\") 231x36",
+            "a(\"STUDIO 0612›\") 231x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 2,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/14-shared-my-work-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/my-work",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 34,
+          "samples": [
+            "button[appshell-hamburger-btn].md:hidden.p-2.-ml-2 36x36",
+            "button[account-header-brand](\"PanelForge\") 121x28",
+            "button[lang-btn-vi](\"VI\") 32x24",
+            "button[lang-btn-en](\"EN\") 37x24",
+            "button[notification-bell](\"1\") 36x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 2,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/14-shared-my-work-390.png"
+      }
+    ]
+  },
+  {
+    "id": "15-shared-notifications",
+    "name": "Notification Center",
+    "url": "/notifications",
+    "role": "Producer/Shared",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/notifications",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 47,
+          "samples": [
+            "button[sidebar-rail-toggle-btn].pf-sb-action.w-8.h-8 32x32",
+            "a(\"Việc của tôi\") 231x36",
+            "a(\"Thông báo1\") 231x38",
+            "a(\"Tất cả studio\") 231x36",
+            "a(\"STUDIO 0612›\") 231x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 2,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/15-shared-notifications-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/notifications",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 36,
+          "samples": [
+            "button[appshell-hamburger-btn].md:hidden.p-2.-ml-2 36x36",
+            "button[account-header-brand](\"PanelForge\") 121x28",
+            "button[lang-btn-vi](\"VI\") 32x24",
+            "button[lang-btn-en](\"EN\") 37x24",
+            "button[notification-bell](\"1\") 36x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 2,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/15-shared-notifications-390.png"
+      }
+    ]
+  },
+  {
+    "id": "16-shared-profile",
+    "name": "User Profile",
+    "url": "/profile",
+    "role": "Producer/Shared",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/profile",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 51,
+          "samples": [
+            "button[sidebar-rail-toggle-btn].pf-sb-action.w-8.h-8 32x32",
+            "a(\"Việc của tôi\") 231x36",
+            "a(\"Thông báo1\") 231x36",
+            "a(\"Tất cả studio\") 231x36",
+            "a(\"STUDIO 0612›\") 231x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 2,
+          "samples": [
+            "\"Xem tất cả thông báo\" (3.56 < 4.5)",
+            "\"Đăng xuất\" (4.48 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/16-shared-profile-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/profile",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 43,
+          "samples": [
+            "button[appshell-hamburger-btn].md:hidden.p-2.-ml-2 36x36",
+            "button[account-header-brand](\"PanelForge\") 121x28",
+            "button[lang-btn-vi](\"VI\") 32x24",
+            "button[lang-btn-en](\"EN\") 37x24",
+            "button[notification-bell](\"1\") 36x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 2,
+          "samples": [
+            "\"Xem tất cả thông báo\" (3.56 < 4.5)",
+            "\"Đăng xuất\" (4.48 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/16-shared-profile-390.png"
+      }
+    ]
+  },
+  {
+    "id": "17-producer-resources",
+    "name": "Studio Resources",
+    "url": "/workspaces/resources",
+    "role": "Producer/Shared",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/workspaces/resources",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 11,
+          "samples": [
+            "button(\"Về danh sách Studio\") 145x16",
+            "button(\"Mua thêm\") 107x32",
+            "input.w-full.bg-studio-paper-pure.border 319x38",
+            "input.w-full.bg-studio-paper-pure.border 319x38",
+            "button(\"Lưu phần chia\") 107x32"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 0,
+          "samples": []
+        },
+        "pageErrors": [],
+        "screenshot": "shots/17-producer-resources-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/workspaces/resources",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 11,
+          "samples": [
+            "button(\"Về danh sách Studio\") 145x16",
+            "button(\"Mua thêm\") 107x32",
+            "input.w-full.bg-studio-paper-pure.border 316x38",
+            "input.w-full.bg-studio-paper-pure.border 316x38",
+            "button(\"Lưu phần chia\") 107x32"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 0,
+          "samples": []
+        },
+        "pageErrors": [],
+        "screenshot": "shots/17-producer-resources-390.png"
+      }
+    ]
+  },
+  {
+    "id": "18-producer-studio-overview",
+    "name": "Studio Overview",
+    "url": "/workspaces/b1000000-0000-0000-0000-000000000001",
+    "role": "Producer/Shared",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/workspaces/b1000000-0000-0000-0000-000000000001",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 95,
+          "samples": [
+            "button[sidebar-rail-toggle-btn].pf-sb-action.w-8.h-8 32x32",
+            "a(\"Tổng quan\") 231x36",
+            "a(\"Việc của tôi\") 231x36",
+            "a(\"Lịch\") 231x36",
+            "a(\"Nhân sự6\") 231x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 10,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)",
+            "\"Ch.1\" (3.56 < 4.5)",
+            "\"Ch.2\" (3.56 < 4.5)",
+            "\"Ch.3\" (3.56 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/18-producer-studio-overview-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/workspaces/b1000000-0000-0000-0000-000000000001",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 81,
+          "samples": [
+            "button[appshell-hamburger-btn].md:hidden.p-2.-ml-2 36x36",
+            "button[studio-switcher-trigger](\"KomaForge Studio\") 155x26",
+            "button[lang-btn-vi](\"VI\") 32x24",
+            "button[lang-btn-en](\"EN\") 37x24",
+            "button[notification-bell](\"1\") 36x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 10,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)",
+            "\"Ch.1\" (3.56 < 4.5)",
+            "\"Ch.2\" (3.56 < 4.5)",
+            "\"Ch.3\" (3.56 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/18-producer-studio-overview-390.png"
+      }
+    ]
+  },
+  {
+    "id": "19-producer-studio-board",
+    "name": "Studio Task Board",
+    "url": "/workspaces/b1000000-0000-0000-0000-000000000001/board",
+    "role": "Producer/Shared",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/workspaces/b1000000-0000-0000-0000-000000000001/board",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 61,
+          "samples": [
+            "button[sidebar-rail-toggle-btn].pf-sb-action.w-8.h-8 32x32",
+            "a(\"Tổng quan\") 231x36",
+            "a(\"Việc của tôi\") 231x36",
+            "a(\"Lịch\") 231x36",
+            "a(\"Nhân sự6\") 231x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 2,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/19-producer-studio-board-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/workspaces/b1000000-0000-0000-0000-000000000001/board",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 48,
+          "samples": [
+            "button[appshell-hamburger-btn].md:hidden.p-2.-ml-2 36x36",
+            "button[studio-switcher-overview-link](\"KomaForge Studio\") 130x24",
+            "button[studio-switcher-trigger].shrink-0.p-1.rounded-md 26x26",
+            "button[lang-btn-vi](\"VI\") 32x24",
+            "button[lang-btn-en](\"EN\") 37x24"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 2,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/19-producer-studio-board-390.png"
+      }
+    ]
+  },
+  {
+    "id": "20-producer-studio-schedule",
+    "name": "Studio Schedule",
+    "url": "/workspaces/b1000000-0000-0000-0000-000000000001/schedule",
+    "role": "Producer/Shared",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/workspaces/b1000000-0000-0000-0000-000000000001/schedule",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 46,
+          "samples": [
+            "button[sidebar-rail-toggle-btn].pf-sb-action.w-8.h-8 32x32",
+            "a(\"Tổng quan\") 231x36",
+            "a(\"Việc của tôi\") 231x36",
+            "a(\"Lịch\") 231x36",
+            "a(\"Nhân sự6\") 231x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 3,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)",
+            "\"Hôm nay\" (2.80 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/20-producer-studio-schedule-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/workspaces/b1000000-0000-0000-0000-000000000001/schedule",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 33,
+          "samples": [
+            "button[appshell-hamburger-btn].md:hidden.p-2.-ml-2 36x36",
+            "button[studio-switcher-overview-link](\"KomaForge Studio\") 130x24",
+            "button[studio-switcher-trigger].shrink-0.p-1.rounded-md 26x26",
+            "button[lang-btn-vi](\"VI\") 32x24",
+            "button[lang-btn-en](\"EN\") 37x24"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 3,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)",
+            "\"Hôm nay\" (2.80 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/20-producer-studio-schedule-390.png"
+      }
+    ]
+  },
+  {
+    "id": "21-producer-studio-members",
+    "name": "Studio Members",
+    "url": "/workspaces/b1000000-0000-0000-0000-000000000001/members",
+    "role": "Producer/Shared",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/workspaces/b1000000-0000-0000-0000-000000000001/members",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 69,
+          "samples": [
+            "button[sidebar-rail-toggle-btn].pf-sb-action.w-8.h-8 32x32",
+            "a(\"Tổng quan\") 231x36",
+            "a(\"Việc của tôi\") 231x36",
+            "a(\"Lịch\") 231x36",
+            "a(\"Nhân sự6\") 231x38"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 11,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)",
+            "\"+ Mời thành viên\" (2.80 < 4.5)",
+            "\"Tất cả\" (1.20 < 4.5)",
+            "\"vạch = 8 việc\" (4.35 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/21-producer-studio-members-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/workspaces/b1000000-0000-0000-0000-000000000001/members",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 56,
+          "samples": [
+            "button[appshell-hamburger-btn].md:hidden.p-2.-ml-2 36x36",
+            "button[studio-switcher-overview-link](\"KomaForge Studio\") 130x24",
+            "button[studio-switcher-trigger].shrink-0.p-1.rounded-md 26x26",
+            "button[lang-btn-vi](\"VI\") 32x24",
+            "button[lang-btn-en](\"EN\") 37x24"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 11,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)",
+            "\"+ Mời thành viên\" (2.80 < 4.5)",
+            "\"Tất cả\" (1.20 < 4.5)",
+            "\"vạch = 8 việc\" (4.35 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/21-producer-studio-members-390.png"
+      }
+    ]
+  },
+  {
+    "id": "22-producer-studio-settings",
+    "name": "Studio Settings",
+    "url": "/workspaces/b1000000-0000-0000-0000-000000000001/settings",
+    "role": "Producer/Shared",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/workspaces/b1000000-0000-0000-0000-000000000001/settings",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 52,
+          "samples": [
+            "button[sidebar-rail-toggle-btn].pf-sb-action.w-8.h-8 32x32",
+            "a(\"Tổng quan\") 231x36",
+            "a(\"Việc của tôi\") 231x36",
+            "a(\"Lịch\") 231x36",
+            "a(\"Nhân sự6\") 231x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 3,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)",
+            "\"Lưu cài đặt\" (1.20 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/22-producer-studio-settings-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/workspaces/b1000000-0000-0000-0000-000000000001/settings",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 39,
+          "samples": [
+            "button[appshell-hamburger-btn].md:hidden.p-2.-ml-2 36x36",
+            "button[studio-switcher-overview-link](\"KomaForge Studio\") 130x24",
+            "button[studio-switcher-trigger].shrink-0.p-1.rounded-md 26x26",
+            "button[lang-btn-vi](\"VI\") 32x24",
+            "button[lang-btn-en](\"EN\") 37x24"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 3,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)",
+            "\"Lưu cài đặt\" (1.20 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/22-producer-studio-settings-390.png"
+      }
+    ]
+  },
+  {
+    "id": "23-producer-studio-revenue",
+    "name": "Studio Revenue",
+    "url": "/workspaces/b1000000-0000-0000-0000-000000000001/revenue",
+    "role": "Producer/Shared",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/workspaces/b1000000-0000-0000-0000-000000000001/revenue",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 61,
+          "samples": [
+            "button[sidebar-rail-toggle-btn].pf-sb-action.w-8.h-8 32x32",
+            "a(\"Tổng quan\") 231x36",
+            "a(\"Việc của tôi\") 231x36",
+            "a(\"Lịch\") 231x36",
+            "a(\"Nhân sự6\") 231x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 2,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/23-producer-studio-revenue-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/workspaces/b1000000-0000-0000-0000-000000000001/revenue",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 47,
+          "samples": [
+            "button[appshell-hamburger-btn].md:hidden.p-2.-ml-2 36x36",
+            "button[studio-switcher-overview-link](\"KomaForge Studio\") 130x24",
+            "button[studio-switcher-trigger].shrink-0.p-1.rounded-md 26x26",
+            "button[lang-btn-vi](\"VI\") 32x24",
+            "button[lang-btn-en](\"EN\") 37x24"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 2,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/23-producer-studio-revenue-390.png"
+      }
+    ]
+  },
+  {
+    "id": "24-producer-series-overview",
+    "name": "Producer Series Overview",
+    "url": "/workspaces/b1000000-0000-0000-0000-000000000001/series/b2000000-0000-0000-0000-000000000001/overview",
+    "role": "Producer/Shared",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/workspaces/b1000000-0000-0000-0000-000000000001/series/b2000000-0000-0000-0000-000000000001/overview",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 46,
+          "samples": [
+            "button[sidebar-rail-toggle-btn].pf-sb-action.w-8.h-8 32x32",
+            "a(\"Tổng quan series\") 231x36",
+            "a(\"Series Bible\") 231x36",
+            "a(\"AI sinh ảnh\") 231x36",
+            "a(\"Nhân sự\") 231x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 3,
+          "samples": [
+            "\"TG\" (2.87 < 4.5)",
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/24-producer-series-overview-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/workspaces/b1000000-0000-0000-0000-000000000001/series/b2000000-0000-0000-0000-000000000001/overview",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 37,
+          "samples": [
+            "button[appshell-hamburger-btn].md:hidden.p-2.-ml-2 36x36",
+            "button[studio-switcher-overview-link](\"KomaForge Studio\") 130x24",
+            "button[studio-switcher-trigger].shrink-0.p-1.rounded-md 26x26",
+            "button[lang-btn-vi](\"VI\") 32x24",
+            "button[lang-btn-en](\"EN\") 37x24"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 2,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/24-producer-series-overview-390.png"
+      }
+    ]
+  },
+  {
+    "id": "25-producer-series-production",
+    "name": "Producer Chapter Production",
+    "url": "/workspaces/b1000000-0000-0000-0000-000000000001/series/b2000000-0000-0000-0000-000000000001/production",
+    "role": "Producer/Shared",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/workspaces/b1000000-0000-0000-0000-000000000001/series/b2000000-0000-0000-0000-000000000001/production?chapter=da9b408d-1bd6-45b5-9bf2-5d7c197cad10&tab=read",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 59,
+          "samples": [
+            "button[sidebar-rail-toggle-btn].pf-sb-action.w-8.h-8 32x32",
+            "a(\"Tổng quan series\") 231x36",
+            "a(\"Series Bible\") 231x36",
+            "a(\"AI sinh ảnh\") 231x36",
+            "a(\"Nhân sự\") 231x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 3,
+          "samples": [
+            "\"TG\" (2.87 < 4.5)",
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/25-producer-series-production-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/workspaces/b1000000-0000-0000-0000-000000000001/series/b2000000-0000-0000-0000-000000000001/production?chapter=da9b408d-1bd6-45b5-9bf2-5d7c197cad10&tab=read",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 50,
+          "samples": [
+            "button[appshell-hamburger-btn].md:hidden.p-2.-ml-2 36x36",
+            "button[studio-switcher-overview-link](\"KomaForge Studio\") 130x24",
+            "button[studio-switcher-trigger].shrink-0.p-1.rounded-md 26x26",
+            "button(\"Trang Giấy Trắng\") 16x24",
+            "button(\"Sản xuất chương\") 16x24"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 2,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/25-producer-series-production-390.png"
+      }
+    ]
+  },
+  {
+    "id": "26-producer-series-bible",
+    "name": "Producer Series Bible",
+    "url": "/workspaces/b1000000-0000-0000-0000-000000000001/series/b2000000-0000-0000-0000-000000000001/bible",
+    "role": "Producer/Shared",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/workspaces/b1000000-0000-0000-0000-000000000001/series/b2000000-0000-0000-0000-000000000001/bible",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 50,
+          "samples": [
+            "button[sidebar-rail-toggle-btn].pf-sb-action.w-8.h-8 32x32",
+            "a(\"Tổng quan series\") 231x36",
+            "a(\"Series Bible\") 231x36",
+            "a(\"AI sinh ảnh\") 231x36",
+            "a(\"Nhân sự\") 231x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 4,
+          "samples": [
+            "\"TG\" (2.87 < 4.5)",
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)",
+            "\"Tất cả\" (1.20 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/26-producer-series-bible-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/workspaces/b1000000-0000-0000-0000-000000000001/series/b2000000-0000-0000-0000-000000000001/bible",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 41,
+          "samples": [
+            "button[appshell-hamburger-btn].md:hidden.p-2.-ml-2 36x36",
+            "button[studio-switcher-overview-link](\"KomaForge Studio\") 130x24",
+            "button[studio-switcher-trigger].shrink-0.p-1.rounded-md 26x26",
+            "button(\"Trang Giấy Trắng\") 16x24",
+            "button[lang-btn-vi](\"VI\") 32x24"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 3,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)",
+            "\"Tất cả\" (1.20 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/26-producer-series-bible-390.png"
+      }
+    ]
+  },
+  {
+    "id": "27-producer-series-crew",
+    "name": "Producer Series Crew",
+    "url": "/workspaces/b1000000-0000-0000-0000-000000000001/series/b2000000-0000-0000-0000-000000000001/crew",
+    "role": "Producer/Shared",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/workspaces/b1000000-0000-0000-0000-000000000001/series/b2000000-0000-0000-0000-000000000001/crew",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 43,
+          "samples": [
+            "button[sidebar-rail-toggle-btn].pf-sb-action.w-8.h-8 32x32",
+            "a(\"Tổng quan series\") 231x36",
+            "a(\"Series Bible\") 231x36",
+            "a(\"AI sinh ảnh\") 231x36",
+            "a(\"Nhân sự\") 231x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 5,
+          "samples": [
+            "\"TG\" (2.87 < 4.5)",
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)",
+            "\"AP\" (1.00 < 4.5)",
+            "\"Không có dữ liệu\" (4.35 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/27-producer-series-crew-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/workspaces/b1000000-0000-0000-0000-000000000001/series/b2000000-0000-0000-0000-000000000001/crew",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 34,
+          "samples": [
+            "button[appshell-hamburger-btn].md:hidden.p-2.-ml-2 36x36",
+            "button[studio-switcher-overview-link](\"KomaForge Studio\") 130x24",
+            "button[studio-switcher-trigger].shrink-0.p-1.rounded-md 26x26",
+            "button(\"Trang Giấy Trắng\") 16x24",
+            "button[lang-btn-vi](\"VI\") 32x24"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 4,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)",
+            "\"AP\" (1.00 < 4.5)",
+            "\"Không có dữ liệu\" (4.35 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/27-producer-series-crew-390.png"
+      }
+    ]
+  },
+  {
+    "id": "28-producer-series-ai-images",
+    "name": "Producer AI Images",
+    "url": "/workspaces/b1000000-0000-0000-0000-000000000001/series/b2000000-0000-0000-0000-000000000001/ai-images",
+    "role": "Producer/Shared",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/workspaces/b1000000-0000-0000-0000-000000000001/series/b2000000-0000-0000-0000-000000000001/ai-images",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 52,
+          "samples": [
+            "button[sidebar-rail-toggle-btn].pf-sb-action.w-8.h-8 32x32",
+            "a(\"Tổng quan series\") 231x36",
+            "a(\"Series Bible\") 231x36",
+            "a(\"AI sinh ảnh\") 231x36",
+            "a(\"Nhân sự\") 231x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 4,
+          "samples": [
+            "\"TG\" (2.87 < 4.5)",
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)",
+            "\"Duyệt trang\" (1.00 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/28-producer-series-ai-images-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/workspaces/b1000000-0000-0000-0000-000000000001/series/b2000000-0000-0000-0000-000000000001/ai-images",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 38,
+          "samples": [
+            "button[appshell-hamburger-btn].md:hidden.p-2.-ml-2 36x36",
+            "button[studio-switcher-overview-link](\"KomaForge Studio\") 130x24",
+            "button[studio-switcher-trigger].shrink-0.p-1.rounded-md 26x26",
+            "button[lang-btn-vi](\"VI\") 32x24",
+            "button[lang-btn-en](\"EN\") 37x24"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 3,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)",
+            "\"Duyệt trang\" (1.00 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/28-producer-series-ai-images-390.png"
+      }
+    ]
+  },
+  {
+    "id": "29-producer-series-settings",
+    "name": "Producer Series Settings",
+    "url": "/workspaces/b1000000-0000-0000-0000-000000000001/series/b2000000-0000-0000-0000-000000000001/settings",
+    "role": "Producer/Shared",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/workspaces/b1000000-0000-0000-0000-000000000001/series/b2000000-0000-0000-0000-000000000001/settings",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 55,
+          "samples": [
+            "button[sidebar-rail-toggle-btn].pf-sb-action.w-8.h-8 32x32",
+            "a(\"Tổng quan series\") 231x36",
+            "a(\"Series Bible\") 231x36",
+            "a(\"AI sinh ảnh\") 231x36",
+            "a(\"Nhân sự\") 231x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 3,
+          "samples": [
+            "\"TG\" (2.87 < 4.5)",
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/29-producer-series-settings-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/workspaces/b1000000-0000-0000-0000-000000000001/series/b2000000-0000-0000-0000-000000000001/settings",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 43,
+          "samples": [
+            "button[appshell-hamburger-btn].md:hidden.p-2.-ml-2 36x36",
+            "button[studio-switcher-overview-link](\"KomaForge Studio\") 130x24",
+            "button[studio-switcher-trigger].shrink-0.p-1.rounded-md 26x26",
+            "button(\"Trang Giấy Trắng\") 16x24",
+            "button[lang-btn-vi](\"VI\") 32x24"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 2,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/29-producer-series-settings-390.png"
+      }
+    ]
+  },
+  {
+    "id": "30-writer-series-overview",
+    "name": "Writer Series Overview",
+    "url": "/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/57332314-64f6-40fa-b487-29be6569f691/overview",
+    "role": "Writer",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/57332314-64f6-40fa-b487-29be6569f691/overview",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 47,
+          "samples": [
+            "button[sidebar-rail-toggle-btn].pf-sb-action.w-8.h-8 32x32",
+            "a(\"Tổng quan series1\") 231x38",
+            "a(\"Yêu cầu chỉnh sửa\") 231x36",
+            "a(\"Bảng việc\") 231x36",
+            "a(\"Lịch\") 231x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 5,
+          "samples": [
+            "\"TT\" (2.87 < 4.5)",
+            "\"VI\" (1.09 < 4.5)",
+            "\"Đánh dấu đã đọc tất \" (4.10 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)",
+            "\"Tới lượt bạn\" (1.16 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/30-writer-series-overview-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/57332314-64f6-40fa-b487-29be6569f691/overview",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 36,
+          "samples": [
+            "button[appshell-hamburger-btn].md:hidden.p-2.-ml-2 36x36",
+            "button[studio-switcher-trigger](\"Toei Animation\") 134x26",
+            "button(\"Tạo truyện bằng AI\") 14x28",
+            "button[series-switcher-trigger].shrink-0.p-1.rounded-md 24x24",
+            "button[lang-btn-vi](\"VI\") 32x24"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 4,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Đánh dấu đã đọc tất \" (4.10 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)",
+            "\"Tới lượt bạn\" (1.16 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/30-writer-series-overview-390.png"
+      }
+    ]
+  },
+  {
+    "id": "31-writer-chapters",
+    "name": "Writer Chapter Selection",
+    "url": "/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/57332314-64f6-40fa-b487-29be6569f691/production",
+    "role": "Writer",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/57332314-64f6-40fa-b487-29be6569f691/production?chapter=79c92391-4b3f-46ce-9a70-3e98c0c38c77&tab=work",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 48,
+          "samples": [
+            "button[sidebar-rail-toggle-btn].pf-sb-action.w-8.h-8 32x32",
+            "a(\"Tổng quan series1\") 231x36",
+            "a(\"Yêu cầu chỉnh sửa\") 231x36",
+            "a(\"Bảng việc\") 231x36",
+            "a(\"Lịch\") 231x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 4,
+          "samples": [
+            "\"TT\" (2.87 < 4.5)",
+            "\"VI\" (1.09 < 4.5)",
+            "\"Đánh dấu đã đọc tất \" (4.10 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/31-writer-chapters-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/57332314-64f6-40fa-b487-29be6569f691/production?chapter=79c92391-4b3f-46ce-9a70-3e98c0c38c77&tab=work",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 35,
+          "samples": [
+            "button[appshell-hamburger-btn].md:hidden.p-2.-ml-2 36x36",
+            "button[studio-switcher-trigger](\"Toei Animation\") 104x26",
+            "button[lang-btn-vi](\"VI\") 32x24",
+            "button[lang-btn-en](\"EN\") 37x24",
+            "button[notification-bell].u074-bell. 36x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 3,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Đánh dấu đã đọc tất \" (4.10 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/31-writer-chapters-390.png"
+      }
+    ]
+  },
+  {
+    "id": "32-writer-bible",
+    "name": "Writer Series Bible",
+    "url": "/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/57332314-64f6-40fa-b487-29be6569f691/bible",
+    "role": "Writer",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/57332314-64f6-40fa-b487-29be6569f691/bible",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 50,
+          "samples": [
+            "button[sidebar-rail-toggle-btn].pf-sb-action.w-8.h-8 32x32",
+            "a(\"Tổng quan series1\") 231x36",
+            "a(\"Yêu cầu chỉnh sửa\") 231x36",
+            "a(\"Bảng việc\") 231x36",
+            "a(\"Lịch\") 231x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 5,
+          "samples": [
+            "\"TT\" (2.87 < 4.5)",
+            "\"VI\" (1.09 < 4.5)",
+            "\"Đánh dấu đã đọc tất \" (4.10 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)",
+            "\"Tất cả\" (1.20 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/32-writer-bible-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/57332314-64f6-40fa-b487-29be6569f691/bible",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 39,
+          "samples": [
+            "button[appshell-hamburger-btn].md:hidden.p-2.-ml-2 36x36",
+            "button[studio-switcher-trigger](\"Toei Animation\") 134x26",
+            "button(\"Tạo truyện bằng AI\") 14x28",
+            "button[series-switcher-trigger].shrink-0.p-1.rounded-md 24x24",
+            "button[lang-btn-vi](\"VI\") 32x24"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 4,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Đánh dấu đã đọc tất \" (4.10 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)",
+            "\"Tất cả\" (1.20 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/32-writer-bible-390.png"
+      }
+    ]
+  },
+  {
+    "id": "33-writer-script-editor",
+    "name": "Writer Script Editor",
+    "url": "/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/57332314-64f6-40fa-b487-29be6569f691/script/editor?chapterId=79c92391-4b3f-46ce-9a70-3e98c0c38c77",
+    "role": "Writer",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/57332314-64f6-40fa-b487-29be6569f691/script/editor?chapterId=79c92391-4b3f-46ce-9a70-3e98c0c38c77",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 33,
+          "samples": [
+            "button[sidebar-rail-toggle-btn].pf-sb-action.w-8.h-8 32x32",
+            "a(\"Tổng quan series1\") 231x36",
+            "a(\"Yêu cầu chỉnh sửa\") 231x36",
+            "a(\"Bảng việc\") 231x36",
+            "a(\"Lịch\") 231x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 5,
+          "samples": [
+            "\"TT\" (2.87 < 4.5)",
+            "\"Gửi duyệt\" (3.56 < 4.5)",
+            "\"CẢNH 1\" (3.56 < 4.5)",
+            "\"Default Scene\" (3.56 < 4.5)",
+            "\"Trang\" (3.36 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/33-writer-script-editor-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/57332314-64f6-40fa-b487-29be6569f691/script/editor?chapterId=79c92391-4b3f-46ce-9a70-3e98c0c38c77",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 21,
+          "samples": [
+            "a[focus-series-link](\"‹ Ch.1\") 33x16",
+            "select[focus-chapter-select](\"Chương 1\") 92x27",
+            "a[focus-header-read-btn](\"Đọc demo\") 36x28",
+            "button[focus-submit-stage-btn](\"Gửi duyệt\") 101x28",
+            "button[rail-scenes-btn](\"Phân cảnh1\") 137x30"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 4,
+          "samples": [
+            "\"Gửi duyệt\" (3.56 < 4.5)",
+            "\"CẢNH 1\" (3.56 < 4.5)",
+            "\"Default Scene\" (3.56 < 4.5)",
+            "\"Trang\" (3.36 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/33-writer-script-editor-390.png"
+      }
+    ]
+  },
+  {
+    "id": "34-artist-series-overview",
+    "name": "Artist Series Overview",
+    "url": "/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/ee7b76c5-5608-412e-92d6-2067f297bd61/overview",
+    "role": "Artist",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/ee7b76c5-5608-412e-92d6-2067f297bd61/overview",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 40,
+          "samples": [
+            "button[sidebar-rail-toggle-btn].pf-sb-action.w-8.h-8 32x32",
+            "a(\"Tổng quan series\") 231x36",
+            "a(\"Series Bible\") 231x36",
+            "a(\"Nhân sự\") 231x36",
+            "a(\"Doanh thu\") 231x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 3,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Đánh dấu đã đọc tất \" (4.10 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/34-artist-series-overview-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/ee7b76c5-5608-412e-92d6-2067f297bd61/overview",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 32,
+          "samples": [
+            "button[appshell-hamburger-btn].md:hidden.p-2.-ml-2 36x36",
+            "button[studio-switcher-overview-link](\"Toei Animation\") 109x24",
+            "button[studio-switcher-trigger].shrink-0.p-1.rounded-md 26x26",
+            "button[lang-btn-vi](\"VI\") 32x24",
+            "button[lang-btn-en](\"EN\") 37x24"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 3,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Đánh dấu đã đọc tất \" (4.10 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/34-artist-series-overview-390.png"
+      }
+    ]
+  },
+  {
+    "id": "35-artist-chapters",
+    "name": "Artist Chapter Selection",
+    "url": "/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/ee7b76c5-5608-412e-92d6-2067f297bd61/production",
+    "role": "Artist",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/ee7b76c5-5608-412e-92d6-2067f297bd61/production?chapter=7b636bb0-a02e-4ea4-9807-2579a32b9f0b&tab=work",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 54,
+          "samples": [
+            "button[sidebar-rail-toggle-btn].pf-sb-action.w-8.h-8 32x32",
+            "a(\"Tổng quan series15\") 231x36",
+            "a(\"Bảng việc\") 231x36",
+            "a(\"Lịch\") 231x36",
+            "a(\"Sản xuất chương\") 231x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 3,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Đánh dấu đã đọc tất \" (4.10 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/35-artist-chapters-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/ee7b76c5-5608-412e-92d6-2067f297bd61/production?chapter=7b636bb0-a02e-4ea4-9807-2579a32b9f0b&tab=work",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 42,
+          "samples": [
+            "button[appshell-hamburger-btn].md:hidden.p-2.-ml-2 36x36",
+            "button[studio-switcher-trigger](\"Toei Animation\") 104x26",
+            "button[lang-btn-vi](\"VI\") 32x24",
+            "button[lang-btn-en](\"EN\") 37x24",
+            "button[notification-bell](\"1\") 36x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 3,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Đánh dấu đã đọc tất \" (4.10 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/35-artist-chapters-390.png"
+      }
+    ]
+  },
+  {
+    "id": "36-artist-desk",
+    "name": "Artist Desk",
+    "url": "/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/ee7b76c5-5608-412e-92d6-2067f297bd61/artist/desk?chapter=7b636bb0-a02e-4ea4-9807-2579a32b9f0b",
+    "role": "Artist",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/ee7b76c5-5608-412e-92d6-2067f297bd61/artist/desk?chapter=7b636bb0-a02e-4ea4-9807-2579a32b9f0b&chapterId=7b636bb0-a02e-4ea4-9807-2579a32b9f0b",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 31,
+          "samples": [
+            "button[sidebar-workspace-switcher].pf-sb-action.w-10.h-10 40x40",
+            "button[sidebar-rail-toggle-btn].pf-sb-action.w-8.h-7 32x28",
+            "button[sidebar-series-selector].u037s-chip.pf-sb-surface.w-10 40x40",
+            "a(\"Tổng quan seriesTổng qua\") 40x40",
+            "a(\"Bảng việcBảng việc\") 40x40"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 5,
+          "samples": [
+            "images (6).jpg",
+            "images (4).jpg",
+            "images (6).jpg",
+            "images (4).jpg",
+            "images (4).jpg"
+          ]
+        },
+        "lowContrast": {
+          "count": 6,
+          "samples": [
+            "\"Phác thảo\" (3.56 < 4.5)",
+            "\"(đang làm)\" (3.56 < 4.5)",
+            "\"Đi nét\" (4.10 < 4.5)",
+            "\"Lên màu\" (4.10 < 4.5)",
+            "\"Nộp bản thảo\" (3.56 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/36-artist-desk-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/ee7b76c5-5608-412e-92d6-2067f297bd61/artist/desk?chapter=7b636bb0-a02e-4ea4-9807-2579a32b9f0b&chapterId=7b636bb0-a02e-4ea4-9807-2579a32b9f0b",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 19,
+          "samples": [
+            "a[focus-series-link](\"‹ Ch.1\") 33x16",
+            "select[focus-chapter-select](\"Chương 1: Khởi đầuChương\") 199x27",
+            "a[focus-header-read-btn](\"Đọc demo\") 36x28",
+            "button[focus-stage-menu-btn].focus-ring.inline-flex.size-8 32x32",
+            "button[focus-submit-stage-btn](\"Nộp bản thảo\") 125x28"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 2,
+          "samples": [
+            "\"Nộp bản thảo\" (3.56 < 4.5)",
+            "\"Trang 1\" (3.56 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/36-artist-desk-390.png"
+      }
+    ]
+  },
+  {
+    "id": "37-letterer-series-overview",
+    "name": "Letterer Series Overview",
+    "url": "/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/ee7b76c5-5608-412e-92d6-2067f297bd61/overview",
+    "role": "Letterer",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/ee7b76c5-5608-412e-92d6-2067f297bd61/overview",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 88,
+          "samples": [
+            "button[sidebar-rail-toggle-btn].pf-sb-action.w-8.h-8 32x32",
+            "a(\"Tổng quan series10\") 231x38",
+            "a(\"Bảng việc\") 231x36",
+            "a(\"Lịch\") 231x36",
+            "a(\"Sản xuất chương\") 231x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 10,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"17\" (3.56 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)",
+            "\"07/12/2026\" (4.35 < 4.5)",
+            "\"16/12/2026\" (4.35 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/37-letterer-series-overview-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/ee7b76c5-5608-412e-92d6-2067f297bd61/overview",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 78,
+          "samples": [
+            "button[appshell-hamburger-btn].md:hidden.p-2.-ml-2 36x36",
+            "button[studio-switcher-trigger](\"Toei Animation\") 134x26",
+            "button(\"Dragonball\") 14x28",
+            "button[series-switcher-trigger].shrink-0.p-1.rounded-md 24x24",
+            "button[lang-btn-vi](\"VI\") 32x24"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 10,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"17\" (3.56 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)",
+            "\"07/12/2026\" (4.35 < 4.5)",
+            "\"16/12/2026\" (4.35 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/37-letterer-series-overview-390.png"
+      }
+    ]
+  },
+  {
+    "id": "38-letterer-desk",
+    "name": "Letterer Desk",
+    "url": "/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/ee7b76c5-5608-412e-92d6-2067f297bd61/letterer/desk?chapter=7b636bb0-a02e-4ea4-9807-2579a32b9f0b",
+    "role": "Letterer",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/ee7b76c5-5608-412e-92d6-2067f297bd61/letterer/desk?chapter=7b636bb0-a02e-4ea4-9807-2579a32b9f0b",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 41,
+          "samples": [
+            "button[sidebar-rail-toggle-btn].pf-sb-action.w-8.h-8 32x32",
+            "a(\"Tổng quan series10\") 231x36",
+            "a(\"Bảng việc\") 231x36",
+            "a(\"Lịch\") 231x36",
+            "a(\"Sản xuất chương\") 231x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 2,
+          "samples": [
+            "\"Trang 1 · Khung 1\" (4.35 < 4.5)",
+            "\"Trang đang khoá — ch\" (4.35 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/38-letterer-desk-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/ee7b76c5-5608-412e-92d6-2067f297bd61/letterer/desk?chapter=7b636bb0-a02e-4ea4-9807-2579a32b9f0b",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 30,
+          "samples": [
+            "button(\"Thoát bàn chữ\") 134x32",
+            "select[letterer-chapter-select](\"Ch.1 · Khởi đầuCh.2 · Hà\") 172x27",
+            "button(\"Đặt chữ\") 75x32",
+            "button(\"Dịch · Tiếng Anh\") 128x32",
+            "button(\"Lịch sử\") 92x32"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 2,
+          "samples": [
+            "\"Trang 1 · Khung 1\" (4.35 < 4.5)",
+            "\"Trang đang khoá — ch\" (4.35 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/38-letterer-desk-390.png"
+      }
+    ]
+  },
+  {
+    "id": "39-editor-studio-overview",
+    "name": "Editor Studio Overview",
+    "url": "/workspaces/437d4b54-9415-4330-b9d2-379af895896f",
+    "role": "Editor",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/workspaces/437d4b54-9415-4330-b9d2-379af895896f",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 53,
+          "samples": [
+            "button[sidebar-rail-toggle-btn].pf-sb-action.w-8.h-8 32x32",
+            "a(\"Tổng quan\") 231x36",
+            "a(\"Việc của tôi5\") 231x36",
+            "a(\"Lịch\") 231x36",
+            "a(\"Tạo truyện bằng AI›\") 231x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 5,
+          "samples": [
+            "\"TA\" (2.87 < 4.5)",
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)",
+            "\"Mở hàng chờ duyệt\" (3.56 < 4.5)",
+            "\"Chưa có việc\" (4.35 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/39-editor-studio-overview-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/workspaces/437d4b54-9415-4330-b9d2-379af895896f",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 44,
+          "samples": [
+            "button(\"PanelForge\") 121x28",
+            "button[appshell-hamburger-btn].md:hidden.p-2.-ml-2 36x36",
+            "button[studio-switcher-trigger](\"Toei Animation\") 134x26",
+            "button[lang-btn-vi](\"VI\") 32x24",
+            "button[lang-btn-en](\"EN\") 37x24"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 4,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)",
+            "\"Mở hàng chờ duyệt\" (3.56 < 4.5)",
+            "\"Chưa có việc\" (4.35 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/39-editor-studio-overview-390.png"
+      }
+    ]
+  },
+  {
+    "id": "40-editor-review-queue",
+    "name": "Editor Review Queue",
+    "url": "/workspaces/437d4b54-9415-4330-b9d2-379af895896f/review-queue",
+    "role": "Editor",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/workspaces/437d4b54-9415-4330-b9d2-379af895896f/review-queue",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 42,
+          "samples": [
+            "button[sidebar-rail-toggle-btn].pf-sb-action.w-8.h-8 32x32",
+            "a(\"Tổng quan\") 231x36",
+            "a(\"Việc của tôi5\") 231x38",
+            "a(\"Lịch\") 231x36",
+            "a(\"Tạo truyện bằng AI›\") 231x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 5,
+          "samples": [
+            "\"TA\" (2.87 < 4.5)",
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)",
+            "\"CA\" (1.00 < 4.5)",
+            "\"DL\" (1.00 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/40-editor-review-queue-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/workspaces/437d4b54-9415-4330-b9d2-379af895896f/review-queue",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 33,
+          "samples": [
+            "button[appshell-hamburger-btn].md:hidden.p-2.-ml-2 36x36",
+            "button[studio-switcher-trigger](\"Toei Animation\") 134x26",
+            "button[lang-btn-vi](\"VI\") 32x24",
+            "button[lang-btn-en](\"EN\") 37x24",
+            "button[notification-bell](\"2\") 36x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 4,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)",
+            "\"CA\" (1.00 < 4.5)",
+            "\"DL\" (1.00 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/40-editor-review-queue-390.png"
+      }
+    ]
+  },
+  {
+    "id": "41-editor-series-overview",
+    "name": "Editor Series Overview",
+    "url": "/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/57332314-64f6-40fa-b487-29be6569f691/overview",
+    "role": "Editor",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/57332314-64f6-40fa-b487-29be6569f691/overview",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 44,
+          "samples": [
+            "button[sidebar-rail-toggle-btn].pf-sb-action.w-8.h-8 32x32",
+            "a(\"Việc của tôi\") 231x36",
+            "a(\"Tổng quan series\") 231x36",
+            "a(\"Series Bible\") 231x36",
+            "a(\"AI sinh ảnh\") 231x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 4,
+          "samples": [
+            "\"TT\" (2.87 < 4.5)",
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)",
+            "\"Chưa có dữ liệu\" (4.35 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/41-editor-series-overview-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/57332314-64f6-40fa-b487-29be6569f691/overview",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 35,
+          "samples": [
+            "button[appshell-hamburger-btn].md:hidden.p-2.-ml-2 36x36",
+            "button[studio-switcher-trigger](\"Toei Animation\") 134x26",
+            "button(\"Tạo truyện bằng AI\") 20x28",
+            "button[lang-btn-vi](\"VI\") 32x24",
+            "button[lang-btn-en](\"EN\") 37x24"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 3,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)",
+            "\"Chưa có dữ liệu\" (4.35 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/41-editor-series-overview-390.png"
+      }
+    ]
+  },
+  {
+    "id": "42-editor-ai-studio",
+    "name": "Editor AI Studio",
+    "url": "/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/57332314-64f6-40fa-b487-29be6569f691/ai-images",
+    "role": "Editor",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/57332314-64f6-40fa-b487-29be6569f691/ai-images",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 44,
+          "samples": [
+            "button[sidebar-rail-toggle-btn].pf-sb-action.w-8.h-8 32x32",
+            "a(\"Việc của tôi\") 231x36",
+            "a(\"Tổng quan series\") 231x36",
+            "a(\"Series Bible\") 231x36",
+            "a(\"AI sinh ảnh\") 231x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 3,
+          "samples": [
+            "\"TT\" (2.87 < 4.5)",
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/42-editor-ai-studio-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/57332314-64f6-40fa-b487-29be6569f691/ai-images",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 36,
+          "samples": [
+            "button[appshell-hamburger-btn].md:hidden.p-2.-ml-2 36x36",
+            "button[studio-switcher-trigger](\"Toei Animation\") 134x26",
+            "button(\"Tạo truyện bằng AI\") 20x28",
+            "button[lang-btn-vi](\"VI\") 32x24",
+            "button[lang-btn-en](\"EN\") 37x24"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 2,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/42-editor-ai-studio-390.png"
+      }
+    ]
+  },
+  {
+    "id": "43-editor-script-review",
+    "name": "Editor Script Review",
+    "url": "/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/57332314-64f6-40fa-b487-29be6569f691/chapters/79c92391-4b3f-46ce-9a70-3e98c0c38c77/script/review",
+    "role": "Editor",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/57332314-64f6-40fa-b487-29be6569f691/chapters/79c92391-4b3f-46ce-9a70-3e98c0c38c77/script/review",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 51,
+          "samples": [
+            "button[sidebar-rail-toggle-btn].pf-sb-action.w-8.h-8 32x32",
+            "a(\"Việc của tôi\") 231x36",
+            "a(\"Tổng quan series\") 231x36",
+            "a(\"Series Bible\") 231x36",
+            "a(\"AI sinh ảnh\") 231x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 6,
+          "samples": [
+            "\"TT\" (2.87 < 4.5)",
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)",
+            "\"Sản xuất chương · Ch\" (4.32 < 4.5)",
+            "\"Review bằng AI\" (1.00 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/43-editor-script-review-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/57332314-64f6-40fa-b487-29be6569f691/chapters/79c92391-4b3f-46ce-9a70-3e98c0c38c77/script/review",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 42,
+          "samples": [
+            "button[appshell-hamburger-btn].md:hidden.p-2.-ml-2 36x36",
+            "button[studio-switcher-trigger](\"Toei Animation\") 134x26",
+            "button(\"Tạo truyện bằng AI\") 20x28",
+            "button[editor-production-crumb](\"Sản xuất chương\") 115x24",
+            "button[lang-btn-vi](\"VI\") 32x24"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 5,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)",
+            "\"Sản xuất chương · Ch\" (4.32 < 4.5)",
+            "\"Review bằng AI\" (1.00 < 4.5)",
+            "\"Không có tài liệu th\" (4.35 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/43-editor-script-review-390.png"
+      }
+    ]
+  },
+  {
+    "id": "44-editor-review",
+    "name": "Editor Chapter Review",
+    "url": "/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/57332314-64f6-40fa-b487-29be6569f691/chapters/79c92391-4b3f-46ce-9a70-3e98c0c38c77/review",
+    "role": "Editor",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/57332314-64f6-40fa-b487-29be6569f691/chapters/79c92391-4b3f-46ce-9a70-3e98c0c38c77/review",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 63,
+          "samples": [
+            "button[sidebar-rail-toggle-btn].pf-sb-action.w-8.h-8 32x32",
+            "a(\"Việc của tôi\") 231x36",
+            "a(\"Tổng quan series\") 231x36",
+            "a(\"Series Bible\") 231x36",
+            "a(\"AI sinh ảnh\") 231x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 6,
+          "samples": [
+            "\"TT\" (2.87 < 4.5)",
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)",
+            "\"Gửi yêu cầu sửa (Trả\" (1.03 < 4.5)",
+            "\"Tất cả\" (1.03 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/44-editor-review-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/workspaces/437d4b54-9415-4330-b9d2-379af895896f/series/57332314-64f6-40fa-b487-29be6569f691/chapters/79c92391-4b3f-46ce-9a70-3e98c0c38c77/review",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 55,
+          "samples": [
+            "button[appshell-hamburger-btn].md:hidden.p-2.-ml-2 36x36",
+            "button[studio-switcher-trigger](\"Toei Animation\") 134x26",
+            "button(\"Tạo truyện bằng AI\") 20x28",
+            "button[lang-btn-vi](\"VI\") 32x24",
+            "button[lang-btn-en](\"EN\") 37x24"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 5,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)",
+            "\"Gửi yêu cầu sửa (Trả\" (1.03 < 4.5)",
+            "\"Tất cả\" (1.03 < 4.5)",
+            "\"Chưa có yêu cầu sửa \" (4.20 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/44-editor-review-390.png"
+      }
+    ]
+  },
+  {
+    "id": "45-publisher-catalog",
+    "name": "Publisher Studio Catalog",
+    "url": "/workspaces/b1000000-0000-0000-0000-000000000001",
+    "role": "Publisher",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/workspaces/b1000000-0000-0000-0000-000000000001",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 23,
+          "samples": [
+            "button(\"PanelForge\") 121x28",
+            "button[studio-switcher-trigger](\"KomaForge Studio\") 155x26",
+            "button[lang-btn-vi](\"VI\") 32x24",
+            "button[lang-btn-en](\"EN\") 37x24",
+            "button[notification-bell].u074-bell. 36x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 5,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Đánh dấu đã đọc tất \" (4.10 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)",
+            "\"1/12/2026\" (4.10 < 4.5)",
+            "\"12/11/2026\" (4.10 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/45-publisher-catalog-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/workspaces/b1000000-0000-0000-0000-000000000001",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 23,
+          "samples": [
+            "button(\"PanelForge\") 121x28",
+            "button[studio-switcher-trigger](\"KomaForge Studio\") 155x26",
+            "button[lang-btn-vi](\"VI\") 32x24",
+            "button[lang-btn-en](\"EN\") 37x24",
+            "button[notification-bell].u074-bell. 36x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 5,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Đánh dấu đã đọc tất \" (4.10 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)",
+            "\"1/12/2026\" (4.10 < 4.5)",
+            "\"12/11/2026\" (4.10 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/45-publisher-catalog-390.png"
+      }
+    ]
+  },
+  {
+    "id": "46-publisher-desk",
+    "name": "Publisher Desk",
+    "url": "/workspaces/b1000000-0000-0000-0000-000000000001/my-work",
+    "role": "Publisher",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/workspaces/b1000000-0000-0000-0000-000000000001/my-work",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 30,
+          "samples": [
+            "button[sidebar-rail-toggle-btn].pf-sb-action.w-8.h-8 32x32",
+            "a(\"Tổng quan\") 231x36",
+            "a(\"Việc của tôi\") 231x36",
+            "a(\"Lịch\") 231x36",
+            "a(\"Doanh thu\") 231x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 4,
+          "samples": [
+            "\"KS\" (2.87 < 4.5)",
+            "\"VI\" (1.09 < 4.5)",
+            "\"Đánh dấu đã đọc tất \" (4.10 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/46-publisher-desk-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/workspaces/b1000000-0000-0000-0000-000000000001/my-work",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 19,
+          "samples": [
+            "button[appshell-hamburger-btn].md:hidden.p-2.-ml-2 36x36",
+            "button[studio-switcher-trigger](\"KomaForge Studio\") 155x26",
+            "button[lang-btn-vi](\"VI\") 32x24",
+            "button[lang-btn-en](\"EN\") 37x24",
+            "button[notification-bell].u074-bell. 36x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 3,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Đánh dấu đã đọc tất \" (4.10 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/46-publisher-desk-390.png"
+      }
+    ]
+  },
+  {
+    "id": "47-publisher-revenue",
+    "name": "Publisher Revenue",
+    "url": "/workspaces/b1000000-0000-0000-0000-000000000001/revenue",
+    "role": "Publisher",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/workspaces/b1000000-0000-0000-0000-000000000001/revenue",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 38,
+          "samples": [
+            "button[sidebar-rail-toggle-btn].pf-sb-action.w-8.h-8 32x32",
+            "a(\"Tổng quan\") 231x36",
+            "a(\"Việc của tôi\") 231x36",
+            "a(\"Lịch\") 231x36",
+            "a(\"Doanh thu\") 231x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 4,
+          "samples": [
+            "\"KS\" (2.87 < 4.5)",
+            "\"VI\" (1.09 < 4.5)",
+            "\"Đánh dấu đã đọc tất \" (4.10 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/47-publisher-revenue-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/workspaces/b1000000-0000-0000-0000-000000000001/revenue",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 21,
+          "samples": [
+            "button[appshell-hamburger-btn].md:hidden.p-2.-ml-2 36x36",
+            "button[studio-switcher-trigger](\"KomaForge Studio\") 155x26",
+            "button[lang-btn-vi](\"VI\") 32x24",
+            "button[lang-btn-en](\"EN\") 37x24",
+            "button[notification-bell].u074-bell. 36x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 3,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Đánh dấu đã đọc tất \" (4.10 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/47-publisher-revenue-390.png"
+      }
+    ]
+  },
+  {
+    "id": "48-publisher-series-detail",
+    "name": "Publisher Series Detail",
+    "url": "/workspaces/b1000000-0000-0000-0000-000000000001/series/b2000000-0000-0000-0000-000000000001/overview",
+    "role": "Publisher",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/workspaces/b1000000-0000-0000-0000-000000000001/series/b2000000-0000-0000-0000-000000000001/overview",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 20,
+          "samples": [
+            "button[sidebar-rail-toggle-btn].pf-sb-action.w-8.h-8 32x32",
+            "a(\"Tổng quan series\") 231x36",
+            "a(\"Series Bible\") 231x36",
+            "a(\"AI sinh ảnh\") 231x36",
+            "a(\"Nhân sự\") 231x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 4,
+          "samples": [
+            "\"TG\" (2.87 < 4.5)",
+            "\"VI\" (1.09 < 4.5)",
+            "\"Đánh dấu đã đọc tất \" (4.10 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/48-publisher-series-detail-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/workspaces/b1000000-0000-0000-0000-000000000001/series/b2000000-0000-0000-0000-000000000001/overview",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 11,
+          "samples": [
+            "button[appshell-hamburger-btn].md:hidden.p-2.-ml-2 36x36",
+            "button[studio-switcher-overview-link](\"KomaForge Studio\") 130x24",
+            "button[studio-switcher-trigger].shrink-0.p-1.rounded-md 26x26",
+            "button[lang-btn-vi](\"VI\") 32x24",
+            "button[lang-btn-en](\"EN\") 37x24"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 3,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Đánh dấu đã đọc tất \" (4.10 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/48-publisher-series-detail-390.png"
+      }
+    ]
+  },
+  {
+    "id": "49-admin-dashboard",
+    "name": "Admin Dashboard",
+    "url": "/admin",
+    "role": "Admin",
+    "findings": [
+      {
+        "viewport": "1440",
+        "finalUrl": "http://localhost:3000/admin",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 24,
+          "samples": [
+            "button[sidebar-rail-toggle-btn].pf-sb-action.w-8.h-8 32x32",
+            "a(\"Tổng quan\") 231x36",
+            "a(\"Người dùng & quyền\") 231x36",
+            "a(\"Cấu hình AI\") 231x36",
+            "a(\"Tài nguyên & hạn mức\") 231x36"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 3,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Đánh dấu đã đọc tất \" (4.10 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/49-admin-dashboard-1440.png"
+      },
+      {
+        "viewport": "390",
+        "finalUrl": "http://localhost:3000/admin",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "smallTargets": {
+          "count": 11,
+          "samples": [
+            "button[appshell-hamburger-btn].md:hidden.p-2.-ml-2 36x36",
+            "button[lang-btn-vi](\"VI\") 32x24",
+            "button[lang-btn-en](\"EN\") 37x24",
+            "button[notification-bell].u074-bell. 36x36",
+            "button(\"Tất cả\") 24x10"
+          ]
+        },
+        "missingNames": {
+          "count": 0,
+          "samples": []
+        },
+        "imgMissingDim": {
+          "count": 0,
+          "samples": []
+        },
+        "lowContrast": {
+          "count": 3,
+          "samples": [
+            "\"VI\" (1.09 < 4.5)",
+            "\"Đánh dấu đã đọc tất \" (4.10 < 4.5)",
+            "\"Xem tất cả thông báo\" (3.44 < 4.5)"
+          ]
+        },
+        "pageErrors": [],
+        "screenshot": "shots/49-admin-dashboard-390.png"
+      }
+    ]
+  }
+]
