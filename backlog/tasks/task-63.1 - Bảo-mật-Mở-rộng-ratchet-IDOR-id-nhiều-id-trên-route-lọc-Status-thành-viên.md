@@ -7,7 +7,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-08T10:26:23Z'
-updated_date: '2026-12-08T10:34:39Z'
+updated_date: '2026-12-08T10:41:55Z'
 labels:
   - security
   - be
@@ -60,4 +60,10 @@ Sửa xong thì cập nhật lý do (multi-id) hoặc xoá dòng (member reads) 
 - Test mới: ConceptCommentScopeTests (4), SessionPolicyTests.PendingOrRejectedInvitation_DoesNotImposeTheStudioPolicy; cả 4 test chặn đỏ khi gỡ bản sửa. Ratchet: đổi lý do 3 dòng Bible, bỏ dòng SessionPolicy.
 - Test liên quan (Bible, Auth, SessionPolicy, ratchet) xanh. Lỗi có sẵn, không liên quan: SeriesQueryAuthorizationTests.GetSeriesById_WhenUserIsSeriesMember (NullReference, đỏ cả trước bản sửa) và test Integration Postgres (sai mật khẩu postgres ở máy này).
 Còn mở (thấp, chưa sửa): ScriptLines Create nhánh replay; GetWorkspaceUsage, ChapterReviewRules.MemberIdsAsync, GetLandingContext tính người Pending.
+
+08/12 Kiên duyệt sửa nốt các lỗ THẤP: BE 8ac23f79 (merge f0977f5c vào trungkien, chưa push).
+- CreateScriptLine nhánh replay clientLineId kiểm Scene thuộc chapterId (404 như nhánh tạo mới).
+- GetWorkspaceUsage, ChapterReviewRules.MemberIdsAsync, GetLandingContext chỉ tính thành viên Active.
+- Test mới: ManualScriptLineTests.Create_ReplayWithSceneOfAnotherChapter, PendingInviteeScopeTests (2), WorkspaceUsageTests thêm người Pending; cả 4 đỏ khi gỡ bản sửa. Ratchet: bỏ 3 file khỏi danh sách member reads, đổi lý do dòng ScriptLines. Không còn mục 'CÒN MỞ'.
+- Lỗi có sẵn, không liên quan: EditionBalloonChangeRequestTests.ApproveEdition_WhenAllPagesApproved_DoesNotRequireChapterApproved (đỏ cả trước bản sửa, lỗi fingerprint lớp dịch).
 <!-- SECTION:FINAL_SUMMARY:END -->
