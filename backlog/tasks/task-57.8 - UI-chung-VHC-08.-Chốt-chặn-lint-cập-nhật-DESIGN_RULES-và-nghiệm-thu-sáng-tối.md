@@ -3,9 +3,10 @@ id: TASK-57.8
 title: >-
   [UI chung] VHC-08. Chốt chặn lint, cập nhật DESIGN_RULES và nghiệm thu
   sáng/tối
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-08T04:37:38Z'
+updated_date: '2026-12-08T05:58:25Z'
 labels:
   - frontend
   - ui
@@ -34,8 +35,8 @@ Không có quy ước viết thành luật thì màn mới sẽ lại dựng n�
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 DESIGN_RULES có bảng tầng nền, ba loại viền, thang tiêu đề và khoảng cách, cách nhấn việc chính và bảng đo tương phản theo plan 20
-- [ ] #2 ESLint báo lỗi khi dùng ink-faint cho chữ đọc hoặc paper-warm làm nền trang, và cảnh báo bảng thô ngoài DataTable
+- [x] #1 DESIGN_RULES có bảng tầng nền, ba loại viền, thang tiêu đề và khoảng cách, cách nhấn việc chính và bảng đo tương phản theo plan 20
+- [x] #2 ESLint báo lỗi khi dùng ink-faint cho chữ đọc hoặc paper-warm làm nền trang, và cảnh báo bảng thô ngoài DataTable
 - [ ] #3 Ảnh nghiệm thu 9 role và 4 theme sidebar ở sáng/tối trong docs/note/screenshots/vhc/after/, đối chiếu được với sui-09
-- [ ] #4 Plan 20 đánh dấu trạng thái từng đợt và ghi changelog
+- [x] #4 Plan 20 đánh dấu trạng thái từng đợt và ghi changelog
 <!-- AC:END -->

@@ -19,26 +19,27 @@ PanelForge uses a tactile **Manga Paper & Ink / Warm Stone** foundation paired w
 4. **AI-Generated Elements Must Be Clear**: Every AI-generated or AI-suggested asset must feature visual provenance (border accent, purple badge, or sparkles icon).
 
 ### 1.2. Surfaces & Backgrounds
-- **App Background (Main Canvas / Page background):** `bg-[#FAF9F5]` or `bg-stone-50`
-- **Card / Panel Surface (Primary containers, workbenches):** `bg-white`
-- **Muted Surface (Empty states, secondary backgrounds, progress tracks):** `bg-stone-100` (`#F5F5F4` / `#F4F1EA`)
-- **Canvas Dark Surface (Artist / Letterer / Review viewport):** `bg-stone-900` or `bg-neutral-900`
-- **Elevation Levels (Paper-over-Paper):**
-  - **Level 0 (Canvas Base):** `bg-[#FAF9F5]`
-  - **Level 1 (Cards, Workspaces, Sections):** `bg-white border border-stone-200/80 rounded-xl shadow-xs`
-  - **Level 2 (Toolbars, Sticky Headers):** `bg-white/90 backdrop-blur-md border-b border-stone-200 shadow-xs`
-  - **Level 3 (Modals, Drawers, Overlays):** `bg-white border border-stone-200 rounded-2xl shadow-xl` (panel nền đặc; chỉ lớp nền phía sau modal được làm mờ, xem §10 Q3)
-  - **Active Selection Highlight:** `bg-orange-50 text-orange-700 border-l-4 border-orange-500`
+- **App Background (L0 Canvas):** `bg-studio-canvas` (`--studio-canvas`: `#EFEAE0` light / `#0F0D0B` dark). Never use `bg-studio-paper-warm` as page background.
+- **Muted / Sub-zone Surface (L0.5 Zone):** `bg-studio-zone` (`--studio-zone`: `#E8E2D6` light / `#171411` dark) for read-only reference blocks (`Panel emphasis='quiet'`), filter bars, side wells, and kanban track lanes.
+- **Card / Panel Surface (L1 Raised):** `bg-studio-raised` (`--studio-raised`: `#FFFFFF` light / `#221E1A` dark) with `shadow-studio-1` (`Card`, `Panel`, `DataTable`, kanban columns).
+- **Overlay Surface (L2 Overlay):** `bg-studio-overlay` (`--studio-overlay`: `#FFFFFF` light / `#2A2520` dark) with `shadow-3` for modals, drawers, popovers, dropdowns.
+- **"Your Turn" Highlight Surface:** `bg-studio-turn` (`--studio-turn`: `#FDEBD9` light / accent 16% `#45311F` dark) + `--studio-turn-line` (`#FDBA74` / accent 55%) for `Panel emphasis='attention'` headers and `DataTable` `<tr data-emphasis='turn'>` rows.
+- **Comic Page / Artwork Canvas (`.pf-paper-light`):** Always stays light (`#FFFFFF` / `#FAF8F5`), even when the app is in dark mode.
+- **Canvas Dark Surface (Artist / Letterer / Review viewport):** `bg-stone-900` or `bg-neutral-900` (`.pf-band-dark`).
+- **Active Selection Highlight:** `bg-studio-turn/35 border-2 border-studio-accent-dark` (or `bg-orange-50 text-orange-700 border-l-4 border-orange-500`).
 
 ### 1.3. Standard Borders
-- **Default Card Border:** `border border-stone-200/80` (or `border-[#E7E7E7]`)
-- **Subtle Divider:** `border-stone-100`
-- **Interactive Hover / Focus Border:** `hover:border-orange-300` or `focus:border-orange-500`
+- **Card / Table Outer Border:** `border-studio-line-card` (`--studio-line-card`: `#D3CABA` light / ink 18% dark; ≥ 1.3:1 vs canvas).
+- **Subtle Inner Divider:** `border-studio-line-soft` (`--studio-line-soft`: `#E8E4DA` light / ink 10% dark) for row dividers inside cards.
+- **Control / Input / Secondary Button Border:** `border-studio-line-control` (`--studio-line-control`: `#8F877C` light / ink 45% dark; ≥ 3:1 WCAG 1.4.11 vs `raised`).
+- **Interactive Hover / Focus Border:** `hover:border-studio-accent-border` or `focus:border-orange-500`.
 
 ### 1.4. Typography Colors
-- **Primary Text (Headings, core content):** `text-stone-900` (`#1C1917`)
-- **Secondary Text (Subtitles, descriptions, field labels):** `text-stone-600` (`#57534E`)
-- **Muted / Helper Text (Captions, timestamps, hints):** `text-stone-500` *(NEVER use `text-stone-300` or lighter for readable text on light backgrounds due to poor contrast)*
+- **Primary Text (Headings, core content):** `text-studio-ink` (`#1C1917` light)
+- **Secondary Text (Subtitles, descriptions, field labels):** `text-studio-ink-muted`
+- **Subtle / Helper Text (Captions, timestamps, hints):** `text-studio-ink-subtle` (`#66605A` light; ≥ 4.81:1 on `zone`, ≥ 5.17:1 on `canvas`, ≥ 6.20:1 on `raised`).
+- **Accent Link / Eyebrow Text:** `text-studio-accent-text` (`#B23A0A` light; ≥ 4.65:1 on `canvas`/`zone`/`raised`/`turn`).
+- **Icons, Dividers & Placeholders Only:** `text-studio-ink-faint` (`#7F7871` light; ≥ 3.37:1). **FORBIDDEN** for readable text (enforced by ESLint `VHC-08`).
 
 ### 1.5. Semantic & Domain Status Colors ("Artisan Ink Pigments")
 All statuses for `AssignmentStatus`, `StageProgress`, `ChapterStatus`, `ChangeRequest`, and `ConsistencyFinding` must use these exact semantic mappings:
@@ -85,7 +86,7 @@ The admin area uses its own `--color-admin-*` tokens so production-role screens 
 
 | Category | Shared component tokens |
 | :--- | :--- |
-| Surfaces | `--studio-surface-0: var(--studio-paper)`, `--studio-surface-1: var(--studio-paper-card)`, `--studio-surface-2: var(--studio-paper-pure)`, `--studio-surface-3: var(--studio-paper-pure)` |
+| Surfaces | `--studio-surface-0: var(--studio-canvas)`, `--studio-surface-1: var(--studio-zone)`, `--studio-surface-2: var(--studio-raised)`, `--studio-surface-3: var(--studio-overlay)` |
 | Ink | `--studio-ink`, `--studio-ink-muted`, `--studio-ink-subtle`, `--studio-ink-faint` |
 | Structure | `--studio-line`, `--studio-line-soft`, `--studio-line-strong` |
 | Accent | `--studio-accent`, `--studio-accent-hover`, `--studio-accent-soft`, `--studio-accent-border`, `--studio-accent-ink: #fff` |
@@ -111,17 +112,15 @@ Lucian ports map by meaning: `--ux-page` to `--studio-surface-0`; `--ux-surface`
 - **Manuscript Notes & Handwritten Annotations:** `font-handwriting` (`Patrick Hand`, cursive) — Tactile manuscript memo notes.
 - **Data / Codes / Panel IDs / Metrics / Timestamps:** `font-mono` (`JetBrains Mono`, monospace)
 
-### 2.2. Typography Hierarchy Table
-| Level | Target Element | Standard Tailwind Classes |
-| :--- | :--- | :--- |
-| **Page Title (H1)** | Main screen header (Studio Name, Series Title) | `text-2xl font-serif font-bold text-stone-900 tracking-tight` |
-| **Section Title (H2)** | Major section headers (Series List, Pipeline, Bible) | `text-lg font-bold text-stone-900` |
-| **Card Title (H3)** | Series Card title, Chapter title, Modal title | `text-base font-bold text-stone-900` (or `text-xl font-serif font-bold` for Series Cards) |
-| **Card Metric / KPI** | Key numeric metrics (Storage GB, Sessions, %) | `text-lg font-mono font-bold text-stone-900` |
-| **Body Text** | Script lines, review comments, descriptions | `text-sm text-stone-700 leading-relaxed` |
-| **Label / Table Header** | Input labels, column headers, KPI card titles | `text-sm font-semibold text-stone-800` |
-| **Helper / Subtext** | Card footnotes, timestamps, secondary metadata | `text-xs text-stone-500 leading-normal` |
-| **Badge / Pill** | Status tags (`Cần sửa`, `Chờ duyệt`), counts, filterable categories — see §4.11 | `text-xs font-medium px-2.5 py-0.5 rounded-full whitespace-nowrap` |
+### 2.2. Typography Hierarchy Table (Primitive-bound)
+| Level | Primitive / Target | Standard Classes | Spacing |
+| :--- | :--- | :--- | :--- |
+| **Page Title (H1)** | `PageHeader` | Eyebrow sienna `12/700` caps + H1 `text-2xl font-serif font-bold text-studio-ink` + meta `13px` + ink rule | Bottom `24px` |
+| **Section Title (H2)** | `SectionHeader` | H2 `text-lg font-bold text-studio-ink` + `CountChip` + optional `note` `12px text-studio-ink-subtle` + right actions | Top `32px` (`--studio-gap-zone`), bottom `12px` |
+| **Card / Panel Title (H3)** | `CardHeader` / `Panel` | `head-wash` band + 28px icon tile + title `15-16px font-bold` | Padding `12×20` |
+| **Row / Item Title** | Table / List rows | Name `text-sm font-bold text-studio-ink`, subline `text-xs text-studio-ink-subtle` | Padding `12×16` |
+| **Meta / KPI Metric** | Footnotes, timestamps, counts | `text-xs text-studio-ink-subtle`; numeric metrics `font-mono tabular-nums` | Gap between cards `16px` (`--studio-gap-card`) |
+| **Badge / Pill** | `Badge`, `StatusBadge` | `text-xs font-medium px-2.5 py-0.5 rounded-full whitespace-nowrap` | — |
 
 ### 2.3. Iconography Guidelines
 - **Icon Family:** **Lucide Icons** exclusively. Do not mix with FontAwesome or other icon libraries.
@@ -135,9 +134,10 @@ Lucian ports map by meaning: `--ux-page` to `--studio-surface-0`; `--ux-surface`
 
 ## 3. LAYOUT, SPACING & CONTAINER RULES
 
-### 3.1. No Double Container Boxing
+### 3.1. No Double Container Boxing & `OverviewLayout`
 - **Incorrect:** Wrapping a grid of cards inside a heavy white outer container (`bg-white border rounded-2xl p-6`) and then rendering bordered white cards inside it. This wastes horizontal space and creates visual clutter.
-- **Correct:** Place the `Section Header` directly on the page background (`bg-[#FAF9F5]`) and render the card grid (`grid gap-6`) directly underneath.
+- **Correct:** Place `SectionHeader` directly on `bg-studio-canvas` and render the card grid directly underneath.
+- **Overview Workspace Grid (`OverviewLayout` in `src/shared/ui/Layout.tsx`):** Standardizes studio & series overviews as `PageHeader → [turn] (full width) → [main 2/3 | aside 1/3 at @5xl] → [reference] (full width quiet zone)` with `gap-6` (`24px`) and container queries.
 
 ### 3.2. Equal Height Grid Cards & Balanced Whitespace
 - Every card grid (such as the 4 Quota/Usage cards or the 3-column Series grid) must enforce equal card heights:
@@ -300,11 +300,13 @@ All shared primitives below live in `src/shared/ui/`, consume only the token con
 
 `Card`/`CardHeader` nhận `tone`: `brand` (mặc định) · `ai` · `success` · `warning` · `danger` · `info` · `neutral`. Tông **chỉ đổi màu ô icon** (theo bảng §1.5: violet/emerald/amber/rose/blue/stone); dải `head-wash` giữ nguyên cho mọi tông để cả màn hài hoà. Ngoại lệ: `tone="ai"` được dùng `bg-violet-50/60 border-violet-100` cho dải header để giữ quy tắc "AI phải nhận ra được" (§1.1).
 
-#### 4.8.4. Thẻ nổi bật & ngân sách cam
+#### 4.8.4. Thẻ nổi bật, vùng "Tới lượt bạn" & ngân sách cam
 
-- `Card featured`: thêm dải đầu 3px `border-t-[3px] border-t-accent`. Tối đa **1 thẻ nổi bật mỗi khung nhìn** (vd: thẻ "Việc của tôi", thẻ chương đang làm).
-- Thẻ đại diện một trạng thái (bản nộp bị trả về, finding chặn) dùng dải đầu theo màu trạng thái thay cho cam.
-- Ngân sách cam đặc trên một khung nhìn: 1 CTA chính + 1 thẻ nổi bật + thanh mực của header trang. Ô icon, eyebrow, chip kraft là "cam mềm", không tính vào ngân sách.
+- `Panel emphasis='attention'` / `Card featured`: thêm dải đầu 3px `border-t-[3px] border-t-studio-accent-dark`, header nền `--studio-turn`, ô icon `accent-soft` và chip đếm nền `action`. Tối đa **1 vùng/thẻ nổi bật mỗi khung nhìn** (vd: khối "Tới lượt bạn" đầu trang).
+- `Panel emphasis='quiet'`: nền `--studio-zone`, không bóng, không dải `head-wash`, tiêu đề `text-sm font-semibold text-studio-ink-muted` — dùng cho khối chỉ xem / tham chiếu (việc người khác, tiến độ).
+- Hàng bảng của người xem (`DataTable` `<tr data-emphasis='turn'>`): nền `--studio-turn`, vạch trái 3px cam, `StatusBadge kind='chapterWaiting' status='mine' appearance='solid'`, và tối đa 1 nút `ButtonLink variant='primary'` ở hàng hạn gần nhất (các hàng của mình khác dùng `secondary`, hàng chờ người khác dùng `ghost`).
+- Thẻ đại diện một trạng thái (bản nộp bị trả về, finding chặn `Blocking`/`Open`) dùng dải đầu 3px theo màu trạng thái (`border-t-rose-500` / `border-t-amber-500`) thay cho cam.
+- Ngân sách cam đặc trên một khung nhìn: 1 vùng chính + 1 nút `primary` + thanh mực của header trang. Ô icon, eyebrow, chip kraft là "cam mềm", không tính vào ngân sách.
 
 #### 4.8.5. Bảng, modal, drawer, khối lồng
 
@@ -416,7 +418,10 @@ Shared screens (such as the Studio Overview / Series Selection screen) must insp
 ## 6. ACCESSIBILITY & MOTION (WCAG AA)
 
 - **Color is never the sole indicator:** All badges and status markers must include text labels or icons in addition to color.
-- **Contrast Ratios:** Minimum 4.5:1 for body and label text against light backgrounds.
+- **Contrast Ratios (WCAG AA + VHC Token Guard in `src/styles/tokens/contrast.test.ts`):**
+  - Normal text: ≥ 4.5:1 (`ink-subtle` ≥ 4.81:1 on `zone` / 5.17:1 on `canvas` / 6.20:1 on `raised`; `accent-text` ≥ 4.65:1).
+  - Control borders & non-text icons (`line-control`, `ink-faint` icons): ≥ 3.0:1 (`line-control` 3.54:1 light / 4.00:1 dark).
+  - Layer separation (internal threshold): `raised` ↔ `canvas` ≥ 1.15:1, `raised` ↔ `zone` ≥ 1.10:1, `line-card` ↔ `canvas` ≥ 1.30:1.
 - **Transitions:** `transition-all duration-150` for micro-interactions (buttons, hovers); `duration-200` to `300` for drawers and modals.
 - **Scale on Click:** `active:scale-[0.98]` on primary CTA buttons.
 - **Landing scroll reveal:** one shared observer in `LandingPageView` handles `.animate-on-scroll` and `[data-reveal]` (adds `.is-visible` once, never replays). Hero → intro uses `data-reveal='ink'` (orange ink guide 600ms, paper edge lift −12px / −5px mobile, intro copy stagger); the three value cards use `data-reveal='frame'` (ink frame trace, 90ms stagger on desktop). Hidden states apply only under `.js-observer-ready` + `prefers-reduced-motion: no-preference`; no observer, reduced motion and print show the final state.

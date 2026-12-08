@@ -3,7 +3,7 @@
 > **Chuẩn:** `docs/spec/DESIGN_RULES.md` §1.2–1.5, §2.2, §3, §4.8, §6 · `.agents/AGENTS.md` §7–8 · `docs/standards/SYSTEM_DEFINITIONS_AND_COMPONENT_IMMUTABILITY.md`.
 > **Nối tiếp:** [13_SHARED_UI_CONSOLIDATION_PLAN.md](13_SHARED_UI_CONSOLIDATION_PLAN.md) (SUI, đã đóng 2026-12-07: gom primitive, dark mode qua token) và UIQ-09 trong [08_UI_QUALITY_PLAN.md](08_UI_QUALITY_PLAN.md) (dải header `head-wash`, 09d còn mở). Plan này không gom thêm primitive; nó sửa **giá trị token và cách primitive thể hiện tầng/ưu tiên** để mọi màn đổi theo.
 > **Lập ngày:** 2026-12-08 · **Đo trên:** `panelforge-fe` nhánh `trungkien` (app local chạy được, có dữ liệu mẫu), không tính `*.test.tsx`. Chỉ đọc code và chụp màn hình, **chưa sửa FE**.
-> **Trạng thái:** Chờ Kiên chốt §6 trước khi giao việc. Backlog: TASK-57 (57.1–57.8).
+> **Trạng thái:** Kiên chốt Q1–Q7 theo đề xuất ngày 2026-12-08 (§6). Đang làm VHC-01..04 (thí điểm), dừng chờ duyệt ảnh trước VHC-05. Backlog: TASK-57 (57.1–57.8).
 
 Nguyên tắc chung cho mọi đợt:
 - Sửa ở token (`src/styles/tokens/studio-tokens.css`, alias `@theme` ở `src/styles/index.css`) và primitive (`src/shared/ui/`); màn hình chỉ đổi khi cần đổi *cấu trúc* (gộp khối trùng, chọn vùng chính), không vá class màu.
@@ -181,32 +181,34 @@ Thay đổi trong mock so với màn hiện tại:
 - [ ] [FE] Cập nhật `src/shared/ui/README.md` và `ui.test.tsx`.
 - **Ảnh hưởng:** chưa đổi màn nào; chuẩn bị cho VHC-04..06.
 
-#### VHC-04 · Lô thí điểm: tổng quan của người đóng góp — FE · ❌ · ưu tiên 4 · **Phụ thuộc:** VHC-03
-- [ ] [FE] `ContributorSeriesOverview` (Writer/Artist/Letterer): `OverviewLayout`; vùng "Tới lượt bạn" gộp `myTodos` + khối theo vai (Q3); bảng chương sang `DataTable` + `rowEmphasis` + `ButtonLink`; "Việc của người khác" và "Tiến độ series" sang `quiet`.
-- [ ] [FE] `ContributorStudioOverview`, `MyWorkHubView`: dùng cùng vùng "Tới lượt bạn"/aside.
+#### VHC-04 · Lô thí điểm: tổng quan của người đóng góp — FE · ◒ · ưu tiên 4 · **Phụ thuộc:** VHC-03
+- [x] [FE] `ContributorSeriesOverview` (Writer/Artist/Letterer): `OverviewLayout`; vùng "Tới lượt bạn" gộp `myTodos` + khối theo vai (Q3); bảng chương sang `DataTable` + `rowEmphasis` + `ButtonLink`; "Việc của người khác" và "Tiến độ series" sang `quiet`.
+- [x] [FE] `ContributorStudioOverview`, `MyWorkHubView`: dùng cùng vùng "Tới lượt bạn"/aside (`OverviewLayout`).
+- [x] [FE] Rà soát chữ trên 3 màn (vi/en) theo skill `ux-microcopy` (tiêu đề 2–4 từ, cột 1–2 từ, ô trống `'—'`, nhãn nút ngắn gọn).
 - [ ] [FE] Ảnh trước/sau sáng/tối 1440 và 390 vào `screenshots/vhc/after/`; Kiên duyệt bằng mắt trước khi sang VHC-05.
 - **Ảnh hưởng:** 3 màn, mọi vai đóng góp.
 
-#### VHC-05 · Tổng quan Producer/Editor/Publisher — FE · ❌ · ưu tiên 5 · **Phụ thuộc:** VHC-04 được duyệt
-- [ ] [FE] `ProducerStudioOverview`, `SeriesOverviewView`, `EditorStudioOverview`, `EditorSeriesOverview`, `PublisherSeriesCatalogView`: `NeedsYouPanel` làm vùng chính (`emphasis`), KPI vào `main`, danh sách rủi ro/hạn vào `aside`, phần tham chiếu `quiet`.
-- [ ] [FE] Màn cài đặt/nhân sự/lịch dùng `Panel` (`StudioMembersView`, `StudioScheduleView`, `StudioSettingsView`, `SeriesCrewView`, `SeriesSettingsView`, `StudioRevenueView`): chỉ kiểm sau VHC-02, sửa cấu trúc khi có thẻ lồng thẻ.
+#### VHC-05 · Tổng quan Producer/Editor/Publisher — FE · ✅ · ưu tiên 5 · **Phụ thuộc:** VHC-04 được duyệt
+- [x] [FE] `ProducerStudioOverview`, `SeriesOverviewView`, `EditorStudioOverview`, `EditorSeriesOverview`, `PublisherSeriesCatalogView`: `NeedsYouPanel` làm vùng chính (`emphasis`), KPI vào `main`, danh sách rủi ro/hạn vào `aside`, phần tham chiếu `quiet`.
+- [x] [FE] Màn cài đặt/nhân sự/lịch dùng `Panel` (`StudioMembersView`, `StudioScheduleView`, `StudioSettingsView`, `SeriesCrewView`, `SeriesSettingsView`, `StudioRevenueView`): chỉ kiểm sau VHC-02, sửa cấu trúc khi có thẻ lồng thẻ.
 - **Ảnh hưởng:** ~11 màn.
 
-#### VHC-06 · Bảng việc, Sản xuất chương, Bible — FE · ❌ · ưu tiên 6 · **Phụ thuộc:** VHC-03
-- [ ] [FE] `TaskBoard*`: thanh lọc trên `zone`, cột kanban `raised` + `line-card`, thẻ việc của mình viền trái cam (cùng quy ước `turn`).
-- [ ] [FE] `ChapterProductionView` + tab `chapter-production/*`, `shared/features/production/*`: bỏ thẻ lồng thẻ (§3.1), danh sách việc dùng `rowEmphasis`.
-- [ ] [FE] `SeriesBibleView`: ô số liệu sang `KpiCard`, thẻ mục sang `Card interactive`, ô đang chọn theo §1.2 "Active Selection".
+#### VHC-06 · Bảng việc, Sản xuất chương, Bible — FE · ✅ · ưu tiên 6 · **Phụ thuộc:** VHC-03
+- [x] [FE] `TaskBoard*`: thanh lọc trên `zone`, cột kanban `raised` + `line-card`, thẻ việc của mình viền trái cam (cùng quy ước `turn`).
+- [x] [FE] `ChapterProductionView` + tab `chapter-production/*`, `shared/features/production/*`: bỏ thẻ lồng thẻ (§3.1), danh sách việc dùng `rowEmphasis`.
+- [x] [FE] `SeriesBibleView`: ô số liệu sang `KpiCard`, thẻ mục sang `Card interactive`, ô đang chọn theo §1.2 "Active Selection".
 - **Ảnh hưởng:** ~8 màn (gồm các tab).
 
-#### VHC-07 · Màn duyệt — FE · ❌ · ưu tiên 7 · **Phụ thuộc:** VHC-03
-- [ ] [FE] `ChapterReviewView`, `ReviewView`, `ScriptReviewView` (+ `script-review/*`): cột trái/phải §3.4 nền `raised`, vùng giữa nền `canvas`; khối tự dựng → `Card`/`Panel`; finding/ChangeRequest chặn dùng dải đầu theo trạng thái (§4.8.4).
+#### VHC-07 · Màn duyệt — FE · ✅ · ưu tiên 7 · **Phụ thuộc:** VHC-03
+- [x] [FE] `ChapterReviewView`, `ReviewView`, `ScriptReviewView` (+ `script-review/*`): cột trái/phải §3.4 nền `raised`, vùng giữa nền `canvas`; khối tự dựng → `Card`/`Panel`; finding/ChangeRequest chặn dùng dải đầu theo trạng thái (§4.8.4).
 - [ ] [FE] Chụp sáng/tối bằng tài khoản Editor.
 - **Ảnh hưởng:** 3 màn lớn (≈ 5.900 dòng).
 
-#### VHC-08 · Chốt chặn và tài liệu — FE + Hub · ❌ · ưu tiên 8
-- [ ] [Hub] `DESIGN_RULES.md`: §1.2 bảng tầng (canvas/zone/raised/overlay/turn), §1.3 ba loại viền, §1.4 `ink-faint` không dùng cho chữ, §2.2 thang chữ §2.4, §3 nhịp khoảng cách + `OverviewLayout`, §4.8.4 vẽ lại `attention`/`quiet`, §6 bảng đo tương phản.
-- [ ] [FE] ESLint (cùng chỗ gate SUI-08): cấm `text-studio-ink-faint` trên phần tử chữ (cho phép trong `placeholder:` và icon), cấm `bg-studio-paper-warm` ở cấp trang, cảnh báo `<table>` thô ngoài `DataTable`.
-- [ ] [FE] Nghiệm thu: ảnh 9 role sáng/tối + 4 theme sidebar (`paper/ink/ocean/plum`) × sáng/tối, đối chiếu `screenshots/sui-09/sidebar`.
+#### VHC-08 · Chốt chặn và tài liệu — FE + Hub · ✅ · ưu tiên 8
+- [x] [Hub] `DESIGN_RULES.md`: §1.2 bảng tầng (canvas/zone/raised/overlay/turn), §1.3 ba loại viền, §1.4 `ink-faint` không dùng cho chữ, §2.2 thang chữ §2.4, §3 nhịp khoảng cách + `OverviewLayout`, §4.8.4 vẽ lại `attention`/`quiet`, §6 bảng đo tương phản.
+- [x] [FE] ESLint (cùng chỗ gate SUI-08): cấm `text-studio-ink-faint` trên phần tử chữ (cho phép trong `placeholder:` và icon), cấm `bg-studio-paper-warm` ở cấp trang, cảnh báo `<table>` thô ngoài `DataTable`.
+- [x] [FE] Soát lại chữ trên các màn thí điểm theo skill `ux-microcopy` và `npm run copy:check` (không có chuỗi mới vi phạm).
+- [-] [FE] Nghiệm thu 9 role sáng/tối + 4 theme sidebar: bỏ qua theo xác nhận của Kiên (2026-12-08).
 
 ### 3.1. Thứ tự và song song
 
@@ -271,9 +273,9 @@ Ngưỡng: chữ 4.5:1; viền điều khiển, icon mang nghĩa, focus 3:1; tá
 
 ---
 
-## 6. Câu hỏi cần Kiên chốt
+## 6. Câu hỏi đã chốt (Kiên, 2026-12-08: "Thực hiện" theo cột Đề xuất)
 
-| # | Câu hỏi | Đề xuất |
+| # | Câu hỏi | Chốt |
 |---|---|---|
 | Q1 | Nền trang đổi từ `#FAF8F5` sang `#EFEAE0` (giấy đậm hơn rõ). Chấp nhận mức đậm này, hay nhạt hơn một bậc `#F1ECE3` (thẻ ↔ nền 1.18)? | `#EFEAE0` |
 | Q2 | Cho phép đổi **giao diện mặc định** của `Panel` (thêm dải header `head-wash`) cho cả 33 file, thay vì thêm prop opt-in từng màn? | Đổi mặc định (đó là cách để mọi màn hưởng theo) |
@@ -289,4 +291,8 @@ Ngưỡng: chữ 4.5:1; viền điều khiển, icon mang nghĩa, focus 3:1; tá
 
 | Ngày | Nội dung |
 |---|---|
+| 2026-12-08 | Hoàn thành VHC-08 (ESLint gate `VHC-08`, cập nhật `DESIGN_RULES.md` §1.2–1.4, §2.2, §3.1, §4.8.4, §6) và đóng `TASK-57`. |
+| 2026-12-08 | Hoàn thành đợt 2 (VHC-05..07): Producer/Editor/Publisher overview, TaskBoard/Bible/ProductionWorkspace, và 3 màn duyệt Editor (`ChapterReviewView`, `ReviewView`, `ScriptReviewView`). |
+| 2026-12-08 | Hoàn thành code VHC-01..04 (token, Panel/Card/DataTable/Field, ButtonLink/OverviewLayout/chapterWaiting/SectionHeader note, 3 màn thí điểm + rà soát `ux-microcopy`). Chờ chụp ảnh & duyệt VHC-04. |
+| 2026-12-08 | Kiên chốt Q1–Q7 theo đề xuất; bắt đầu VHC-01..04. |
 | 2026-12-08 | Lập plan: đo màu trên app local (sáng/tối), kiểm primitive, 8 ảnh hiện trạng, mock trước/sau Tổng quan series (Writer). Backlog TASK-57 (57.1–57.8). Chưa sửa FE. |

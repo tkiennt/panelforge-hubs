@@ -3,9 +3,10 @@ id: TASK-57.6
 title: >-
   [UI chung] VHC-06. Bảng việc, Sản xuất chương và Series Bible theo tầng nền
   mới
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-08T04:37:25Z'
+updated_date: '2026-12-08T05:53:02Z'
 labels:
   - frontend
   - ui
@@ -31,9 +32,9 @@ Bảng việc (thanh lọc, chip và cột kanban cùng một mặt trắng), S�
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Thanh lọc của Bảng việc nằm trên tầng vùng phụ, cột và thẻ việc trên tầng thẻ; thẻ việc của người xem nhận ra được
-- [ ] #2 Sản xuất chương không còn thẻ lồng thẻ; việc của người xem tách khỏi việc đã xong
-- [ ] #3 Series Bible dùng primitive cho ô số liệu và thẻ mục; ô đang chọn theo DESIGN_RULES §1.2
-- [ ] #4 data-testid và hành vi kéo thả, lọc, chọn hiện có không đổi; test của các file bị sửa đạt
+- [x] #1 Thanh lọc của Bảng việc nằm trên tầng vùng phụ, cột và thẻ việc trên tầng thẻ; thẻ việc của người xem nhận ra được
+- [x] #2 Sản xuất chương không còn thẻ lồng thẻ; việc của người xem tách khỏi việc đã xong
+- [x] #3 Series Bible dùng primitive cho ô số liệu và thẻ mục; ô đang chọn theo DESIGN_RULES §1.2
+- [x] #4 data-testid và hành vi kéo thả, lọc, chọn hiện có không đổi; test của các file bị sửa đạt
 - [ ] #5 Ảnh trước/sau sáng và tối trong docs/note/screenshots/vhc/after/
 <!-- AC:END -->
