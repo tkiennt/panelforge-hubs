@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VHC · Mock trước/sau · Tổng quan series (Writer)</title>
+<style>
+/* Mock tĩnh cho plan 20 (VHC). Giá trị token "sau" là đề xuất, chưa có trong panelforge-fe.
+   Chỉ dùng font hệ thống dự phòng để mở được offline. */
+:root {
+  /* ---- token HIỆN TẠI (trước) ---- */
+  --old-page: #faf8f5;
+  --old-card: #ffffff;
+  --old-line: #e8e4da;
+  --old-ink: #1c1917;
+  --old-muted: #57534e;
+  --old-subtle: #6f6862;
+  --old-accent-text: #c2410c;
+  --old-kraft: #f6e7d3;
+  --old-kraft-ink: #5b4636;
+
+  /* ---- token ĐỀ XUẤT (sau), sáng ---- */
+  --canvas: #efeae0;        /* L0 nền trang */
+  --zone: #e8e2d6;          /* L0.5 vùng phụ / chỉ xem */
+  --raised: #ffffff;        /* L1 thẻ */
+  --line-card: #d3caba;     /* viền thẻ */
+  --line-soft: #e8e4da;     /* vạch chia trong thẻ */
+  --head-wash: #fbf5ec;
+  --head-line: #efe3d1;
+  --turn: #fdebd9;          /* nền hàng/vùng "tới lượt bạn" */
+  --turn-line: #fdba74;
+  --accent: #f97316;
+  --action: #c2410c;        /* nền nút chính, chữ trắng 5.18:1 */
+  --action-hover: #9a3412;
+  --action-ink: #ffffff;
+  --accent-text: #b23a0a;   /* chữ cam: >= 4.65:1 trên mọi nền */
+  --accent-soft: #fff2e6;
+  --sienna: #9a3412;
+  --kraft: #f6e7d3;
+  --kraft-ink: #5b4636;
+  --ink: #1c1917;
+  --ink-muted: #57534e;
+  --ink-subtle: #66605a;    /* >= 4.81:1 cả trên zone */
+  --shadow-1: 0 1px 2px rgb(28 25 23 / 6%), 0 4px 14px -4px rgb(28 25 23 / 10%);
+  --amber-bg: #fffbeb; --amber-ink: #92400e; --amber-line: #fcd34d;
+  --violet-bg: #f5f3ff; --violet-ink: #5b21b6; --violet-line: #ddd6fe;
+}
+[data-theme="dark"] {
+  --old-page: #141210; --old-card: #1c1917; --old-line: rgba(244,240,232,.08);
+  --old-ink: #f4f0e8; --old-muted: rgba(244,240,232,.72); --old-subtle: rgba(244,240,232,.58);
+  --old-accent-text: #fdba74; --old-kraft: rgba(251,146,60,.14); --old-kraft-ink: #e9d5bc;
+
+  --canvas: #0f0d0b; --zone: #171411; --raised: #221e1a;
+  --line-card: rgba(244,240,232,.18); --line-soft: rgba(244,240,232,.10);
+  --head-wash: #2a231c; --head-line: rgba(251,146,60,.22);
+  --turn: #45311f; --turn-line: rgba(251,146,60,.55);
+  --accent: #fb923c; --action: #f97316; --action-hover: #fb923c; --action-ink: #1c1917;
+  --accent-text: #fdba74; --accent-soft: rgba(251,146,60,.16); --sienna: #fdba74;
+  --kraft: rgba(251,146,60,.16); --kraft-ink: #e9d5bc;
+  --ink: #f4f0e8; --ink-muted: rgba(244,240,232,.72); --ink-subtle: rgba(244,240,232,.58);
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 40%), 0 8px 20px -8px rgb(0 0 0 / 60%);
+  --amber-bg: #3a2a12; --amber-ink: #fde68a; --amber-line: rgba(252,211,77,.4);
+  --violet-bg: #2a2140; --violet-ink: #ddd6fe; --violet-line: rgba(167,139,250,.4);
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif; font-size: 14px; background: #d6d0c4; color: #1c1917; }
+[data-theme="dark"] body { background: #050404; }
+.serif { font-family: "Playfair Display", Cambria, "Noto Serif", serif; }
+.bar { display: flex; gap: 12px; align-items: center; padding: 12px 20px; font-size: 13px; color: #44403c; }
+[data-theme="dark"] .bar { color: #e7e5e4; }
+.bar button { font: inherit; padding: 6px 14px; border-radius: 999px; border: 1px solid #a8a29e; background: #fff; color: #1c1917; cursor: pointer; }
+.bar button[aria-pressed="true"] { background: #1c1917; color: #fff; border-color: #1c1917; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 0 16px 24px; align-items: start; }
+@media (max-width: 1500px) { .cols { grid-template-columns: 1fr; } }
+.label { font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; margin: 4px 4px 8px; color: #44403c; }
+[data-theme="dark"] .label { color: #d6d3d1; }
+.frame { border-radius: 10px; overflow: hidden; border: 1px solid rgba(0,0,0,.15); }
+svg.i { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* ================= TRƯỚC ================= */
+.old { background: var(--old-page); color: var(--old-ink); padding: 24px 28px 32px; min-height: 100%; }
+.old h1 { font-size: 26px; margin: 0 0 4px; font-weight: 700; }
+.old .rule { height: 1px; background: var(--old-line); position: relative; margin-bottom: 16px; }
+.old .rule::after { content: ""; position: absolute; left: 0; top: -1px; width: 48px; height: 3px; background: #f97316; }
+.old .card { background: var(--old-card); border: 1px solid var(--old-line); border-radius: 12px; padding: 16px; box-shadow: 0 2px 10px -3px rgba(23,23,23,.06); margin-bottom: 16px; }
+.old .card h3 { margin: 0 0 12px; font-size: 16px; display: flex; gap: 8px; align-items: center; }
+.old .card h3 .i { color: var(--old-subtle); }
+.old table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.old th { background: none; text-transform: none; letter-spacing: 0; font-weight: 600; text-align: left; font-size: 12px; color: var(--old-muted); padding: 8px 12px; border-bottom: 1px solid var(--old-line); }
+.old td { padding: 12px; vertical-align: top; }
+.old a { color: var(--old-accent-text); font-weight: 600; }
+.old .chip { display: inline-flex; min-width: 22px; justify-content: center; padding: 1px 8px; border-radius: 999px; background: var(--old-kraft); color: var(--old-kraft-ink); font-size: 12px; font-weight: 600; }
+.old .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+.old .row { border: 1px solid var(--old-line); border-radius: 12px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+.old .btn { border: 1px solid var(--old-line); border-radius: 999px; padding: 6px 14px; background: var(--old-card); color: var(--old-ink); font-weight: 600; font-size: 13px; }
+.old .muted { color: var(--old-subtle); font-size: 12px; }
+.old .empty { border: 1px dashed var(--old-line); border-radius: 12px; padding: 28px; text-align: center; font-size: 18px; }
+.old .pill { display: inline-flex; gap: 4px; align-items: center; padding: 1px 8px; border-radius: 999px; background: var(--violet-bg); color: var(--violet-ink); border: 1px solid var(--violet-line); font-size: 12px; }
+
+/* ================= SAU ================= */
+.new { background: var(--canvas); color: var(--ink); padding: 24px 28px 36px; }
+.ph { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--head-line); position: relative; margin-bottom: 24px; }
+.ph::after { content: ""; position: absolute; left: 0; bottom: -2px; width: 48px; height: 3px; background: var(--accent); }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--sienna); }
+.ph h1 { font-size: 26px; margin: 2px 0 6px; font-weight: 700; }
+.meta { display: flex; gap: 8px; flex-wrap: wrap; color: var(--ink-muted); font-size: 13px; }
+.chip { display: inline-flex; align-items: center; gap: 4px; min-width: 22px; justify-content: center; padding: 1px 8px; border-radius: 999px; background: var(--kraft); color: var(--kraft-ink); font-size: 12px; font-weight: 600; }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid; white-space: nowrap; }
+.badge.role { background: var(--accent-soft); color: var(--accent-text); border-color: var(--turn-line); }
+.badge.turn { background: var(--action); color: var(--action-ink); border-color: var(--action); }
+.badge.ai { background: var(--violet-bg); color: var(--violet-ink); border-color: var(--violet-line); }
+.badge.wait { background: var(--amber-bg); color: var(--amber-ink); border-color: var(--amber-line); }
+.badge.neutral { background: var(--zone); color: var(--ink-muted); border-color: var(--line-card); }
+
+.section { margin-top: 32px; }
+.section:first-of-type { margin-top: 0; }
+.sh { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.sh h2 { font-size: 18px; margin: 0; font-weight: 700; display: flex; gap: 8px; align-items: center; }
+.sh .note { color: var(--ink-subtle); font-size: 12px; font-weight: 400; }
+
+.card { background: var(--raised); border: 1px solid var(--line-card); border-radius: 12px; box-shadow: var(--shadow-1); overflow: hidden; }
+.card + .card { margin-top: 16px; }
+.ch { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; background: var(--head-wash); border-bottom: 1px solid var(--head-line); }
+.ch .t { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
+.tile { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-text); }
+.cb { padding: 16px 20px; }
+
+/* Thẻ "Tới lượt bạn": emphasis="attention" */
+.card.attention { border-color: var(--turn-line); border-top: 3px solid var(--accent); }
+.card.attention .ch { background: var(--turn); border-bottom-color: var(--turn-line); }
+.card.attention .ch .chip { background: var(--action); color: var(--action-ink); }
+.turn-item { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; }
+.turn-item + .turn-item { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line-soft); }
+.turn-item .title { font-weight: 700; font-size: 16px; }
+.turn-item .sub { color: var(--ink-muted); font-size: 13px; margin-top: 4px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.actions { display: flex; gap: 8px; align-items: center; }
+.btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 16px; border-radius: 999px; font-weight: 600; font-size: 14px; text-decoration: none; border: 1px solid transparent; white-space: nowrap; }
+.btn.sm { min-height: 32px; padding: 4px 12px; font-size: 13px; }
+.btn.primary { background: var(--action); color: var(--action-ink); }
+.btn.primary:hover { background: var(--action-hover); }
+.btn.secondary { background: var(--raised); color: var(--ink); border-color: var(--line-card); }
+.btn.ghost { color: var(--accent-text); padding-left: 8px; padding-right: 8px; }
+
+table { width: 100%; border-collapse: collapse; }
+thead th { background: var(--head-wash); color: var(--kraft-ink); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; text-align: left; padding: 10px 16px; border-bottom: 1px solid var(--head-line); }
+tbody td { padding: 12px 16px; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
+tbody tr:last-child td { border-bottom: 0; }
+tr.is-turn td { background: var(--turn); }
+tr.is-turn td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+.cell-title { font-weight: 700; }
+.cell-sub { margin-top: 4px; color: var(--ink-subtle); font-size: 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.muted { color: var(--ink-subtle); font-size: 13px; }
+
+.new { container-type: inline-size; }
+.layout { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
+@container (min-width: 1000px) { .layout { grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); } }
+
+/* Vùng phụ chỉ xem: emphasis="quiet" */
+.quiet { background: var(--zone); border: 1px solid var(--line-card); border-radius: 12px; padding: 16px 20px; }
+.quiet .sh h2 { font-size: 15px; color: var(--ink-muted); }
+.quiet .empty { color: var(--ink-subtle); font-size: 13px; display: flex; gap: 8px; align-items: center; }
+.list-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line-soft); }
+.list-row:first-child { border-top: 0; padding-top: 0; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <strong>Mock VHC · Tổng quan series (Writer) · trước / sau</strong>
+  <span>Theme:</span>
+  <button type="button" data-set="light" aria-pressed="true">Sáng</button>
+  <button type="button" data-set="dark" aria-pressed="false">Tối</button>
+  <span style="margin-left:auto">Bên trái: giao diện hiện tại (FE trungkien 2026-12-08). Bên phải: đề xuất plan 20.</span>
+</div>
+
+<div class="cols">
+  <!-- ======================= TRƯỚC ======================= -->
+  <section aria-label="Trước">
+    <div class="label">Trước · mọi khối là thẻ trắng ngang hàng</div>
+    <div class="frame">
+      <div class="old">
+        <h1 class="serif">Tạo truyện bằng AI</h1>
+        <div class="rule"></div>
+        <div class="card">
+          <h3><svg class="i" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>Các chương</h3>
+          <table>
+            <thead><tr><th>Chương</th><th>Đang chờ</th><th>Hạn</th><th>Thao tác tiếp theo</th></tr></thead>
+            <tbody><tr>
+              <td><strong>Ch.1</strong><div style="margin-top:4px"><span class="pill">● Tiền SX</span> <span class="muted">Kịch bản cần viết / nộp</span></div></td>
+              <td><strong>Tới lượt bạn</strong></td>
+              <td class="muted">Chưa có hạn</td>
+              <td><a href="#">Mở trình soạn kịch bản</a></td>
+            </tr></tbody>
+          </table>
+        </div>
+        <div class="grid">
+          <div class="card" style="margin:0">
+            <h3><svg class="i" viewBox="0 0 24 24"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>Việc của tôi trong series <span class="chip">1</span></h3>
+            <div class="muted" style="font-weight:700;margin-bottom:8px">CHƯA CÓ HẠN <span class="chip">1</span></div>
+            <div class="row"><div><strong>Tạo truyện bằng AI · Chương 1</strong><div class="muted">Kịch bản</div></div><span class="btn">Làm tiếp</span></div>
+          </div>
+          <div class="card" style="margin:0">
+            <h3><svg class="i" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Kịch bản cần viết / nộp <span class="chip">1</span></h3>
+            <div style="display:flex;justify-content:space-between;align-items:center"><div><strong>Ch.1</strong><div class="muted">Cần viết và nộp</div></div><span class="btn">Viết</span></div>
+            <div class="row" style="margin-top:12px"><span style="font-weight:600;font-size:13px">Yêu cầu chỉnh sửa</span><span>0</span></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <h3>Việc của người khác <span class="chip">0</span> <span class="muted" style="font-weight:400">chỉ xem, hạn gần trước</span><a href="#" style="margin-left:auto;font-size:13px">Mở bảng việc</a></h3>
+          <div class="empty serif">Không còn việc mở của người khác.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= SAU ======================= -->
+  <section aria-label="Sau">
+    <div class="label">Sau · nền tầng + 1 vùng chính + bảng + vùng phụ</div>
+    <div class="frame">
+      <div class="new">
+        <header class="ph">
+          <div>
+            <div class="eyebrow">Series · Toei Animation</div>
+            <h1 class="serif">Tạo truyện bằng AI</h1>
+            <div class="meta"><span class="badge ai">● Tiền sản xuất</span><span>1 chương đang làm</span></div>
+          </div>
+          <span class="badge role">Biên kịch</span>
+        </header>
+
+        <!-- Vùng 1: Tới lượt bạn (thẻ nổi bật duy nhất trong khung nhìn) -->
+        <div class="section">
+          <div class="card attention">
+            <div class="ch">
+              <div class="t"><span class="tile"><svg class="i" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg></span>Tới lượt bạn <span class="chip">1</span></div>
+              <span class="muted">Gộp "Việc của tôi" và "Kịch bản cần viết / nộp"</span>
+            </div>
+            <div class="cb">
+              <div class="turn-item">
+                <div>
+                  <div class="title">Chương 1 · Viết và nộp kịch bản</div>
+                  <div class="sub"><span class="badge ai">● Tiền SX</span><span><svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px;vertical-align:-2px"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Chưa có hạn</span><span>Yêu cầu chỉnh sửa: 0</span></div>
+                </div>
+                <div class="actions">
+                  <a class="btn primary" href="#">Mở trình soạn <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vùng 2: chương (chính) + vùng phụ bên phải -->
+        <div class="section layout">
+          <div>
+            <div class="sh"><h2>Các chương <span class="chip">1</span></h2><span class="note">Sắp theo hạn</span></div>
+            <div class="card">
+              <table>
+                <thead><tr><th>Chương</th><th>Đang chờ</th><th>Hạn</th><th style="text-align:right">Tiếp theo</th></tr></thead>
+                <tbody>
+                  <tr class="is-turn">
+                    <td><div class="cell-title">Ch.1</div><div class="cell-sub"><span class="badge ai">● Tiền SX</span>Kịch bản cần viết / nộp</div></td>
+                    <td><span class="badge turn">Tới lượt bạn</span></td>
+                    <td class="muted">Chưa có hạn</td>
+                    <td style="text-align:right"><a class="btn sm primary" href="#">Viết kịch bản</a></td>
+                  </tr>
+                  <tr>
+                    <td><div class="cell-title">Ch.2</div><div class="cell-sub"><span class="badge neutral">● Chưa mở</span>Chờ Producer bắt đầu</div></td>
+                    <td><span class="badge wait">Chờ duyệt kịch bản Ch.1</span></td>
+                    <td class="muted">20/12/2026</td>
+                    <td style="text-align:right"><a class="btn sm ghost" href="#">Xem tiến độ</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <aside>
+            <div class="quiet">
+              <div class="sh"><h2>Việc của người khác <span class="chip">0</span></h2><a class="btn sm ghost" href="#">Mở bảng việc</a></div>
+              <div class="muted" style="margin:-6px 0 10px">Chỉ xem, hạn gần trước</div>
+              <div class="empty"><svg class="i" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Không còn việc mở của người khác.</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+  document.querySelectorAll('[data-set]').forEach((b) => b.addEventListener('click', () => {
+    document.documentElement.dataset.theme = b.dataset.set;
+    document.querySelectorAll('[data-set]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+</script>
+</body>
+</html>

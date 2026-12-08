@@ -1,9 +1,10 @@
 ---
 id: TASK-58.8
 title: '[UI chung] UXC-08. [FE] Chữ và skill pass cho Admin, hồ sơ và thanh toán'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-08T04:50:15Z'
+updated_date: '2026-12-08T07:08:36Z'
 labels:
   - ui
   - copy

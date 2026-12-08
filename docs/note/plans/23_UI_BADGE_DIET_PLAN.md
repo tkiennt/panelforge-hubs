@@ -42,19 +42,21 @@ Cách đọc các số:
 - Gần một nửa (184) là viên thuốc tự viết, không qua primitive.
 - 21 cụm có ≥ 3 badge trong 8 dòng mã.
 
-`badge:check` (BDG-01) đếm **373 chỗ**: không tính viên tự viết lồng trong viên khác và thẻ tự đóng, nên viên tự viết còn 163. Baseline luật cứng **193 chỗ**:
+`badge:check` (BDG-01) đếm **373 chỗ**: không tính viên tự viết lồng trong viên khác và thẻ tự đóng, nên viên tự viết còn 163. Baseline luật cứng **193 chỗ**.
 
-| Luật | Loại | Số chỗ |
-|---|---|---|
-| `handRolled` viên tự viết | chặn | 163 |
-| `literal` chữ viết cứng | chặn | 14 |
-| `caps` chữ HOA | chặn | 10 |
-| `glyph` ký hiệu | chặn | 5 |
-| `pulse` | chặn | 1 |
-| `long` quá 4 từ | cảnh báo | 39 |
-| `steady` trạng thái bình thường | cảnh báo | 13 |
-| `dense` cụm ≥ 3 | cảnh báo | 19 |
-| `dotIcon` | cảnh báo | 0 |
+Sau **BDG-02..06** (`panelforge-fe` `trungkien`, `npm run badge:check` + `--prune`), tổng còn **324 chỗ** (`Badge` 274, `CountChip` 40, `StatusBadge` 10, viên tự viết `0`) và baseline về **0**:
+
+| Luật | Loại | Trước (BDG-01) | Sau (BDG-02..06) |
+|---|---|---|---|
+| `handRolled` viên tự viết | chặn | 163 | **0** |
+| `literal` chữ viết cứng | chặn | 14 | **0** |
+| `caps` chữ HOA | chặn | 10 | **0** |
+| `glyph` ký hiệu | chặn | 5 | **0** |
+| `pulse` | chặn | 1 | **0** |
+| `long` quá 4 từ | cảnh báo | 39 | **1** |
+| `steady` trạng thái bình thường | cảnh báo | 13 | **8** |
+| `dense` cụm ≥ 3 | cảnh báo | 19 | **14** |
+| `dotIcon` | cảnh báo | 0 | **0** |
 
 Trùng nhau giữa các luật (một badge có thể vừa `literal` vừa `caps`), nên tổng baseline nhỏ hơn tổng cột.
 
@@ -184,3 +186,4 @@ Kiên chốt 2026-12-08: Q1–Q5 theo đề xuất. Q6 chỉ ghi vào plan, chư
 | 2026-12-08 | Lập plan: quét 394 chỗ badge, phân loại B1–B7, đề xuất quy tắc §3, 7 đợt BDG-01..07, Q1–Q6 chờ chốt |
 | 2026-12-08 | Q1–Q5 chốt theo đề xuất; Q6 chỉ ghi nhận, chưa giao việc |
 | 2026-12-08 | BDG-01 xong: DESIGN_RULES §4.11, `ux-microcopy` §5 và checklist; FE `scripts/check-badges.mjs`, `badge-baseline.json` (193), `badge-allowlist.json`, `npm run badge:check`, dòng README |
+| 2026-12-08 | BDG-02..06 xong: dọn toàn bộ `handRolled` (163→0), `literal` (14→0), `caps` (10→0), `glyph` (5→0), `pulse` (1→0), `long` (39→1), `steady` (13→8), `dense` (19→14); `badge:check` baseline còn **0**; `tsc --noEmit` xanh |

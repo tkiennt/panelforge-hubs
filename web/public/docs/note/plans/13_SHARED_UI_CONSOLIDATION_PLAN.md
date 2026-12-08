@@ -3,6 +3,7 @@
 > **Chuẩn:** `.agents/AGENTS.md` §7–8, `docs/spec/DESIGN_RULES.md`, `docs/standards/SYSTEM_DEFINITIONS_AND_COMPONENT_IMMUTABILITY.md`.
 > **Liên quan:** [08_UI_QUALITY_PLAN.md](08_UI_QUALITY_PLAN.md) (quét token/màu/chữ nhỏ toàn bộ), [09_MODERN_WEB_PLAN.md](09_MODERN_WEB_PLAN.md) (`<dialog>`, focus, Popover). Plan này chỉ lo **gom primitive và thay markup tự dựng**; không lặp lại hạng mục của UIQ/MWG.
 > **Lập ngày:** 2026-12-03 · **Đo trên:** `panelforge-fe` commit `ab1915d7`, không tính `*.test.tsx`. Chỉ đọc code, chưa sửa.
+> **Trạng thái (2026-12-07, FE `trungkien` `54612347`):** SUI-01..09 xong, đã vào `trungkien` (cuối: merge `2378b290`). Backlog: TASK-26 (26.1–26.9). Số liệu §1–§2 là mốc đo ngày 03/12, không cập nhật lại.
 
 Nguyên tắc chung cho mọi đợt:
 - Mở rộng primitive theo OCP: chỉ thêm optional prop có default, không đổi nghĩa prop cũ, không đổi default.
@@ -90,78 +91,84 @@ Số liệu bằng regex, đã loại test. Cột "Primitive" là đích gom.
 
 Ưu tiên = tác động × (1 / rủi ro). Mỗi đợt độc lập, merge riêng; đợt sau không cần đợt trước trừ khi ghi **Phụ thuộc**.
 
-#### SUI-01 · Dọn component chết và bộ C — FE · ❌ · ưu tiên 1 (rủi ro thấp)
-- [ ] [FE] Xoá `src/shared/components/ui/` (Button, Badge, Card, Input, Permission*, AtmosphericOrbBackground, index.ts) sau khi `rg` xác nhận lại 0 import.
-- [ ] [FE] Xoá `shared/ui/Metric.tsx`, `StatKpiCard.tsx`, `Avatar.tsx` (sau SUI-06 nếu muốn giữ `Avatar` làm tên chuẩn), `dashboard/ProgressRing.tsx`, `WaitChip.tsx`, `motion/border-trail.tsx`, `text-effect.tsx`, `transition-panel.tsx`; bỏ export trong barrel.
-- [ ] [FE] Bỏ import thừa `OfflineStatusBanner` (`ScriptEditorView.tsx:95`), `EmptyFolderState` (`SeriesBibleView.tsx:60`); xoá `IdentityBanner` (0 dùng).
-- [ ] [FE] Xoá 9 component Lucian chết cùng test (QĐ-1): `CanvasMinimap`, `CollapsibleNavRail`, `GutterSpacingRuler`, `LayerStackingOrder`, `LucianConfirmModal`, `NotificationBellDropdown`, `PasswordStrengthMeter`, `TeamInviteAcceptance`, `UnsavedChangesBar`; bỏ export trong `lucian/index.ts`.
-- [ ] [FE] Xoá `dashboard/LineChart.tsx` (0 dùng; `<LineChart>` duy nhất trong code là của recharts) (QĐ-4). `SeriesOverviewView` đang dùng `dashboard/BarChart`: nếu không cần màu theo công đoạn thì chuyển sang `StatBarChart` và xoá `BarChart`.
+#### SUI-01 · Dọn component chết và bộ C — FE · ✅ · ưu tiên 1 (rủi ro thấp)
+- [x] [FE] Xoá `src/shared/components/ui/` (Button, Badge, Card, Input, Permission*, AtmosphericOrbBackground, index.ts) sau khi `rg` xác nhận lại 0 import.
+- [x] [FE] Xoá `shared/ui/Metric.tsx`, `StatKpiCard.tsx`, `Avatar.tsx` (sau SUI-06 nếu muốn giữ `Avatar` làm tên chuẩn), `dashboard/ProgressRing.tsx`, `WaitChip.tsx`, `motion/border-trail.tsx`, `text-effect.tsx`, `transition-panel.tsx`; bỏ export trong barrel.
+- [x] [FE] Bỏ import thừa `OfflineStatusBanner` (`ScriptEditorView.tsx:95`), `EmptyFolderState` (`SeriesBibleView.tsx:60`); xoá `IdentityBanner` (0 dùng).
+- [x] [FE] Xoá 9 component Lucian chết cùng test (QĐ-1): `CanvasMinimap`, `CollapsibleNavRail`, `GutterSpacingRuler`, `LayerStackingOrder`, `LucianConfirmModal`, `NotificationBellDropdown`, `PasswordStrengthMeter`, `TeamInviteAcceptance`, `UnsavedChangesBar`; bỏ export trong `lucian/index.ts`.
+- [x] [FE] Xoá `dashboard/LineChart.tsx` (0 dùng; `<LineChart>` duy nhất trong code là của recharts) (QĐ-4). `SeriesOverviewView` đang dùng `dashboard/BarChart`: nếu không cần màu theo công đoạn thì chuyển sang `StatBarChart` và xoá `BarChart`.
 - **Không breaking:** chỉ xoá thứ 0 consumer. **Test:** `npm run typecheck`; xoá test đi kèm. **Ước lượng:** 0,5 ngày.
+- **Kết quả:** FE `bec95b2e` (TASK-26.1). Khác plan: giữ `CollapsibleNavRail` (đang dùng qua alias `AppShellRail`); giữ `dashboard/BarChart` cho `SeriesOverviewView` vì cần tone theo cột và vạch goal; `LucianConfirmModal` xoá ở SUI-05.
 
-#### SUI-02 · Một hệ tone trạng thái — FE · ❌ · ưu tiên 2
-- [ ] [FE] Chọn `dashboard/statusTokens.ts` làm nguồn; `shared/lib/statusTone.ts` và `SurfaceTone` map sang nó (giữ export cũ làm alias).
-- [ ] [FE] `Badge` thêm optional `appearance?: 'soft' | 'solid'` (default `soft`), `size?: 'sm' | 'md'` (default theo hiện tại), `dot?: boolean`; `StatusPill`/`PhasePill`/`StatusBadge` thành lớp mỏng gọi `Badge`.
-- [ ] [FE] Màu Badge lấy từ token CSS (`--studio-*`), có giá trị tối trong `[data-theme='dark']` (QĐ-3, xem SUI-09).
+#### SUI-02 · Một hệ tone trạng thái — FE · ✅ · ưu tiên 2
+- [x] [FE] Chọn `dashboard/statusTokens.ts` làm nguồn; `shared/lib/statusTone.ts` và `SurfaceTone` map sang nó (giữ export cũ làm alias).
+- [x] [FE] `Badge` thêm optional `appearance?: 'soft' | 'solid'` (default `soft`), `size?: 'sm' | 'md'` (default theo hiện tại), `dot?: boolean`; `StatusPill`/`PhasePill`/`StatusBadge` thành lớp mỏng gọi `Badge`.
+- [x] [FE] Màu Badge lấy từ token CSS (`--studio-*`), có giá trị tối trong `[data-theme='dark']` (QĐ-3, xem SUI-09).
 - **Test:** `ui.test.tsx`, `dashboard.test.tsx`, typecheck. **Ước lượng:** 1 ngày.
 
-#### SUI-03 · Card ↔ Panel, EmptyState, Skeleton — FE · ❌ · ưu tiên 3
-- [ ] [FE] `Card` thêm optional `padding?: 'none'|'sm'|'md'|'lg'`, `radius?: 'lg'|'xl'|'2xl'` (default = class hiện tại); `Panel` dựng lại bằng `Card` + `CardHeader`, giữ nguyên props.
-- [ ] [FE] `EmptyState` nhận thêm `actionLabel`/`onAction`; `DashboardEmptyState` thành alias gọi `EmptyState`.
-- [ ] [FE] `SkeletonBone` gọi `Skeleton`.
-- [ ] [FE] Card/CardHeader/Alert/Modal/Drawer/Field/Tabs/Button lấy nền, chữ, viền từ token `--studio-paper-*`, `--studio-ink-*` thay cho `bg-white`/hex cứng, để tự đổi khi `data-theme='dark'` (QĐ-3, xem SUI-09).
+#### SUI-03 · Card ↔ Panel, EmptyState, Skeleton — FE · ✅ · ưu tiên 3
+- [x] [FE] `Card` thêm optional `padding?: 'none'|'sm'|'md'|'lg'`, `radius?: 'lg'|'xl'|'2xl'` (default = class hiện tại); `Panel` dựng lại bằng `Card` + `CardHeader`, giữ nguyên props.
+- [x] [FE] `EmptyState` nhận thêm `actionLabel`/`onAction`; `DashboardEmptyState` thành alias gọi `EmptyState`.
+- [x] [FE] `SkeletonBone` gọi `Skeleton`.
+- [x] [FE] Card/CardHeader/Alert/Modal/Drawer/Field/Tabs/Button lấy nền, chữ, viền từ token `--studio-paper-*`, `--studio-ink-*` thay cho `bg-white`/hex cứng, để tự đổi khi `data-theme='dark'` (QĐ-3, xem SUI-09).
 - **Test:** `ui.test.tsx`, `dashboard.test.tsx`, `dashboardMotion.test.tsx`. **Ước lượng:** 1–1,5 ngày.
 
-#### SUI-04 · Primitive mới: Spinner, DataTable, MemberSelect — FE · ❌ · ưu tiên 4
-- [ ] [FE] `shared/ui/Spinner.tsx` (`size: 'xs'|'sm'|'md'`, `tone`, `label` sr-only, tắt quay khi `prefers-reduced-motion`).
-- [ ] [FE] `shared/ui/DataTable.tsx`: chỉ là `<table>` có class token (lấy từ `adminTable`), `density: 'compact'|'default'`; không sort/paging.
-- [ ] [FE] `shared/ui/MemberSelect.tsx` trên `Select` (avatar + tên + vai trò), dùng cho 3 chỗ chọn người ở `language-edition/`.
-- [ ] [FE] `IconButton` thêm size `xs` và variant `toolbar` (chuẩn bị cho SUI-07).
+#### SUI-04 · Primitive mới: Spinner, DataTable, MemberSelect — FE · ✅ · ưu tiên 4
+- [x] [FE] `shared/ui/Spinner.tsx` (`size: 'xs'|'sm'|'md'`, `tone`, `label` sr-only, tắt quay khi `prefers-reduced-motion`).
+- [x] [FE] `shared/ui/DataTable.tsx`: chỉ là `<table>` có class token (lấy từ `adminTable`), `density: 'compact'|'default'`; không sort/paging.
+- [x] [FE] `shared/ui/MemberSelect.tsx` trên `Select` (avatar + tên + vai trò), dùng cho 3 chỗ chọn người ở `language-edition/`.
+- [x] [FE] `IconButton` thêm size `xs` và variant `toolbar` (chuẩn bị cho SUI-07).
 - **Test:** test mới trong `ui.test.tsx`. **Ước lượng:** 1 ngày.
 
-#### SUI-05 · Hợp nhất Toast, Confirm, Lightbox — FE · ❌ · ưu tiên 5
-- [ ] [FE] Giữ một `ToastStack` (xác định bản nào `ToastContext` render), bản còn lại re-export; dời type `ToastItemData` sang `shared/ui/Toast`.
-- [ ] [FE] Xoá `LucianConfirmModal` (0 dùng); `TypeToConfirmModal` dùng `ConfirmDialog` bên trong.
-- [ ] [FE] 4 lightbox tự dựng (P9) → `ImageViewerLightbox`; thống nhất z-index qua token.
-- [ ] [FE] Modal thô `PublisherBankSettingsView.tsx:792,830`, `ReaderChapterView.tsx:989` → `Modal`.
+#### SUI-05 · Hợp nhất Toast, Confirm, Lightbox — FE · ✅ · ưu tiên 5
+- [x] [FE] Giữ một `ToastStack` (xác định bản nào `ToastContext` render), bản còn lại re-export; dời type `ToastItemData` sang `shared/ui/Toast`.
+- [x] [FE] Xoá `LucianConfirmModal` (0 dùng); `TypeToConfirmModal` dùng `ConfirmDialog` bên trong.
+- [x] [FE] 4 lightbox tự dựng (P9) → `ImageViewerLightbox`; thống nhất z-index qua token.
+- [x] [FE] Modal thô `PublisherBankSettingsView.tsx:792,830`, `ReaderChapterView.tsx:989` → `Modal`.
 - **Test:** `ToastNotification.test.tsx`, `TypeToConfirmModal.test.tsx`, test của view bị sửa. **Ước lượng:** 1 ngày.
+- **Kết quả:** FE `9ab700c5` (TASK-26.5). Lead chốt 03/12: giữ lightbox của `ArtworkPanel` và `ChapterReviewArtworkOverview` (vẽ khung chú thích lên ảnh) và end card của `ReaderChapterView`, chỉ đổi z-index sang token.
 
-#### SUI-06 · Thay markup lặp nhỏ — FE · ❌ · ưu tiên 6 · **Phụ thuộc:** SUI-02, SUI-03, SUI-04
+#### SUI-06 · Thay markup lặp nhỏ — FE · ✅ · ưu tiên 6 · **Phụ thuộc:** SUI-02, SUI-03, SUI-04
 Làm theo role, mỗi role một commit, mỗi commit ≤ 10 file.
-- [ ] [FE] Avatar: 18 chỗ (P12) → `AvatarInitials`; `extractInitials` là helper duy nhất.
-- [ ] [FE] Progress: ~12 chỗ (P13) → `ProgressBar`.
-- [ ] [FE] Search: 15 chỗ (P11) → `SearchInput` (thêm optional `tone='sidebar'` dùng `--sb-*` cho thanh Artist, không đè class lên `.pf-sidebar`).
-- [ ] [FE] Spinner: 179 chỗ → `Spinner` / `Button loading`.
-- [ ] [FE] Skeleton: 42 chỗ → `Skeleton`.
-- [ ] [FE] Empty: ~60 chỗ → `EmptyState`.
-- [ ] [FE] Badge: 67 chỗ + 5 component cục bộ → `Badge`.
+- [x] [FE] Avatar: 18 chỗ (P12) → `AvatarInitials`; `extractInitials` là helper duy nhất.
+- [x] [FE] Progress: ~12 chỗ (P13) → `ProgressBar`.
+- [x] [FE] Search: 15 chỗ (P11) → `SearchInput` (thêm optional `tone='sidebar'` dùng `--sb-*` cho thanh Artist, không đè class lên `.pf-sidebar`).
+- [x] [FE] Spinner: 179 chỗ → `Spinner` / `Button loading`.
+- [x] [FE] Skeleton: 42 chỗ → `Skeleton`.
+- [x] [FE] Empty: ~60 chỗ → `EmptyState`.
+- [x] [FE] Badge: 67 chỗ + 5 component cục bộ → `Badge`.
 - **Test:** test của từng view bị sửa; typecheck. **Ước lượng:** 3–4 ngày (chia được cho nhiều người theo role).
+- **Kết quả:** theo role producer `14f8676c`, editor `a9e19a27`, writer `3922d56e`, artist `dfbc1695`, admin `23238f46`, reader `b356264f`, publisher `6b00e146` + `33637dc7` (merge `bd619897`); shared/features merge `dbf74c6f` (86 spinner → `Spinner`); badge/empty state merge `94fd879d` (TASK-26.6).
 
-#### SUI-07 · Thay khung lớn: Card, PageHeader, Tabs, Table, Button — FE · ❌ · ưu tiên 7 · **Phụ thuộc:** SUI-03, SUI-04
+#### SUI-07 · Thay khung lớn: Card, PageHeader, Tabs, Table, Button — FE · ✅ · ưu tiên 7 · **Phụ thuộc:** SUI-03, SUI-04
 Rủi ro layout cao hơn; làm sau khi đã tách file lớn của UIQ-03/ART-12/REV-06 nếu đụng cùng file.
-- [ ] [FE] PageHeader: 28 `<h1>` + `AdminPageHeader`, `ProducerSharedHeader` (guest auth/legal giữ riêng).
-- [ ] [FE] Tabs: 33 tablist tự dựng → `Tabs` nếu chia khu vực nội dung của trang, `SegTabs` nếu đổi chế độ xem/bộ lọc trên cùng dữ liệu (QĐ-2). Tách xử lý phím mũi tên đang chép ở cả hai file thành một hook dùng chung.
-- [ ] [FE] Table: 31 bảng ngoài admin → `DataTable`.
+- [x] [FE] PageHeader: 28 `<h1>` + `AdminPageHeader`, `ProducerSharedHeader` (guest auth/legal giữ riêng).
+- [x] [FE] Tabs: 33 tablist tự dựng → `Tabs` nếu chia khu vực nội dung của trang, `SegTabs` nếu đổi chế độ xem/bộ lọc trên cùng dữ liệu (QĐ-2). Tách xử lý phím mũi tên đang chép ở cả hai file thành một hook dùng chung.
+- [x] [FE] Table: 31 bảng ngoài admin → `DataTable`.
 - [ ] [FE] Card: ~220 card tự code, bắt đầu từ `SeriesPresetsModal`, `TaskGridBoard`, `BibleEntityDetailModal`.
-- [ ] [FE] Button: 1077 `<button>` thô, ưu tiên publisher (69/0), admin (15/0), artist (146/3).
+- [x] [FE] Button: 1077 `<button>` thô, ưu tiên publisher (69/0), admin (15/0), artist (146/3).
 - **Test:** test view bị sửa; chụp màn hình trước/sau cho từng role. **Ước lượng:** 5–8 ngày.
+- **Kết quả (TASK-26.7):** PageHeader, Tabs/SegTabs (hook phím mũi tên `useTabListKeyboard` dùng chung) và DataTable ở FE `fb90805`, `a3f4b563`, `1a6165bf`, `3102952ae`. Nút: publisher `417bd404`, admin `9d21a3ec` (`AdminButton` dựng trên `Button`, lọc vai bằng `SegTabs`), artist `9624b157`. Còn thô/primitive: publisher 11/44, admin 12/114, artist 129/16; phần còn lại là ngoại lệ có lý do ghi trong TASK-26.7 (công cụ canvas, thẻ/ô/chip bấm cả khối, combobox, link chữ). Ảnh trước/sau: `docs/note/screenshots/sui-07/{before,after}`. Card tự code chưa đo lại, để đợt sau.
 
-#### SUI-08 · Chốt chặn — FE · ❌ · ưu tiên 8
-- [ ] [FE] ESLint `no-restricted-syntax`/`no-restricted-imports`: cấm import `shared/components/ui`, cảnh báo `<table>`, `Loader2` + `animate-spin` ngoài `Spinner`, `<h1>` ngoài PageHeader trong `roles/`.
-- [ ] [FE] Sửa 4 nhãn trục `text-[11px]` ở chart (dùng `text-xs`) và 2 chỗ ở `ReaderChapterView.tsx:723,824`.
-- [ ] [FE] Cập nhật `src/shared/ui/README.md` (bảng primitive, prop chuẩn, cách mở rộng OCP, luật chọn `Tabs`/`SegTabs`, luật chọn bộ chart, luật màu theo token cho dark mode).
-- [ ] [FE] Lint cảnh báo `bg-white` và class màu hex cứng (`bg-[#…]`, `text-[#…]`, `border-[#…]`) trong file mới/sửa ở `roles/`, `shared/` (chỉ cảnh báo, không chặn build).
+#### SUI-08 · Chốt chặn — FE · ✅ · ưu tiên 8
+- [x] [FE] ESLint `no-restricted-syntax`/`no-restricted-imports`: cấm import `shared/components/ui`, cảnh báo `<table>`, `Loader2` + `animate-spin` ngoài `Spinner`, `<h1>` ngoài PageHeader trong `roles/`.
+- [x] [FE] Sửa 4 nhãn trục `text-[11px]` ở chart (dùng `text-xs`) và 2 chỗ ở `ReaderChapterView.tsx:723,824`.
+- [x] [FE] Cập nhật `src/shared/ui/README.md` (bảng primitive, prop chuẩn, cách mở rộng OCP, luật chọn `Tabs`/`SegTabs`, luật chọn bộ chart, luật màu theo token cho dark mode).
+- [x] [FE] Lint cảnh báo `bg-white` và class màu hex cứng (`bg-[#…]`, `text-[#…]`, `border-[#…]`) trong file mới/sửa ở `roles/`, `shared/` (chỉ cảnh báo, không chặn build).
 - **Ước lượng:** 0,5 ngày.
+- **Kết quả:** FE `fbcdf726` (ESLint gate trong `.eslintrc.cjs`, README `shared/ui`) và `652c76fb` (dọn hết `text-[11px]`) (TASK-26.8).
 
-#### SUI-09 · Bật dark mode — FE · ❌ · ưu tiên 5 (QĐ-3)
+#### SUI-09 · Bật dark mode — FE · ✅ · ưu tiên 5 (QĐ-3)
 Hiện tại dark mode **không bật được**: `index.html` cố định `data-theme="light"`, không code nào đổi sang `dark`, nên ~1075 class `dark:` đang không có tác dụng. Token tối đã có sẵn ở `styles/tokens/studio-tokens.css` (`:root[data-theme='dark']`) và `@custom-variant dark` ở `styles/index.css`. Mốc đo: `bg-white` 1062 chỗ / 224 file; class màu hex cứng 3318 chỗ; chỉ 81/428 file `.tsx` có `dark:`.
 Hướng làm: **đi qua token**, không rải thêm `dark:` từng file. Primitive dùng token → màn hình dùng primitive tự có dark mode; phần còn lại đổi `bg-white`/hex sang token theo role.
 
-- [ ] **SUI-09a [FE] Hạ tầng:** lựa chọn Sáng / Tối / Theo hệ thống, lưu `localStorage` (cùng cách `app/sidebarTheme.ts`), đặt `data-theme` lên `<html>`; script nhỏ trong `index.html` đặt theme trước khi React chạy để không nháy trắng; "Theo hệ thống" nghe `prefers-color-scheme`. Đặt nút chọn trong menu người dùng cạnh bộ chọn theme sidebar, giữ nguyên `SIDEBAR_THEMES`/`onChangeTheme`. Chuỗi vi/en. Ẩn nút sau cờ cho tới khi SUI-09c xong các màn chính.
-- [ ] **SUI-09b [FE] Token và primitive:** bổ sung token còn thiếu cho dark (viền, nền hover, nền tone trạng thái, màu chart); kiểm tương phản chữ ≥ 4.5:1 ở cả hai chế độ; primitive `shared/ui` + `dashboard/` + `charts/` (recharts nhận màu qua CSS var) dùng token. Làm cùng SUI-02/03.
-- [ ] **SUI-09c [FE] Màn hình theo role:** đổi `bg-white`, `bg-[#FAF9F5]`, `text-[#1C1917]`, `border-[#E7E5E4]`… sang token, mỗi role một commit; thứ tự: shell (app, sidebar, header) → producer → editor → writer → artist/letterer (chừa vùng canvas: trang truyện luôn nền trắng) → publisher → admin → reader/guest. Theme sidebar `paper/ink/ocean/plum` giữ biến `--sb-*` riêng, không đè.
-- [ ] **SUI-09d [FE] Nghiệm thu:** chụp màn hình sáng/tối từng role; bỏ cờ ẩn nút.
+- [x] **SUI-09a [FE] Hạ tầng (FE `158800b0`):** lựa chọn Sáng / Tối / Theo hệ thống, lưu `localStorage` (cùng cách `app/sidebarTheme.ts`), đặt `data-theme` lên `<html>`; script nhỏ trong `index.html` đặt theme trước khi React chạy để không nháy trắng; "Theo hệ thống" nghe `prefers-color-scheme`. Đặt nút chọn trong menu người dùng cạnh bộ chọn theme sidebar, giữ nguyên `SIDEBAR_THEMES`/`onChangeTheme`. Chuỗi vi/en. Ẩn nút sau cờ cho tới khi SUI-09c xong các màn chính.
+- [x] **SUI-09b [FE] Token và primitive (FE `25f750b1`, `17018d65`, merge `bd619897`):** bổ sung token còn thiếu cho dark (viền, nền hover, nền tone trạng thái, màu chart); kiểm tương phản chữ ≥ 4.5:1 ở cả hai chế độ; primitive `shared/ui` + `dashboard/` + `charts/` (recharts nhận màu qua CSS var) dùng token. Làm cùng SUI-02/03.
+- [x] **SUI-09c [FE] Màn hình theo role (merge theo nhóm, xem TASK-26.9; sót cuối ở FE `94819792`: admin portal theo token studio, dải "Đọc tiếp" của reader, header khung chương, avatar header, khung trang ở tab Đọc giữ nền trắng):** đổi `bg-white`, `bg-[#FAF9F5]`, `text-[#1C1917]`, `border-[#E7E5E4]`… sang token, mỗi role một commit; thứ tự: shell (app, sidebar, header) → producer → editor → writer → artist/letterer (chừa vùng canvas: trang truyện luôn nền trắng) → publisher → admin → reader/guest. Theme sidebar `paper/ink/ocean/plum` giữ biến `--sb-*` riêng, không đè.
+- [x] **SUI-09d [FE] Nghiệm thu:** chụp màn hình sáng/tối từng role; bỏ cờ ẩn nút. Kiên chốt nút hiện sẵn (cờ opt-out, `vite.config.ts` mặc định `'true'` từ `94819792`), mặc định vẫn Sáng. Ảnh: `docs/note/screenshots/sui-09/` (9 role, sáng/tối) và `sui-09/sidebar/` (paper, ink, ocean, plum × sáng/tối).
 - **Không breaking:** chế độ mặc định vẫn là Sáng; token giữ đúng giá trị sáng hiện tại.
 - **Test:** test hạ tầng theme (đọc/ghi lựa chọn, đặt `data-theme`, theo hệ thống); test view bị sửa; typecheck. **Ước lượng:** 09a 0,5 ngày · 09b 1 ngày · 09c 5–8 ngày (chia theo role) · 09d 0,5 ngày.
+- **Trạng thái 2026-12-07 (TASK-26.9):** 09c đã đổi phần lớn màn theo role (shell + producer `1529243a`, editor + writer `545d24d8`, artist `89b0263c`, publisher/reader/auth `ec339b56`, shared/views `2c34a20f`, shared/features `0e66c561`, shared components/app/admin `66c19444`, shared modals `c8bc8854`, letterer + shared/ui `7c7cd53a`). Còn màu cứng (đếm `bg-white` + hex trên `54612347`): shared/features 51 + 143, artist 0 + 133, shared/modals 4 + 80, guest 0 + 26, publisher 0 + 22, reader 20 + 14; letterer và shared/ui sạch; một phần là vùng canvas cố ý giữ nền trắng. **Đổi so với plan:** FE `652c76fb` đổi cờ thành opt-out (`colorMode.ts`: `VITE_ENABLE_DARK_MODE !== 'false'`), nút chọn Sáng/Tối/Hệ thống đã hiện cho mọi người trước 09d; Kiên chốt giữ như vậy (2026-12-07). Mặc định vẫn Sáng. Còn 09d: kiểm từng role ở chế độ tối, bốn theme sidebar, ảnh chụp sáng/tối.
 
 ### 3.1. Thứ tự và song song
 
@@ -194,3 +201,8 @@ SUI-01..05 làm song song được (file khác nhau, trừ SUI-02/03 cùng đụ
 | 2026-12-03 | Lập plan từ kiểm định đọc code (`ab1915d7`). |
 | 2026-12-03 | Chốt QĐ-1..4; thêm SUI-09 (bật dark mode qua token); SUI-01 thêm xoá Lucian chết và `dashboard/LineChart`. |
 | 2026-12-03 | FE nhánh `feature/sui-fe` (sandbox `panelforge-agent-sui`, chưa merge `trungkien`): SUI-01 `bec95b2e`, SUI-02 `150a9f17`, SUI-03 `f9761128`, SUI-04 `a0531cde`, SUI-05 `9ab700c5` (Lead chốt giữ 2 lightbox có overlay chú thích và end card trình đọc như hiện tại), SUI-09a `158800b0` (chọn Sáng/Tối/Hệ thống sau cờ `VITE_ENABLE_DARK_MODE`). Thêm token `--studio-z-lightbox`. |
+| 2026-12-03 | Merge SUI-01..05 và SUI-09a vào `trungkien` (`b3bb6989`). Sửa dark mode cho chip trạng thái, map class `.ts`, modal và form (`09f0001b`, `67b9d534`, `f76d6ec5`). |
+| 2026-12-05 | SUI-09b token và primitive (`25f750b1`, `17018d65`) cùng SUI-06 theo role (merge `bd619897`); SUI-06 shared/features (`dbf74c6f`), badge và empty state (`94fd879d`); SUI-09c đổi màn theo role. |
+| 2026-12-06 | SUI-07: PageHeader, Tabs/SegTabs, DataTable (`fb90805`, `a3f4b563`, `1a6165bf`, `3102952ae`). SUI-08: ESLint gate và README (`fbcdf726`), dọn `text-[11px]` (`652c76fb`). `652c76fb` cũng bật dark mode mặc định (cờ opt-out). |
+| 2026-12-07 | Cập nhật trạng thái từng đợt theo backlog TASK-26. Kiên chốt giữ nút dark mode hiện sẵn; còn lại SUI-07 (nút thô publisher/admin/artist, ảnh trước/sau) và SUI-09d (kiểm theo role, theme sidebar, ảnh chụp). |
+| 2026-12-07 | SUI-07 xong: nút publisher `417bd404`, admin `9d21a3ec`, artist `9624b157`; ảnh trước/sau `screenshots/sui-07`. SUI-09 xong: `94819792` (admin dark theo token, reader, khung chương, khung trang tab Đọc giữ trắng, mặc định cờ `'true'` trong `vite.config.ts`), merge `2378b290`; ảnh sáng/tối `screenshots/sui-09`. Đóng TASK-26. |

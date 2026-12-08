@@ -3,9 +3,10 @@ id: TASK-58.10
 title: >-
   [UI chung] UXC-10. [FE] copy:check chặn luật cứng, nghiệm thu số đo và cập
   nhật tài liệu
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-08T04:50:18Z'
+updated_date: '2026-12-08T07:08:38Z'
 labels:
   - ui
   - copy
@@ -40,8 +41,8 @@ Without a gate, verbose copy and internal codes will come back with the next fea
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 copy:check fails on {{x}}, internal codes, filler phrases, 'thành công/successfully' and vague errors, and runs where Q4 decided
-- [ ] #2 Length rules stay warnings; remaining hits are below 30% of the plan 21 §1.1 baseline or allowlisted with reasons
-- [ ] #3 BE messages shown verbatim to users are rewritten per Q6 (at least the 2 with BR codes)
-- [ ] #4 Plan 21 §1.1 has after numbers, the changelog is updated, and the skill checklist reflects any new rule
+- [x] #1 copy:check fails on {{x}}, internal codes, filler phrases, 'thành công/successfully' and vague errors, and runs where Q4 decided
+- [x] #2 Length rules stay warnings; remaining hits are below 30% of the plan 21 §1.1 baseline or allowlisted with reasons
+- [x] #3 BE messages shown verbatim to users are rewritten per Q6 (at least the 2 with BR codes)
+- [x] #4 Plan 21 §1.1 has after numbers, the changelog is updated, and the skill checklist reflects any new rule
 <!-- AC:END -->

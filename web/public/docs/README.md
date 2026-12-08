@@ -12,6 +12,7 @@
 - **[PANELFORGE_MASTER_SPECIFICATION_V2_6.md](./V2.6/PANELFORGE_MASTER_SPECIFICATION_V2_6.md)**: **Bản đặc tả tối cao duy nhất (Master Spec V2.6 Final)**. Định nghĩa toàn bộ 5 luồng cốt lõi (CF1–CF5), 8 module nghiệp vụ, phân tầng vai trò 2 cấp (Studio Scope: `Producer`, `Member`; Series Scope: `Producer`, `Writer`, `Artist`, `Letterer`, `Editor` theo Spec D10) cùng `Admin`, `Publisher`, `Reader`, cấu trúc xuất bản đa ngôn ngữ, ví VNĐ và kiểm soát chất lượng.
 - **[CHAPTER_AND_SCRIPT_SPECIFICATION.md](./spec/CHAPTER_AND_SCRIPT_SPECIFICATION.md)**: Quy chuẩn chi tiết về kịch bản (`Page -> Panel -> Content`), lời thoại đa ngôn ngữ, bong bóng thoại và vòng đời chương V2.6.
 - **[DESIGN_RULES.md](./spec/DESIGN_RULES.md)**: Quy chuẩn thiết kế giao diện (UI/UX), bảng màu, typography, trải nghiệm người dùng Studio và quy chuẩn điều hướng phân cấp (Spec §5.3).
+- **[CORE_FLOWS_DEMO.html](./spec/CORE_FLOWS_DEMO.html)** (bản trực quan) & **[CORE_FLOWS_DEMO_SCRIPT.md](./spec/CORE_FLOWS_DEMO_SCRIPT.md)**: Kịch bản demo CF1–CF6 cho cả nhóm theo 3 giai đoạn Pre / In / Post-production, đối chiếu với code: tài khoản seed, thao tác từng vai, nhánh lỗi nên demo và giới hạn không được nói là đã làm.
 - **[UI_CURRENT_SCREENS_REPORT.md](./spec/UI_CURRENT_SCREENS_REPORT.md)**: Báo cáo phân tích đối chiếu hiện trạng toàn bộ màn hình giao diện (Screens Inventory) của hệ thống.
 
 ### 2. Thuật ngữ & Trạng thái Chuẩn (`docs/standards/`)

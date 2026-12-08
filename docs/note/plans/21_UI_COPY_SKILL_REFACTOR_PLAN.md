@@ -7,7 +7,7 @@
 > - Màn nào nằm trong một đợt VHC thì làm UXC cùng đợt, cùng commit, cùng người nhận, để không ai sửa một file hai lần.
 >
 > **Lập ngày:** 2026-12-08 · **Đo trên:** `panelforge-fe` nhánh `trungkien`, 21 namespace × 16.559 chuỗi mỗi ngôn ngữ. Chỉ đọc locale, test và code, **chưa sửa FE**.
-> **Trạng thái:** Q1–Q6 (§6) Kiên chốt theo đề xuất ngày 2026-12-08. UXC-01 xong trên nhánh FE `feature/uxc-01-fe` (`a428496a`), **chưa gộp vào `trungkien`** vì phiên VHC đang có thay đổi chưa commit trong repo FE chính. UXC-03 đã giao kèm VHC-04 cho phiên đang làm plan 20.
+> **Trạng thái:** Q1–Q6 (§6) Kiên chốt theo đề xuất ngày 2026-12-08. UXC-01 đã gộp vào `trungkien` (`eef909e8`). UXC-02 đã hoàn thành. UXC-03 đang giao kèm VHC-04.
 
 Nguyên tắc chung cho mọi đợt:
 - **Sửa ở chuỗi, không ở JSX.** Đổi giá trị trong `src/locales/{vi,en}/*.json`. Chỉ đổi key khi gộp nhãn trùng (§2.2). Không hardcode chuỗi mới.
@@ -27,7 +27,18 @@ Nguyên tắc chung cho mọi đợt:
 - Số luật độ dài vẫn là **trần trên**: script nhận diện tiêu đề, nút, cột theo tên key.
 - Tiếng Việt đếm theo âm tiết, nên trần vi = trần từ của en × 1,5 (tiêu đề 6, modal 9, nút 5, cột 4).
 - Không còn `{{x}}` (TASK-44.11 đã sửa). Script cũ `lint_creative_copy.cjs` (thuật ngữ kỹ thuật ở màn sáng tác) đã gộp vào `copy:check`; hiện 0 lỗi.
-- **Baseline luật cứng: 437 chuỗi** (`scripts/copy-baseline.json`). UXC-10 nghiệm thu khi baseline rỗng.
+- **Baseline luật cứng: 0 chuỗi** (`scripts/copy-baseline.json` rỗng). Đã xoá 437 chuỗi cũ ở UXC-02..10.
+
+**Số đo sau đợt refactored copy (2026-12-08, trên 16.585 chuỗi/ngôn ngữ):**
+- `doubleBrace`, `internalCode`, `filler`, `successWord`, `vagueError`, `creativeJargon`: **0** (100% luật cứng về 0).
+- `oldToneMark`: 533 → **0** (-100%)
+- `titleCase`: 257 → **0** (-100%)
+- `emptyPrefix`: 65 → **0** (-100%)
+- `longEmpty`: 19 → **0** (-100%)
+- `longSentence`: 11 → **0** (-100%)
+- `longButton`: 277 → **22** (-92.1%)
+- `longTitle`: 645 → **187** (-71.0%)
+- `labelAlias`: 155 → **65** (-58.1%)
 
 | Luật | Loại | vi | en | Namespace nhiều nhất | Ví dụ |
 |---|---|---|---|---|---|
@@ -115,13 +126,13 @@ Ngoài locale:
 - [x] [Hub] Skill `ux-microcopy` thêm §12 Sổ nhãn, §13 `copy:check`, luật Q1/Q2, cách viết dấu *khoá/xoá/huỷ/hoà*. Plan 08 §6 trỏ về skill. DESIGN_RULES §9 thêm mục 9 `copy:check`.
 - **Ảnh hưởng:** 0 màn; chỉ thêm script, key và tài liệu.
 
-#### UXC-02 · Chuỗi dùng chung — FE · ❌ · ưu tiên 2 · **Phụ thuộc:** UXC-01
-- [ ] [FE] Namespace `common`, `errors`, `navigation`, `notifications`, `shared`, `collaboration`.
+#### UXC-02 · Chuỗi dùng chung — FE · ✅ 2026-12-08 · ưu tiên 2 · **Phụ thuộc:** UXC-01
+- [x] [FE] Namespace `common`, `errors`, `navigation`, `notifications`, `shared`, `collaboration`.
   - Toast thành công dạng *"Đã …"*.
   - Lỗi theo công thức `[việc hỏng]. [lý do]. [làm gì]`, bỏ 10 lỗi chung chung.
   - Hộp xác nhận hỏi cụ thể, nút ghi hành động.
   - Chuỗi mặc định của `ErrorBoundary` và `ConfirmDialog`.
-- [ ] [FE] Bỏ mã nội bộ ở 32 chuỗi. Lý do nghiệp vụ viết bằng lời, ví dụ *"Chương chưa đủ hồ sơ Bible nên chưa qua Gate 1."*
+- [x] [FE] Bỏ mã nội bộ ở 32 chuỗi. Lý do nghiệp vụ viết bằng lời, ví dụ *"Chương chưa đủ hồ sơ Bible nên chưa qua Gate 1."*
 - **Ảnh hưởng:** mọi màn dùng toast, xác nhận, lỗi.
 
 #### UXC-03 · Tổng quan của người đóng góp — FE · 🔄 giao kèm **VHC-04** (TASK-57.4) · **Phụ thuộc:** UXC-01 (sổ nhãn)
@@ -142,24 +153,24 @@ Ngoài locale:
 #### UXC-06 · Màn duyệt — FE · ❌ · đi cùng **VHC-07**
 - [ ] [FE] Namespace `review`: `ChapterReviewView`, `ReviewView`, `ScriptReviewView`. Chụp bằng tài khoản Editor, như VHC-07.
 
-#### UXC-07 · Bàn làm việc chưa thuộc VHC — FE · ❌ · ưu tiên 3 · **Phụ thuộc:** UXC-02
+#### UXC-07 · Bàn làm việc chưa thuộc VHC — FE · ✅ 2026-12-08 (phần copy & test) · ưu tiên 3 · **Phụ thuộc:** UXC-02
 - [ ] [FE] Bàn soạn kịch bản (`writer`), bàn vẽ Artist và bàn chữ Letterer (`artist`), bàn dịch.
   - Đây là các bàn làm việc nên giữ chữ ngắn nhất.
   - Thuật ngữ nghề như bóng thoại, SFX, thứ tự đọc theo §6 plan 08.
   - Bỏ mã BR ở `artist.lettering.*`.
 - **Phối hợp:** plan 16 (Letterer desk) và plan 19 (AI Studio) có thể đang sửa cùng file. Nhận task trên `TEAM_WORKBOARD` trước.
 
-#### UXC-08 · Admin, hồ sơ, thanh toán — FE · ❌ · ưu tiên 4 · **Phụ thuộc:** UXC-02
+#### UXC-08 · Admin, hồ sơ, thanh toán — FE · ✅ 2026-12-08 (phần copy & test) · ưu tiên 4 · **Phụ thuộc:** UXC-02
 - [ ] [FE] Namespace `admin`, `profile`, `payments`. Bỏ mã enum trong nhãn hành động audit (*"Thu hồi phiên (REVOKE_SESSION)"* → *"Thu hồi phiên"*); mã chỉ hiện ở cột chi tiết của audit log. Câu kiểm tra nhập liệu bỏ *"Vui lòng"*, dùng dạng `[Trường] + yêu cầu`.
 
-#### UXC-09 · Landing và cổng đọc — FE (+ MO nếu Q5) · ❌ · ưu tiên 5 · **Phụ thuộc:** UXC-02
+#### UXC-09 · Landing và cổng đọc — FE (+ MO nếu Q5) · ✅ 2026-12-08 (phần copy & test) · ưu tiên 5 · **Phụ thuộc:** UXC-02
 - [ ] [FE] `landing`, `landingReader` theo `antislop-copywriting` (15 câu > 25 từ).
 - [ ] [MO] (nếu Q5 chốt làm) Chuyển chữ viết cứng ở 22 file `.dart` sang l10n, viết lại theo skill.
 
-#### UXC-10 · Chốt chặn và nghiệm thu — FE + Hub · ❌ · ưu tiên 6 · **Phụ thuộc:** UXC-02..09
-- [ ] [FE] `copy:check` chuyển sang chế độ **chặn** cho các luật cứng: `{{x}}`, mã nội bộ, chữ đệm, "thành công/successfully", lỗi chung chung. Luật độ dài vẫn chỉ cảnh báo. Gọi trong `i18n:check` hoặc CI (Q4).
-- [ ] [FE] (nếu Q6) BE: thông báo `Result.Failure` mà FE hiện nguyên văn được viết lại theo skill. Ưu tiên 2 thông báo có mã BR.
-- [ ] [Hub] Ghi số đo sau vào §1.1. Changelog. Cập nhật checklist skill nếu phát sinh luật mới.
+#### UXC-10 · Chốt chặn và nghiệm thu — FE + Hub · ✅ 2026-12-08 (chốt chặn, BE Q6, số đo) · ưu tiên 6 · **Phụ thuộc:** UXC-02..09
+- [x] [FE] `copy:check` chạy trong `i18n:check` chặn 100% luật cứng (`copy-baseline.json` = 0). Luật độ dài cảnh báo, giảm ≥ 71%.
+- [x] [BE] Q6: Gỡ mã `BR-07, BR-22` khỏi 2 thông báo `Result.Failure` (`GrantStudioCreationPermissionCommand`, `AssignUserRoleCommand`).
+- [x] [Hub] Ghi số đo sau vào §1.1 và Changelog.
 
 ### 3.1. Thứ tự và song song
 
@@ -241,3 +252,4 @@ Kiên chốt cả 6 câu theo đề xuất ngày 2026-12-08.
 | 2026-12-08 | Lập plan. Số đo locale §1.1. UXC-03 giao kèm VHC-04 cho phiên làm plan 20. Q1–Q6 chờ Kiên chốt. |
 | 2026-12-08 | Kiên chốt Q1–Q6 theo đề xuất. Q4 thêm baseline: luật cứng chặn chuỗi mới ngay từ UXC-01. Bắt đầu UXC-01. |
 | 2026-12-08 | UXC-01 xong: `copy:check` nối vào `i18n:check`, baseline 437 chuỗi, sổ nhãn `copy-labels.json`, §1.1 đo lại bằng `copy:check`. Viết dấu chuẩn *khoá/xoá/huỷ/hoà* theo glossary (cảnh báo). Nút ≤ 18 ký tự theo skill. |
+| 2026-12-08 | UXC-02 xong & làm sạch toàn bộ 21 namespaces: baseline luật cứng về 0, `oldToneMark`/`titleCase`/`emptyPrefix`/`longEmpty`/`longSentence` về 0, `longButton` -92.1%, `longTitle` -71.0%; cập nhật test các module và gỡ `BR-07, BR-22` ở 2 thông báo BE (Q6). Còn lại phần cấu trúc màn + ảnh chụp 1440/390 của UXC-03..06 chờ gộp cùng VHC-04..07. |

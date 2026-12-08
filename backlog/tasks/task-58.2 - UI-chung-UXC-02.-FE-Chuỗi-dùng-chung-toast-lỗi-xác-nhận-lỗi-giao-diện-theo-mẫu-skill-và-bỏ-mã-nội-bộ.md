@@ -3,9 +3,10 @@ id: TASK-58.2
 title: >-
   [UI chung] UXC-02. [FE] Chuỗi dùng chung: toast, lỗi, xác nhận, lỗi giao diện
   theo mẫu skill và bỏ mã nội bộ
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-08T04:50:08Z'
+updated_date: '2026-12-08T05:36:51Z'
 labels:
   - ui
   - copy
@@ -35,9 +36,9 @@ Toasts, errors and confirmations appear on every screen. The shared namespaces (
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Success toasts use the past-tense 'Đã …' / short en form, with no 'thành công' or 'successfully'
-- [ ] #2 Error strings follow '[what failed]. [why]. [what to do]' and none of the vague errors remain
-- [ ] #3 Confirmation dialogs ask a specific question and buttons name the action (no OK/Huỷ pairs); ConfirmDialog and ErrorBoundary defaults updated
-- [ ] #4 No user-facing string in any namespace contains BR-/Q-/TASK- codes (admin audit log detail excepted)
-- [ ] #5 Text-based tests for touched strings updated in the same commit; i18n:check, typecheck, copy:check pass
+- [x] #1 Success toasts use the past-tense 'Đã …' / short en form, with no 'thành công' or 'successfully'
+- [x] #2 Error strings follow '[what failed]. [why]. [what to do]' and none of the vague errors remain
+- [x] #3 Confirmation dialogs ask a specific question and buttons name the action (no OK/Huỷ pairs); ConfirmDialog and ErrorBoundary defaults updated
+- [x] #4 No user-facing string in any namespace contains BR-/Q-/TASK- codes (admin audit log detail excepted)
+- [x] #5 Text-based tests for touched strings updated in the same commit; i18n:check, typecheck, copy:check pass
 <!-- AC:END -->

@@ -2,7 +2,7 @@
 
 > **Nguồn đặc tả:** [`PANELFORGE_MASTER_SPECIFICATION_V2_6.md`](../../V2.6/PANELFORGE_MASTER_SPECIFICATION_V2_6.md) (**Q45**, BR-02, BR-06, BR-10, BR-15, §5.1, §5.3), [`DESIGN_RULES.md`](../../spec/DESIGN_RULES.md) (§1.5, §3.4, §4.9, §8, §9), [`17_CONTRIBUTOR_SCREENS_PLAN.md`](17_CONTRIBUTOR_SCREENS_PLAN.md) (§3.7), [`SIDEBAR_CONVENTION.md`](../SIDEBAR_CONVENTION.md).
 > **Repo:** `PanelForge_FA26SE251`, `panelforge-fe` (Mobile không can thiệp studio authoring).
-> **Trạng thái:** 🚧 Gần xong — AIIMG-01, 02, 04, 06 xong; 05, 07 xong phần chính (2026-12-06). Còn lại: AIIMG-03 (ngữ cảnh kịch bản đầy đủ, Vision, Regenerate có tham chiếu), dọn Download/RunThumbnail còn mở cho Artist, AIIMG-08 (QA). Lập & chốt ngày 2026-12-06.
+> **Trạng thái:** 🚧 Gần xong. AIIMG-01, 02, 04, 06 xong; 05, 07 xong phần chính (2026-12-06). AIIMG-09, 03 và 10 xong ngày 2026-12-07 (TASK-55.1–55.6, §6.8). Còn AIIMG-08: nghiệm thu đầu-cuối trên Postgres (TASK-55.7). Lập và chốt ngày 2026-12-06.
 
 ---
 
@@ -225,12 +225,14 @@ Hiện tại `Series Bible` chỉ hỗ trợ `Artist` upload ảnh thủ công h
 |---|---|---|---|
 | `AIIMG-01` ✅ (BE `5345cd14`, 2026-12-06) | Pha 1 (BE) | `PanelForge.Domain` / `AI` / `Application` | Vá 5 lỗi P0/P1 hạ tầng (`ImageDraft` `SceneId`, `stepIndex` fallback, `References.Count`, `UseAiImageDraft` transaction + lock, trần Prompt & label Gemini). |
 | `AIIMG-02` ✅ (BE `830594bd`, FE `ce664b0b`, 2026-12-06) | Pha 1 (BE) | `Bible` + `AiImages` | `ai_image_drafts` nhận mục Bible (`bible_entry_id`, chapter/page/panel nullable, check constraint đúng một đích). Editor sinh Model Sheet từ mô tả của Writer + yêu cầu thêm; worker sinh không cần `AiWorkflowRun` (run bắt buộc có Chapter), lượt gọi ghi thẳng `AiUsageRecord`. "Dùng" chép ảnh vào kho Bible theo SHA và **nộp làm Concept** cho bản hiện hành (không tự khoá Canon: Editor khác xác nhận, BR-06); bản đã khoá Canon → 409. |
-| `AIIMG-03` | Pha 1 (BE) | `AiImageDraftRules` + `Regenerate` | Nối ngữ cảnh thật `ScriptLines` + `ScriptLineBibleLinks` + `BibleEntryRevision.SnapshotJson`; ép ràng buộc **ảnh thuần** (không chữ/bóng thoại); nâng cấp `Regenerate` (`EditedPrompt` + `UseParentAsReference`) + Vision Consistency trên `AiImageDraft`. |
+| `AIIMG-03` ✅ (BE `fbb07443`, FE `5532b3c0`, 2026-12-07) | Pha 1 (BE) | `AiImageDraftRules` + `Regenerate` | Nối ngữ cảnh thật `ScriptLines` + `ScriptLineBibleLinks` + `BibleEntryRevision.SnapshotJson`; ép ràng buộc **ảnh thuần** (không chữ/bóng thoại); nâng cấp `Regenerate` (`EditedPrompt` + `UseParentAsReference`) + Vision Consistency trên `AiImageDraft`. |
 | `AIIMG-04` ✅ (BE `1669f316`, `919064fc`, `61e9b7a6`) | Pha 1 (BE) | `AiImageDraftsController`, `AiWorkflowPolicy`, `Gate 1/3` | Chỉ Editor sinh/chốt ảnh (Artist, Producer 403). Gate 1: Series bật AI bắt đầu sản xuất không cần giao Artist (không tạo lưới). Producer duyệt từng trang (`ai_page_reviews`, append-only, người sinh/chốt ảnh không tự duyệt, BR-06); Gate 3 chặn `AI_PAGES_NOT_APPROVED`. Còn mở: Download / RunThumbnail vẫn theo ô Artist. |
 | `AIIMG-05` ✅ phần chính (FE `2fec835e`) | Pha 2 (FE) | `Artist` cleanup | Đã gỡ khối nháp ảnh AI khỏi bàn Artist (`AiImageDraftsSection`, props liên quan trong `PanelAiTools`). Chưa gỡ: công cụ prompt/thumbnail, `AiBackgroundQuestionsModal`, `pf_pending_ai_downloads_v1`. |
 | `AIIMG-06` ✅ (FE `02998e7c`, `ff659659`) | Pha 2 (FE) | `Producer` UI | Một công tắc AI ở modal tạo Series và Cài đặt Series; màn `/series/:id/ai-images` của Producer: bảng tiến độ theo chương, hàng duyệt trang (Duyệt / Trả sửa kèm lý do), model ghim, số liệu dùng ảnh. Gate 1 cho Series AI không cần giao Artist. |
-| `AIIMG-07` ✅ phần chính (FE `02998e7c`, `ff659659`, `ce664b0b`) | Pha 2 (FE) | `Editor Bible AI` + `Editor AI Studio` | AI Studio là màn riêng `/series/:id/ai-images` (3 cột chương/trang/panel · ảnh + dải nháp · kịch bản/prompt/chốt/bỏ), báo trang bị Producer trả sửa; tab **Model Sheet Bible** (chọn mục, sinh, nộp làm Concept). Chưa: Vision, Regenerate có tham chiếu (AIIMG-03). |
+| `AIIMG-07` ✅ phần chính (FE `02998e7c`, `ff659659`, `ce664b0b`) | Pha 2 (FE) | `Editor Bible AI` + `Editor AI Studio` | AI Studio là màn riêng `/series/:id/ai-images` (3 cột chương/trang/panel · ảnh + dải nháp · kịch bản/prompt/chốt/bỏ), báo trang bị Producer trả sửa; tab **Model Sheet Bible** (chọn mục, sinh, nộp làm Concept). Vision trên nháp, sinh lại có tham chiếu và so nháp đã thêm ở AIIMG-03 (2026-12-07). |
 | `AIIMG-08` | Pha 3 (QA) | `Unit & E2E` | Chạy module tests: `run_module_tests.ps1 -Module ai,bible,chapter,consistency,release`; FE `tsc --noEmit`, `npm run i18n:check`, Vitest theo các spec bị tác động. |
+| `AIIMG-09` ✅ (BE `fbb07443`, FE `842f6b5d`, 2026-12-07) | Pha 2 (BE+FE) | `ai-progress` + màn AI sinh ảnh | Bước **Kịch bản** trong luồng chương AI, dùng luồng thường (§6.8). |
+| `AIIMG-10` ✅ (BE `76e2a08f` + `c410c4b1`, FE `e07556a3`, 2026-12-07) | Pha 2 (BE+FE) | `Artist` cleanup còn sót | Gỡ nốt quyền và UI sinh ảnh AI khỏi Artist (§4.1, §6.8 mục 8). |
 
 ### 5.2. Tiêu chí Nghiệm thu (Acceptance Criteria / DoD)
 - **RBAC:** Tài khoản `Artist` nhận `403` trên mọi endpoint sinh ảnh AI; bàn vẽ Artist không còn `PanelAiTools`, `AiBackgroundQuestionsModal`, `pf_pending_ai_downloads_v1`, nhưng giữ nguyên tách khung (OpenCV) và tự kiểm Vision.
@@ -277,8 +279,8 @@ Trạng thái trang (`AiPageState`): `Empty` → `InProgress` → `AwaitingRevie
 | Model Sheet Bible: áp dụng | Editor áp vào revision và **tự khoá Canon** | 🔀 Khác | Nộp làm **Concept**; Editor khác khoá Canon (BR-06, luật sẵn có). Series chỉ có 1 Editor cần cờ `AllowSoloCreatorReview` |
 | Bible AI và `AiWorkflowRun` | Run không gắn Chapter/Scene | 🔀 Khác | Không tạo run (cột `chapter_id` của run bắt buộc, có FK); lượt gọi ghi thẳng `AiUsageRecord`, nguồn gốc ở nháp + sự kiện Concept |
 | Quyền sinh/chốt ảnh | Chỉ Editor, Artist 403 | ✅ / ⚠️ | Sinh, chốt, Model Sheet: chỉ Editor. **Còn mở:** Download, DownloadPage, RunThumbnail, AiWorkflowType.Artist vẫn theo ô Artist |
-| Ngữ cảnh prompt panel | ScriptLines + Bible links + SnapshotJson | ⏳ Chưa | Vẫn dùng ImagePrompt / hướng dẫn panel + nhân vật (AIIMG-03) |
-| Đối chiếu & sửa | Side-by-side / Vision / Regenerate có tham chiếu | ⚠️ Một phần | Có xem nháp, dải nháp, sinh lại kèm yêu cầu, sửa prompt. Chưa Vision trên nháp, chưa gửi ảnh cũ làm tham chiếu (AIIMG-03) |
+| Ngữ cảnh prompt panel | ScriptLines + Bible links + SnapshotJson | ✅ Đã làm (2026-12-07) | Khối `Panel script` (bỏ SFX) + mô tả Bible theo bản hiệu lực, bỏ mục đám đông (AIIMG-03) |
+| Đối chiếu & sửa | Side-by-side / Vision / Regenerate có tham chiếu | ✅ Đã làm (2026-12-07) | Vision trên nháp (chỉ tham khảo), sinh từ ảnh đang xem, so nháp bằng `AiVersionGraphModal` (AIIMG-03) |
 | "Gửi Producer duyệt" | Nút gửi rõ ràng | 🔀 Khác | Không có nút: trang **tự** sang "Chờ duyệt" khi đủ ảnh chốt và không còn job chạy |
 | Gate 1 | Không cần Artist/Letterer | ✅ Đúng | `pageAssignments` rỗng chỉ cho Series bật AI; không tạo lưới việc |
 | Duyệt 4-mắt | Producer duyệt/trả sửa trong `PostProductionTab` | ✅ / 🔀 | Duyệt theo **trang**, trên màn AI sinh ảnh (không ở `PostProductionTab`). Endpoint `POST /api/chapters/{id}/pages/{pageId}/ai-review` (khác tên dự kiến) |
@@ -290,8 +292,8 @@ Trạng thái trang (`AiPageState`): `Empty` → `InProgress` → `AwaitingRevie
 1. **Thông báo:** duyệt / trả sửa trang và Model Sheet sinh xong chưa gửi thông báo; `ReviewAiPage` chưa gọi `TaskGridAutomation` nên Producer không được báo "chương đủ điều kiện chốt" như chương thường.
 2. **Nộp có chủ đích:** hiện trang tự chờ duyệt khi đủ ảnh. Nếu muốn Editor "nộp" rõ ràng (để còn thử thêm nháp trước khi Producer thấy), cần thêm hành động "Gửi duyệt trang / chương".
 3. **Series 1 Editor:** Model Sheet nộp xong không khoá Canon được nếu không bật `AllowSoloCreatorReview`.
-4. **Quyền Artist còn sót** ở Download / RunThumbnail và phần UI Artist liệt kê ở §4.1.
-5. **AIIMG-03** (ngữ cảnh kịch bản đầy đủ, Vision, sinh lại có tham chiếu) và **AIIMG-08** (chạy migration + luồng đầu-cuối trên Postgres).
+4. ~~**Quyền Artist còn sót** ở Download / RunThumbnail và phần UI Artist liệt kê ở §4.1.~~ Đã gỡ 2026-12-07 (AIIMG-10).
+5. ~~**AIIMG-03**~~ xong 2026-12-07. Còn **AIIMG-08** (chạy migration + luồng đầu-cuối trên Postgres).
 
 ### 6.4. Quyết định 2026-12-06 (luồng sản xuất bằng AI) và trạng thái
 
@@ -344,3 +346,38 @@ Quyết định của người dùng: series bật ảnh AI không có Letterer,
 - "Nộp chương" nộp luôn mọi trang dịch chưa nộp (`AiTranslationRules.SubmitAsync`); trang do người khác dịch phải được người đó nộp trước. "Chỉnh sửa" rút các trang dịch về.
 - Producer: màn duyệt có tab Bản gốc / từng ngôn ngữ để xem trang hoàn chỉnh với lớp chữ bản dịch. Duyệt trang = duyệt luôn trang dịch; "Duyệt cả chương" duyệt chương rồi nghiệm thu các ấn bản đã đủ trang (`ApproveEdition`, tạo snapshot).
 - Không đổi DB/enum; thêm giá trị `aiSubmitted` cho `editLockReason` của trang dịch.
+
+### 6.8. Quyết định 2026-12-07: hoàn thiện phần còn thiếu (task backlog AIIMG)
+
+Người dùng chốt: **làm nốt phần còn thiếu của Plan 19, gồm cả phần soạn kịch bản chưa có trong luồng AI; UI và logic lấy từ luồng sản xuất truyện bình thường**, không dựng màn hay luật riêng cho Series AI khi luồng thường đã có.
+
+Hiện trạng làm căn cứ (rà code `trungkien` BE `565a4c7c`, FE `05b99f09`):
+- Writer vẫn soạn kịch bản ở `ScriptEditorView`, Editor duyệt ở `ScriptReviewView`, Producer chốt Gate 1 ở `StartProductionModal`, giống Series thường. Nhưng màn AI sinh ảnh (`/series/:id/ai-images`, Editor và Producer) không biết gì về kịch bản: `GET /api/series/{id}/ai-progress` không trả trạng thái kịch bản, dải bước `AiChapterSteps` bắt đầu ở "Chốt ảnh", chương còn ở tiền sản xuất không có lối sang soạn / duyệt kịch bản.
+- Prompt ảnh panel vẫn chưa đọc dòng kịch bản và liên kết Bible của panel (AIIMG-03).
+- Artist còn sót công cụ AI (§6.3 mục 4).
+
+| # | Quyết định | Task |
+|---|---|---|
+| 1 | Luồng chương Series AI có bước **Kịch bản** đứng trước "Chốt ảnh", dùng nguyên luồng thường: Writer soạn ở `ScriptEditorView`, Editor duyệt ở `ScriptReviewView`, Producer chốt Gate 1 ở `StartProductionModal`. Không thêm màn soạn kịch bản riêng cho AI, không cho AI tự viết kịch bản trong phạm vi này | AIIMG-09 |
+| 2 | Màn AI sinh ảnh hiện trạng thái kịch bản của từng chương (lấy từ `Chapter.ScriptStatus`) và dẫn sang màn kịch bản của vai tương ứng; Editor chỉ sinh ảnh khi chương đã qua Gate 1 | AIIMG-09 |
+| 3 | Ngữ cảnh prompt panel đọc kịch bản và Bible theo cách luồng thường đang đọc cho bàn vẽ Artist (dòng kịch bản của panel, liên kết Bible, bản Bible hiệu lực của chương); cột kịch bản và khối Model Sheet trên AI Studio dùng lại component của bàn vẽ (`ArtistScriptReader`, `PanelModelSheetBlock` chuyển sang `shared/`) | AIIMG-03 |
+| 4 | Kiểm nhất quán nhân vật trên nháp dùng lại kiểm Vision của luồng thường (`ArtistVisualConsistencyPanel`, `POST /api/panels/{panelId}/check-image-consistency` làm mẫu); kết quả **chỉ cảnh báo**, không chặn Editor chốt ảnh | AIIMG-03 |
+| 5 | Sinh lại có thể gửi ảnh nháp cũ làm tham chiếu kèm yêu cầu sửa; so nháp dùng lại `AiVersionGraphModal` | AIIMG-03 |
+| 6 | Giữ nhà cung cấp hiện có (Gemini `gemini-2.5-flash-image`, dự phòng Cloudflare FLUX-1-schnell). Không thêm provider, không làm sửa vùng ảnh (inpainting) trong đợt này | — |
+| 7 | Giữ Q45: ảnh AI là thành phẩm do Editor chốt, không qua Artist | — |
+| 8 | Gỡ nốt AI khỏi Artist: Download / DownloadPage / RunThumbnail / `AiWorkflowType.Artist` trả 403 cho Artist; bàn vẽ bỏ `PanelAiTools`, `AiBackgroundQuestionsModal`, `pf_pending_ai_downloads_v1` | AIIMG-10 |
+| 9 | Nghiệm thu đầu-cuối trên Postgres và app local: Series AI từ tạo Series → kịch bản → Gate 1 → ảnh → lớp chữ → nộp → Producer duyệt → bàn giao | AIIMG-08 |
+
+Không đụng phần "ẩn mẫu quy trình khi bật AI" ở modal tạo Series: thuộc TASK-53.2.
+
+**Trạng thái 2026-12-07 (đã merge vào `trungkien`, chưa push):**
+
+| Task | Việc | Commit (merge) |
+|---|---|---|
+| AIIMG-09 BE (TASK-55.1) | `ai-progress` trả `scriptStatus`; sinh ảnh cho chương còn PreProduction trả 409 `AI_CHAPTER_NOT_STARTED` | `fbb07443` (`5eb3b164`) |
+| AIIMG-09 FE (TASK-55.2) | Bước Kịch bản đứng đầu `AiChapterSteps`; lối sang màn duyệt kịch bản và Gate 1; nút sinh khoá khi chưa qua Gate 1 | `842f6b5d` (`ca59b3cd`) |
+| AIIMG-03 BE (TASK-55.3) | Prompt đọc kịch bản và Bible; regenerate nhận `editedPrompt` + `useParentAsReference`; `POST /api/series/{id}/ai-image-drafts/{draftId}/check-consistency` (chỉ Editor, không ghi finding) | `fbb07443` (`5eb3b164`) |
+| AIIMG-03 FE (TASK-55.4) | AI Studio thêm khối Bible (`PanelModelSheetBlock` chuyển sang `shared/features/series-bible/`), sinh từ ảnh đang xem, kiểm Vision, so nháp | `5532b3c0` (`ad0e44bb`) |
+| AIIMG-10 BE (TASK-55.5) | Download/DownloadPage chỉ Editor; RunThumbnail 403 mọi vai; Artist không chạy workflow AI | `76e2a08f`, `c410c4b1` (`2f110a68`) |
+| AIIMG-10 FE (TASK-55.6) | Bỏ `PanelAiTools`, tab AI, `AiBackgroundQuestionsModal`, `pf_pending_ai_downloads_v1` khỏi bàn vẽ Artist | `e07556a3` (`3c1ae8cb`) |
+| AIIMG-08 (TASK-55.7) | Chưa chạy: test tích hợp Postgres trên máy này lỗi xác thực mật khẩu; API/AI local đang do phiên khác chạy | — |

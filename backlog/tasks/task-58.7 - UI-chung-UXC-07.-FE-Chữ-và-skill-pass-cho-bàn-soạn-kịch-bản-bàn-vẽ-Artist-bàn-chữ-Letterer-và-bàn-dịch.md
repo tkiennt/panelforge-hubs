@@ -3,9 +3,10 @@ id: TASK-58.7
 title: >-
   [UI chung] UXC-07. [FE] Chữ và skill pass cho bàn soạn kịch bản, bàn vẽ
   Artist, bàn chữ Letterer và bàn dịch
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-08T04:50:14Z'
+updated_date: '2026-12-08T07:08:35Z'
 labels:
   - ui
   - copy

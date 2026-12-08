@@ -3,9 +3,10 @@ id: TASK-58.9
 title: >-
   [UI chung] UXC-09. [FE] Chữ trang landing và cổng đọc theo
   antislop-copywriting
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-08T04:50:16Z'
+updated_date: '2026-12-08T07:08:37Z'
 labels:
   - ui
   - copy

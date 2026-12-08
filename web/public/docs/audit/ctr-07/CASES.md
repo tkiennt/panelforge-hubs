@@ -1,7 +1,11 @@
 # CTR-07 (TASK-42.7) · Ca nghiệm thu màn 4 cấp
 
-> Chuẩn bị ngày 2026-12-05. **Chưa chạy.** Chỉ chạy khi Kiên yêu cầu. CTR-06 (kể cả #4) đã merge FE `trungkien` `04c60f21`; test e2e CTR-07 merge ở `f0351c32`.
+> Chuẩn bị ngày 2026-12-05. CTR-06 (kể cả #4) đã merge FE `trungkien` `04c60f21`; test E2E CTR-07 merge ở `f0351c32`.
 > Plan: `docs/note/plans/17_CONTRIBUTOR_SCREENS_PLAN.md` §3, §4, §5, §8. Viewport 1440×900.
+
+Theo ghi chú TASK-42.7 ngày 06/12, lần chạy Chromium với cơ sở dữ liệu `panelforge_ctr07` đạt 26/26 ca. Các ca C2 đối chiếu số việc ở bốn cấp của Writer, Artist và Letterer, gồm cả badge và việc dịch. Ghi chú lưu vị trí báo cáo và 12 ảnh trên máy chạy nghiệm thu.
+
+Ngày 07/12, chạy lại 146 test frontend trên `studio` cho sidebar và bố cục dùng chung, tổng quan studio/series, khung chương và luồng chương Editor/Publisher. Cả 146 test đều đạt. Kết quả E2E trên vẫn là kết quả ngày 06/12.
 
 ## 0. Môi trường
 
@@ -143,8 +147,8 @@ Nút "‹ Ch.N" ở `FocusWorkspaceLayout` phải về đúng `production?chapte
 | C4-W2 | artist@ (vai Writer) | Mở thẳng `/workspaces/b1000000…/series/1149835f…/script/editor?chapterId=67a5346a…` | "‹ Ch.1" | `…/b1000000…/series/1149835f…/production?chapter=67a5346a…` (studio B, không về Toei) |
 | C4-A | artist@ | Dragonball Ch.7 tab Vẽ → mở bàn vẽ (`artist/desk?chapterId=02f3a61b…&page=&stage=`) | "‹ Ch.7" | `…/ee7b76c5…/production?chapter=02f3a61b…`, tab `work` |
 | C4-A2 | artist@ | Dragonball Ch.7 tab Lưới → bấm ô của mình → bàn vẽ | "‹ Ch.7" | Về `tab=grid` của Ch.7 |
-| C4-L | letterer@ | Dragonball Ch.1 tab Đặt chữ → bàn chữ (`letterer/desk?chapter=7b636bb0…&page=`) | "‹ Ch.1" | `…/production?chapter=7b636bb0…`, tab `letter` |
-| C4-T | letterer@ | Dragonball Ch.1 tab Bản dịch → bàn dịch (`chapters/7b636bb0…/translate/en`) | "‹ Ch.1" | `…/production?chapter=7b636bb0…&tab=loc` |
+| C4-L | letterer@ | Dragonball Ch.9 tab Đặt chữ → mở trang đã giao và sẵn sàng ở bàn chữ (`letterer/desk?chapter=79b35787…&page=1`) | "Thoát bàn chữ" | `…/production?chapter=79b35787…`, tab `letter` |
+| C4-T | letterer@ | Dragonball Ch.1 tab Bản dịch → chế độ dịch của bàn chữ (`letterer/desk?chapter=7b636bb0…&lang=en`) | "Thoát bàn chữ" | `…/production?chapter=7b636bb0…&tab=loc` |
 | C4-V2 | cả 3 | Mở route chọn chương V2 `series/:sid/script`, `artist`, `letterer`, `workspace` (kèm `?chapterId=`) | — | Một bước về `production?chapter=` (giữ chương/trang) theo CTR-06 #4: `script` → `tab=script`, `artist` → `tab=work`, `letterer` → `tab=letter`, `workspace` → `tab=grid`. Editor giữ màn chọn chương cũ (không thuộc ca này) |
 
 ## 6. Lệnh chạy (khi Kiên bảo)
