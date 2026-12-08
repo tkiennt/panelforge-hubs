@@ -163,13 +163,12 @@ AIP-03, AIP-04, AIP-05 chạm ba luồng khác nhau, làm song song được. AI
 
 ## 7. Ngoài phạm vi: Bảng giá gói Studio và gói mua thêm
 
-Ghi định hướng, không lập đợt trong plan này.
+Đã làm ở plan 10 **OPS-43** (TASK-64, spec Q51, 2026-12-08), không lập đợt trong plan này.
 
-- **Đã có** (plan 10 OPS-40/41/42): Admin cấu hình danh mục gói Studio (giá, dung lượng, token AI), người mua dùng Ví, tài nguyên vào kho của chủ rồi chia cho các Studio. Mua thêm theo đơn giá mỗi GB và mỗi triệu token.
-- **Hướng sau này:** một trang Bảng giá riêng của Admin; gói ghi thêm số thành viên và số series; gói mua thêm token AI và dung lượng do Admin cấu hình, cộng vào Studio.
-- **Ràng buộc giữ nguyên:** tiền VNĐ (BR-33, Q11), mua một lần, không thuê bao (Q4, D11), Admin không cộng tài nguyên miễn phí (C7 plan 10).
-- **Liên quan plan này:** token AI trong gói chỉ là hạn mức. Tuyến và dự phòng không đổi cách trừ hạn mức (quy tắc 5).
-- D12 và D13 hiện chỉ ghi ở plan 10, chưa vào Nhật ký quyết định của spec. Ghi khi mở lại phần này.
+- Admin cấu hình hai loại gói: gói mở Studio (Miễn phí 0đ / 50.000đ / 100.000đ, kèm số Studio 1 / 3 / 5) và gói mua thêm (token AI + dung lượng). Mọi con số do Admin đặt; seed chỉ chèn danh mục mặc định còn thiếu.
+- Token trong gói dành cho **AI kịch bản** (tuyến Chữ). AI dịch và AI ảnh không định giá, không gộp vào gói, không đổi hạn mức của chúng.
+- **Liên quan plan này:** gói tính theo token, không theo lượt gọi AI. Token tính theo API đã trả lời (quy tắc 5, Q5) nên dùng dự phòng Gemini ↔ OpenAI không làm sai hạn mức. Lượt gọi AI/tháng (OPS-24) vẫn là giới hạn chống lạm dụng chung.
+- D12, D13 và quyết định mới đã ghi vào Nhật ký quyết định của spec (D12, D13, Q51).
 
 ## 8. Câu hỏi đã chốt
 
@@ -194,5 +193,6 @@ Kiên chốt 2026-12-08: Q7 **bỏ Azure**, Q1–Q6, Q8, Q9 theo đề xuất. G
 | 2026-12-08 | Lập plan. Bản nháp đầu là Bảng giá gói Studio; Kiên đổi hướng cùng ngày: tinh gọn provider/AI, đủ dự phòng, Bảng giá ghi chung ở §7 vì ngoài phạm vi. Đo 2 hệ provider, 3 kiểu dự phòng, 19 endpoint; đề xuất tuyến chính + dự phòng cho Chữ, Ảnh, Dịch; 10 đợt AIP-00..09; Q1–Q9 chờ chốt |
 | 2026-12-08 | Kiên chốt Q1–Q9: Q7 bỏ Azure (dịch chỉ qua Gemini/OpenAI, `Machine` gộp vào `Ai`, ngưng đơn vị ký tự), còn lại theo đề xuất. Ghi spec Q50. AIP-00 phần ghi quyết định xong, còn đo DB và cập nhật plan 11 |
 | 2026-12-08 | AIP-00 xong: đo DB dev (3 Studio, 2 chọn cùng một API OpenAI, 1 thiếu API mặc định; 1 Series dịch `Machine`/OpenAI; 0 dòng Azure). Thêm quy tắc điền tuyến cho AIP-01. Plan 11 thêm mục Q50 |
+| 2026-12-08 | §7 cập nhật: Bảng giá gói Studio làm ở plan 10 OPS-43 (TASK-64), ghi spec D12, D13, Q51 |
 | 2026-12-08 | AIP-01..06 BE (`3b323048`). Sửa test AIP còn đỏ và lỗi ghim model ảnh (pin cặp model chính/dự phòng của API, Q3) `faabd83d`: lọc ai/translation/admin 1026/1026 xanh; 3 test Postgres tích hợp chỉ lỗi xác thực DB cục bộ. AIP-07/08 FE `f72a3f0f`, `60a4ebc8`: `AIConfigurationView` còn vỏ 3 tab, phần thân tách vào `modules/ai-config/` (`AiProvidersPanel`, `StudioAiPanel`, `AiRoutesPanel`, `AiUsageReportsPanel`); tuyến lưu kèm `version`, 409 tải lại; bỏ `AdminTranslationProviders`, API mặc định, API theo Studio; panel dịch Series còn 3 ô; Producer xem khai báo dữ liệu từng tuyến (`StudioAiRoutesDisclosure`); câu lỗi `AI_NOT_CONFIGURED`, `AI_PROVIDERS_UNAVAILABLE`; chữ phụ "Đã dùng API dự phòng" dưới đề xuất AI. Merge cục bộ `trungkien` (BE `c9e96ef4`, FE `01df16d0`), chưa push |
 | 2026-12-08 | Gỡ Cloudflare, chỉ còn Gemini và OpenAI (Kiên: Gemini chính, OpenAI phụ). Thêm sinh ảnh OpenAI (`OpenAiImageGenerator`: `images/generations` khi không có ảnh tham chiếu, `images/edits` multipart khi có; model mẫu `gpt-image-2`) để OpenAI làm dự phòng tuyến Ảnh. Bỏ endpoint Admin lấy danh sách model Cloudflare (`GetAiProviderModels`), seed ảnh, trường Account ID trên màn API. Sửa dự phòng chậm: API chính có dự phòng không retry. Sửa ghi sổ: API dự phòng được đẩy lên vẫn ghi `is_fallback`. BE `6976d5e9`, FE `12a2eb69`; merge cục bộ `trungkien`, chưa push. Test lọc AI/AiConfig/Translation/AiImage/Copilot 573/573, Consistency/Series/Thumbnail/Bible 286/286; FE AI config 16/16. Còn: Admin đặt tuyến deploy Gemini chính + OpenAI dự phòng; cột `account_id`, `seed` giữ, không đọc |

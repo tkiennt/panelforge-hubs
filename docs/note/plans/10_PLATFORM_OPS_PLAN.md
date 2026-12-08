@@ -278,6 +278,27 @@ Hợp đồng API:
 | `POST /api/admin/studio-plans` · `PUT /api/admin/studio-plans/{id}` | Admin | `SaveStudioPlanRequest { name, description, priceVnd, storageBytes, aiTokens, isHighlighted, sortOrder, isActive }` → `AdminStudioPlansDto`; 400 sai giới hạn |
 | `POST /api/wallet/studio-plans/{id}/purchase` | User (không phải Admin/Publisher) | `{ expectedPriceVnd }` → `{ planId, planName, priceVnd, storageBytesAdded, aiTokensAdded, remainingBalanceVnd, orderCode, openedStudio, canCreateStudio }`; 400 thiếu tiền, 403 sai vai trò, 404 gói ẩn, 409 `PRICE_CHANGED` |
 
+#### OPS-43 · Gói mở Studio, gói Miễn phí và gói mua thêm (spec Q51) — DB + BE + FE ✅ (08/12, TASK-64, BE `bd946701` merge `ba0d6228`, FE `a28c7143` merge `52d22499`)
+Kiên chốt 08/12: bậc giá Miễn phí / 50.000đ / 100.000đ; số Studio theo gói cao nhất; gói mua thêm cộng thật vào kho; token trong gói dành cho AI kịch bản, AI dịch và AI ảnh ngoài phạm vi; tính theo token, không theo lượt gọi AI.
+- [x] [DB] `studio_plans.kind` (`OpenStudio` / `TopUp`, gói cũ = `OpenStudio`), `studio_plans.max_studios` (gói mở Studio 1–100, gói mua thêm null; gói cũ = 1), `studio_resource_pools.max_studios` (null = không giới hạn, kho có trước OPS-43). Ràng buộc giá đổi thành `price_vnd > 0 OR (price_vnd = 0 AND kind = 'OpenStudio')`. Migration `AddStudioPlanKindAndStudioLimit`.
+- [x] [BE] Gói 0đ chỉ cho gói mở Studio. Nhận gói Miễn phí khi chưa có quyền tạo Studio: cấp quyền, cộng kho, đặt giới hạn Studio, không trừ Ví, không tạo giao dịch, audit `STUDIO_PLAN_FREE_CLAIMED` (EntityId = id gói); đã có quyền → 409 `ALREADY_OWNED`. Gói mua thêm khi chưa có quyền → 403. Gói mở Studio nâng `max_studios` của kho lên số của gói (không cộng dồn); kho null giữ null. Tạo Studio vượt giới hạn → 409 `STUDIO_LIMIT_REACHED`. Lượt mua ở Admin cộng lượt nhận Miễn phí.
+- [x] [BE] `StudioPlanCatalogSeeder` chạy mỗi lần khởi động, chèn 6 gói mặc định còn thiếu theo Id cố định (`5a3c0000-…`), người tạo là Admin seed hoặc Admin đầu tiên; gói cũ giữ nguyên để Admin tự ẩn.
+- [x] [FE] `StudioPlansCard` tách "Gói mở Studio" / "Gói mua thêm", chọn loại khi tạo, số Studio tối đa, giá 0đ hiện "Miễn phí". Bảng giá, landing, banner trang đọc chỉ hiện gói mở Studio; gói 0đ có nút "Dùng miễn phí" (ẩn với tài khoản đã có quyền). Màn Tài nguyên Studio hiện "Đã tạo x/y Studio" và thẻ `TopUpPlansCard` mua gói mua thêm; thẻ đơn giá mua lẻ giữ nguyên.
+- [x] [QA] BE `StudioPlanTests`, `StudioResourcePoolTests` (57/57). FE `StudioPlansCard`, `ReaderPricingView`, `TopUpPlansCard`, `ReaderWalletView`, `CreatorPlansBanner` (38/38). `PublicPreviewView`, `StudioOverviewView` đỏ sẵn trên `trungkien`, không liên quan.
+
+Hợp đồng API (thay đổi so với OPS-42):
+
+| Endpoint | Thay đổi |
+|---|---|
+| `GET /api/catalog/studio-plans` | Mỗi gói thêm `kind` (`OpenStudio` / `TopUp`), `maxStudios` (null với gói mua thêm). Trả cả hai loại; client tự lọc |
+| `GET /api/admin/studio-plans` | Mỗi gói thêm `kind`, `maxStudios`; thêm `maxStudiosLimit` (100). `purchaseCount` gồm lượt nhận Miễn phí |
+| `POST/PUT /api/admin/studio-plans` | Request thêm `kind` (chỉ dùng khi tạo), `maxStudios` (bắt buộc 1–100 với gói mở Studio) |
+| `POST /api/wallet/studio-plans/{id}/purchase` | Gói 0đ: `orderCode` rỗng; response thêm `maxStudios`. 403 gói mua thêm khi chưa có quyền; 409 `ALREADY_OWNED` khi nhận lại gói Miễn phí |
+| `GET /api/workspaces/resources` | Thêm `maxStudios` (null = không giới hạn) |
+| `POST /api/workspaces` | 409 `STUDIO_LIMIT_REACHED` khi đã tạo đủ số Studio của gói |
+
+Còn lại: `CreateWorkspaceModal` chưa bắt riêng mã `STUDIO_LIMIT_REACHED` (hiện câu lỗi từ server). Với gói Miễn phí (1 GB, 200.000 token), phần chia mặc định khi tạo Studio theo chính sách Admin có thể lớn hơn kho; người dùng giảm phần chia trong hộp tạo Studio.
+
 ### GĐ3 · Để sau
 Tách dung lượng sản xuất và phát hành; link R2 ký trực tiếp, CDN (thuộc `RDR`). Gói thuê bao, nhiều Publisher, chia doanh thu: ngoài phạm vi (gói mở Studio một lần làm ở OPS-40).
 
