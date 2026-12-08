@@ -1,0 +1,46 @@
+---
+id: TASK-61
+title: >-
+  [AI] AIP. Tinh gọn cấu hình provider AI: một bảng API, tuyến chính + dự phòng
+  cho Chữ, Ảnh, Dịch
+status: To Do
+assignee: []
+created_date: '2026-12-08T05:41:42Z'
+labels:
+  - be
+  - fe
+  - ai
+  - admin
+  - plan-24
+dependencies: []
+documentation:
+  - docs/note/plans/24_AI_PROVIDER_CONFIG_PLAN.md
+  - docs/note/plans/11_TRANSLATION_PLAN.md
+  - docs/note/plans/10_PLATFORM_OPS_PLAN.md
+priority: medium
+type: enhancement
+ordinal: 419000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Cấu hình AI đang có hai hệ provider tách rời (bảng API của Admin cho chữ/ảnh; cấu hình máy chủ + cờ + 8 ô mỗi Series cho dịch) và ba kiểu dự phòng khác nhau. Chữ không có dự phòng: API chính hỏng là mọi tính năng AI chữ dừng; không có API thì vẫn gọi Gemini với key rỗng. Producer phải chỉnh provider, timeout, retries cho dịch dù đó là việc vận hành. Màn Cấu hình AI của Admin dài 2.276 dòng.
+
+Kiên yêu cầu 2026-12-08: tinh gọn phần cấu hình provider và AI, đủ dự phòng. Bảng giá gói Studio và gói mua thêm ngoài phạm vi, chỉ ghi định hướng ở plan 24 §7.
+
+Plan: panelforge-hub/docs/note/plans/24_AI_PROVIDER_CONFIG_PLAN.md (đợt AIP-00..09, Q1–Q9 chờ chốt trước khi code).
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Q1–Q9 của plan 24 §8 được Kiên chốt và ghi vào Nhật ký quyết định của Master Spec
+- [ ] #2 Admin khai báo API ở một bảng duy nhất, kể cả API dịch máy
+- [ ] #3 Mỗi chức năng Chữ, Ảnh, Dịch có một API chính và tối đa một API dự phòng do Admin đặt
+- [ ] #4 Lượt gọi chuyển sang dự phòng khi API chính timeout, 408, 429, 5xx, 401/403; không chuyển khi bị chặn an toàn, lỗi nội dung hoặc Studio hết hạn mức
+- [ ] #5 Một lượt dùng dự phòng chỉ trừ hạn mức một lần theo API đã trả lời
+- [ ] #6 Chức năng chưa có tuyến trả lỗi AI_NOT_CONFIGURED, không gọi provider với key rỗng
+- [ ] #7 Cấu hình dịch của Series chỉ còn chiến lược, dùng Bible và ép vừa bóng
+- [ ] #8 Màn Cấu hình AI của Admin tách thành API, Tuyến & dự phòng, Báo cáo; chuỗi hiển thị đủ vi/en
+- [ ] #9 Test BE cho chuyển dự phòng và tính hạn mức, test FE cho màn Tuyến, chạy theo module
+<!-- AC:END -->
