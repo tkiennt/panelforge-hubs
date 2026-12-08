@@ -6,6 +6,8 @@
 | Đối chiếu với | Code nhánh `trungkien` ngày 2026-12-08 (BE `PanelForge_FA26SE251`, FE `panelforge-fe`, Mobile `panelforge-mobile`) |
 | Spec gốc | [Master Spec V2.6](../V2.6/PANELFORGE_MASTER_SPECIFICATION_V2_6.md), [sơ đồ tuần tự CF1–CF5](../architecture/core-flows-sequence-diagrams.md), [luồng hiện tại theo code](../audit/workflow-2026-12/CURRENT_WORKFLOW.md) |
 
+Bản trực quan: [CORE_FLOWS_DEMO.html](CORE_FLOWS_DEMO.html). Một chương đi qua ba giai đoạn **Pre-production** (CF1), **In-production** (CF2, CF3, cửa vào CF6) và **Post-production** (CF5); CF4 chạy ngầm suốt cả ba.
+
 Tài liệu này chỉ ghi **những gì code đang làm được**. Mỗi luồng có: ai làm, bấm gì, hệ thống kiểm tra gì, nên nói gì, và chỗ nào **không** được nói là đã làm. Khi spec và code lệch nhau, đi theo code và nói đúng như mục "Giới hạn".
 
 ---
@@ -24,7 +26,7 @@ Mật khẩu chung là hằng `DefaultPassword` trong `src/PanelForge.Infrastruc
 
 | Vai | Email | Dùng ở luồng |
 |---|---|---|
-| Producer | `producer@panelforge.com` | CF1 (Gate 1), CF2 (giao trang), CF5 (Gate 3, bàn giao) |
+| Producer | `producer@panelforge.com` | CF1 (chuyển Pre → In), CF2 (giao trang), CF5 (duyệt chương In → Post, bàn giao) |
 | Writer | `writer@panelforge.com` | CF1 (kịch bản) |
 | Artist | `artist@panelforge.com` | CF1 (concept Bible), CF2 (Pencil/Ink), CF3 (sửa theo yêu cầu) |
 | Letterer | `letterer@panelforge.com` | CF2 (đặt chữ), CF5 (dịch ấn bản) |
@@ -38,8 +40,8 @@ Mật khẩu chung là hằng `DefaultPassword` trong `src/PanelForge.Infrastruc
 ### 0.3 Dữ liệu nên dựng trước (tránh mất thời gian trên sân khấu)
 
 1. Một series mới có đủ thành viên các vai, **chương A** ở trạng thái PreProduction để demo CF1 từ đầu.
-2. **Chương B** đã qua Gate 1, Pencil đã nộp vài trang — để demo CF2/CF3 không phải vẽ lại từ đầu.
-3. **Chương C** đã duyệt toàn bộ ô việc — để demo Gate 3 và CF5.
+2. **Chương B** đã sang In-production, Pencil đã nộp vài trang — để demo CF2/CF3 không phải vẽ lại từ đầu.
+3. **Chương C** đã duyệt toàn bộ ô việc — để demo CF5 (Post-production).
 4. Ảnh tranh mẫu cho từng trang (PNG) để upload nhanh.
 
 ### 0.4 Kiểm tra 15 phút trước giờ demo
@@ -56,10 +58,10 @@ Mật khẩu chung là hằng `DefaultPassword` trong `src/PanelForge.Infrastruc
 
 ```mermaid
 flowchart LR
-    CF1["CF1 · Kịch bản + Bible<br/>→ Gate 1"] --> CF2["CF2 · Sản xuất chương<br/>Pencil → Ink ∥ Letter"]
+    CF1["CF1 · Kịch bản + Bible<br/>Pre → In"] --> CF2["CF2 · Sản xuất chương<br/>Pencil → Ink ∥ Letter"]
     CF2 --> CF3["CF3 · Duyệt trang<br/>yêu cầu sửa theo panel"]
     CF3 -->|sửa lại| CF2
-    CF3 --> CF5["CF5 · Gate 3 → bàn giao<br/>→ ấn bản → phát hành → độc giả trả tiền"]
+    CF3 --> CF5["CF5 · Duyệt chương In → Post → bàn giao<br/>→ ấn bản → phát hành → độc giả trả tiền"]
     CF4["CF4 · Phiên bản & truy vết<br/>(chạy ngầm suốt các luồng)"] -.-> CF1
     CF4 -.-> CF2
     CF4 -.-> CF5
@@ -69,18 +71,18 @@ flowchart LR
 
 | Luồng | Thời lượng gợi ý | Mức sẵn sàng |
 |---|---|---|
-| CF1 Kịch bản, Bible, Gate 1 | 5–6 phút | Rất chắc — demo cả nhánh lỗi 409 |
+| CF1 Kịch bản, Bible (Pre) | 5–6 phút | Rất chắc — demo cả nhánh lỗi 409 |
 | CF6 My Work Hub | 1–2 phút | Chắc — dùng làm cầu nối giữa các vai |
 | CF2 Sản xuất chương | 5–6 phút | Chắc ở bàn vẽ/đặt chữ và lưới việc |
 | CF3 Duyệt trang | 4–5 phút | Rất chắc — luật 4 mắt, yêu cầu sửa theo panel |
 | CF4 Phiên bản & truy vết | 2–3 phút | Chắc ở chống sửa lịch sử, SHA-256, khôi phục n+1 |
-| CF5 Gate 3 → phát hành → độc giả | 6–7 phút | Chắc ở Gate 3, ấn bản, giá, mở khoá chương |
+| CF5 Duyệt chương → phát hành → độc giả (Post) | 6–7 phút | Chắc ở duyệt chương, ấn bản, giá, mở khoá chương |
 
-Gợi ý thứ tự trình bày: **CF1 → CF6 → CF2 → CF3 → CF4 → CF5**. CF6 đặt sau CF1 vì lúc đó Gate 1 vừa sinh việc cho Artist/Letterer, mở My Work Hub sẽ thấy việc mới xuất hiện.
+Gợi ý thứ tự trình bày: **CF1 → CF6 → CF2 → CF3 → CF4 → CF5**. CF6 đặt sau CF1 vì lúc đó chương vừa sang In-production và lưới việc vừa sinh việc cho Artist/Letterer, mở My Work Hub sẽ thấy việc mới xuất hiện.
 
 ---
 
-## 2. CF1 — Kịch bản, Series Bible và Gate 1
+## 2. CF1 — Pre-production: kịch bản, Series Bible và chuyển sang In-production
 
 **Mục tiêu:** chứng minh không thể bắt đầu vẽ khi kịch bản và nhân vật chưa được chốt.
 
@@ -91,19 +93,19 @@ Gợi ý thứ tự trình bày: **CF1 → CF6 → CF2 → CF3 → CF4 → CF5**
 | 3 | Artist | Mở **Series Bible**, nộp concept cho nhân vật vừa tạo | `SubmitBibleConcept` → `ConceptSubmitted` |
 | 4 | Editor | Trong Bible: yêu cầu làm lại 1 lần, rồi **khoá Canon** | `ReviewBibleEntryRevision` (ReworkRequired, đếm vòng) → `ConfirmBibleEntryRevision` (CanonLocked, BR-06 người duyệt ≠ người nộp) |
 | 5 | Writer | **Nộp kịch bản** để duyệt | `SubmitChapterScriptCommand` lưu `SubmittedScriptManifest`, thông báo Editor |
-| 6 | Producer | Tab **Tiền sản xuất** của chương (`.../production?chapter=&tab=pre`) → **Bắt đầu sản xuất** | `StartChapterProductionCommand` (Gate 1) |
+| 6 | Producer | Tab **Tiền sản xuất** của chương (`.../production?chapter=&tab=pre`) → **Bắt đầu sản xuất** | `StartChapterProductionCommand` (chuyển Pre → In) |
 
-**Gate 1 kiểm tra trong 1 transaction có khoá chương:**
+**Điều kiện chuyển Pre → In (kiểm tra trong 1 transaction có khoá chương):**
 - Kịch bản đang `InReview` và đúng bản đã nộp — nếu Writer sửa sau khi nộp → **409 `SCRIPT_VERSION_OUTDATED`**.
 - Bible không đổi kể từ lúc nộp — nếu đổi → **409 `ScriptManifestOutdated`** kèm diff.
 - Mọi nhân vật có hình (không phải "đám đông") phải đã khoá Canon (`ChapterCastGate`) — thiếu → 409 kèm danh sách chặn.
-- Qua cổng: **khoá vĩnh viễn kịch bản**, chương sang `InProduction`, **sinh lưới việc** (trang × công đoạn) và giao trang.
+- Đủ điều kiện: **khoá vĩnh viễn kịch bản**, chương sang `InProduction`, **sinh lưới việc** (trang × công đoạn) và giao trang.
 
 **Nên demo nhánh lỗi:** bấm Bắt đầu sản xuất khi còn 1 nhân vật chưa khoá Canon → màn hình hiện lý do chặn → Editor khoá → bấm lại thành công. Đây là điểm mạnh nhất của CF1.
 
 **Nói thêm (có test):** `StartChapterProductionTests` 23, `ChapterCastGateTests` 13, `ScriptLifecycleTests` 12, ~28 file test Bible.
 
-**Không nói:** "nộp kịch bản bị chặn khi còn mục Bible nháp" — hiện chỉ cảnh báo lúc nộp, chặn cứng nằm ở Gate 1.
+**Không nói:** "nộp kịch bản bị chặn khi còn mục Bible nháp" — hiện chỉ cảnh báo lúc nộp, chặn cứng nằm ở bước chuyển sang In-production.
 
 ---
 
@@ -170,7 +172,7 @@ CF4 không có màn riêng; demo bằng cách chỉ ra dấu vết của các lu
 | Lịch sử chỉ-thêm | Mở **lịch sử chương** / **nguồn gốc chương** (`ChapterHistoryDrawer`, `ChapterProvenanceModal`) | `PanelForgeDbContext.EnforceAppendOnly()` từ chối sửa/xoá `ScriptVersion`, `ChapterSnapshot`, `AuditLog`, `AssetReference`, `BibleRevisionEvent` — `AppendOnlyHistoryGuardTests` 10 |
 | Tranh định danh SHA-256 | Upload lại cùng 1 ảnh → không tạo file mới | `Asset` khoá theo (workspace, sha256); server tự tính lại hash, lệch với client là từ chối (BR-04) — `ArtworkUploadTests` 48 |
 | Khôi phục phiên bản = bản n+1 | Thanh phiên bản tranh / ngăn phiên bản kịch bản → Khôi phục | `RestoreArtworkVersion`, `RestoreScriptVersion` |
-| Kịch bản khoá vĩnh viễn sau Gate 1 | Writer thử sửa kịch bản chương đã sản xuất → bị chặn | `ScriptLineRules` trả 409 khi Frozen (Q32) |
+| Kịch bản khoá vĩnh viễn khi chương sang In-production | Writer thử sửa kịch bản chương đã sản xuất → bị chặn | `ScriptLineRules` trả 409 khi Frozen (Q32) |
 | Mở lại ô đã duyệt + cờ ảnh hưởng | Producer mở lại ô Pencil đã duyệt → các ô phía sau được đánh dấu đầu vào lỗi thời | `ReopenStageTask`, `ResolveStageTaskImpact` |
 | Nhật ký audit | Admin mở **Audit log** | `AdminAuditLogView` |
 
@@ -178,7 +180,7 @@ CF4 không có màn riêng; demo bằng cách chỉ ra dấu vết của các lu
 
 ---
 
-## 7. CF5 — Gate 3, ấn bản, phát hành và độc giả trả tiền
+## 7. CF5 — Post-production: duyệt chương, ấn bản, phát hành và độc giả trả tiền
 
 | # | Vai | Thao tác | Hệ thống |
 |---|---|---|---|
@@ -210,7 +212,7 @@ CF4 không có màn riêng; demo bằng cách chỉ ra dấu vết của các lu
 
 | Spec / sơ đồ ghi | Code hiện tại | Trả lời gợi ý |
 |---|---|---|
-| `ApproveGate1Command`, `ScriptsController`, `VersionsController` | `StartChapterProductionCommand`, `ScriptLines*`, lịch sử nằm trong từng feature | Tên trong sơ đồ là tên khái niệm; code gộp Gate 1 vào lệnh bắt đầu sản xuất |
+| `ApproveGate1Command`, `ScriptsController`, `VersionsController` | `StartChapterProductionCommand`, `ScriptLines*`, lịch sử nằm trong từng feature | Tên trong sơ đồ là tên khái niệm; code gộp bước Pre → In vào lệnh bắt đầu sản xuất |
 | Overlap ≥ 15% để cô lập lỗi | Editor chọn panel trực tiếp (Q35) | Đổi vì chọn panel chính xác hơn tính hình học |
 | `PageReviewStatus = Reviewing` | Hàng chờ duyệt lấy từ trạng thái ô việc | Trạng thái trang được suy ra từ các ô việc |
 | Ảnh ghép lưu R2 khi xong hai nhánh | Dựng khi cần | Tiết kiệm lưu trữ; có thể cache sau |

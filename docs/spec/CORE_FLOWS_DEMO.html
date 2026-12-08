@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PanelForge · Core Flows demo (Pre / In / Post)</title>
+<style>
+  :root {
+    --paper: #FAF9F5;
+    --card: #FFFFFF;
+    --line: #E7E5E4;
+    --line-soft: #F0EEEA;
+    --ink: #1C1917;
+    --ink-2: #44403C;
+    --ink-3: #78716C;
+    --brand: #EA580C;
+    --brand-soft: #FFF3EB;
+    --pre: #B45309;  --pre-soft: #FEF6E7;
+    --in: #1D4ED8;   --in-soft: #EEF3FE;
+    --post: #047857; --post-soft: #E9F7F1;
+    --warn: #B45309; --warn-soft: #FFFBEB;
+    --no: #BE123C;   --no-soft: #FFF1F3;
+    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+    --sans: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.6 var(--sans); }
+  code, .mono { font-family: var(--mono); font-size: 12.5px; }
+  code { background: var(--line-soft); padding: 1px 5px; border-radius: 4px; color: var(--ink-2); }
+  a { color: inherit; }
+
+  /* Top bar */
+  .bar { position: sticky; top: 0; z-index: 10; background: rgba(250,249,245,.96); border-bottom: 1px solid var(--line); }
+  .bar-in { max-width: 1180px; margin: 0 auto; padding: 10px 24px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .bar b { margin-right: 10px; font-size: 14px; }
+  .bar b span { color: var(--brand); }
+  .bar a { text-decoration: none; font-size: 13px; padding: 5px 10px; border-radius: 999px; color: var(--ink-2); border: 1px solid transparent; }
+  .bar a:hover { border-color: var(--line); background: var(--card); }
+  .bar a.pre { color: var(--pre); } .bar a.in { color: var(--in); } .bar a.post { color: var(--post); }
+
+  main { max-width: 1180px; margin: 0 auto; padding: 28px 24px 80px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 6px 0 6px; letter-spacing: -.01em; }
+  h2 { font-size: 22px; margin: 0; }
+  h3 { font-size: 15px; margin: 0 0 8px; }
+  .lede { color: var(--ink-2); max-width: 760px; margin: 0; }
+  .meta { color: var(--ink-3); font-size: 13px; margin-top: 10px; }
+  section { margin-top: 44px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+
+  /* Phase map */
+  .phases { display: grid; grid-template-columns: 1fr 34px 1.35fr 34px 1fr; align-items: stretch; margin-top: 22px; }
+  .phase { border-radius: 12px; padding: 16px; border: 1px solid var(--line); background: var(--card); position: relative; }
+  .phase .tag { display: inline-block; font-weight: 700; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; }
+  .phase.pre { border-top: 4px solid var(--pre); } .phase.pre .tag { background: var(--pre-soft); color: var(--pre); }
+  .phase.in { border-top: 4px solid var(--in); } .phase.in .tag { background: var(--in-soft); color: var(--in); }
+  .phase.post { border-top: 4px solid var(--post); } .phase.post .tag { background: var(--post-soft); color: var(--post); }
+  .phase h3 { margin: 10px 0 2px; font-size: 16px; }
+  .phase p { margin: 0 0 10px; color: var(--ink-3); font-size: 13px; }
+  .flowlink { display: block; text-decoration: none; padding: 9px 11px; border: 1px solid var(--line); border-radius: 9px; margin-top: 8px; background: var(--paper); }
+  .flowlink:hover { border-color: var(--ink-3); }
+  .flowlink strong { font-size: 13px; }
+  .flowlink span { display: block; font-size: 12.5px; color: var(--ink-3); }
+  .arrow { display: flex; align-items: center; justify-content: center; color: var(--ink-3); font-size: 20px; }
+  .handover { font-size: 12px; color: var(--ink-2); background: var(--card); border: 1px dashed var(--ink-3); border-radius: 8px; padding: 6px 8px; margin-top: 12px; }
+  .spine { margin-top: 10px; padding: 11px 16px; border-radius: 10px; background: #F5F3EF; border: 1px solid var(--line); display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 13px; }
+  .spine a { font-weight: 700; text-decoration: none; }
+  .spine .sep { color: var(--ink-3); }
+
+  /* Timeline */
+  .timeline { display: flex; margin-top: 16px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+  .timeline div { padding: 10px 12px; font-size: 12.5px; background: var(--card); border-right: 1px solid var(--line); min-width: 0; }
+  .timeline div:last-child { border-right: 0; }
+  .timeline b { display: block; font-size: 13px; }
+  .timeline .t { color: var(--ink-3); }
+  .timeline .pre { box-shadow: inset 0 3px 0 var(--pre); }
+  .timeline .in { box-shadow: inset 0 3px 0 var(--in); }
+  .timeline .post { box-shadow: inset 0 3px 0 var(--post); }
+  .timeline .all { box-shadow: inset 0 3px 0 var(--ink-3); }
+
+  /* Prep */
+  .grid2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; margin-top: 16px; }
+  .pad { padding: 16px 18px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-3); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  td { padding: 8px 10px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  ul.tight { margin: 6px 0 0; padding-left: 18px; }
+  ul.tight li { margin: 3px 0; }
+  .check { list-style: none; padding: 0; margin: 6px 0 0; }
+  .check li { margin: 6px 0; }
+  .check label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+  .check input { margin-top: 4px; accent-color: var(--post); }
+
+  /* Role chips */
+  .role { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 2px 9px 2px 7px; border-radius: 999px; background: var(--line-soft); color: var(--ink-2); white-space: nowrap; }
+  .role::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--ink-3)); }
+  .r-producer { --c: #EA580C; } .r-writer { --c: #2563EB; } .r-artist { --c: #0D9488; }
+  .r-letterer { --c: #9333EA; } .r-editor { --c: #DB2777; } .r-publisher { --c: #047857; }
+  .r-reader { --c: #57534E; } .r-admin { --c: #1C1917; }
+
+  /* Flow sections */
+  .flow-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .flow-head .ph { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; }
+  .ph.pre { background: var(--pre-soft); color: var(--pre); }
+  .ph.in { background: var(--in-soft); color: var(--in); }
+  .ph.post { background: var(--post-soft); color: var(--post); }
+  .ph.all { background: var(--line-soft); color: var(--ink-2); }
+  .flow-head .goal { color: var(--ink-2); font-size: 14px; flex-basis: 100%; margin: 4px 0 0; }
+  .flow-head .dur { margin-left: auto; color: var(--ink-3); font-size: 13px; }
+
+  .steps { margin-top: 14px; display: grid; gap: 0; }
+  .step { display: grid; grid-template-columns: 36px 132px 1fr 1.15fr; gap: 14px; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-top: 0; align-items: start; }
+  .step:first-child { border-top: 1px solid var(--line); border-radius: 12px 12px 0 0; }
+  .step:last-child { border-radius: 0 0 12px 12px; }
+  .step:only-child { border-radius: 12px; }
+  .step > .role { justify-self: start; margin-top: 2px; }
+  .step .n { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--line-soft); color: var(--ink-2); }
+  .step .act b { display: block; font-size: 14px; }
+  .step .act .route { display: block; color: var(--ink-3); font-family: var(--mono); font-size: 11.5px; margin-top: 3px; word-break: break-all; }
+  .step .sys { font-size: 13px; color: var(--ink-2); }
+  .step .sys code { font-size: 11.5px; }
+  .step-head { display: grid; grid-template-columns: 36px 132px 1fr 1.15fr; gap: 14px; padding: 0 14px 6px; font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); margin-top: 14px; }
+  .step-head + .steps { margin-top: 0; }
+
+  .cross { margin-top: 14px; border-radius: 12px; padding: 14px 18px; border: 1px solid; }
+  .cross.to-in { background: var(--in-soft); border-color: #C9D7FB; }
+  .cross.to-post { background: var(--post-soft); border-color: #BFE5D5; }
+  .cross h3 { display: flex; align-items: center; gap: 8px; }
+  .cross h3 .pill { font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--card); }
+  .cross ul { margin: 4px 0 0; padding-left: 18px; font-size: 13.5px; }
+  .cross li { margin: 4px 0; }
+
+  .notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+  .note { border-radius: 12px; padding: 12px 14px; font-size: 13.5px; border: 1px solid var(--line); background: var(--card); }
+  .note h3 { font-size: 12.5px; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+  .note ul { margin: 0; padding-left: 18px; }
+  .note li { margin: 3px 0; }
+  .note.fail { background: var(--warn-soft); border-color: #F3DDA9; } .note.fail h3 { color: var(--warn); }
+  .note.say { background: var(--card); } .note.say h3 { color: var(--post); }
+  .note.dont { background: var(--no-soft); border-color: #F6C9D2; } .note.dont h3 { color: var(--no); }
+
+  .limits td:first-child { color: var(--ink-3); }
+  .foot { margin-top: 48px; color: var(--ink-3); font-size: 12.5px; }
+
+  @media (max-width: 900px) {
+    .phases { grid-template-columns: 1fr; }
+    .arrow { transform: rotate(90deg); height: 30px; }
+    .grid2, .notes { grid-template-columns: 1fr; }
+    .step, .step-head { grid-template-columns: 30px 1fr; }
+    .step .sys, .step .act { grid-column: 2; }
+    .step-head { display: none; }
+    .timeline { flex-wrap: wrap; }
+  }
+  @media print {
+    .bar { display: none; }
+    section { break-inside: avoid-page; }
+    body { background: #fff; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="bar" aria-label="Mục lục">
+  <div class="bar-in">
+    <b>PanelForge <span>·</span> Core Flows</b>
+    <a href="#map">Toàn cảnh</a>
+    <a href="#prep">Chuẩn bị</a>
+    <a class="pre" href="#cf1">CF1 Pre</a>
+    <a class="in" href="#cf6">CF6</a>
+    <a class="in" href="#cf2">CF2 In</a>
+    <a class="in" href="#cf3">CF3 In</a>
+    <a href="#cf4">CF4</a>
+    <a class="post" href="#cf5">CF5 Post</a>
+    <a href="#limits">Giới hạn</a>
+  </div>
+</nav>
+
+<main>
+
+<header>
+  <h1>Kịch bản demo Core Flows</h1>
+  <p class="lede">Một chương truyện đi qua ba giai đoạn: <strong style="color:var(--pre)">Pre-production</strong> (kịch bản và nhân vật), <strong style="color:var(--in)">In-production</strong> (vẽ, đặt chữ, duyệt trang) và <strong style="color:var(--post)">Post-production</strong> (chốt chương, ấn bản, phát hành, độc giả trả tiền). Trang này chỉ ghi những gì code đang làm được, để cả nhóm demo đúng và trả lời câu hỏi đúng.</p>
+  <p class="meta">Đối chiếu code nhánh <code>trungkien</code> ngày 08/12/2026 · BE <code>PanelForge_FA26SE251</code> · FE <code>panelforge-fe</code> · Mobile <code>panelforge-mobile</code> · Bản chữ: <a href="CORE_FLOWS_DEMO_SCRIPT.md">CORE_FLOWS_DEMO_SCRIPT.md</a></p>
+</header>
+
+<!-- ============ MAP ============ -->
+<section id="map">
+  <h2>Toàn cảnh: một chương đi qua 3 giai đoạn</h2>
+
+  <div class="phases">
+    <div class="phase pre">
+      <span class="tag">Pre-production</span>
+      <h3>Chuẩn bị nội dung</h3>
+      <p>Kịch bản, nhân vật, phong cách được chốt trước khi ai đó cầm bút vẽ.</p>
+      <a class="flowlink" href="#cf1"><strong>CF1 · Kịch bản & Series Bible</strong><span>Writer viết, Artist nộp concept, Editor khoá Canon</span></a>
+      <div class="handover"><strong>Pre → In:</strong> Producer bấm <em>Bắt đầu sản xuất</em>. Kịch bản bị khoá vĩnh viễn, lưới việc được sinh ra.</div>
+    </div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="phase in">
+      <span class="tag">In-production</span>
+      <h3>Sản xuất từng trang</h3>
+      <p>Mỗi trang đi qua Pencil, rồi tách hai nhánh song song Ink và Letter, mỗi bước đều được Editor duyệt.</p>
+      <a class="flowlink" href="#cf6"><strong>CF6 · My Work Hub</strong><span>Cửa vào việc của mọi vai, mọi studio</span></a>
+      <a class="flowlink" href="#cf2"><strong>CF2 · Sản xuất chương</strong><span>Giao trang, dựng khung, Pencil → Ink ∥ Letter</span></a>
+      <a class="flowlink" href="#cf3"><strong>CF3 · Duyệt trang</strong><span>Yêu cầu sửa theo panel, luật 4 mắt</span></a>
+      <div class="handover"><strong>In → Post:</strong> Producer bấm <em>Duyệt chương</em>. Chương bị chụp snapshot, không sửa được nữa.</div>
+    </div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="phase post">
+      <span class="tag">Post-production</span>
+      <h3>Phát hành và kiếm tiền</h3>
+      <p>Bàn giao Publisher, làm ấn bản ngôn ngữ, đặt giá, phát hành, độc giả mở khoá.</p>
+      <a class="flowlink" href="#cf5"><strong>CF5 · Ấn bản, phát hành, độc giả</strong><span>Web cho studio, mobile cho độc giả</span></a>
+    </div>
+  </div>
+
+  <div class="spine">
+    <a href="#cf4">CF4 · Phiên bản & truy vết</a>
+    <span class="sep">chạy ngầm suốt cả 3 giai đoạn:</span>
+    <span>lịch sử chỉ-thêm</span><span class="sep">·</span>
+    <span>tranh định danh SHA-256</span><span class="sep">·</span>
+    <span>khôi phục = bản mới</span><span class="sep">·</span>
+    <span>nhật ký audit</span>
+  </div>
+
+  <h3 style="margin-top:26px">Thứ tự trình bày gợi ý (~25 phút)</h3>
+  <div class="timeline">
+    <div class="pre" style="flex:5.5"><b>CF1</b><span class="t">5–6 phút · Pre</span></div>
+    <div class="in" style="flex:1.5"><b>CF6</b><span class="t">1–2 phút</span></div>
+    <div class="in" style="flex:5.5"><b>CF2</b><span class="t">5–6 phút · In</span></div>
+    <div class="in" style="flex:4.5"><b>CF3</b><span class="t">4–5 phút · In</span></div>
+    <div class="all" style="flex:2.5"><b>CF4</b><span class="t">2–3 phút</span></div>
+    <div class="post" style="flex:6.5"><b>CF5</b><span class="t">6–7 phút · Post</span></div>
+  </div>
+  <p class="meta">CF6 đặt ngay sau CF1: lúc đó chương vừa sang In-production, việc mới của Artist và Letterer xuất hiện trong My Work Hub.</p>
+</section>
+
+<!-- ============ PREP ============ -->
+<section id="prep">
+  <h2>Chuẩn bị trước buổi demo</h2>
+  <div class="grid2">
+    <div class="card pad">
+      <h3>Tài khoản seed sẵn</h3>
+      <p class="meta" style="margin:0 0 8px">Mật khẩu chung: hằng <code>DefaultPassword</code> trong <code>Seeders/DevUserSeeder.cs</code>. BE chạy <code>Development</code> hoặc bật <code>Seed:Demo=true</code>.</p>
+      <table>
+        <thead><tr><th>Vai</th><th>Email</th><th>Dùng ở</th></tr></thead>
+        <tbody>
+          <tr><td><span class="role r-producer">Producer</span></td><td class="mono">producer@panelforge.com</td><td>CF1, CF2, CF5</td></tr>
+          <tr><td><span class="role r-writer">Writer</span></td><td class="mono">writer@panelforge.com</td><td>CF1</td></tr>
+          <tr><td><span class="role r-artist">Artist</span></td><td class="mono">artist@panelforge.com</td><td>CF1, CF2, CF3</td></tr>
+          <tr><td><span class="role r-letterer">Letterer</span></td><td class="mono">letterer@panelforge.com</td><td>CF2, CF5</td></tr>
+          <tr><td><span class="role r-editor">Editor</span></td><td class="mono">editor@panelforge.com</td><td>CF1, CF3, CF5</td></tr>
+          <tr><td><span class="role r-publisher">Publisher</span></td><td class="mono">publisher@panelforge.com</td><td>CF5</td></tr>
+          <tr><td><span class="role r-reader">Reader</span></td><td class="mono">reader@panelforge.com</td><td>CF5 mobile · ví có sẵn 50.000 VNĐ</td></tr>
+          <tr><td><span class="role r-admin">Admin</span></td><td class="mono">admin@panelforge.com</td><td>CF4 nhật ký audit</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card pad">
+      <h3>Dữ liệu nên dựng trước</h3>
+      <ul class="tight">
+        <li><strong>Chương A</strong> ở Pre-production, đủ thành viên các vai — demo CF1 từ đầu.</li>
+        <li><strong>Chương B</strong> đã sang In-production, Pencil đã nộp vài trang — demo CF2, CF3.</li>
+        <li><strong>Chương C</strong> đã duyệt hết ô việc — demo CF5.</li>
+        <li>Ảnh PNG mẫu cho từng trang để upload nhanh.</li>
+        <li>Có sẵn studio <strong>KomaForge</strong>, bộ "Mặc Kiếm Lục" 2 chương đã phát hành (<code>PaymentDemoSeeder</code>).</li>
+      </ul>
+      <h3 style="margin-top:16px">Kiểm tra 15 phút trước giờ</h3>
+      <ul class="check">
+        <li><label><input type="checkbox"> Đăng nhập được cả 8 tài khoản</label></li>
+        <li><label><input type="checkbox"> Thông báo realtime đến được vai kia (mở 2 cửa sổ)</label></li>
+        <li><label><input type="checkbox"> Ảnh upload hiển thị được</label></li>
+        <li><label><input type="checkbox"> Mobile thấy 2 chương của "Mặc Kiếm Lục"</label></li>
+        <li><label><input type="checkbox"> Bản đang chạy khớp code đã commit</label></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CF1 ============ -->
+<section id="cf1">
+  <div class="flow-head">
+    <span class="ph pre">Pre-production</span>
+    <h2>CF1 · Kịch bản, Series Bible và chuyển sang In-production</h2>
+    <span class="dur">5–6 phút</span>
+    <p class="goal">Chứng minh: không ai vẽ được khi kịch bản và nhân vật chưa được chốt.</p>
+  </div>
+
+  <div class="step-head"><span>#</span><span>Vai</span><span>Thao tác</span><span>Hệ thống làm gì</span></div>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><span class="role r-producer">Producer</span>
+      <div class="act"><b>Mời thành viên, tạo series, gán vai theo series</b><span class="route">Studio members · Series crew</span></div>
+      <div class="sys"><code>AddMember</code>, <code>AcceptInvitation</code>, <code>CreateSeries</code>, <code>AddSeriesMember</code></div></div>
+    <div class="step"><span class="n">2</span><span class="role r-writer">Writer</span>
+      <div class="act"><b>Viết kịch bản Trang → Panel → lời thoại, gõ tên nhân vật</b><span class="route">/workspaces/:ws/series/:s/script/editor?chapterId=</span></div>
+      <div class="sys">Chuẩn hoá tên, <strong>tự tạo mục Bible nháp</strong> cho tên mới, lưu <code>ScriptVersion</code> mới (<code>ChapterScriptSaver</code>)</div></div>
+    <div class="step"><span class="n">3</span><span class="role r-artist">Artist</span>
+      <div class="act"><b>Nộp concept cho nhân vật vừa tạo</b><span class="route">/workspaces/:ws/series/:s/bible</span></div>
+      <div class="sys"><code>SubmitBibleConcept</code> → trạng thái <em>ConceptSubmitted</em></div></div>
+    <div class="step"><span class="n">4</span><span class="role r-editor">Editor</span>
+      <div class="act"><b>Yêu cầu làm lại 1 lần, rồi khoá Canon</b><span class="route">Series Bible · chi tiết mục</span></div>
+      <div class="sys"><code>ReviewBibleEntryRevision</code> đếm vòng làm lại → <code>ConfirmBibleEntryRevision</code> khoá Canon. Người duyệt phải khác người nộp (BR-06)</div></div>
+    <div class="step"><span class="n">5</span><span class="role r-writer">Writer</span>
+      <div class="act"><b>Nộp kịch bản để duyệt</b><span class="route">Script Editor · Nộp</span></div>
+      <div class="sys"><code>SubmitChapterScriptCommand</code> lưu bản kê kịch bản đã nộp, thông báo Editor</div></div>
+    <div class="step"><span class="n">6</span><span class="role r-producer">Producer</span>
+      <div class="act"><b>Bắt đầu sản xuất</b><span class="route">.../production?chapter=&amp;tab=pre</span></div>
+      <div class="sys"><code>StartChapterProductionCommand</code>: kiểm tra trong 1 transaction có khoá chương (xem khung dưới)</div></div>
+  </div>
+
+  <div class="cross to-in">
+    <h3><span class="pill" style="color:var(--pre)">Pre</span>→<span class="pill" style="color:var(--in)">In</span> Điều kiện để chương sang In-production</h3>
+    <ul>
+      <li>Kịch bản đang chờ duyệt và đúng bản đã nộp. Writer sửa sau khi nộp → <strong>409 <code>SCRIPT_VERSION_OUTDATED</code></strong>.</li>
+      <li>Bible không đổi kể từ lúc nộp. Có thay đổi → <strong>409 <code>ScriptManifestOutdated</code></strong>, kèm diff.</li>
+      <li>Mọi nhân vật có hình (không phải đám đông) đã khoá Canon. Thiếu → 409 kèm danh sách lý do chặn.</li>
+      <li>Qua được: <strong>kịch bản khoá vĩnh viễn</strong>, chương sang <code>InProduction</code>, <strong>lưới việc trang × công đoạn</strong> được sinh và giao trang.</li>
+    </ul>
+  </div>
+
+  <div class="notes">
+    <div class="note fail"><h3>Nhánh lỗi nên demo</h3><ul>
+      <li>Bấm <em>Bắt đầu sản xuất</em> khi còn 1 nhân vật chưa khoá Canon → hiện lý do chặn.</li>
+      <li>Editor khoá Canon → bấm lại thành công.</li></ul></div>
+    <div class="note say"><h3>Nói thêm (có test)</h3><ul>
+      <li><code>StartChapterProductionTests</code> 23</li>
+      <li><code>ChapterCastGateTests</code> 13, <code>ScriptLifecycleTests</code> 12</li>
+      <li>~28 file test Bible</li></ul></div>
+    <div class="note dont"><h3>Không nói</h3><ul>
+      <li>"Nộp kịch bản bị chặn khi còn mục Bible nháp" — lúc nộp chỉ cảnh báo; chặn cứng nằm ở bước chuyển sang In-production.</li></ul></div>
+  </div>
+</section>
+
+<!-- ============ CF6 ============ -->
+<section id="cf6">
+  <div class="flow-head">
+    <span class="ph in">In-production</span>
+    <h2>CF6 · My Work Hub</h2>
+    <span class="dur">1–2 phút</span>
+    <p class="goal">Cửa vào việc của mọi vai. Một người có thể là Artist ở studio này và Editor ở studio khác; hub gộp tất cả.</p>
+  </div>
+  <div class="step-head"><span>#</span><span>Vai</span><span>Thao tác</span><span>Hệ thống làm gì</span></div>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><span class="role r-artist">Artist</span>
+      <div class="act"><b>Mở My Work Hub</b><span class="route">/my-work</span></div>
+      <div class="sys"><code>GET /api/me/work</code> (<code>GetMyWorkQuery</code>) gom lô việc, hàng chờ duyệt, kịch bản, ô Bible của mọi studio</div></div>
+    <div class="step"><span class="n">2</span><span class="role r-artist">Artist</span>
+      <div class="act"><b>Bấm thẻ "Pencil trang 1–4"</b></div>
+      <div class="sys">Mở thẳng <strong>Artist Desk</strong> đúng chương, đúng trang (<code>shared/lib/myTodos.ts</code>)</div></div>
+    <div class="step"><span class="n">3</span><span class="role r-artist">Artist</span>
+      <div class="act"><b>Bàn làm việc mở ra</b></div>
+      <div class="sys">Ô việc tự chuyển <em>Đã giao → Đang làm</em> (<code>StartStageTaskCommand</code>, kiểm tra công đoạn trước đã xong — BR-19)</div></div>
+  </div>
+  <div class="notes">
+    <div class="note say"><h3>Nói thêm</h3><ul><li>FE <code>MyWorkHubView</code> 13 test, <code>WorkspaceListView</code> 21</li></ul></div>
+    <div class="note dont"><h3>Không nói</h3><ul><li>Writer cũng tự chuyển trạng thái — kịch bản không phải ô việc nên không có bước này.</li></ul></div>
+  </div>
+</section>
+
+<!-- ============ CF2 ============ -->
+<section id="cf2">
+  <div class="flow-head">
+    <span class="ph in">In-production</span>
+    <h2>CF2 · Sản xuất chương</h2>
+    <span class="dur">5–6 phút</span>
+    <p class="goal">Mỗi trang đi Pencil trước, được duyệt thì tách hai nhánh song song: Ink (tranh) và Letter (chữ).</p>
+  </div>
+  <div class="step-head"><span>#</span><span>Vai</span><span>Thao tác</span><span>Hệ thống làm gì</span></div>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><span class="role r-producer">Producer</span>
+      <div class="act"><b>Xem lưới trang × công đoạn, giao lô trang</b><span class="route">.../production?chapter=&amp;tab=grid</span></div>
+      <div class="sys"><code>AssignStageTaskLots</code></div></div>
+    <div class="step"><span class="n">2</span><span class="role r-artist">Artist</span>
+      <div class="act"><b>Áp khung mẫu hoặc tự nhận diện panel từ ảnh</b><span class="route">.../artist/desk?chapterId=</span></div>
+      <div class="sys"><code>ApplyFrameTemplate</code> sắp <strong>thứ tự đọc</strong> theo hướng series (phải→trái / trái→phải); FE <code>panelDetection.ts</code> (24 test)</div></div>
+    <div class="step"><span class="n">3</span><span class="role r-artist">Artist</span>
+      <div class="act"><b>Upload Pencil, nộp</b></div>
+      <div class="sys"><code>SubmitStageTasksCommand</code> chụp snapshot mỗi lần nộp (BR-01). Khung panel khoá sau công đoạn vẽ đầu (<code>WorkScopeGuard</code>)</div></div>
+    <div class="step"><span class="n">4</span><span class="role r-editor">Editor</span>
+      <div class="act"><b>Duyệt Pencil</b> <span style="color:var(--ink-3);font-weight:400">(cách duyệt ở CF3)</span></div>
+      <div class="sys">Duyệt xong mở <strong>hai nhánh song song</strong>: Ink và Letter</div></div>
+    <div class="step"><span class="n">5</span><span class="role r-artist">Artist</span>
+      <div class="act"><b>Ink trang đã duyệt; thử quay về Pencil</b></div>
+      <div class="sys"><code>RollbackToPencilCommand</code> (BR-27.1)</div></div>
+    <div class="step"><span class="n">6</span><span class="role r-letterer">Letterer</span>
+      <div class="act"><b>Đặt bong bóng thoại theo kịch bản đã khoá</b><span class="route">.../letterer/desk?chapter=</span></div>
+      <div class="sys">Phần tử chữ lưu theo event stream từng trang; cảnh báo tràn chữ, sai thứ tự đọc (<code>LetteringWarningRules</code>); nộp bị chặn nếu vi phạm BR-20</div></div>
+    <div class="step"><span class="n">7</span><span class="role r-editor">Editor</span>
+      <div class="act"><b>Duyệt Letter</b></div>
+      <div class="sys">Chỉ duyệt được khi nhánh Ink cùng trang đã nộp — hai nhánh hội tụ ở bước duyệt</div></div>
+  </div>
+  <div class="notes">
+    <div class="note say"><h3>Nói thêm</h3><ul>
+      <li>Trang ghép tranh + chữ dựng bằng <code>PageImageBuilder</code></li>
+      <li><code>TaskGridHandlerTests</code> 87 test, <code>FrameTemplateTests</code> 11</li></ul></div>
+    <div class="note dont"><h3>Không nói</h3><ul>
+      <li>"Ảnh ghép tự lưu lên R2 khi hai nhánh xong" — hiện dựng khi cần (đọc, xem thử, xuất file).</li>
+      <li>"Letterer dịch đa ngôn ngữ ngay ở đây" — dịch đã tách sang ấn bản ở CF5.</li></ul></div>
+  </div>
+</section>
+
+<!-- ============ CF3 ============ -->
+<section id="cf3">
+  <div class="flow-head">
+    <span class="ph in">In-production</span>
+    <h2>CF3 · Duyệt trang và yêu cầu sửa theo panel</h2>
+    <span class="dur">4–5 phút</span>
+    <p class="goal">Lỗi được khoanh đến đúng panel, đúng lớp, gửi về đúng người — và người nộp không tự duyệt được bài mình.</p>
+  </div>
+  <div class="step-head"><span>#</span><span>Vai</span><span>Thao tác</span><span>Hệ thống làm gì</span></div>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><span class="role r-editor">Editor</span>
+      <div class="act"><b>Mở hàng chờ duyệt → trang chờ duyệt</b><span class="route">/workspaces/:ws/review-queue</span></div>
+      <div class="sys">Xem toàn trang / chỉ tranh / so với bản phác</div></div>
+    <div class="step"><span class="n">2</span><span class="role r-editor">Editor</span>
+      <div class="act"><b>Chọn panel, chọn lớp (tranh / chữ), khoanh vùng, ghi nhận xét → Yêu cầu sửa</b></div>
+      <div class="sys"><code>RequestStageTaskChangesCommand</code>: bắt buộc panel + lớp + nhận xét, vùng chuẩn hoá 0..1, <strong>mỗi panel một yêu cầu sửa</strong>. Lỗi tranh về Artist, lỗi chữ về Letterer</div></div>
+    <div class="step"><span class="n">3</span><span class="role r-artist">Artist</span>
+      <div class="act"><b>Nhận thông báo realtime, mở bàn vẽ, sửa và nộp lại</b></div>
+      <div class="sys">Vùng lỗi hiện đè lên đúng panel (<code>ChangeRequestRegionOverlay</code>); bản cũ chuyển Superseded (BR-27)</div></div>
+    <div class="step"><span class="n">4</span><span class="role r-editor">Editor</span>
+      <div class="act"><b>Xem lại → Duyệt</b></div>
+      <div class="sys"><code>ApproveStageTaskCommand</code> chặn khi còn yêu cầu sửa mở, chữ chưa vừa bong bóng, nhánh song song chưa nộp; tự xác nhận các yêu cầu đã giải quyết</div></div>
+  </div>
+  <div class="notes">
+    <div class="note fail"><h3>Nhánh lỗi nên demo</h3><ul>
+      <li>Luật 4 mắt (BR-06): tài khoản vừa nộp vừa có quyền duyệt tự duyệt bài mình → nút bị khoá; gọi API trực tiếp cũng bị từ chối.</li>
+      <li>Cần dựng trước 1 tài khoản như vậy.</li></ul></div>
+    <div class="note say"><h3>Nói thêm (có test)</h3><ul>
+      <li><code>TaskGridHandlerTests</code> 87</li>
+      <li>FE <code>pageReviewRules</code> 34, <code>ReviewView</code> 19, <code>useStageTaskPageReview</code> 19</li></ul></div>
+    <div class="note dont"><h3>Không nói</h3><ul>
+      <li>Thuật toán chồng lấn ≥ 15% — spec đã bỏ (Q35), Editor chọn panel trực tiếp.</li>
+      <li>Slider / onion-skin / pixel diff trong màn duyệt.</li>
+      <li>Trang tự chuyển Approved — Editor vẫn bấm Duyệt.</li></ul></div>
+  </div>
+</section>
+
+<!-- ============ CF4 ============ -->
+<section id="cf4">
+  <div class="flow-head">
+    <span class="ph all">Cả 3 giai đoạn</span>
+    <h2>CF4 · Phiên bản và truy vết</h2>
+    <span class="dur">2–3 phút</span>
+    <p class="goal">Không có màn riêng — demo bằng cách chỉ ra dấu vết của những gì vừa làm ở CF1–CF3.</p>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <table>
+      <thead><tr><th style="width:22%">Điểm demo</th><th style="width:36%">Cách cho xem</th><th>Code</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Lịch sử chỉ-thêm</strong></td><td>Mở lịch sử chương / nguồn gốc chương</td><td><code>EnforceAppendOnly()</code> trong <code>PanelForgeDbContext</code> từ chối sửa/xoá phiên bản kịch bản, snapshot chương, audit, tham chiếu tranh, sự kiện Bible — 10 test</td></tr>
+        <tr><td><strong>Tranh định danh SHA-256</strong></td><td>Upload lại cùng 1 ảnh → không tạo file mới</td><td>Server tự tính lại hash, lệch với client thì từ chối (BR-04) — <code>ArtworkUploadTests</code> 48</td></tr>
+        <tr><td><strong>Khôi phục = bản mới</strong></td><td>Thanh phiên bản tranh / ngăn phiên bản kịch bản → Khôi phục</td><td><code>RestoreArtworkVersion</code>, <code>RestoreScriptVersion</code></td></tr>
+        <tr><td><strong>Kịch bản khoá vĩnh viễn</strong></td><td>Writer thử sửa kịch bản của chương đang In-production → bị chặn</td><td><code>ScriptLineRules</code> trả 409 (Q32)</td></tr>
+        <tr><td><strong>Mở lại ô đã duyệt</strong></td><td>Producer mở lại 1 ô Pencil đã duyệt → các ô phía sau bị đánh dấu đầu vào lỗi thời</td><td><code>ReopenStageTask</code>, <code>ResolveStageTaskImpact</code></td></tr>
+        <tr><td><strong>Nhật ký audit</strong></td><td><span class="role r-admin">Admin</span> mở Audit log</td><td><code>AdminAuditLogView</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="notes" style="grid-template-columns:1fr">
+    <div class="note dont"><h3>Không nói</h3><ul>
+      <li>"Event store cho toàn hệ thống" hay "chuỗi hash cho mọi sự kiện" — event stream chỉ dùng cho phần tử canvas của trang; hash sự kiện chỉ có ở revision Bible, snapshot chương có hash bản kê.</li></ul></div>
+  </div>
+</section>
+
+<!-- ============ CF5 ============ -->
+<section id="cf5">
+  <div class="flow-head">
+    <span class="ph post">Post-production</span>
+    <h2>CF5 · Chốt chương, ấn bản, phát hành và độc giả trả tiền</h2>
+    <span class="dur">6–7 phút</span>
+    <p class="goal">Từ chương đã vẽ xong đến tiền vào ví studio: web cho studio và Publisher, mobile cho độc giả.</p>
+  </div>
+
+  <div class="cross to-post">
+    <h3><span class="pill" style="color:var(--in)">In</span>→<span class="pill" style="color:var(--post)">Post</span> Điều kiện để Producer duyệt chương</h3>
+    <ul>
+      <li>Không còn ô việc chưa duyệt, không còn yêu cầu sửa đang mở, không còn lỗi chặn, không còn cờ ảnh hưởng chưa xử lý (<code>ChapterLockGate</code>).</li>
+      <li>Nút <em>Kiểm tra trước</em> và nút <em>Duyệt chương</em> dùng chung một bộ luật, chạy dưới khoá chương.</li>
+      <li>Qua được: tạo <strong>snapshot chương</strong> có hash bản kê, ấn bản ngôn ngữ gốc tự được duyệt.</li>
+    </ul>
+  </div>
+
+  <div class="step-head"><span>#</span><span>Vai</span><span>Thao tác</span><span>Hệ thống làm gì</span></div>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><span class="role r-producer">Producer</span>
+      <div class="act"><b>Kiểm tra trước → Duyệt chương</b><span class="route">.../production?chapter=&amp;tab=postproduction</span></div>
+      <div class="sys"><code>ApproveChapterCommand</code> chạy kiểm tra nhất quán rồi các điều kiện ở khung trên</div></div>
+    <div class="step"><span class="n">2</span><span class="role r-producer">Producer</span>
+      <div class="act"><b>Tạo link xem thử gửi đối tác</b><span class="route">/preview/:token</span></div>
+      <div class="sys"><code>PreviewLinks</code> — trang xem thử có watermark</div></div>
+    <div class="step"><span class="n">3</span><span class="role r-producer">Producer</span>
+      <div class="act"><b>Bàn giao Publisher</b></div>
+      <div class="sys"><code>HandOffChapterCommand</code>, thông báo Publisher; bấm lần 2 → 409</div></div>
+    <div class="step"><span class="n">4</span><span class="role r-letterer">Letterer</span>
+      <div class="act"><b>Dịch ấn bản tiếng Anh theo trang được chia</b><span class="route">.../letterer/desk?chapter=&amp;lang=en</span></div>
+      <div class="sys">Producer mở ấn bản và chia trang; <code>SubmitPageTranslation</code> theo từng trang</div></div>
+    <div class="step"><span class="n">5</span><span class="role r-editor">Editor</span>
+      <div class="act"><b>Duyệt từng trang dịch</b><span class="route">.../production?tab=translations&amp;lang=en</span></div>
+      <div class="sys"><code>ReviewEdition</code>; đủ 100% trang → <span class="role r-producer">Producer</span> duyệt ấn bản (<code>ApproveEdition</code>, snapshot theo ngôn ngữ)</div></div>
+    <div class="step"><span class="n">6</span><span class="role r-publisher">Publisher</span>
+      <div class="act"><b>Đặt giá VNĐ, số trang xem miễn phí → Phát hành ngay / hẹn giờ</b><span class="route">.../chapters/:c/publishing</span></div>
+      <div class="sys"><code>SetEditionMonetizationCommand</code> (1.000–1.000.000 VNĐ), <code>PublishEditionCommand</code></div></div>
+    <div class="step"><span class="n">7</span><span class="role r-reader">Reader</span>
+      <div class="act"><b>Mobile: đọc trang miễn phí → gặp paywall</b></div>
+      <div class="sys"><code>ChapterReadAccess</code>: trang khoá trả <strong>403 từ server</strong>, không chỉ che trên app</div></div>
+    <div class="step"><span class="n">8</span><span class="role r-reader">Reader</span>
+      <div class="act"><b>Mở khoá chương bằng ví</b></div>
+      <div class="sys"><code>UnlockChapterCommand</code>: giá lấy từ server, chống mở trùng, báo <code>PRICE_CHANGED</code> nếu giá vừa đổi</div></div>
+    <div class="step"><span class="n">9</span><span class="role r-reader">Reader</span>
+      <div class="act"><b>Nạp ví → hiện mã VietQR</b></div>
+      <div class="sys"><code>CreateTopup</code> tạo giao dịch chờ; hoàn tất khi webhook SePay gọi về (<code>ProcessSePayWebhook</code>, chống gửi lặp)</div></div>
+    <div class="step"><span class="n">10</span><span class="role r-publisher">Publisher</span>
+      <div class="act"><b>Xem doanh thu và độc giả</b><span class="route">/workspaces/:ws/revenue</span></div>
+      <div class="sys"><code>GetReadershipDashboardQuery</code>, nhịp đọc gửi từ mobile</div></div>
+  </div>
+
+  <div class="notes">
+    <div class="note fail"><h3>Nhánh lỗi nên demo</h3><ul>
+      <li>Duyệt chương khi còn 1 yêu cầu sửa mở → danh sách lý do chặn.</li>
+      <li>Bước 9 cần <code>SePay:WebhookApiKey</code> và chuyển khoản thật. Không kịp chuẩn bị: cho xem mã QR + giao dịch "đang chờ" đã seed, rồi mở khoá bằng số dư sẵn có.</li></ul></div>
+    <div class="note say"><h3>Nói thêm (có test)</h3><ul>
+      <li><code>ChapterPublishFlowTests</code> 38, <code>PageTranslationReviewTests</code> 40</li>
+      <li><code>VietQrPaymentFlowTests</code> 16, <code>SePayWebhookTests</code> 15</li>
+      <li><code>PreviewPageAccessTests</code> 16, mobile <code>monetization</code> 11</li></ul></div>
+    <div class="note dont"><h3>Không nói</h3><ul>
+      <li>"Watermark in vào ảnh" — hiện là lớp phủ trên trình duyệt.</li>
+      <li>"Bàn giao tự đóng gói PDF/CBZ" — xuất file là chức năng riêng.</li>
+      <li>"Duyệt ấn bản tự dựng ảnh trang dịch" — chưa có.</li>
+      <li>"Ví là sổ cái chỉ-thêm" — số dư cập nhật trực tiếp, lịch sử nằm ở giao dịch.</li></ul></div>
+  </div>
+</section>
+
+<!-- ============ LIMITS ============ -->
+<section id="limits">
+  <h2>Giới hạn đã biết — để trả lời hội đồng</h2>
+  <div class="card limits" style="margin-top:14px">
+    <table>
+      <thead><tr><th style="width:30%">Spec / sơ đồ cũ ghi</th><th style="width:34%">Code hiện tại</th><th>Trả lời gợi ý</th></tr></thead>
+      <tbody>
+        <tr><td><code>ApproveGate1Command</code>, <code>ScriptsController</code>, <code>VersionsController</code></td><td><code>StartChapterProductionCommand</code>; lịch sử nằm trong từng feature</td><td>Tên trong sơ đồ là tên khái niệm; bước Pre → In gộp vào lệnh Bắt đầu sản xuất</td></tr>
+        <tr><td>Chồng lấn ≥ 15% để cô lập lỗi</td><td>Editor chọn panel trực tiếp (Q35)</td><td>Chọn panel chính xác hơn tính hình học</td></tr>
+        <tr><td>Trạng thái trang "Đang duyệt"</td><td>Hàng chờ duyệt lấy từ trạng thái ô việc</td><td>Trạng thái trang suy ra từ các ô việc</td></tr>
+        <tr><td>Ảnh ghép lưu R2 khi xong hai nhánh</td><td>Dựng khi cần</td><td>Tiết kiệm lưu trữ; có thể cache sau</td></tr>
+        <tr><td>Watermark trên ảnh</td><td>Lớp phủ CSS</td><td>Hạn chế đã biết, ưu tiên sau</td></tr>
+        <tr><td>Event store cho toàn hệ thống</td><td>Event stream cho canvas; phần còn lại chặn sửa ở tầng lưu</td><td>Chỉ-thêm được ép ở tầng lưu trữ và có test</td></tr>
+        <tr><td>Ví sổ cái chỉ-thêm</td><td>Số dư + bảng giao dịch</td><td>Giao dịch không sửa được; số dư là giá trị tổng hợp</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 style="margin-top:40px">Phân công trình bày</h2>
+  <p class="meta" style="margin-top:6px">Nhóm tự điền. Người đóng vai phụ mở cửa sổ bên cạnh để thông báo realtime hiện ra trước mặt hội đồng.</p>
+  <div class="card" style="margin-top:10px">
+    <table>
+      <thead><tr><th style="width:30%">Luồng</th><th>Người trình bày</th><th>Người đóng vai phụ</th></tr></thead>
+      <tbody>
+        <tr><td><span class="ph pre" style="font-size:11px;padding:2px 7px;border-radius:999px">Pre</span> CF1</td><td></td><td></td></tr>
+        <tr><td><span class="ph in" style="font-size:11px;padding:2px 7px;border-radius:999px">In</span> CF6 + CF2</td><td></td><td></td></tr>
+        <tr><td><span class="ph in" style="font-size:11px;padding:2px 7px;border-radius:999px">In</span> CF3</td><td></td><td></td></tr>
+        <tr><td>CF4</td><td></td><td></td></tr>
+        <tr><td><span class="ph post" style="font-size:11px;padding:2px 7px;border-radius:999px">Post</span> CF5 web</td><td></td><td></td></tr>
+        <tr><td><span class="ph post" style="font-size:11px;padding:2px 7px;border-radius:999px">Post</span> CF5 mobile</td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="foot">PanelForge · FA26SE251 · Số test là số test khai báo trong code, đếm ngày 08/12/2026.</p>
+</section>
+
+</main>
+</body>
+</html>
