@@ -9,7 +9,7 @@
 >
 > **Lập ngày:** 2026-12-08.
 > **Đo trên:** BE `PanelForge_FA26SE251` `trungkien` `a6e6c2e1` · FE `panelforge-fe` `trungkien` `eef909e8`. Không đọc được DB (MCP postgres lỗi kết nối), số Studio đang chọn API riêng cần đo lại ở AIP-00.
-> **Trạng thái:** Kế hoạch. Q1–Q9 (§8) chờ Kiên chốt. Chưa sửa mã BE/FE.
+> **Trạng thái:** Q1–Q9 (§8) Kiên chốt 2026-12-08: Q7 bỏ Azure, còn lại theo đề xuất. Chưa sửa mã BE/FE.
 > **Ngoài phạm vi:** Bảng giá gói Studio và gói mua thêm. Chỉ ghi định hướng ở §7.
 
 ---
@@ -60,13 +60,13 @@ Mục tiêu: **một nơi khai báo API, một tuyến chính + dự phòng cho 
 
 ### 3.1. Một tuyến cho mỗi chức năng
 
-Admin khai báo API ở **một bảng** (`ai_provider_credentials`, thêm loại `Azure` cho dịch máy theo Q7). Rồi đặt **tuyến** cho từng chức năng:
+Admin khai báo API ở **một bảng** (`ai_provider_credentials`: Gemini, Cloudflare, OpenAI). Bỏ Azure (Q7), dịch chỉ chạy qua LLM. Rồi đặt **tuyến** cho từng chức năng:
 
 | Chức năng | Chính | Dự phòng | Ghi chú |
 |---|---|---|---|
 | `Text` (Writer, Copilot, kiểm nhất quán, Vision) | 1 API | 0–1 API | Dự phòng được khác provider |
 | `Image` (Bible, ảnh chương AI) | 1 API | 0–1 API | Model dự phòng cùng API giữ như cũ. Đổi provider theo Q3 |
-| `Translation` (dịch máy, dịch AI, gợi ý SFX) | 1 API | 0–1 API | Provider phải dịch được cặp ngôn ngữ (Q49) |
+| `Translation` (dịch AI, gợi ý SFX) | 1 API | 0–1 API | Chỉ API chữ Gemini hoặc OpenAI. Provider phải dịch được cặp ngôn ngữ (Q49) |
 
 Dữ liệu:
 - Bảng mới `ai_routes`: `capability` (`Text` \| `Image` \| `Translation`, unique), `primary_credential_id`, `fallback_credential_id null`, `changed_by_user_id`, `xmin`. Tối đa 3 dòng.
@@ -74,12 +74,13 @@ Dữ liệu:
 - `ai_usage_records` và `translation_usage_ledger` thêm `credential_id`, `is_fallback`.
 - Studio: bỏ chọn API riêng theo Q1. Cột `provider_credential_id`, `image_provider_credential_id` giữ, không đọc nữa.
 - Series dịch: giữ `Strategy`, `UseBibleContext`, `EnforceBalloonFit`. Bỏ đọc chính, dự phòng, tự dự phòng, timeout, retries (Q6).
+- Bỏ Azure (Q7): gỡ `AzureTranslationProvider`, giá trị `TranslationProvider.Azure` không còn được chọn. Chiến lược còn **Thủ công** và **AI**; Series đang `Machine` đọc như `Ai` (hiện hai giá trị này đi cùng một luồng, chỉ `Manual` khác). Đơn vị `TranslationCharacters` (chỉ Azure dùng, 15 chỗ trong mã) thôi cấp mới; dòng sổ cũ giữ để đọc lịch sử.
 
 ### 3.2. API
 
 | Endpoint | Ai gọi | Body / kết quả |
 |---|---|---|
-| `GET /api/admin/ai-providers` | Admin | Như cũ, thêm loại `Azure` và `routes` đang dùng mỗi API |
+| `GET /api/admin/ai-providers` | Admin | Như cũ, thêm `routes` đang dùng mỗi API |
 | `GET /api/admin/ai-routes` | Admin | `AiRouteDto[] { capability, primary { id, name, providerType, model }, fallback \| null, lastFallbackAt, fallbackCount24h }` |
 | `PUT /api/admin/ai-routes/{capability}` | Admin | `{ primaryCredentialId, fallbackCredentialId? }`. 400: API tắt, thiếu model cho chức năng, chính trùng dự phòng, API dịch không có loại dịch được. 409 nếu `xmin` lệch. Audit `AI_ROUTE_CHANGED` (trước → sau) |
 | `GET /api/workspaces/{id}/ai-config` | Producer | Chỉ đọc: tuyến đang dùng (tên API, không lộ key), hạn mức. Bỏ `PUT` cho Producer nếu còn |
@@ -108,12 +109,12 @@ Lỗi mới:
 
 | ID | Repo | Việc | Phụ thuộc |
 |---|---|---|---|
-| AIP-00 | Docs + DB đọc | Đo trên DB: số Studio đang chọn API riêng, số Series có cấu hình dịch khác mặc định, provider dịch đang bật. Ghi quyết định Q1–Q8 vào Nhật ký quyết định của spec (Q50 trở đi). Cập nhật plan 11 TRN-C trỏ sang tuyến `Translation` | Q1–Q8 chốt |
+| AIP-00 | Docs + DB đọc | Đo trên DB: số Studio đang chọn API riêng, số Series có cấu hình dịch khác mặc định, provider dịch đang bật. Quyết định đã ghi vào Nhật ký của spec (Q50, 2026-12-08). Cập nhật plan 11 (TRN-C, đơn vị đo, Azure) trỏ sang tuyến `Translation` | ✅ Q1–Q9 chốt |
 | AIP-01 | DB | Migration `AddAiRoutes`: bảng `ai_routes`, cột `credential_id`, `is_fallback` ở hai sổ dùng AI. Điền tuyến từ dữ liệu cũ. Chỉ thêm, không xoá cột | AIP-00 |
 | AIP-02 | BE | `AiRoutes.ResolveAsync(capability)` trả danh sách chính → dự phòng. Lệnh Admin đặt tuyến, chặn tắt/xoá API đang trong tuyến. `AI_NOT_CONFIGURED`. Ghi Hợp đồng API vào task | AIP-01 |
 | AIP-03 | BE | Chữ: job gửi AI service tối đa 2 API theo thứ tự. `LlmGateway` chuyển dự phòng theo quy tắc 2–4. Ghi `is_fallback`, trả `isFallbackUsed` | AIP-02 |
 | AIP-04 | BE | Ảnh: dùng tuyến `Image`, giữ model dự phòng cùng API, đổi API theo Q3 | AIP-02 |
-| AIP-05 | BE | Dịch: `TranslationOrchestrator` đọc tuyến `Translation` thay cho chính/dự phòng của Series. Azure thành một loại API trong bảng (Q7), key máy chủ chỉ còn dùng khi bảng chưa có API Azure. Bỏ `translation_provider_flags` khỏi luồng gọi | AIP-02 |
+| AIP-05 | BE | Dịch: `TranslationOrchestrator` đọc tuyến `Translation` thay cho chính/dự phòng của Series. Gỡ Azure (Q7): `AzureTranslationProvider`, cấu hình máy chủ cho dịch, mượn key ở `AdminAiTranslationKeys`; Gemini/OpenAI dịch bằng API trong tuyến. `Machine` đọc như `Ai`. Bỏ `translation_provider_flags` khỏi luồng gọi | AIP-02 |
 | AIP-06 | BE | Gỡ đọc trường cũ: `WorkspaceAiConfig.Provider`, `ApiKeyEncrypted`, `AllowedModelsJson` (5 file), API riêng theo Studio (Q1), cờ `IsDefaultText/Image`. Gỡ 4 endpoint ở §3.2. System Health và thông báo theo quy tắc 8 | AIP-03..05 |
 | AIP-07 | FE | Admin: tách `AIConfigurationView` (2.276 dòng) thành 3 phần: **API** (danh sách, thêm/sửa/thử key), **Tuyến & dự phòng** (3 hàng Chữ, Ảnh, Dịch; mỗi hàng chọn chính và dự phòng, chữ phụ lần dùng dự phòng gần nhất), **Báo cáo** (giữ). Bỏ `AdminTranslationProviders` và chọn API theo Studio | AIP-02 |
 | AIP-08 | FE | Producer: `SeriesTranslationSettingsPanel` còn 3 ô (chiến lược, dùng Bible, ép vừa bóng). Màn AI của Studio chỉ đọc tuyến và khai báo dữ liệu của cả hai API. Câu lỗi vi/en cho `AI_NOT_CONFIGURED`, `AI_PROVIDERS_UNAVAILABLE`. Chữ phụ "Đã dùng API dự phòng" ở kết quả AI | AIP-03, AIP-05 |
@@ -122,7 +123,7 @@ Lỗi mới:
 ### 5.1. Thứ tự
 
 ```text
-Q1–Q8 ─► AIP-00 ─► AIP-01 ─► AIP-02 ─┬─► AIP-03 ─┐
+Q1–Q9 ✅ ─► AIP-00 ─► AIP-01 ─► AIP-02 ─┬─► AIP-03 ─┐
                                      ├─► AIP-04 ─┼─► AIP-06
                                      ├─► AIP-05 ─┘
                                      └─► AIP-07
@@ -141,7 +142,7 @@ AIP-03, AIP-04, AIP-05 chạm ba luồng khác nhau, làm song song được. AI
 | Ảnh đổi provider làm lệch nét vẽ Series | Q3: Series đã ghim model không đổi provider |
 | Dữ liệu đi qua API có chính sách lưu log khác | Quy tắc 11: hiện khai báo của cả hai API cho Producer |
 | Hai Admin sửa tuyến cùng lúc | `xmin` trên `ai_routes`, 409 |
-| Mất key dịch khi bỏ cấu hình máy chủ | Giữ key máy chủ làm nguồn cuối tới khi bảng API có API Azure |
+| Bỏ Azure làm mất dịch máy rẻ tính theo ký tự, Series đang dùng Azure dừng dịch | AIP-00 đo số Series dùng Azure. Admin đặt tuyến Dịch (Gemini/OpenAI) trước khi gỡ. Quota dịch chuyển sang token |
 | Màn Admin 2.276 dòng, tách dễ vỡ test | Tách theo 3 phần, giữ test cũ của phần API và Báo cáo, viết test mới cho Tuyến |
 | FE đang có thay đổi chưa commit của phiên VHC | AIP-07/08 chỉ bắt đầu khi VHC đã commit file trong `roles/admin` và `roles/producer` liên quan |
 
@@ -155,22 +156,25 @@ Ghi định hướng, không lập đợt trong plan này.
 - **Liên quan plan này:** token AI trong gói chỉ là hạn mức. Tuyến và dự phòng không đổi cách trừ hạn mức (quy tắc 5).
 - D12 và D13 hiện chỉ ghi ở plan 10, chưa vào Nhật ký quyết định của spec. Ghi khi mở lại phần này.
 
-## 8. Câu hỏi cần Kiên chốt
+## 8. Câu hỏi đã chốt
 
-| # | Câu hỏi | Đề xuất |
+Kiên chốt 2026-12-08: Q7 **bỏ Azure**, Q1–Q6, Q8, Q9 theo đề xuất. Ghi ở Nhật ký quyết định của spec, dòng Q50.
+
+| # | Câu hỏi | Kết luận |
 |---|---|---|
-| Q1 | Bỏ chọn API riêng theo từng Studio? | **Bỏ.** Mọi Studio đi theo tuyến nền tảng. Phân biệt Studio bằng hạn mức, không bằng API. Đo số Studio đang dùng riêng ở AIP-00 trước khi gỡ |
-| Q2 | Mỗi chức năng có mấy API? | **Chính + 1 dự phòng.** Đủ cho một sự cố, không thành danh sách dài phải quản |
-| Q3 | Ảnh có đổi sang API khác khi lỗi? | **Có, trừ Series đã ghim model.** Series đã ghim chỉ thử model dự phòng cùng API rồi báo lỗi |
-| Q4 | Lỗi nào thì chuyển dự phòng? | Timeout, 408, 429, 5xx, circuit mở, 401/403. **Không** chuyển khi chặn an toàn, lỗi nội dung, Studio hết hạn mức |
-| Q5 | Dùng dự phòng tính hạn mức thế nào? | **Một lượt.** Token theo API đã trả lời. Lần thử lỗi không tính |
-| Q6 | Producer còn chỉnh gì ở cấu hình dịch của Series? | **Chiến lược, dùng Bible, ép vừa bóng.** Chính, dự phòng, timeout, retries do Admin đặt ở tuyến Dịch |
-| Q7 | Key Azure dịch máy để ở đâu? | **Trong bảng API** như mọi provider. Một nơi khai báo key. Key máy chủ chỉ là nguồn cuối khi bảng chưa có |
-| Q8 | Báo Admin khi dùng dự phòng thế nào? | Thông báo khi API chính lỗi 401/403 (tối đa 1 lần/giờ/API). System Health thêm tín hiệu "Dùng dự phòng 24 giờ" |
-| Q9 | Ai làm? | 📝 Ghi nhận, chưa giao. Đề xuất Claude làm AIP-00..06 và AIP-09 phần BE. agy làm AIP-08 theo brief hẹp. AIP-07 do Claude làm vì tách màn 2.276 dòng |
+| Q1 | Bỏ chọn API riêng theo từng Studio? | ✅ **Bỏ.** Mọi Studio đi theo tuyến nền tảng. Phân biệt Studio bằng hạn mức, không bằng API. Đo số Studio đang dùng riêng ở AIP-00 trước khi gỡ |
+| Q2 | Mỗi chức năng có mấy API? | ✅ **Chính + 1 dự phòng.** Đủ cho một sự cố, không thành danh sách dài phải quản |
+| Q3 | Ảnh có đổi sang API khác khi lỗi? | ✅ **Có, trừ Series đã ghim model.** Series đã ghim chỉ thử model dự phòng cùng API rồi báo lỗi |
+| Q4 | Lỗi nào thì chuyển dự phòng? | ✅ Timeout, 408, 429, 5xx, circuit mở, 401/403. **Không** chuyển khi chặn an toàn, lỗi nội dung, Studio hết hạn mức |
+| Q5 | Dùng dự phòng tính hạn mức thế nào? | ✅ **Một lượt.** Token theo API đã trả lời. Lần thử lỗi không tính |
+| Q6 | Producer còn chỉnh gì ở cấu hình dịch của Series? | ✅ **Chiến lược (Thủ công / AI), dùng Bible, ép vừa bóng.** Chính, dự phòng, timeout, retries do Admin đặt ở tuyến Dịch |
+| Q7 | Key Azure dịch máy để ở đâu? | ✅ **Bỏ Azure** (Kiên chốt, khác đề xuất). Dịch chỉ qua Gemini/OpenAI trong tuyến Dịch. Không còn key dịch ở cấu hình máy chủ |
+| Q8 | Báo Admin khi dùng dự phòng thế nào? | ✅ Thông báo khi API chính lỗi 401/403 (tối đa 1 lần/giờ/API). System Health thêm tín hiệu "Dùng dự phòng 24 giờ" |
+| Q9 | Ai làm? | ✅ Claude làm AIP-00..06 và AIP-09 phần BE. agy làm AIP-08 theo brief hẹp, Claude duyệt. AIP-07 do Claude làm vì tách màn 2.276 dòng. Chưa mở phiên làm |
 
 ## 9. Changelog
 
 | Ngày | Thay đổi |
 |---|---|
 | 2026-12-08 | Lập plan. Bản nháp đầu là Bảng giá gói Studio; Kiên đổi hướng cùng ngày: tinh gọn provider/AI, đủ dự phòng, Bảng giá ghi chung ở §7 vì ngoài phạm vi. Đo 2 hệ provider, 3 kiểu dự phòng, 19 endpoint; đề xuất tuyến chính + dự phòng cho Chữ, Ảnh, Dịch; 10 đợt AIP-00..09; Q1–Q9 chờ chốt |
+| 2026-12-08 | Kiên chốt Q1–Q9: Q7 bỏ Azure (dịch chỉ qua Gemini/OpenAI, `Machine` gộp vào `Ai`, ngưng đơn vị ký tự), còn lại theo đề xuất. Ghi spec Q50. AIP-00 phần ghi quyết định xong, còn đo DB và cập nhật plan 11 |
