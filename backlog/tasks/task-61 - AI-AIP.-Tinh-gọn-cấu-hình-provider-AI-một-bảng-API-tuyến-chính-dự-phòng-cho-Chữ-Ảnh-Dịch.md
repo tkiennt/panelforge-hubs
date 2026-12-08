@@ -3,10 +3,10 @@ id: TASK-61
 title: >-
   [AI] AIP. Tinh gọn cấu hình provider AI: một bảng API, tuyến chính + dự phòng
   cho Chữ, Ảnh, Dịch
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-08T05:41:42Z'
-updated_date: '2026-12-08T05:51:15Z'
+updated_date: '2026-12-08T06:52:59Z'
 labels:
   - be
   - fe
@@ -53,4 +53,26 @@ Plan: panelforge-hub/docs/note/plans/24_AI_PROVIDER_CONFIG_PLAN.md (đợt AIP-0
 2026-12-08: Kiên chốt Q1–Q9 của plan 24. Q7 bỏ Azure (khác đề xuất), còn lại theo đề xuất. Đã ghi spec Q50 và gạch Azure ở khối chốt 2026-12-02. Còn của AIP-00: đo DB (Studio chọn API riêng, Series dùng Azure/Machine) và cập nhật plan 11.
 
 2026-12-08 AIP-00 xong. DB dev cục bộ (chỉ đọc): 3 Studio, 2 chọn API chữ riêng cùng một API OpenAI, 1 dựa vào API mặc định nhưng chưa có API mặc định; 0 Studio chọn API ảnh riêng; 1/9 Series có cấu hình dịch (Machine, OpenAI, không dự phòng); sổ dịch 27 dòng OpenAI theo token, 0 Azure. Plan 24 thêm quy tắc điền tuyến cho AIP-01; plan 11 thêm mục Thay đổi đích theo Q50. Chưa đo DB trên máy deploy: đo lại trước khi áp migration AIP-01.
+
+2026-12-08 AIP-01..06 BE đã code, CHƯA commit, tạm dừng theo yêu cầu Kiên. Kiên chốt: làm theo luồng mới, không cần backfill dữ liệu cũ.
+
+Nơi làm: worktree `panelforge-agent-aip/`, nhánh `feature/aip-be` (BE) và `feature/aip-fe` (FE, mới fast-forward lên trungkien 21a11b92, chưa sửa).
+
+Đã xong ở BE (build 0 lỗi):
+- Migration `20261208064358_AddAiRoutes`: thêm bảng `ai_routes`; thêm `capability`, `credential_id`, `is_fallback` vào `ai_usage_records`; thêm `credential_id`, `is_fallback` vào sổ dịch. Không xoá cột cũ: 12 cột cũ được bỏ NOT NULL và thêm comment "không còn dùng".
+- Tuyến Chữ/Ảnh/Dịch, mỗi tuyến có API chính và API dự phòng. API đang nằm trong tuyến thì không tắt hay xoá được (409).
+- AI service: FallbackChatClient chuyển sang dự phòng khi gặp 401/403 và báo cờ PrimaryAuthFailed. Ảnh trả mã PROVIDER_AUTH_FAILED khi gặp 401/403.
+- Dịch chỉ dùng Gemini/OpenAI, tính theo token. Đã gỡ Azure. Thêm outcome AuthRejected.
+- Thêm mã lỗi 503 AI_NOT_CONFIGURED và AI_PROVIDERS_UNAVAILABLE ở các controller AI.
+- Quy tắc 8: `AiAlerts` báo mọi Admin (loại thông báo AiPrimaryKeyRejected), tối đa 1 lần/giờ mỗi API, chống báo lặp qua audit AI_PRIMARY_KEY_REJECTED. Đã gắn vào chữ, ảnh, vision và dịch.
+- Hợp đồng API: `GET /api/admin/ai-routes`, `PUT /api/admin/ai-routes/{capability}` với body {primaryCredentialId, fallbackCredentialId, version}. Version cũ trả 409.
+
+Test BE (chạy theo module AI + dịch): 320 pass, 37 fail. Phần lớn fail ở AiImageDraftTests, nghi do seed thiếu tuyến Ảnh. Chưa sửa.
+
+Còn lại:
+1. Sửa 37 test BE.
+2. FE AIP-07/08: admin.service (getAiRoutes/updateAiRoute, gỡ API mặc định, API theo Studio, API dịch); AIConfigurationView tách thành API, Tuyến & dự phòng, Báo cáo; gỡ AdminTranslationProviders; SeriesTranslationSettingsPanel còn 3 trường; gỡ Azure ở services; chuỗi vi/en; test FE.
+3. Commit 2 nhánh và merge local vào trungkien (không push). FE main đang có nhiều file VHC chưa commit trùng file, cần kiểm tra trước khi merge.
+4. Cập nhật plan 24, plan 11, CODEBASE_MAP.
+5. Dọn worktree: rmdir junction node_modules, .agents, note trước khi `git worktree remove`.
 <!-- SECTION:NOTES:END -->
