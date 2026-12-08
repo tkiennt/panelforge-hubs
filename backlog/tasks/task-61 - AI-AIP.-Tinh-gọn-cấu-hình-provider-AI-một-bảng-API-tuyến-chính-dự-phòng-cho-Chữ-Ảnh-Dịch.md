@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-08T05:41:42Z'
-updated_date: '2026-12-08T16:33:06Z'
+updated_date: '2026-12-08T16:49:31Z'
 labels:
   - be
   - fe
@@ -104,4 +104,6 @@ Còn: test chuyển dự phòng tuyến Chữ (AIP-09); chạy migration AddAiRo
 2026-12-08 AIP-09 phần tuyến Chữ: `TextRouteFallbackTests` (BE `4005b6a3`, merge cục bộ `trungkien` `1739bb2c`, chưa push). 21 test: 401/403/408/429/500/503, timeout, mất kết nối, mạch mở thì chuyển dự phòng, chỉ 401/403 bật PrimaryAuthFailed; 400, 404, chặn an toàn không chuyển và trả lỗi gốc; lượt đã chuyển gọi thẳng dự phòng; huỷ lượt không chuyển; không có dự phòng thì lỗi nổi lên; lượt dự phòng ghi sổ một lần theo API trả lời (credential, provider, model, IsFallback, giữ chỗ 4.000 token trả một lần); cả hai API hỏng → AI_PROVIDERS_UNAVAILABLE. Lọc Ai|Translation (trừ Postgres) 1036/1036 xanh. Còn: chạy migration AddAiRoutes trên DB deploy.
 
 2026-12-08 Chỉ còn Gemini + OpenAI (Kiên: Gemini chính, OpenAI phụ). Gỡ Cloudflare (validator, model picker, endpoint GetAiProviderModels, seed ảnh, Account ID). Thêm OpenAiImageGenerator (images/generations, images/edits multipart) để OpenAI làm dự phòng tuyến Ảnh. Sửa dự phòng chậm: API chính có dự phòng không retry, 429 cooldown bỏ qua ngay; dịch lỗi tạm thời sang dự phòng ngay. Sửa ghi sổ IsRouteFallback khi API dự phòng được đẩy lên. BE 6976d5e9, FE 12a2eb69, merge cục bộ trungkien, chưa push. Test lọc 573/573 + 286/286, FE 16/16. Còn: Admin đặt tuyến deploy Gemini chính + OpenAI dự phòng (model ảnh OpenAI vd gpt-image-2), xoá API Cloudflare cũ; mã lỗi moderation của OpenAI chưa đối chiếu thật; chạy migration AddAiRoutes trên DB deploy.
+
+2026-12-08 Admin tắt được sinh ảnh AI (Kiên): ai_routes.is_enabled + PUT /api/admin/ai-routes/{capability}/enabled. Tuyến tắt → 403 AI_DISABLED cho nháp panel, nháp Bible, nháp đang chờ; giữ API đã chọn. SeriesDetailDto.AiImageDisabledByAdmin: khoá công tắc AI ảnh của Series (Producer), AI Studio của Editor về trạng thái tắt, màn Ảnh AI Producer hiện thông báo. BE 64c5b69e (merge 72ab6bc4), FE 85017449 (merge bcb63652), chưa push. Migration AddAiRouteIsEnabled cần chạy trên DB deploy.
 <!-- SECTION:NOTES:END -->
