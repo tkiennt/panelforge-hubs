@@ -4,7 +4,7 @@ title: '[UI chung] UCA. [FE] Luồng kiểm tra chữ chống AI-slop theo vai v
 status: In Progress
 assignee: []
 created_date: '2026-12-08T12:37:25Z'
-updated_date: '2026-12-08T15:48:29Z'
+updated_date: '2026-12-08T15:48:38Z'
 labels:
   - ui
   - copy
@@ -22,9 +22,9 @@ ordinal: 423000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Kiên (2026-12-08) asked for a re-runnable UI copy check across all roles (Guest, Reader, Producer, Writer, Artist, Letterer, Editor, Publisher, Admin): a static part on locales and JSX, and a live part on the dev app with seed accounts. Plan 25 (`UCA`) holds the runbook, per-screen findings, waves and the "AI word → studio word" dictionary.
+Kiên (2026-12-08) asked for a re-runnable UI copy check across all roles (Guest, Reader, Producer, Writer, Artist, Letterer, Editor, Publisher, Admin): a static part on locales and JSX, and a live part on the dev app with seed accounts. Kiên then asked that copy, statuses and buttons with the same function use one label. Plan 25 (`UCA`) holds the runbook, per-screen findings, waves and the "AI word → studio word" and "same function → one label" dictionaries.
 
-Work lives on FE branch `feature/ui-copy-fe` (cbc147a8, 35b56b28), a fast-forward from `trungkien` ec92bf64. It is not merged yet because the main FE checkout has another session's uncommitted edits in 19 of the same files.
+Work is merged into FE `trungkien` (361278c5, f8ad66b6), not pushed.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
@@ -33,7 +33,7 @@ Work lives on FE branch `feature/ui-copy-fe` (cbc147a8, 35b56b28), a fast-forwar
 - [x] #2 Wave 1 and wave 2 fixes pass typecheck, i18n:check and the tests of touched screens
 - [x] #3 Branch feature/ui-copy-fe is merged into FE trungkien (no push)
 - [ ] #4 UCA-04..06 in plan 25 are done or moved into UXC-03..07
-- [ ] #5 Same business action or status uses one label from copy-labels.json on every screen (labelAlias at 0)
+- [x] #5 Same business action or status uses one label from copy-labels.json on every screen (labelAlias at 0)
 <!-- AC:END -->
 
 ## Implementation Notes
