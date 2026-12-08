@@ -7,7 +7,7 @@
 > - Màn nào nằm trong một đợt VHC thì làm UXC cùng đợt, cùng commit, cùng người nhận, để không ai sửa một file hai lần.
 >
 > **Lập ngày:** 2026-12-08 · **Đo trên:** `panelforge-fe` nhánh `trungkien`, 21 namespace × 16.559 chuỗi mỗi ngôn ngữ. Chỉ đọc locale, test và code, **chưa sửa FE**.
-> **Trạng thái:** kế hoạch; Q1–Q6 (§6) chờ Kiên chốt. Riêng UXC-03 đã giao kèm VHC-04 cho phiên đang làm plan 20.
+> **Trạng thái:** Q1–Q6 (§6) Kiên chốt theo đề xuất ngày 2026-12-08. UXC-01 xong. UXC-03 đã giao kèm VHC-04 cho phiên đang làm plan 20.
 
 Nguyên tắc chung cho mọi đợt:
 - **Sửa ở chuỗi, không ở JSX.** Đổi giá trị trong `src/locales/{vi,en}/*.json`. Chỉ đổi key khi gộp nhãn trùng (§2.2). Không hardcode chuỗi mới.
@@ -23,24 +23,27 @@ Nguyên tắc chung cho mọi đợt:
 
 ### 1.1. Số đo chữ trong locale (2026-12-08)
 
-Đo bằng script heuristic theo luật của `ux-microcopy`. Script lưu tạm ở scratchpad; UXC-01 sẽ chuyển nó thành `scripts/check-copy.mjs`.
-- Số đếm là **trần trên**, vì có báo nhầm. Ví dụ: *"Trang {page} / {totalPages}"* là cách ghi phân trang hợp lệ, và *"Thành công"* có thể là nhãn trạng thái đúng.
-- Không còn `{{x}}` (TASK-44.11 đã sửa).
+Đo bằng `npm run copy:check` (UXC-01, `panelforge-fe/scripts/check-copy.mjs`) trên `trungkien` `da0c3dc2`, đã áp Q1, Q2 và allowlist (phân trang `{a} / {b}`, nhãn trạng thái *Thành công*). Đây là số gốc để so ở UXC-10.
+- Số luật độ dài vẫn là **trần trên**: script nhận diện tiêu đề, nút, cột theo tên key.
+- Tiếng Việt đếm theo âm tiết, nên trần vi = trần từ của en × 1,5 (tiêu đề 6, modal 9, nút 5, cột 4).
+- Không còn `{{x}}` (TASK-44.11 đã sửa). Script cũ `lint_creative_copy.cjs` (thuật ngữ kỹ thuật ở màn sáng tác) đã gộp vào `copy:check`; hiện 0 lỗi.
+- **Baseline luật cứng: 437 chuỗi** (`scripts/copy-baseline.json`). UXC-10 nghiệm thu khi baseline rỗng.
 
-| Luật | vi | en | Namespace nhiều nhất | Ví dụ |
-|---|---|---|---|---|
-| Ghép hai ý bằng " / " | 241 | 222 | production 46, bible 34, workspace 30, admin 23 | *"Model văn bản / ảnh"* |
-| Tiêu đề dài (> 6 từ hoặc > 40 ký tự) | 364 | — | production 79, artist 51, bible 41, review 31 | *"Ẩn các bản ghi tự động của hệ thống (chỉ hiển thị …)"* |
-| Tiêu đề và nút viết Title Case (en) | — | 372 | bible 93, production 75, workspace 37 | *"Assign Account Role"*, *"System Audit Logs"* |
-| Nút dài (> 4 từ hoặc > 24 ký tự) | 131 | — | production 27, bible 22, pipeline 20 | *"Thu hồi phiên (REVOKE_SESSION)"* |
-| Chữ đệm ("Vui lòng", "Bạn có thể", "Please", …) | 97 | 129 | production 35/42, landing, workspace | *"Vui lòng nhập tên API (tối đa 100 ký tự)."* |
-| "thành công" / "successfully" | 92 | 42 | production 27, writer 10, bible 7 | *"Restored successfully!"* |
-| Tiền tố rỗng ở tiêu đề ("Danh sách", "Quản lý", …) | 74 | — | production 18, artist 14, workspace 11 | *"Danh sách API AI"* |
-| Mã nội bộ lộ ra UI (BR-xx, Q-nn, TASK-nn) | 32 | 32 | production 6, review 6, workspace 4, writer 4 | *"… bị chặn ở Gate 1 khi Producer chốt kịch bản (BR-21)."* |
-| Câu > 25 từ | 39 | — | landing 15, production 5, workspace 5 | |
-| Trạng thái rỗng > 16 từ | 30 | — | workspace 7, bible 6, review 4 | *"Hiện không có Concept Art nào cần bạn nộp. Bạn có thể mở thư viện …"* |
-| Nhãn cột > 3 từ | 14 | — | pipeline 6, review 4, workspace 4 | |
-| Lỗi chung chung ("Có lỗi xảy ra", "An error occurred") | 10 | 7 | common 3, production 2 | *"Lỗi không xác định"* |
+| Luật | Loại | vi | en | Namespace nhiều nhất | Ví dụ |
+|---|---|---|---|---|---|
+| Chữ đệm ("Vui lòng", "Bạn có thể", "Please", …) | chặn | 97 | 129 | production 77, workspace 25, landing 23 | *"Vui lòng nhập tên API (tối đa 100 ký tự)."* |
+| "thành công" / "successfully" | chặn | 91 | 42 | production 34, writer 17, bible 14 | *"Restored successfully!"* |
+| Mã nội bộ lộ ra UI (BR-xx, UC-xx, Q-nn, TASK-nn) | chặn | 32 | 32 | production 12, review 12, workspace 8 | *"… bị chặn ở Gate 1 khi Producer chốt kịch bản (BR-21)."* |
+| Lỗi chung chung ("Có lỗi xảy ra", "An error occurred") | chặn | 10 | 7 | common 5, production 4 | *"Lỗi không xác định"* |
+| Tiêu đề dài (Q2) | cảnh báo | 296 | 349 | production 157, artist 117, review 61 | *"Ẩn các bản ghi tự động của hệ thống (chỉ hiển thị …)"* |
+| Dấu kiểu cũ (khóa, xóa, hủy, hòa) | cảnh báo | 533 | — | production 97, bible 86, workspace 64 | *"Khóa chuẩn"* |
+| Ghép hai ý bằng " / " | cảnh báo | 222 | 207 | production 75, bible 65, workspace 56 | *"Model văn bản / ảnh"* |
+| Nút dài (> 3 từ / 5 âm tiết hoặc > 18 ký tự) | cảnh báo | 125 | 152 | production 69, bible 46, pipeline 38 | *"Thu hồi phiên (REVOKE_SESSION)"* |
+| Title Case ở tiêu đề và nút (Q1) | cảnh báo | — | 257 | bible 59, production 52, pipeline 21 | *"Assign Account Role"* |
+| Nhãn lệch sổ nhãn | cảnh báo | 109 | 46 | production 37, bible 28, common 16 | *"Hủy bỏ"*, *"Xác nhận & khóa canon"* |
+| Tiền tố rỗng ở tiêu đề ("Danh sách", "Quản lý", …) | cảnh báo | 65 | — | production 17, artist 14, workspace 10 | *"Danh sách API AI"* |
+| Trạng thái rỗng dài | cảnh báo | 6 | 13 | workspace 6, review 5 | *"Hiện không có Concept Art nào cần bạn nộp. Bạn có thể mở thư viện …"* |
+| Câu dài (> 25 từ / 35 âm tiết) | cảnh báo | 5 | 6 | landing 8, workspace 2 | |
 
 Ngoài locale:
 - **Khoảng 16 file `.tsx` còn chữ tiếng Việt viết cứng** (đếm thô).
@@ -86,7 +89,9 @@ Ngoài locale:
   - viết kịch bản → *Viết kịch bản* / *Write script*
   - gửi duyệt → *Gửi duyệt* / *Send for review*
   - khoá Canon → *Khoá Canon* / *Lock Canon*
-  - trả sửa → *Trả sửa* / *Request changes*
+  - yêu cầu sửa → *Yêu cầu sửa* / *Request changes* (theo glossary: Change Request)
+- **Nguồn:** `panelforge-fe/scripts/copy-labels.json` (13 hành động nghiệp vụ, 9 hành động chung, 16 trạng thái, kèm alias đang dùng). Skill `ux-microcopy` §12 in lại bảng này. `copy:check -- --labels` liệt kê từng chuỗi đang dùng alias để các đợt sau chuyển sang key chuẩn.
+- **Giá trị đích** của các key đã có trong `common.json` mà đang khác sổ nhãn (vd `actions.create` *Tạo mới* → *Tạo*, `actions.submit` *Nộp duyệt / Submit for Review*) được đổi ở UXC-02, không đổi ở UXC-01.
 - **Thuật ngữ** lấy theo Ubiquitous Language và plan 08 §6. Plan 08 §6 đổi dòng "Độ dài" thành trỏ về skill, để chỉ còn một nguồn.
 
 ### 2.3. Quy trình một màn ("skill pass")
@@ -101,13 +106,13 @@ Ngoài locale:
 
 ## 3. Kế hoạch theo đợt
 
-#### UXC-01 · Sổ nhãn, máy kiểm chữ, gộp luật — FE + Hub · ❌ · ưu tiên 1
-- [ ] [FE] `scripts/check-copy.mjs` + `npm run copy:check`, quét `src/locales/{vi,en}`.
-  - Ở chế độ báo cáo, in số theo luật và theo namespace như §1.1.
-  - Danh sách ngoại lệ đặt trong `scripts/copy-allowlist.json`, mỗi dòng ghi lý do. Ví dụ: phân trang `{page} / {total}`, nhãn trạng thái "Thành công".
-- [ ] [FE] Gộp `lint_creative_copy.cjs` vào `check-copy.mjs`, hoặc xoá nếu trùng, để chỉ còn một script.
-- [ ] [FE] Rà các key cùng nghĩa trong locale, lập `common.actions.*` và `common.status.*` chuẩn. Chưa đổi màn nào.
-- [ ] [Hub] Thêm "Sổ nhãn" vào skill `ux-microcopy`. Plan 08 §6 trỏ về skill. DESIGN_RULES §9 ghi `copy:check`.
+#### UXC-01 · Sổ nhãn, máy kiểm chữ, gộp luật — FE + Hub · ✅ 2026-12-08 · ưu tiên 1
+- [x] [FE] `scripts/check-copy.mjs` + `npm run copy:check`, quét `src/locales/{vi,en}`, in số theo luật và namespace (§1.1). `i18n:check` gọi luôn `copy:check` (Q4), nên CI cũng chặn.
+  - Luật cứng chặn chuỗi mới; chuỗi cũ nằm ở `scripts/copy-baseline.json` (437). `--prune` bỏ dòng đã sửa, `--list <luật>`, `--labels`.
+  - Báo nhầm ở `scripts/copy-allowlist.json`, mỗi dòng có `reason`.
+- [x] [FE] `lint_creative_copy.cjs` gộp vào `check-copy.mjs` (luật `creativeJargon`, quét cả locale `writer`/`artist` và `.tsx` của 3 vai sáng tác), xoá file cũ.
+- [x] [FE] `scripts/copy-labels.json` + thêm 14 key thiếu vào `common.actions.*` (vd `writeScript`, `sendForReview`, `requestChanges`, `lockCanon`). Không đổi giá trị key cũ.
+- [x] [Hub] Skill `ux-microcopy` thêm §12 Sổ nhãn, §13 `copy:check`, luật Q1/Q2, cách viết dấu *khoá/xoá/huỷ/hoà*. Plan 08 §6 trỏ về skill. DESIGN_RULES §9 thêm mục 9 `copy:check`.
 - **Ảnh hưởng:** 0 màn; chỉ thêm script, key và tài liệu.
 
 #### UXC-02 · Chuỗi dùng chung — FE · ❌ · ưu tiên 2 · **Phụ thuộc:** UXC-01
@@ -214,14 +219,16 @@ UXC-01 ─> UXC-02 ─┬─> UXC-03 (cùng VHC-04) ─(Kiên duyệt ảnh)─>
 
 ---
 
-## 6. Câu hỏi cần Kiên chốt
+## 6. Câu hỏi đã chốt
 
-| # | Câu hỏi | Đề xuất |
+Kiên chốt cả 6 câu theo đề xuất ngày 2026-12-08.
+
+| # | Câu hỏi | Quyết định |
 |---|---|---|
 | Q1 | Bản en chuyển toàn bộ tiêu đề và nút sang **sentence case** (*"Assign account role"*), bỏ Title Case (372 chuỗi)? | Chuyển. Material 3 và Microsoft Style Guide đều dùng sentence case cho UI |
 | Q2 | Độ dài tiêu đề: skill ghi 2–4 từ, plan 08 §6 ghi 4–6 từ. Chốt một luật? | Tiêu đề trang và section 2–4 từ (≤ 30 ký tự); tiêu đề modal và drawer tối đa 6 từ (≤ 40). Plan 08 §6 trỏ về skill |
 | Q3 | Bỏ hết mã nội bộ (BR-xx, Q-nn) khỏi chữ người dùng thấy, kể cả màn Producer và Editor? | Bỏ. Mã chỉ còn ở Nhật ký kiểm toán của Admin và trong tooltip dành cho dev nếu cần |
-| Q4 | `copy:check` chặn ở đâu: trong `i18n:check` (chạy trước commit) hay chỉ trong CI? | Gọi trong `i18n:check` để agent bị chặn ngay. Luật cứng chặn, luật độ dài cảnh báo |
+| Q4 | `copy:check` chặn ở đâu: trong `i18n:check` (chạy trước commit) hay chỉ trong CI? | Gọi trong `i18n:check` để agent bị chặn ngay. Luật cứng chặn, luật độ dài cảnh báo. Từ UXC-01, chuỗi đang vi phạm luật cứng được ghi vào baseline (`scripts/copy-baseline.json`), nên chỉ chuỗi **mới** vi phạm bị chặn; mỗi đợt sửa xong thì xoá dòng khỏi baseline. UXC-10 nghiệm thu khi baseline rỗng |
 | Q5 | Đưa mobile (22 file viết cứng, chưa có l10n) vào UXC-09, hay để plan riêng sau? | Để sau; UXC-09 chỉ làm landing web. Mobile cần dựng l10n trước, là việc lớn hơn chữ |
 | Q6 | Viết lại thông báo lỗi BE (`Result.Failure`, 398 chỗ) mà FE hiện nguyên văn? | Chỉ làm những thông báo FE hiện thẳng cho người dùng, gom vào UXC-10. Còn lại để BE trả mã lỗi và FE dịch, theo luật đã có |
 
@@ -232,3 +239,5 @@ UXC-01 ─> UXC-02 ─┬─> UXC-03 (cùng VHC-04) ─(Kiên duyệt ảnh)─>
 | Ngày | Ghi chú |
 |---|---|
 | 2026-12-08 | Lập plan. Số đo locale §1.1. UXC-03 giao kèm VHC-04 cho phiên làm plan 20. Q1–Q6 chờ Kiên chốt. |
+| 2026-12-08 | Kiên chốt Q1–Q6 theo đề xuất. Q4 thêm baseline: luật cứng chặn chuỗi mới ngay từ UXC-01. Bắt đầu UXC-01. |
+| 2026-12-08 | UXC-01 xong: `copy:check` nối vào `i18n:check`, baseline 437 chuỗi, sổ nhãn `copy-labels.json`, §1.1 đo lại bằng `copy:check`. Viết dấu chuẩn *khoá/xoá/huỷ/hoà* theo glossary (cảnh báo). Nút ≤ 18 ký tự theo skill. |

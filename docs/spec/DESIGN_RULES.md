@@ -427,11 +427,12 @@ PanelForge must look and feel like an authentic, high-end editorial manga workst
 ## 9. CONCISE UX MICROCOPY & ZERO-FLUFF UI (`@skill:ux-microcopy`)
 
 Apply the strict copywriting ceilings from `@skill:ux-microcopy`:
-1. **Buttons / CTAs:** Max 2–3 words ($\le 18$ chars), `[Action Verb] + [Noun]` (e.g. *"Lưu kịch bản"*, *"Tải ảnh"*, *"Khóa chuẩn"* — never *"Xác nhận lưu thay đổi"*).
+1. **Buttons / CTAs:** Max 1–3 words ($\le 18$ chars), `[Action Verb] + [Noun]` (e.g. *"Lưu kịch bản"*, *"Tải ảnh"*, *"Khoá Canon"* — never *"Xác nhận lưu thay đổi"*).
 2. **Zero Filler Words:** Remove all polite fluff: *"Vui lòng"*, *"Xin hãy"*, *"Bạn có thể"*, *"Click here"*.
 3. **Labels & Placeholders:** Labels max 1–3 words. Placeholders show format examples only (`vd: Chương 1`), never repeat the label.
 4. **Empty States:** 1 short title (2–4 words) + 1 action button. Never multi-line tutorial text.
 5. **No Internal Jargon:** Hide rule codes (`BR-11`, `SCR-12`) from user-facing UI.
 6. **Progressive Disclosure:** Move explanatory hints into hover `<Tooltip>` with a `?` icon.
-7. **Titles & Headers:** Page and section titles are 2–4 word noun phrases in sentence case. Never repeat context already on screen (*"trong series"*), never join two ideas with "/", never put notes in the title; counts go in a `Badge`. Table headers are 1–2 words; empty cells show "—".
-8. **One action, one label:** The same action carries the same verb label on every screen (*"Viết kịch bản"*, not *"Viết"* here and *"Làm tiếp"* there). The primary action is a button, never an underlined text link.
+7. **Titles & Headers:** Page and section titles are 2–4 word noun phrases ($\le 30$ chars) in sentence case; modal and drawer titles at most 6 words ($\le 40$). Never repeat context already on screen (*"trong series"*), never join two ideas with "/", never put notes in the title; counts go in a `Badge`. Table headers are 1–2 words; empty cells show "—".
+8. **One action, one label:** The same action carries the same verb label on every screen (*"Viết kịch bản"*, not *"Viết"* here and *"Làm tiếp"* there). The primary action is a button, never an underlined text link. Labels come from the label book (`panelforge-fe/scripts/copy-labels.json`, skill §12).
+9. **Machine check:** `npm run i18n:check` runs `copy:check` (`panelforge-fe/scripts/check-copy.mjs`). Hard rules (`{{x}}`, internal codes, filler, *"thành công"*, vague errors) block new strings; existing ones sit in `copy-baseline.json` until plan 21 fixes them. Length and style rules warn.

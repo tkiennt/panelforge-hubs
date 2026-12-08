@@ -22,7 +22,8 @@ Mọi chuỗi phải đạt cả bốn. Sửa theo đúng thứ tự này:
 4. **Rõ:** một nghĩa duy nhất, động từ cụ thể, thuật ngữ đúng bảng chuẩn.
 
 ## 2. Tiêu đề trang và section
-- **Dạng:** cụm danh từ, 2–4 từ, tối đa khoảng 30 ký tự. Chỉ viết hoa chữ đầu, tiếng Anh cũng vậy (sentence case: *"Chapter list"*, không *"Chapter List"*).
+- **Dạng:** cụm danh từ, 2–4 từ, tối đa 30 ký tự. Tiêu đề modal, drawer được tối đa 6 từ, 40 ký tự. Tiếng Việt đếm theo âm tiết nên trần là 6 âm tiết (modal 9).
+- **Chỉ viết hoa chữ đầu,** tiếng Anh cũng vậy (sentence case: *"Chapter list"*, không *"Chapter List"*). Danh từ riêng và thuật ngữ sản phẩm vẫn viết hoa: *Series Bible*, *Canon*, tên vai.
 - **Không lặp ngữ cảnh đã có.** Màn đã nằm trong một series thì section không ghi lại "trong series". Breadcrumb đã có tên chương thì tiêu đề không ghi lại tên chương.
 - **Bỏ tiền tố rỗng:** *"Danh sách …"*, *"Quản lý …"*, *"Thông tin …"*, *"Trang …"*, *"Mục …"*. Ví dụ: *"Danh sách chương"* → *"Các chương"*.
 - **Không ghép hai ý bằng "/".** Chọn ý chính, ý còn lại thành dòng phụ hoặc trạng thái. Ví dụ: *"Kịch bản cần viết / nộp"* → *"Kịch bản cần viết"*.
@@ -37,9 +38,9 @@ Mọi chuỗi phải đạt cả bốn. Sửa theo đúng thứ tự này:
 - Giá trị trống trong ô ghi *"—"*, không viết câu *"Chưa có hạn"* ở mọi hàng. Nếu thiếu hạn là chuyện cần chú ý thì dùng badge amber *"Chưa hạn"*.
 
 ## 4. Nút và link
-- **Dạng:** `[Động từ] + [Danh từ]`, 1–3 từ, tối đa khoảng 18 ký tự: *"Viết kịch bản"*, *"Lưu kịch bản"*, *"Gửi duyệt"*, *"Khoá Canon"*.
+- **Dạng:** `[Động từ] + [Danh từ]`, 1–3 từ (tiếng Việt tối đa 5 âm tiết), tối đa 18 ký tự: *"Viết kịch bản"*, *"Lưu kịch bản"*, *"Gửi duyệt"*, *"Khoá Canon"*.
 - **Nhãn phải nói đúng kết quả.** Nút mở trình soạn ghi *"Viết kịch bản"*. Không ghi chung chung *"Làm tiếp"*, *"Mở"*, *"OK"*, *"Xác nhận"*, *"Submit"*.
-- **Cùng một hành động dùng cùng một nhãn trên mọi màn.** Đừng để một chỗ ghi *"Viết"*, một chỗ *"Làm tiếp"*, một chỗ khác lại *"Mở trình soạn kịch bản"* cho cùng một việc.
+- **Cùng một hành động dùng cùng một nhãn trên mọi màn,** lấy từ Sổ nhãn (§12). Đừng để một chỗ ghi *"Viết"*, một chỗ *"Làm tiếp"*, một chỗ khác lại *"Mở trình soạn kịch bản"* cho cùng một việc.
 - **Hành động chính là nút** (`Button`/link dạng nút), không phải chữ gạch chân. Link chữ chỉ dùng để điều hướng phụ.
 - **Link nêu đích đến:** *"Mở bảng việc"*, *"Xem lịch sử"*. Cấm *"Bấm vào đây"*, *"Xem thêm"* đứng một mình.
 - **Nút chỉ có icon** phải có `aria-label` nói hành động: *"Xoá trang 3"*, không chỉ *"Xoá"*.
@@ -90,6 +91,7 @@ Mọi chuỗi phải đạt cả bốn. Sửa theo đúng thứ tự này:
   - Dịch sang lời người dùng: *"Lỗi BR-12: Chapter is Approved"* → *"Chương đã duyệt, không sửa được."*
   - Mã chỉ được hiện ở Nhật ký kiểm toán cho Admin.
 - **Thuật ngữ nghiệp vụ** theo bảng Ubiquitous Language. Một khái niệm một tên trên mọi màn và cả hai ngôn ngữ.
+- **Viết dấu theo bảng thuật ngữ:** *khoá, xoá, huỷ, hoà, hoá* (không *khóa, xóa, hủy, hòa, hóa*).
 - **vi và en khớp nghĩa,** không cần dịch từng chữ.
   - Bản en thường dài hơn khoảng 30%, nên kiểm tra nút và tiêu đề không tràn dòng ở cả hai.
   - Dùng `{param}` (một cặp ngoặc) để chèn biến, `_one`/`_other` cho số nhiều. Không ghép chuỗi bằng `+` trong JSX.
@@ -97,6 +99,39 @@ Mọi chuỗi phải đạt cả bốn. Sửa theo đúng thứ tự này:
 ## 11. Tiết lộ dần
 - Giải thích cho người mới đặt trong `Tooltip` sau icon `?` (Lucide `CircleHelp`). Không dùng dòng chữ thường trực.
 - Không dùng banner chỉ để "giới thiệu". Banner chỉ cho trạng thái cần hành động: hết quota, bị chặn, xung đột.
+
+## 12. Sổ nhãn
+
+Nguồn duy nhất: `panelforge-fe/scripts/copy-labels.json`, key ở `common.actions.*` và `common.status.*`. Màn gọi lại key chuẩn, không tạo key riêng cùng nghĩa. Thêm hành động mới thì thêm vào file đó trước, ghi thuật ngữ theo Ubiquitous Language.
+
+| Hành động | Key | vi | en | Dùng khi |
+|---|---|---|---|---|
+| Viết kịch bản | `writeScript` | Viết kịch bản | Write script | Writer mở kịch bản của mình |
+| Xem kịch bản | `openScript` | Mở kịch bản | Open script | Vai khác Writer |
+| Gửi kịch bản | `sendForReview` | Gửi duyệt | Send for review | Writer, Draft → InReview |
+| Nộp bài | `submit` | Nộp | Submit | Ô việc, trang, concept; thêm danh từ khi cần (*Nộp trang*) |
+| Duyệt | `approve` | Duyệt | Approve | |
+| Yêu cầu sửa | `requestChanges` | Yêu cầu sửa | Request changes | Change Request |
+| Yêu cầu vẽ lại | `requestRedraw` | Yêu cầu vẽ lại | Request redraw | Concept Series Bible |
+| Khoá Canon | `lockCanon` | Khoá Canon | Lock Canon | Editor xác nhận concept |
+| Mở lại | `reopen` | Mở lại | Reopen | |
+| Qua Gate 1 | `startProduction` | Bắt đầu sản xuất | Start production | Producer |
+| Bàn giao | `handOff` | Bàn giao | Hand off | |
+| Phát hành | `publish` | Phát hành | Publish | Publisher |
+| Giao việc | `assign` | Giao việc | Assign | |
+| Chung | `save` `cancel` `delete` `close` `back` `create` `retry` `reply` | Lưu · Huỷ · Xoá · Đóng · Quay lại · Tạo · Thử lại · Trả lời | Save · Cancel · Delete · Close · Back · Create · Try again · Reply | |
+
+Trạng thái chuẩn (badge) ở cùng file: *Bản nháp, Chưa bắt đầu, Đang làm, Đã nộp, Đang duyệt, Cần sửa, Đã duyệt, Đã khoá Canon, Kịch bản đã khoá, Đã giao, Chưa giao, Bị chặn, Tiền kỳ, Đang sản xuất, Đã phát hành, Đã huỷ*.
+
+## 13. Máy kiểm chữ `copy:check`
+
+`npm run i18n:check` gọi luôn `copy:check` (`panelforge-fe/scripts/check-copy.mjs`), CI cũng chạy.
+- **Luật cứng, chặn commit:** `{{x}}`, mã nội bộ, chữ đệm, *"thành công"*/*"successfully"*, lỗi chung chung, thuật ngữ kỹ thuật trên màn sáng tác.
+  - Chuỗi vi phạm có từ trước nằm trong `scripts/copy-baseline.json` và được sửa dần theo plan 21. Không thêm dòng mới vào baseline.
+  - Sửa xong một chuỗi trong baseline thì chạy `npm run copy:check -- --prune`.
+  - Báo nhầm thì thêm vào `scripts/copy-allowlist.json`, bắt buộc ghi lý do.
+- **Luật cảnh báo:** độ dài tiêu đề/nút/cột/trạng thái rỗng/câu, " / ", tiền tố rỗng, Title Case (en), dấu kiểu cũ, nhãn lệch sổ nhãn.
+- Xem chi tiết: `-- --list <luật> [--ns <namespace>]`, `-- --labels`.
 
 ## Bảng đối chiếu nhanh
 
@@ -129,7 +164,8 @@ Trước khi xong một task UI:
 - [ ] Hộp xác nhận hỏi cụ thể và nút ghi hành động.
 - [ ] Trạng thái rỗng: tiêu đề + một nút; dòng phụ chỉ khi lý do không hiển nhiên.
 - [ ] Không lộ mã nội bộ (BR-*, Q*, TASK-*).
-- [ ] Key có đủ ở cả `vi` và `en`. `npm run i18n:check` đạt. Bản en không tràn dòng.
+- [ ] Nhãn hành động và trạng thái lấy từ Sổ nhãn (§12).
+- [ ] Key có đủ ở cả `vi` và `en`. `npm run i18n:check` đạt (gồm `copy:check`, không có chuỗi mới vi phạm luật cứng). Bản en không tràn dòng.
 
 ## Nguồn
 Rút gọn và chuyển sang tiếng Việt, có bổ sung luật riêng cho PanelForge, từ:

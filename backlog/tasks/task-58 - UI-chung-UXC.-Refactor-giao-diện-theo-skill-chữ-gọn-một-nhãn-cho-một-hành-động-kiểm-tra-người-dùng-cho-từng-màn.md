@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-08T04:49:00Z'
+updated_date: '2026-12-08T04:52:56Z'
 labels:
   - ui
   - copy
@@ -57,3 +58,15 @@ Q1–Q6 in plan 21 §6 still need Kiên's decision.
 - [ ] #6 i18n:check, typecheck and the tests of every touched file pass
 - [ ] #7 Subtasks UXC-01..UXC-10 are Done
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-08: Kiên chose the recommended answer for all of Q1–Q6:
+- Q1: en uses sentence case.
+- Q2: page and section titles are 2–4 words; modal and drawer titles are at most 6 words.
+- Q3: internal codes are removed from the UI.
+- Q4: copy:check runs inside i18n:check. Hard rules block, length rules only warn. A baseline file lists the strings that break a hard rule today, so from UXC-01 on only new hard-rule violations are blocked.
+- Q5: mobile is out of scope for now.
+- Q6: only BE messages that the FE shows verbatim get rewritten, in UXC-10.
+<!-- SECTION:NOTES:END -->
