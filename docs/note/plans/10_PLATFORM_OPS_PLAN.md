@@ -323,6 +323,24 @@ Hợp đồng API:
 
 Còn mở: màn Doanh thu Studio của Producer (`StudioRevenueView`, `SeriesRevenueView`) vẫn đọc `revenuePending.adapter` (chưa nối API doanh thu); API doanh thu theo thời gian chưa tách ngôn ngữ; chưa có đặt giá hàng loạt theo Series / ngôn ngữ (spec không bắt buộc).
 
+#### TASK-69 · Quản trị nền tảng và doanh thu gói (09/12/2026)
+
+Admin có 5 nhóm điều hướng gồm Tổng quan, Quản lý nền tảng, Kinh doanh, Cấu hình và Giám sát. Màn Người dùng giữ bộ lọc khi quay lại từ chi tiết. Danh sách chính sách phiên lấy từ các Studio trong Tài nguyên, kể cả Studio chưa dùng AI.
+
+| Đường dẫn | Nội dung |
+| --- | --- |
+| /admin?tab=plans | Gói mở Studio, gói mua thêm và đơn giá tài nguyên |
+| /admin?tab=payments | Doanh thu gói theo ngày, từng gói, cơ cấu và trạng thái. Bảng phân trang 30 đơn |
+| /admin?tab=bank | Tài khoản nền tảng, xác thực 2FA và lịch sử thay đổi |
+| /admin?tab=payments&status=Pending | Tất cả đơn gói chờ xử lý, không giới hạn ngày |
+| /admin?tab=resources&view=requests | Yêu cầu tài nguyên |
+| /admin?tab=ai-config&view=reports | Báo cáo AI |
+| /admin?tab=email-logs&result=failed | Nhật ký email thất bại |
+
+Báo cáo dùng UTC. GET /api/platform/payments lọc packageType, from bao gồm và to loại trừ theo thời điểm xác nhận hoặc thời điểm tạo nếu chưa xác nhận. Tổng hợp theo kỳ và loại gói trước khi lọc trạng thái, từ khóa và phân trang bảng. Chỉ tính tiền các đơn Approved thuộc StudioPackage và StudioResources. Không cộng nạp ví hoặc mở khóa truyện.
+
+GET /api/admin/system-stats mặc định dùng 8 tuần đã khép lại. Khi truyền start và end, cả hai ngày đều được tính và tối đa 366 ngày. Dự báo kho vẫn dựa trên 28 ngày gần đây. Cả danh sách và CSV audit áp dụng hideSystemLogs trước khi đếm hoặc giới hạn kết quả.
+
 ### GĐ3 · Để sau
 Tách dung lượng sản xuất và phát hành; link R2 ký trực tiếp, CDN (thuộc `RDR`). Gói thuê bao, nhiều Publisher, chia doanh thu: ngoài phạm vi (gói mở Studio một lần làm ở OPS-40).
 
