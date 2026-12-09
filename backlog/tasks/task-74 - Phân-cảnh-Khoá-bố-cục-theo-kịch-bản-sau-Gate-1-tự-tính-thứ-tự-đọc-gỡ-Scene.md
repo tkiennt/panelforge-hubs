@@ -1,9 +1,10 @@
 ---
 id: TASK-74
 title: '[Phân cảnh] Khoá bố cục theo kịch bản sau Gate 1, tự tính thứ tự đọc, gỡ Scene'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-09T06:41:43Z'
+updated_date: '2026-12-09T15:45:38Z'
 labels:
   - script
   - artwork
@@ -35,6 +36,18 @@ Mỗi giai đoạn là một task con.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Các task con GĐ1–GĐ5 đều Done và đã gộp local vào trungkien
-- [ ] #2 Spec và plan ở hub ghi lại các quyết định ngày 2026-12-09
+- [x] #1 Các task con GĐ1–GĐ5 đều Done và đã gộp local vào trungkien
+- [x] #2 Spec và plan ở hub ghi lại các quyết định ngày 2026-12-09
 <!-- AC:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Cả 5 giai đoạn đã xong và gộp local vào trungkien, chưa push.
+- GĐ1: BE e0fb251b (sửa fixture test 113065bb), FE 15392060.
+- GĐ2: BE 234aac24, FE 1570129d, mobile d8b2225.
+- GĐ3: BE 26039ebf, FE 015926f9.
+- GĐ4: BE 7a6ffbba, FE 0b913174. Migration 20261209090904_RemoveScenesMoveToChapter chưa chạy trên DB local và VM; migration này không hoàn tác được.
+- GĐ5: FE 017fc7ab.
+Spec đã ghi các quyết định ngày 2026-12-09: bỏ D2, đóng D13, tách hướng đọc khỏi kiểu hiển thị.
+<!-- SECTION:FINAL_SUMMARY:END -->
