@@ -10,6 +10,7 @@
 
 | Mã | Nội dung | Task |
 |---|---|---|
+| **Q53** | **Bỏ bản thay thế** (`/supersede`, `/cancel-replacement`, `supersedes_revision_id`, `Superseded`); đổi thiết kế đã khoá = tạo thời kỳ mới; Writer xoá bản chưa chương/Panel nào dùng; thời kỳ Mặc định = thời kỳ tạo đầu, Writer chọn lại khi có ≥ 2 thời kỳ. Thay phần thay bản của Q23 và Q24(1) | TASK-73 |
 | Q16 | Người nói chỉ khớp **tên mục** sau chuẩn hoá và bỏ `(nghĩ)`, không có bí danh; không khớp thì tự tạo mục nháp. Tên mục bất biến, duy nhất trong Series; riêng tên stub được Writer đặt lại đúng một lần khi viết định nghĩa. Lời dẫn/mô tả bôi đen để tham chiếu; biến thể tạo hình thay mốc chương; `chapter_bible_bindings` khoá ở Gate 1 | BIB-09, BIB-11..BIB-17 |
 | **BIB-01 / A** | Thông tin cấp mục lấy mô tả/ảnh từ bản `CanonLocked` mới nhất chưa `Superseded` của biến thể mặc định, fallback bản mới nhất khi chưa có Canon. Cache chỉ cập nhật lúc khoá Canon; bản nháp không ghi đè; FE báo `Có bản nháp vN` | BIB-01, BIB-16 |
 | Q18 | Chỉ Writer đổi biến thể tạo hình cho chương | BIB-13, BIB-16 |
@@ -351,7 +352,7 @@ BIB-04..BIB-08 (tách và làm lại giao diện màn Series Bible) vẫn mở v
 | # | Câu hỏi | Trạng thái |
 |---|---|---|
 | 1 | Vòng đời theo danh mục | ✅ Nhân vật/Địa điểm/Đạo cụ đủ vòng đời; Thuật ngữ/Quy tắc/Sự kiện không cần khoá |
-| 2 | Xoá revision | ✅ Chỉ xoá Draft chưa có event ngoài `Created` |
+| 2 | Xoá revision | ✅ Q53 (2026-12-09): Writer xoá được bản, kể cả đã khoá, khi chưa chương/Panel nào dùng; không xoá bản cuối của mục. *(Cũ: chỉ xoá Draft chưa có event ngoài `Created`.)* |
 | 3 | Ai xác nhận / khoá Canon | ✅ Q20 (2026-11-14): **Editor xác nhận = khoá**, bỏ `WriterEndorsed`; Producer không khoá Bible (BIB-10). Thay câu trả lời cũ "Editor duyệt, Producer khoá" |
 | 6 | Bible Gate khi kịch bản không còn `@Tag` (D11) | ✅ Q16: người nói tự khớp/tự tạo nháp; lời dẫn bôi đen; biến thể tạo hình; `chapter_bible_bindings` khoá ở Gate 1 → BIB-09, BIB-11..BIB-17 |
 | 7 | Ai bôi đen, ai gắn cờ Quần chúng | ✅ Q19: chỉ Writer (bôi đen, cờ Quần chúng, viết định nghĩa, đổi biến thể); Producer chỉ đọc |
@@ -367,6 +368,7 @@ BIB-04..BIB-08 (tách và làm lại giao diện màn Series Bible) vẫn mở v
 
 | Ngày | Task | Trạng thái | Nhánh / Commit | Ghi chú |
 |---|---|---|---|---|
+| 2026-12-09 | Q53; TASK-73 | Đổi nghiệp vụ | BE + FE + DB | Gỡ bản thay thế; xoá bản chưa dùng (kể cả đã khoá); chọn thời kỳ Mặc định |
 | 2026-11-29 | BIB-18 (D2 manifest) | ✅ Hoàn thành | BE `52f1768`, FE `d34f5f4e` (`feature/assign-automation`, PR BE #35 / FE #41) | Bảng `submitted_script_manifests` (append-only), ghi khi gửi duyệt; Gate 1 lệch chuỗi kế thừa Bible → 409 `SCRIPT_MANIFEST_OUTDATED`; FE hiện mục đổi ở modal Bắt đầu sản xuất. Issue DontPassAway/PanelForge_FA26SE251#29 |
 | 2026-11-26 | BIB-18, BIB-19 | ✅ Hoàn thành | BE `945c1118` (migration `SimplifyBibleEntrySchema`), `fe942cc`; FE `c22f57b9`, `808dd3f9` | Tinh giản toàn diện schema `BibleEntry`: loại bỏ `code`, `subtitle`, `priority`, `strict_check`, `is_active`, `aliases`; chuẩn hóa `DetailsJson` (`Age` cho nhân vật, `ArtistNotes` cho mọi loại); loại bỏ `SPEC_DELIVERABLES` (Concept nộp 01 ảnh duy nhất); chuẩn hóa nhãn biến thể sang `stageName`; ẩn trường rỗng trong read-only view; thêm đồng thuận mềm (`Soft Endorsement`), hủy bản thay thế (`cancel-replacement`), ưu tiên `ReworkRequired` trong design queue và cấu hình `AllowSoloCreatorReview` trên Series |
 | 2026-11-14 | BIB-01, BIB-02, bỏ bí danh và era UI | ✅ Hoàn thành | BE `4e8fd57`, `66b80be`, `b90bde5`; FE `8c43b10`, `3a76596` | Cache mô tả/ảnh theo Canon của biến thể mặc định, draft không ghi đè và FE báo `Có bản nháp vN`; tên bất biến, unique `normalized_name`, không bí danh; migration `20261114161005_RemoveBibleEntryAliases`; gỡ era UI |
