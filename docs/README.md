@@ -26,7 +26,7 @@
 
 ### 3. Kiến trúc Kỹ thuật & Sơ đồ (`docs/architecture/`)
 - **[clean-architecture-structure.md](./architecture/clean-architecture-structure.md)**: Kiến trúc Clean Architecture, CQRS, MediatR, Repository Pattern của Backend .NET 9.
-- **[core-flows-sequence-diagrams.md](./architecture/core-flows-sequence-diagrams.md)**: Sơ đồ tuần tự chuẩn hóa theo kiến trúc Clean Architecture cho 5 Core Flows cốt lõi (CF1 – CF5) cùng luồng phân vai Spec D10 và My Work Hub.
+- **[core-flows-sequence-diagrams.md](./architecture/core-flows-sequence-diagrams.md)**: 5 Core Flow CF1–CF5 viết theo code `trungkien` (2026-12-09): bảng tóm tắt, vai, bước theo màn hình và API, cổng duyệt, ngoại lệ, sơ đồ Mermaid, danh sách điểm lệch spec–code và phần đang đổi.
 - **[workflow-sequence-diagrams.md](./architecture/workflow-sequence-diagrams.md)**: Sơ đồ tuần tự (Sequence Diagrams) mô tả chi tiết tương tác đa thành phần cho các Workflow cốt lõi của nền tảng V2.6.
 - **[PANELFORGE_CORE_FLOWS_AND_EXCEPTION_HANDLING_GUIDE.md](./architecture/PANELFORGE_CORE_FLOWS_AND_EXCEPTION_HANDLING_GUIDE.md)**: Đặc tả chi tiết các luồng hệ thống, điểm kiểm tra an toàn (Quality Gates), chế độ thất bại và chiến lược xử lý lỗi tập trung RFC 7807 (ProblemDetails).
 - **[storage-architecture.md](./architecture/storage-architecture.md)** & **[storage-strategy.md](./architecture/storage-strategy.md)**: Kiến trúc lưu trữ ảnh (Cloudflare R2, CAS SHA-256, biến thể ảnh) và chiến lược lưu trữ theo loại dữ liệu; `storage-strategy.md` ghi các điểm chỉnh so với `storage-architecture.md`.

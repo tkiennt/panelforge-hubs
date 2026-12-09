@@ -1,481 +1,600 @@
-# 🔄 Sơ Đồ Tuần Tự 5 Core Flows (CF1 – CF5) — PanelForge V2.6
-*(End-to-End Sequence Diagrams for 5 Core Flows in Clean Architecture)*
+# 5 Core Flow của PanelForge (CF1 – CF5)
 
-> **Dự án:** PanelForge Manga Production Platform (`FA26SE251`)  
-> **Căn cứ nghiệp vụ:** [PANELFORGE_MASTER_SPECIFICATION_V2_6.md](../V2.6/PANELFORGE_MASTER_SPECIFICATION_V2_6.md) và [clean-architecture-structure.md](./clean-architecture-structure.md).  
-> **Kiến trúc phân tầng:** Presentation (React 19 / Flutter) ➔ API Gateway (.NET 9 Controllers / SignalR) ➔ Application (MediatR CQRS / Domain Services) ➔ Domain (Aggregates / Events) ➔ Infrastructure & Storage (PostgreSQL, Marten Event Store, Cloudflare R2).  
-> **Vị trí tài liệu:** `panelforge-hub/docs/architecture/core-flows-sequence-diagrams.md`.
+| Mục | Nội dung |
+|---|---|
+| Phiên bản | Viết lại ngày 2026-12-09 (TASK-75), thay bản sơ đồ tuần tự cũ viết theo spec |
+| Đối chiếu với | Code nhánh `trungkien` ngày 2026-12-09: BE `PanelForge_FA26SE251` `b369f965`, FE `panelforge-fe` `017fc7ab`, mobile `panelforge-mobile` `d8b2225` |
+| Nghiệp vụ gốc | [Master Spec V2.6](../V2.6/PANELFORGE_MASTER_SPECIFICATION_V2_6.md) (bảng "Nhật ký quyết định" tới Q54), [State Machine](../standards/PanelForge_State_Machine_Naming_Standards.md), [Glossary](../standards/PanelForge_Ubiquitous_Language_and_State_Glossary.md) |
+| Tài liệu liên quan | [Kịch bản demo](../spec/CORE_FLOWS_DEMO_SCRIPT.md), [luồng theo code 2026-12-01](../audit/workflow-2026-12/CURRENT_WORKFLOW.md), [plan theo module](../note/plans/) |
 
----
+Tài liệu ghi **những gì code đang làm**. Khi spec và code lệch nhau, nội dung flow đi theo code và điểm lệch được ghi ở [mục 8](#8-điểm-lệch-giữa-spec-và-code). Phần đang được sửa ở phiên khác (chưa merge vào `trungkien`) ghi **"đang đổi"**.
 
-## 🧭 Tổng Quan 5 Core Flows Trong PanelForge
+Quy ước:
 
-| Core Flow | Tên nghiệp vụ cốt lõi | Phạm vi trách nhiệm | Điểm giao cắt kiến trúc & Cổng chất lượng |
-|---|---|---|---|
-| **CF1** | **Studio, Series, Bible & Script Setup** | Khởi tạo Studio Workspace, Series (RTL/LTR), soạn thảo kịch bản chữ thuần, tự động nhận diện thực thể Series Bible, thiết kế Model Sheet & khóa Canon. | **Gate 1** (Pre-Production Gate): Kịch bản `Frozen` ❄️, khóa `chapter_bible_bindings` 🔒, chuyển `InProduction`. |
-| **CF2** | **Chapter Production** | Phân bổ trang (Page-scoped ABAC), dựng layout, thuật toán đọc `panelIndex`, vẽ Pencil, tự động phân nhánh Ink (Graphic Layer) & Lettering (Vector Layer đa ngôn ngữ), ghép ảnh Composite. | Tự động hóa Pipeline & đồng bộ đa tầng; kiểm tra an toàn chữ BR-20; hỗ trợ `[↺ Self-Rollback]`. |
-| **CF3** | **Quality Control & Review** | Thẩm định ảnh Composite trên `ReviewView` (Luật 4 mắt BR-06), khoanh vùng lỗi Bounding Box $0..1$, thuật toán hình học Overlap $\ge 15\%$, cô lập lỗi cấp Panel, vòng đời `ChangeRequest`. | **Gate 2** (Quality & Composite Gate): 100% Panel `Approved` ➔ suy diễn `PageReviewStatus == Approved`. |
-| **CF4** | **Versioning & Provenance (Xương Sống)** | Lưu vết append-only (Marten Event Sourcing + PostgreSQL), định danh CAS SHA-256. Kịch bản khoá cứng sau Gate 1 (Q32; không mở lại kịch bản, giữ cờ mở lại ô tranh đã duyệt BR-27). | Nền tảng truy vết lịch sử toàn hệ thống; Audit Log bất biến. |
-| **CF5** | **Approval, Release & Reader Monetization** | Nghiệm thu Gate 3 (quét BR-12), đóng băng `ChapterSnapshot`, cấp `PreviewLink` Watermark, bàn giao Publisher (`ChapterHandedOff`), duyệt ấn bản ngôn ngữ, Publisher cấu hình giá VNĐ & phát hành, độc giả nạp ví & mở khóa. | **Gate 3** (Release Gate); Vòng đời `ChapterEdition` (`Draft` ➔ `Published`); Sổ cái Ví VNĐ append-only; Dashboard 360°. |
+- Route BE viết dạng `VERB /api/...`. Route FE viết dạng `/workspaces/:ws/...` (bỏ tiền tố khi đã rõ).
+- `[Producer]`, `[Editor, Producer]`... là danh sách vai trong `[RequireWorkspaceRole]`. Nếu route có `seriesId` / `chapterId` / `pageId` thì vai được kiểm theo **Series** (D10). Admin và Publisher bị chặn trừ khi endpoint mở riêng cho họ.
+- Mã BR-xx, Qxx, Dxx tra trong Master Spec.
 
 ---
 
-## CF1: Studio, Series, Bible Setup & Script Pre-Production (Gate 1)
+## 1. Tổng quan 5 flow
 
-Luồng nghiệp vụ tiền kỳ: Producer tạo Studio Workspace, phân tầng vai trò 2 cấp (Spec D10). Writer soạn kịch bản chữ thuần độc lập theo cấu trúc `Trang -> Panel -> Dòng`. Hệ thống tự động nhận diện tên người nói để tạo mục Series Bible nháp (`IsStub = true`). Artist nộp phiên bản concept Model Sheet (`ConceptSubmitted`), Editor xác nhận khóa bất biến `CanonLocked`. Writer gửi duyệt kịch bản (`SubmittedScriptManifest`), và Producer chốt Gate 1 để chuyển sang sản xuất.
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Producer as 🎬 Producer
-    actor Writer as ✍️ Writer
-    actor Artist as 🎨 Artist
-    actor Editor as 🧐 Editor
-    participant FE as 🖥️ Web Studio (React 19)
-    participant API as ⚙️ Controllers (.NET 9)
-    participant MediatR as 📬 Application (MediatR CQRS)
-    participant Domain as 🏛️ Domain Entities & Invariants
-    participant DB as 🗄️ PostgreSQL / EF Core
-    participant R2 as ☁️ Cloudflare R2 (CAS)
-
-    %% 0. Phân tầng thành viên & Gán vai trò Series (Spec D10)
-    Note over Producer,DB: 0. Phân tầng Thành viên Studio & Thiết lập Ê-kíp Series (Spec D10)
-    Producer->>FE: Mời thành viên vào Studio (Role: Producer hoặc Member)
-    FE->>API: POST /api/workspaces/{wId}/invitations { email, role: "Member" }
-    API->>DB: Lưu workspace_members (WorkspaceRole: Producer / Member)
-    Producer->>FE: Tạo Series (cấu hình ReadingDirection: RTL=0 Manga, LTR=1 Comic, Vertical=2)
-    Producer->>FE: Mở SeriesMembersModal -> Phân vai chuyên môn sản xuất
-    FE->>API: POST /api/series/{sId}/members { userId, role: "Writer"|"Artist"|"Letterer"|"Editor" }
-    API->>DB: Lưu bảng series_members (Quyền hạn Series-Scoped ABAC)
-
-    %% 1. Soạn kịch bản & Commit ScriptVersion
-    Note over Writer,FE: 1. Soạn thảo kịch bản chữ thuần (Page -> Panel -> Content)
-    Writer->>FE: Nhập thoại (speaker_label), mô tả hành động, lời dẫn, SFX
-    FE->>FE: Bôi đen thực thể không thoại trong Lời dẫn/Mô tả để tham chiếu Bible
-    Writer->>FE: Bấm [Lưu Kịch Bản] (Commit)
-    FE->>API: POST /api/scripts/{chapterId}/commit (Payload: cây Trang -> Panel -> Dòng)
-    API->>MediatR: Send(new SaveChapterScriptCommand(chapterId, userId, body))
-    MediatR->>MediatR: Chuẩn hóa NFC tên người nói; Trích xuất đoạn bôi đen
-    MediatR->>DB: Đối sánh tên với SeriesBible; Chưa có -> Tạo BibleEntry (Draft, IsStub=true)
-    MediatR->>Domain: ScriptVersion.Create(chapterId, scriptTree, sha256Hash)
-    MediatR->>DB: Lưu ScriptVersion mới (bất biến, versionNumber tự tăng)
-    MediatR-->>API: Result.Success(scriptVersionId, stubEntries)
-    API-->>FE: HTTP 200 { versionNumber: v2, stubEntries: [...] }
-
-    %% 2. Thiết kế Concept Art & Khóa Canon
-    Note over Artist,Editor: 2. Thiết kế Concept Art Model Sheet cho thực thể mới
-    Writer->>FE: Viết định nghĩa cho mục stub (mô tả, ngoại hình, gỡ cờ IsStub)
-    FE->>API: PUT /api/bible/entries/{id}/definition
-    API->>MediatR: Send(new DefineBibleEntryCommand(seriesId, entryId, userId, ...))
-    MediatR->>DB: Cập nhật định nghĩa; Đưa vào hàng đợi Artist (Pending Concept Art)
-    
-    Artist->>FE: Tải ảnh Model Sheet lên hệ thống
-    FE->>R2: Upload ảnh trực tiếp qua Pre-signed URL (CAS SHA-256)
-    FE->>API: POST /api/bible/entries/{id}/revisions (assetHash, variantLabel)
-    API->>MediatR: Send(new SubmitBibleConceptCommand(seriesId, entryId, artistUserId, ...))
-    MediatR->>Domain: BibleEntryRevision.Create(ConceptSubmitted, assetHash)
-    MediatR->>DB: Lưu BibleEntryRevision
-    
-    Editor->>FE: Mở xem phiên bản concept Model Sheet trên giao diện Bible
-    alt Không đạt yêu cầu
-        Editor->>FE: Bấm [Yêu cầu vẽ lại] (ReworkRequired) kèm lý do
-        FE->>API: POST /api/bible/revisions/{id}/rework
-        API->>MediatR: Send(new RequestReworkBibleEntryRevisionCommand(seriesId, entryId, revisionId, ...))
-        MediatR->>DB: Cập nhật BibleEntryRevision -> ReworkRequired
-    else Đạt yêu cầu chính thức
-        Editor->>FE: Bấm [Xác nhận thiết kế] (Luật 4 mắt BR-06: Editor != Artist)
-        FE->>API: POST /api/bible/revisions/{id}/lock-canon
-        API->>MediatR: Send(new ConfirmBibleEntryRevisionCommand(seriesId, entryId, revisionId, ...))
-        MediatR->>Domain: Revision.LockCanon() -> Trạng thái CanonLocked 🔒 (Bất biến)
-        MediatR->>DB: Cập nhật trạng thái CanonLocked trong CSDL
-    end
-
-    %% 3. Gửi duyệt kịch bản (Push)
-    Note over Writer,Editor: 3. Gửi duyệt kịch bản & Đóng băng SubmittedScriptManifest
-    Writer->>FE: Bấm [Gửi Duyệt Kịch Bản] (Draft -> InReview)
-    FE->>API: POST /api/scripts/{chapterId}/submit-for-review
-    API->>MediatR: Send(new SubmitChapterScriptCommand(chapterId, userId, body))
-    MediatR->>DB: Quét Danh sách thực thể chương (Chapter Cast Manifest)
-    MediatR->>MediatR: Kiểm tra: Mọi mục stub đã có định nghĩa hoặc cờ Quần chúng? (Q21)
-    alt Có mục nháp chưa xử lý
-        MediatR-->>API: DomainException("Còn mục nháp chưa định nghĩa")
-        API-->>FE: HTTP 409 Conflict { missingDefinitions: [...] }
-    else Hợp lệ
-        MediatR->>Domain: SubmittedScriptManifest.Create(scriptVersionId, manifestHash, resolvedRevisions)
-        MediatR->>DB: Lưu SubmittedScriptManifest; Chapter.ScriptStatus -> InReview
-        API-->>FE: HTTP 200 { status: "InReview", manifestHash: "..." }
-        API-)Editor: Gửi thông báo SignalR (Kịch bản mới đang chờ duyệt)
-    end
-    Editor->>FE: Đọc đúng bản gửi duyệt, gửi nhận xét theo dòng kịch bản
-
-    %% 4. Gate 1: Chốt Tiền kỳ & Bắt đầu sản xuất
-    Note over Producer,Domain: 4. Cổng Gate 1: Producer bấm Approve Script & Start Production
-    Producer->>FE: Mở màn hình Gate 1, kiểm tra Manifest & Bản kế thừa Bible
-    Producer->>FE: Bấm [Bắt đầu sản xuất] (Gate 1)
-    FE->>API: POST /api/chapters/{chapterId}/gate1-approve
-    API->>MediatR: Send(new ApproveGate1Command(chapterId))
-    MediatR->>DB: Quét 100% thực thể không Quần chúng có bản CanonLocked? (BR-21, BR-35)
-    MediatR->>DB: Đối chiếu SubmittedScriptManifest với kế thừa Bible hiện hành
-    alt Còn thực thể chưa CanonLocked hoặc manifest bị lệch
-        MediatR-->>API: DomainException("Chờ thực thể Naruto đạt CanonLocked")
-        API-->>FE: HTTP 409 Conflict { reason: "Chờ Naruto Mặc định v2 CanonLocked" }
-    else Đủ điều kiện
-        MediatR->>Domain: Chapter.StartProduction()
-        Domain->>Domain: ScriptStatus = Frozen ❄️; ChapterStatus = InProduction 🚀
-        Domain->>Domain: Khóa số thứ tự ChapterNumber (D9a)
-        MediatR->>DB: Lưu Bản đồ thực thể chương (chapter_bible_bindings 🔒)
-        MediatR->>DB: Cập nhật Chapter state
-        API-->>FE: HTTP 200 { status: "InProduction", isFrozen: true }
-        API-)Writer: SignalR: Kịch bản đã chốt sản xuất
-        API-)Artist: SignalR: Mở bảng công việc Kanban để nhận trang vẽ
-    end
-```
-
----
-
-## CF2: Chapter Production — Layout, Pencil, Parallel Inking & Lettering
-
-Luồng sản xuất trang truyện: Producer phân bổ trang, Artist dựng layout, thuật toán hình học sắp xếp thứ tự đọc `panelIndex`, Artist vẽ và nộp phác thảo Pencil (cố định Bounding Box). Hệ thống tự động mở đồng thời 2 nhánh: Graphic Layer (Ink) và Vector Text Layer (Lettering đa ngôn ngữ), sau đó tự động ghép thành ảnh Composite $1200 \times 1800$.
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Producer as 🎬 Producer
-    actor Artist as 🎨 Artist (Chủ đạo)
-    actor Letterer as 🔤 Letterer (Phụ việc)
-    participant FE as 🖥️ ArtistDeskView (Konva Canvas)
-    participant API as ⚙️ Controllers (.NET 9)
-    participant MediatR as 📬 Application (CQRS)
-    participant Engine as 📐 Reading Order Engine
-    participant Marten as 🧱 Marten Event Store (Page)
-    participant DB as 🗄️ PostgreSQL
-    participant R2 as ☁️ Cloudflare R2
-
-    %% 1. Phân bổ trang
-    Note over Producer,MediatR: 1. Producer phân bổ trang tại Gate 1
-    Producer->>FE: Gán Artist phụ trách Trang 1..10
-    FE->>API: POST /api/assignments/assign-pages { artistId, pageRange: [1..10] }
-    API->>MediatR: Send(new AssignStageTaskLotsCommand(chapterId, userId, lots, ...))
-    MediatR->>DB: Tạo Assignment (Status: Assigned, Page-scoped ABAC)
-
-    %% 2. Dựng khung & Thuật toán đọc
-    Note over Artist,Engine: 2. Artist mở bàn vẽ, chọn Frame Template & Sắp xếp đọc
-    Artist->>FE: Mở ArtistDeskView (Trang 1)
-    Artist->>FE: Kéo mẫu Frame Template dựng các khung Panel
-    FE->>Engine: Sắp xếp Panel theo ReadingDirection của Series (RTL / LTR / Vertical)
-    Engine->>Engine: B1: Sort Y -> B2: Row Banding (|cyA - cyB| < min(hA,hB)/2)
-    Engine->>Engine: B3: Manga RTL -> Sort giảm dần theo X (Phải qua Trái)
-    Engine-->>FE: Gán panelIndex tự động (1, 2, 3...)
-    Artist->>FE: Gán các dòng kịch bản vào từng panel (Script Coverage Counter: 100%)
-
-    %% 3. Vẽ Pencil & Nộp
-    Note over Artist,R2: 3. Vẽ phác thảo Pencil & Nộp hoàn thành Layout
-    Artist->>FE: Vẽ phác thảo Pencil trên Graphic Layer
-    Artist->>FE: Bấm [Nộp Bản Pencil]
-    FE->>R2: Upload ảnh Pencil qua Pre-signed URL (CAS SHA-256)
-    FE->>API: POST /api/pages/{pageId}/submit-pencil (panelBoxes, assetHash)
-    API->>MediatR: Send(new SubmitStageTasksCommand(chapterId, pencilTaskIds, userId))
-    MediatR->>DB: Cố định tọa độ BoundingBox {x,y,w,h} chuẩn hóa [0..1] của các Panel
-    MediatR->>DB: PanelStageProgress.Pencil -> Submitted / Approved
-    API-->>FE: HTTP 200 { status: "PencilSubmitted", panelsLocked: true }
-
-    %% 4. Tự động mở nhánh song song: Ink & Lettering
-    Note over Artist,Letterer: 4. Tự động mở đồng thời: Nhánh Nét Vẽ (Ink) & Nhánh Chữ (Lettering)
-    par Nhánh Graphic Layer (Artist vẽ Ink)
-        Artist->>FE: Đi nét mực hoàn chỉnh & Screentone trên Graphic Layer
-        opt Artist tự phát hiện sai sót cần quay lui (Self-Rollback)
-            Artist->>FE: Bấm [↺ Quay lại sửa Pencil] (khi chưa bị Editor khóa duyệt)
-            FE->>API: POST /api/pages/{pageId}/rollback-pencil
-            API->>MediatR: Send(new RollbackToPencilCommand(chapterId, taskId, userId, reason))
-            MediatR->>DB: Trả trạng thái về Pencil (InProgress), giữ nguyên bóng thoại
-        end
-        Artist->>FE: Bấm [Nộp Nét Mực Ink]
-        FE->>R2: Upload ảnh Ink (CAS SHA-256)
-        FE->>API: POST /api/pages/{pageId}/submit-ink (assetHash)
-        API->>MediatR: Send(new SubmitStageTasksCommand(chapterId, inkTaskIds, userId))
-        MediatR->>DB: PanelStageProgress.Ink -> Submitted
-    and Nhánh Vector Text Layer (Artist tự làm HOẶC Letterer phụ việc)
-        alt Không gán Letterer riêng
-            Artist->>FE: Dùng Vector Text Tools có sẵn trên ArtistDeskView
-        else Có gán Letterer phụ việc (BR-31)
-            Letterer->>FE: Mở LetteringWorkspace (chỉ mở quyền letter:write, lớp vẽ bị khóa)
-        end
-        loop Đặt bóng thoại đa ngôn ngữ (BR-34)
-            Note over FE: Đặt bóng thoại gắn 1-1 với kịch bản; Lưu Position Record {x,y,w,h}
-            FE->>FE: Nhập thoại ngôn ngữ gốc (vi) & bản dịch các ngôn ngữ phát hành (en, ja)
-            FE->>FE: Kiểm tra an toàn chữ BR-20 (Tràn chữ, đè nét vẽ, thứ tự đọc)
-        end
-        FE->>API: POST /api/pages/{pageId}/submit-lettering (balloonsPayload)
-        API->>MediatR: Send(new SubmitStageTasksCommand(chapterId, letteringTaskIds, userId))
-        MediatR->>Marten: Lưu các Event tạo bóng thoại vào Event Stream của Page
-        MediatR->>DB: PanelStageProgress.Lettering -> Submitted
-    end
-
-    %% 5. Tự động ghép Composite & Đẩy Gate 2
-    Note over MediatR,R2: 5. Ghép phẳng ảnh Composite & Đẩy vào hàng đợi Gate 2
-    MediatR->>MediatR: Nhận đủ Submitted từ Ink & Lettering ngôn ngữ gốc
-    MediatR->>MediatR: Ghép phẳng Graphic Layer + Vector Layer thành ảnh Composite 1200x1800
-    MediatR->>R2: Lưu ảnh Composite (CAS SHA-256)
-    MediatR->>DB: Cập nhật PageReviewStatus -> Reviewing
-    API-)Producer: SignalR: Trang đã sẵn sàng cho Editor thẩm định Gate 2
-```
-
----
-
-## CF3: Quality Control & Composite Gate (Gate 2)
-
-Luồng kiểm định chất lượng: Editor thẩm định ảnh composite trên `ReviewView`, khoanh vùng lỗi hình học $0..1$. Thuật toán hình học xác định panel giao thoa $\ge 15\%$, cô lập chuyển panel lỗi sang `ReworkRequired`, giữ nguyên các panel khác. Phiếu `ChangeRequest` được xử lý qua vòng đời `Open -> Resolved -> Verified`. Khi 100% panel đạt `Approved`, trang tự động chuyển sang `Approved`.
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Editor as 🧐 Editor (Reviewer)
-    actor Artist as 🎨 Artist
-    actor Letterer as 🔤 Letterer
-    participant FE as 🖥️ ReviewView (Canvas Diff)
-    participant API as ⚙️ Controllers (.NET 9)
-    participant MediatR as 📬 Application (CQRS)
-    participant DB as 🗄️ PostgreSQL
-    participant Hub as 📡 SignalR Hub
-
-    %% 1. Editor mở ReviewView
-    Note over Editor,FE: 1. Editor mở trang cần thẩm định (Luật 4 mắt: Editor != Assignee)
-    Editor->>FE: Mở ReviewView (Trang 1 - Composite 1200x1800)
-    FE->>API: GET /api/reviews/pages/{pageId}
-    API->>MediatR: Send(new GetPageReviewDetailsQuery(pageId))
-    MediatR->>DB: Lấy ảnh Composite, tọa độ Panel, bóng thoại, Model Sheet đối chiếu
-    MediatR-->>API: PageReviewDetailsDto
-    API-->>FE: HTTP 200 { compositeUrl, panels, balloons, modelSheets }
-    Editor->>FE: Bật các chế độ kiểm tra: Side-by-side, Slider, Onion-skin, Pixel Diff
-
-    %% 2. Chọn Panel đích & lớp lỗi (Q35, thay D8)
-    Note over Editor,MediatR: 2. Editor bấm chọn Panel đích + lớp lỗi (Tranh/Chữ) + nhận xét (vùng khoanh tuỳ chọn, Q35)
-    Editor->>FE: Chọn Panel đích (ví dụ: Panel 2), lớp lỗi & nhập nhận xét (vùng khoanh tuỳ chọn)
-    Editor->>FE: Bấm [Gửi Yêu Cầu Sửa Lỗi]
-    FE->>API: POST /api/reviews/pages/{pageId}/change-requests
-    API->>MediatR: Send(new RequestStageTaskChangesCommand(chapterId, taskId, userId, ...))
-
-    %% 3. Cô lập sửa lỗi cấp Panel
-    Note over MediatR,DB: 3. Cô lập lỗi đúng Panel 2, bảo vệ các Panel khác
-    alt Lỗi vắt qua nhiều Panel
-        MediatR->>DB: Sinh nhiều ChangeRequest riêng cho từng Panel (dùng chung group_id)
-    else Lỗi nằm trọn 1 Panel
-        MediatR->>DB: Sinh 1 ChangeRequest (Status: Open, PanelId: 2)
-    end
-    MediatR->>DB: Panel 2: PanelStageProgress -> ReworkRequired
-    MediatR->>DB: Panel 1, 3, 4: Giữ nguyên trạng thái Approved 🔒 (Không bị ảnh hưởng)
-    MediatR->>DB: PageReviewStatus -> ChangesRequested
-
-    alt Lỗi thuộc về Nét vẽ (Pencil/Ink)
-        MediatR->>DB: Kích hoạt cờ cảnh báo: is_artwork_updated_alert = true
-        MediatR->>Hub: Gửi thông báo đến Artist giữ Panel 2 kèm tọa độ lỗi
-        Hub-)Artist: SignalR: Panel 2 cần sửa lại nét vẽ; Bật viền cam [⚠️ Check Balloon Fit]
-    else Lỗi thuộc về Bóng thoại (Lettering)
-        MediatR->>Hub: Gửi thông báo đến Letterer (hoặc Artist phụ trách chữ)
-        Hub-)Letterer: SignalR: Sửa lại vị trí / chính tả bóng thoại tại Panel 2
-    end
-
-    %% 4. Khắc phục & Đóng phiếu
-    Note over Artist,Editor: 4. Khắc phục lỗi, Verify và Nghiệm thu trang
-    Artist->>FE: Mở ArtistDeskView, sửa lại nét vẽ tại đúng Panel 2 và nộp lại
-    FE->>API: POST /api/change-requests/{id}/resolve (resolvedAssetHash)
-    API->>MediatR: Send(new ResolveChangeRequestCommand(id, resolvedAssetHash))
-    MediatR->>DB: ChangeRequest -> Resolved; Ghép lại ảnh Composite mới
-    API-)Editor: SignalR: Phiếu sửa lỗi đã nộp bản khắc phục
-
-    Editor->>FE: Đối chiếu bản vẽ cũ vs mới trên ReviewView
-    Editor->>FE: Bấm [Xác nhận đã sửa đạt] (Verify)
-    FE->>API: POST /api/change-requests/{id}/verify
-    API->>MediatR: Send(new VerifyChangeRequestCommand(id))
-    MediatR->>DB: ChangeRequest -> Verified (Đã đóng)
-    MediatR->>DB: Panel 2: PanelStageProgress -> Approved
-
-    %% 5. Suy diễn trạng thái Trang
-    Note over MediatR,DB: 5. Kiểm tra quy tắc suy diễn: 100% Panel Approved -> Page Approved
-    MediatR->>DB: Kiểm tra: 100% Panel trên trang đã Approved VÀ không còn CR Open?
-    alt Đạt toàn bộ
-        MediatR->>DB: PageReviewStatus -> Approved ✅
-        API-->>FE: HTTP 200 { pageStatus: "Approved" }
-        API-)Producer: SignalR: Trang đã đạt kiểm định Gate 2
-    end
-
-    %% 6. Chế độ Đọc Duyệt Liên Tục & Ghim Bình Luận Trang (UIQ-11r)
-    Note over Editor,DB: 6. Đọc duyệt truyện liên tục & Ghim nhận xét toạ độ (Pinned Comments -> Rework)
-    Editor->>FE: Mở /workspaces/:wId/series/:sId/read (Series Continuous Reader)
-    FE->>API: GET /api/series/{sId}/reading-stream (Lấy chuỗi trang liên tục theo ReadingDirection)
-    Editor->>FE: Click trực tiếp lên toạ độ {pinX, pinY} trên trang để ghim phản hồi
-    FE->>API: POST /api/chapters/{chId}/pages/{pageId}/comments { pinX, pinY, commentText }
-    API->>MediatR: Send(new CreatePageCommentCommand(chapterId, authorUserId, pageId, ...))
-    MediatR->>DB: Lưu PinnedComment với toạ độ tương đối chuẩn hoá [0..1]
-    API-->>FE: HTTP 200 { commentId, pinX, pinY, createdAt }
-    
-    opt Chuyển bình luận thành yêu cầu vẽ lại (Convert to Rework)
-        Editor->>FE: Bấm [Chuyển thành Rework] trên popup bình luận
-        FE->>API: POST /api/chapters/{chId}/pages/{pageId}/comments/{commentId}/convert-to-rework
-        API->>MediatR: Send(new ConvertPageCommentToReworkCommand(chapterId, commentId, userId, ...))
-        MediatR->>DB: Tạo ChangeRequest mới gắn với Panel bao toạ độ {pinX, pinY}
-        MediatR->>DB: Panel.StageProgress -> ReworkRequired; Comment.isConverted = true
-        API-)Artist: SignalR: Thông báo yêu cầu vẽ lại kèm toạ độ ghim cụ thể
-    end
-```
-
----
-
-## CF4: Versioning, Provenance & Immutability (Xương Sống)
-
-Cơ chế quản lý phiên bản bất biến và tính toàn vẹn sự kiện: Mọi thay đổi trạng thái đều lưu vết Event Sourcing (Marten) và Audit Log trong cùng một transaction (BR-18).
-
-> **Quyết định Q32 (Chốt 2026-11-28):** Kịch bản khoá cứng tại Gate 1, `Frozen` vĩnh viễn và chỉ đọc. Bỏ hoàn toàn luồng Unfreeze / Refreeze kịch bản (`unfreeze-script`, `refreeze-script`, `refreeze-preview`) cùng cơ chế cờ ảnh hưởng do sửa kịch bản khi đang sản xuất (`ScriptImpactClassifier`, cờ ⚑ kịch bản thay đổi, bóng thoại `isStale` do sửa kịch bản). Mọi sửa đổi kịch bản dồn về trước Gate 1: Writer *Rút về bản thảo* khi cần, Producer thấy số góp ý còn mở trước khi bấm *Bắt đầu sản xuất*. Khi Producer mở lại ô tranh đã duyệt (BR-27), cờ `ImpactFlags` được kích hoạt cho các bước tiếp nối.
-
----
-
-## CF5: Approval, Language Editions, Release Gate (Gate 3), Publisher Portal & Reader Monetization (VNĐ)
-
-Luồng nghiệm thu, xuất bản và tiêu thụ: Producer duyệt Gate 3 (`ChapterApproved`, tạo `ChapterSnapshot`), bàn giao cho Publisher Portal (`ChapterHandedOff`). Translator nộp bản dịch, Editor duyệt, Producer nghiệm thu ấn bản (`EditionSnapshot`). Publisher cấu hình thương mại (Free/Paid VNĐ) và phát hành. Độc giả nạp tiền VNĐ vào ví, mở khóa ấn bản và đọc truyện; dữ liệu tương tác được tổng hợp về Dashboard 360° cho Producer.
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Producer as 🎬 Producer
-    actor Translator as 🌐 Translator
-    actor Editor as 🧐 Editor
-    actor Publisher as 🏢 Publisher (Portal)
-    actor Reader as 👤 Độc giả (Reader)
-    participant FE as 🖥️ Web / Publisher Portal
-    participant Mobile as 📱 Mobile Reader (Flutter)
-    participant API as ⚙️ Controllers (.NET 9)
-    participant MediatR as 📬 Application (CQRS)
-    participant Gate as 🛡️ ChapterLockGate (BR-12)
-    participant DB as 🗄️ PostgreSQL (wallets, entitlements)
-    participant R2 as ☁️ Cloudflare R2
-    participant Bank as 🏦 VietQR / Ngân Hàng Nền Tảng
-
-    %% 1. Producer nghiệm thu Gate 3
-    Note over Producer,Gate: 1. Producer nghiệm thu Gate 3 (Approve Chapter)
-    Producer->>FE: Mở màn hình Release Gate, bấm [Approve Chapter]
-    FE->>API: POST /api/chapters/{id}/gate3-approve
-    API->>MediatR: Send(new Gate3ApproveCommand(id))
-    MediatR->>Gate: ValidateChapterLockPreconditions(id)
-    Gate->>DB: Quét: 100% trang Approved, 0 CR mở, ImpactFlags == 0 (BR-12)
-    Gate-->>MediatR: Hợp lệ
-    MediatR->>DB: Chapter.ChapterStatus -> ChapterApproved 🔒
-    MediatR->>DB: Ấn bản gốc (vi) tự động đạt Approved (D5)
-    MediatR->>DB: Tạo ChapterSnapshot bất biến (CAS SHA-256)
-    
-    %% Bàn giao cho Publisher
-    Producer->>FE: Bấm [Bàn Giao Cho Publisher]
-    FE->>API: POST /api/chapters/{id}/hand-off
-    API->>MediatR: Send(new HandOffChapterCommand(chapterId, producerUserId))
-    MediatR->>DB: Ghi nhận sự kiện ChapterHandedOff (handed_off_at, handed_off_by)
-    MediatR->>R2: Sinh gói Release Package (PDF bản in, CBZ, Webtoon, JSON)
-    API-)Publisher: Thông báo: Gói xuất bản đã sẵn sàng trên Publisher Portal
-
-    %% 2. Quản lý ấn bản dịch thuật
-    Note over Translator,Producer: 2. Dịch thuật & Nghiệm thu ấn bản tiếng Anh ('en')
-    Translator->>FE: Nhập thoại tiếng Anh vào bóng thoại -> Bấm [Nộp Bản Dịch]
-    FE->>API: POST /api/editions/{id}/en/submit
-    API->>MediatR: Send(new SubmitEditionTranslationCommand(id, "en"))
-    MediatR->>DB: ChapterEdition('en'): Draft -> InReview
-    
-    Editor->>FE: Thẩm định bản dịch tiếng Anh -> Bấm [Duyệt Bản Dịch]
-    FE->>API: POST /api/editions/{id}/en/review-approve
-    API->>MediatR: Send(new ReviewEditionCommand(chapterId, "en", userId, ...))
-    MediatR->>DB: ChapterEdition('en'): InReview -> Reviewed (lưu reviewed_by)
-    
-    Producer->>FE: Bấm [Nghiệm Thu Ấn Bản Tiếng Anh]
-    FE->>API: POST /api/editions/{id}/en/approve
-    API->>MediatR: Send(new ApproveEditionCommand(id, "en"))
-    MediatR->>R2: Ghép phẳng và lưu ảnh các trang tiếng Anh hoàn chỉnh
-    MediatR->>DB: Tạo EditionSnapshot; ChapterEdition('en') -> Approved 🎯
-
-    %% 3. Publisher cấu hình thương mại & Phát hành
-    Note over Publisher,API: 3. Publisher cấu hình thương mại VNĐ & Phát hành (D4)
-    Publisher->>FE: Đăng nhập Publisher Portal (1 tài khoản duy nhất toàn hệ thống)
-    Publisher->>FE: Cấu hình: Trả phí, Giá 15.000 VNĐ, Xem trước 3 trang đầu
-    FE->>API: PUT /api/publisher/editions/{id}/pricing { isPaid: true, priceVnd: 15000, freePages: 3 }
-    API->>MediatR: Send(new ConfigureEditionPricingCommand(id, 15000, 3))
-    MediatR->>DB: Lưu cấu hình thương mại vào ChapterEdition
-    
-    Publisher->>FE: Bấm [Phát Hành Ngay] (PublishEdition)
-    FE->>API: POST /api/publisher/editions/{id}/publish
-    API->>MediatR: Send(new PublishEditionCommand(id))
-    MediatR->>DB: ChapterEdition: Approved -> Published 🚀 (lưu published_at)
-    API-->>Mobile: Đồng bộ ấn bản xuất hiện trên Mobile Reader Catalog
-
-    %% 4. Độc giả nạp tiền & Mở khóa ấn bản
-    Note over Reader,Bank: 4. Độc giả nạp Ví VNĐ & Mở khóa ấn bản trả phí
-    Reader->>Mobile: Mở ấn bản 'en', đọc 3 trang đầu miễn phí
-    Mobile->>API: GET /api/reader/pages/4/image
-    API-->>Mobile: HTTP 403 Forbidden { reason: "EDITION_LOCKED", priceVnd: 15000 }
-    
-    Reader->>Mobile: Nạp 50.000 VNĐ vào Ví qua VietQR
-    Mobile->>API: POST /api/wallet/topup-request { amountVnd: 50000 }
-    API->>Bank: Tạo VietQR nạp tiền vào tài khoản nền tảng
-    Reader->>Bank: Quét mã chuyển khoản thành công
-    Bank->>API: Webhook: TransactionConfirmed
-    API->>DB: Cộng 50.000 VNĐ vào Ví độc giả (wallets append-only)
-
-    Reader->>Mobile: Bấm [Mở Khóa Ấn Bản - 15.000 VNĐ]
-    Mobile->>API: POST /api/reader/editions/{id}/unlock
-    API->>MediatR: Send(new UnlockChapterCommand(userId, request))
-    MediatR->>DB: Bắt đầu Transaction: Trừ 15.000 VNĐ, tạo record edition_entitlements
-    MediatR->>DB: Commit Transaction
-    API-->>Mobile: HTTP 200 { unlocked: true }
-    
-    %% 5. Đọc trọn vẹn & Báo cáo Producer
-    Note over Reader,Producer: 5. Đọc trọn vẹn & Báo cáo doanh thu 360°
-    Mobile->>API: GET /api/reader/pages/4/image (Kèm entitlement)
-    API-->>Mobile: Trả về URL ảnh CDN R2
-    Reader->>Mobile: Đọc đến trang cuối cùng
-    Mobile->>API: POST /api/telemetry/reading-progress { isCompleted: true, dwellSeconds: 240 }
-    API->>DB: Ghi nhận Completion Rate & Doanh thu
-    Producer->>FE: Mở Owner 360° Dashboard xem Lượt đọc, Tỷ lệ đọc hết (88%) & Doanh thu VNĐ
-```
-
----
-
-## CF6: Không Gian Làm Việc Xuyên Studio (Cross-Studio My Work Hub - UIQ-11q)
-
-Luồng tập hợp công việc cá nhân đa studio: Thành viên tham gia sản xuất tại nhiều Studio/Series có thể theo dõi và truy cập trực tiếp các nhiệm vụ được giao trên một giao diện thống nhất `/my-work` hoặc dải My Work Bar tại `/workspaces` mà không cần lần lượt vào từng Studio.
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor User as 👤 Thành viên (Artist / Editor / Writer)
-    participant FE as 🖥️ Web App (/workspaces & /my-work)
-    participant API as ⚙️ TaskGridController (.NET 9)
-    participant MediatR as 📬 Application (CQRS)
-    participant DB as 🗄️ PostgreSQL
-
-    %% 1. Truy cập Hub việc cá nhân
-    Note over User,FE: 1. Đăng nhập & xem danh sách việc cần làm xuyên Studio
-    User->>FE: Điều hướng đến /workspaces hoặc /my-work
-    FE->>API: GET /api/me/work
-    API->>MediatR: Send(new GetMyWorkQuery(currentUserId))
-    MediatR->>DB: Truy vấn assignments đang Assigned / InProgress thuộc mọi Studio
-    MediatR->>DB: Lấy kèm metadata Series, Chapter, Stage và tiến độ
-    MediatR-->>API: Danh sách MyWorkTaskDto[] (nhóm theo Studio & Series)
-    API-->>FE: HTTP 200 [ { workspaceId, seriesId, chapterId, stage, role, targetUrl } ]
-
-    %% 2. Điều hướng thẳng vào bàn làm việc
-    Note over User,FE: 2. Nhấp chọn thẻ việc -> Mở thẳng bàn làm việc chuyên môn
-    User->>FE: Bấm [Làm tiếp] trên thẻ nhiệm vụ (ví dụ: Vẽ Ink Trang 3)
-    FE->>FE: Điều hướng thẳng đến bàn làm việc chuyên môn (ArtistDeskView, ReviewView...)
-    FE->>API: Tự động kích hoạt trạng thái Assignment -> InProgress (nếu đang Assigned)
-```
-
----
-
-## 📊 Bảng Đối Chiếu Ma Trận 5 Core Flows & Clean Architecture
-
-| Thành phần | CF1: Studio, Series & Bible | CF2: Chapter Production | CF3: Quality Control | CF4: Versioning & Provenance | CF5: Release & Reader |
+| Flow | Tên | Mục tiêu | Vai chính | Bắt đầu → Kết thúc | Cổng / máy trạng thái |
 |---|---|---|---|---|---|
-| **Actor chính** | Writer, Artist, Editor, Producer | Producer, Artist, Letterer | Editor, Artist, Letterer | Producer, Writer, Artist | Producer, Publisher, Reader |
-| **API Controller** | `WorkspacesController`, `BibleController`, `ScriptsController` | `AssignmentsController`, `PagesController`, `PanelsController` | `ReviewsController`, `ChangeRequestsController` | `VersionsController`, `AuditController` | `ChapterApprovalController`, `EditionsController`, `WalletController`, `ReaderController` |
-| **MediatR CQRS** | `CommitScriptCommand`, `LockCanonCommand`, `ApproveGate1Command` | `AssignPagesCommand`, `SubmitPencilCommand`, `SubmitInkCommand` | `CreateChangeRequestCommand`, `VerifyChangeRequestCommand` | `ReopenScriptCommand`, `ResolveImpactFlagCommand` | `Gate3ApproveCommand`, `HandOffCommand`, `PublishEditionCommand`, `UnlockEditionCommand` |
-| **Domain State** | `ScriptStatus` (`Draft` ➔ `InReview` ➔ `Frozen`) | `PanelStageProgress`, `PositionRecord` | `PageReviewStatus`, `ChangeRequestStatus` | `VersionEvent`, `AuditLog`, `FlagImpactReview` (⚑) | `ChapterStatus` (`ChapterApproved`), `ChapterEditionStatus` (`Draft` ➔ `Published`) |
-| **Cổng kiểm soát** | **Gate 1** (Pre-Production Gate) | Thuật toán đọc & Auto-Handoff | **Gate 2** (Quality & Composite Gate) | AST Diff Engine & Impact Review | **Gate 3** (Release Gate) & Backend Security (403 N+1) |
-| **Lưu trữ chính** | PostgreSQL, Cloudflare R2 | Marten (Page), PostgreSQL, Cloudflare R2 | PostgreSQL | Marten Event Store, PostgreSQL | PostgreSQL (`wallets`, `entitlements`), Cloudflare R2 |
+| **CF1** | Studio & Series Setup (Tiền kỳ) | Dựng Studio, Series, ê-kíp; viết kịch bản; chốt Series Bible; qua Gate 1 | Admin (gói), Producer, Writer, Artist, Editor | Người dùng nhận gói mở Studio → chương `InProduction`, kịch bản `Frozen`, lưới việc đã sinh | **Gate 1** *Bắt đầu sản xuất*; `ScriptStatus`, `BibleRevisionStatus`, `ChapterStatus` |
+| **CF2** | Chapter Production | Giao việc trên lưới, vẽ Pencil → Ink/Color ∥ Letter theo từng trang | Producer, Editor, Artist, Letterer | Lưới việc vừa sinh → mọi ô trang đã nộp, chờ duyệt | `StageTaskStatus`, BR-19 phụ thuộc công đoạn, cổng nộp Pencil theo trang |
+| **CF3** | Quality Control | Duyệt từng trang, trả sửa theo khung + lớp, duyệt cả chương | Editor (Producer dự phòng), Artist, Letterer | Ô ở `Submitted` → mọi ô `Approved`, không còn phiếu sửa mở | **Gate 2** (duyệt Pencil, duyệt Final), Q42 duyệt cả chương; `ChangeRequestStatus`; BR-06 |
+| **CF4** | Version Control & Provenance | Giữ lịch sử không sửa được, định danh file bằng SHA-256, truy vết AI | Mọi vai (ngầm), Admin (xem audit) | Chạy ngầm suốt CF1–CF5 | Append-only ở `SaveChanges`, CAS, snapshot + `ManifestHash` |
+| **CF5** | Approval, Release & Export | Duyệt chương, bàn giao, mở ấn bản dịch, đặt giá, phát hành, xuất file, độc giả mua và đọc | Producer, Editor, Letterer, Publisher, Reader, Admin | Mọi ô `Approved` → ấn bản `Published`, độc giả đọc trang trả phí | **Gate 3** `ChapterLockGate`; `EditionStatus`, `PageTranslationStatus`, `PaymentTransactionStatus` |
+
+```mermaid
+flowchart LR
+    CF1["CF1 Studio, Series, kịch bản, Bible<br/>Gate 1 Bắt đầu sản xuất"] --> CF2["CF2 Sản xuất chương<br/>Lưới việc: Pencil → Ink/Color ∥ Letter"]
+    CF2 --> CF3["CF3 Duyệt trang<br/>Gate 2, trả sửa theo khung"]
+    CF3 -->|"trả sửa"| CF2
+    CF3 --> CF5["CF5 Gate 3, bàn giao, ấn bản,<br/>giá, phát hành, xuất file, độc giả"]
+    CF4["CF4 Phiên bản và truy vết<br/>chạy ngầm"] -.-> CF1
+    CF4 -.-> CF2
+    CF4 -.-> CF3
+    CF4 -.-> CF5
+```
+
+### 1.1 Vai và phạm vi
+
+| Vai | Cấp | Ghi chú theo code |
+|---|---|---|
+| Admin | Hệ thống (`SystemRole`) | Danh mục gói Studio, bảng API AI và tuyến, đối soát tiền vào tài khoản nền tảng, audit log. Không tạo được Studio. |
+| Producer | Studio + Series | Người tạo Studio tự thành Producer. Tạo Series, mời người, Gate 1, giao việc, Gate 3, bàn giao, mở ấn bản, tài khoản ngân hàng Studio. |
+| Publisher | Studio (`WorkspaceRole.Publisher`, Q44) | Đặt giá, phát hành, xem doanh thu. Không được thêm vào Series với vai sản xuất. |
+| Writer, Artist, Letterer, Editor | Series (`series_members.role`, D10) | Studio chỉ nhận `Producer`, `Publisher`, `Member`. Vai chuyên môn gán khi thêm người vào từng Series. |
+| Reader | Người dùng không thuộc Studio (D11) | Đọc catalog, nạp Ví, mở khoá chương. Có route công khai cho khách chưa đăng nhập. |
+
+### 1.2 Máy trạng thái chính (giá trị trong code)
+
+| Enum | Giá trị | Dùng ở |
+|---|---|---|
+| `ChapterStatus` | `PreProduction=0`, `InProduction=1`, `ChapterApproved=2`, `HandedOffAndPublished=3`, `Archived=5` | CF1, CF5 |
+| `ScriptStatus` | `Draft=1`, `InReview=2`, `Frozen=3` (không có đường ra khỏi `Frozen`, Q32) | CF1 |
+| `BibleRevisionStatus` | `Draft=1`, `ConceptSubmitted=2`, `ReworkRequired=3`, `CanonLocked=5` (không còn `Superseded`, Q53) | CF1 |
+| `StageTaskStatus` | `Unassigned`, `Assigned`, `InProgress`, `Submitted`, `UnderReview`, `Approved`, `ReworkRequired`, `Cancelled` | CF2, CF3 |
+| `ChangeRequestStatus` | `Open=1`, `Resolved=2`, `Verified=3`, `Rejected=4` | CF3 |
+| `EditionStatus` | `Draft=0`, `InReview=1`, `EditorApproved=2`, `Approved=3`, `Published=4` | CF5 |
+| `PageTranslationStatus` | `NotStarted`, `InProgress`, `Submitted`, `Approved`, `ReworkRequired` | CF5 |
+| `PaymentTransactionStatus` | `Pending=1`, `Approved=2`, `Rejected=3`, `Expired=4` | CF1 (mua gói), CF5 |
+| `ExportJobStatus` | `Queued`, `Processing`, `Completed`, `Failed`, `Cancelled` | CF5 |
 
 ---
-*(Hết tài liệu Sơ đồ tuần tự 5 Core Flows PanelForge V2.6)*
+
+## 2. CF1 — Studio & Series Setup (Tiền kỳ, tới Gate 1)
+
+**Mục tiêu.** Không cho vẽ khi kịch bản và tạo hình nhân vật chưa chốt. Gate 1 chỉ **kiểm tra, khoá kịch bản, dựng lưới và chuyển chương sang Đang sản xuất**; việc giao người và hạn làm ở CF2 (TASK-22.9).
+
+**Vai.** Admin (danh mục gói), Reader/người dùng mới (nhận gói), Producer, Writer, Artist, Editor.
+
+**Bắt đầu.** Người dùng chưa có quyền tạo Studio nhận gói Miễn phí hoặc mua gói mở Studio.
+**Kết thúc.** Chương `InProduction`, kịch bản `Frozen` (`FrozenScriptVersionId` ghi bản đã nộp), lưới việc đã sinh (trừ Series AI), audit `START_CHAPTER_PRODUCTION`.
+
+### 2.1 Các bước
+
+| # | Ai | Màn hình (FE) | API / lệnh (BE) | Kết quả |
+|---|---|---|---|---|
+| 1 | Admin | Quản trị → Gói Studio | `GET/POST/PUT /api/admin/studio-plans` | Danh mục gói: loại `OpenStudio` (mở Studio, có thể 0đ) hoặc `TopUp` (mua thêm). Seed mặc định: Miễn phí 0đ, Cơ bản 50.000đ, Nâng cao 100.000đ và 3 gói mua thêm (Q51). |
+| 2 | Người dùng | `/catalog/pricing` (công khai) | `GET /api/catalog/studio-plans`, `POST /api/wallet/studio-plans/{id}/purchase` → `PurchaseStudioPlanCommand` | Gói Miễn phí: nhận 1 lần, không tạo giao dịch, chỉ audit. Gói trả phí: trừ Ví, giá lệch → 409 `PRICE_CHANGED`. Được `CanCreateStudio`, tài nguyên cộng vào `StudioResourcePool`. |
+| 3 | Người dùng | Tạo Studio | `POST /api/workspaces` → `CreateWorkspaceCommand` | Kiểm: tài khoản active, không phải Admin, có `CanCreateStudio`, chưa vượt `MaxStudios` của gói cao nhất (409 `STUDIO_LIMIT_REACHED`), phần chia dung lượng/token vừa kho (409 `INSUFFICIENT_STUDIO_RESOURCES`). Người tạo thành Producer. |
+| 4 | Producer | `/workspaces/:ws/members` (`StudioMembersView`) | `POST /api/workspaces/{id}/members` `[Producer]` → `AddWorkspaceMemberCommand` | Mời theo email với vai Studio `Producer` / `Publisher` / `Member`. Thành viên `Pending` tới khi `POST /api/workspaces/{id}/accept-invitation`. |
+| 5 | Producer | Tạo Series | `POST /api/workspaces/{ws}/series` `[Producer]` → `CreateSeriesCommand` | `ReadingDirection` (`RightToLeft` cho Manga, còn lại `LeftToRight`) là hướng sản xuất; `ReaderLayout` (`Paged` / `VerticalScroll`, Webtoon mặc định cuộn dọc) chỉ là kiểu hiển thị (Q54). `ColorMode` `Monochrome` / `FullColor` / `ColorFirstPages` (Q46). |
+| 6 | Producer | `series/:s/crew` (`SeriesCrewView`) | `POST /api/series/{seriesId}/members` → `AddSeriesMemberCommand` | Gán Writer / Artist / Letterer / Editor / Producer cho Series. Người phải là thành viên Studio đang Active; Publisher bị từ chối. |
+| 7 | Writer | `series/:s/script/editor?chapterId=` (`ScriptEditorView`) | Tự lưu `PUT /api/chapters/{id}/script/working-copy`; **Lưu** `PUT /api/chapters/{id}/script` `[Writer]` → `SaveChapterScriptCommand` (`ChapterScriptSaver`) | Kịch bản Trang → Khung → Dòng. Lưu tạo `ScriptVersion` bất biến có `ContentHash` SHA-256 (D9c). Tên người nói chưa có trong Bible → tự tạo mục nháp (stub). Phiên bản cũ → 409 `CONFLICT`. |
+| 8 | Writer | Trong ScriptEditor | `POST /api/series/{s}/bible/entries/{e}/define`, `.../variants` (tạo thời kỳ, `BindTo` chương hoặc khung), `.../crowd` | Viết định nghĩa cho stub, gắn cờ Quần chúng, tạo **thời kỳ** mới ngay trong kịch bản (Q40) và chọn thời kỳ cho chương/khung (Q18, Q23). |
+| 9 | Editor | `series/:s/bible` (`SeriesBibleView`, `BibleDesignAssignment`) | `PUT .../entries/{e}/assignee`, `POST /api/series/{s}/bible/assignments` `[Editor]` → `AssignBibleDesignCommand` | Giao người vẽ (Artist của Series) và hạn cho mục / thời kỳ (TASK-44.6, Q47). |
+| 10 | Artist | Series Bible, lối vào "Tạo hình cần vẽ" | `POST .../entries/{e}/concept` `[Artist]` → `SubmitBibleConceptCommand` | Bản tạo hình → `ConceptSubmitted`. Bản đã `CanonLocked` → 409. |
+| 11 | Writer / Editor / Producer | Series Bible | `POST .../revisions/{r}/request-rework` `[Producer, Writer, Editor]` | `ReworkRequired`, lý do bắt buộc, báo Artist (BR-38). |
+| 12 | Editor | Series Bible | `POST .../revisions/{r}/confirm` `[Editor]` → `ConfirmBibleEntryRevisionCommand(ConceptEventId)` | `CanonLocked`. Phải đúng bản đang xem (thiếu → 400, lệch → 409) và Editor ≠ Artist nộp (BR-06). |
+| 13 | Writer | ScriptEditor | `POST /api/chapters/{id}/script/submit` `[Writer]` → `SubmitChapterScriptCommand` | Lưu và gửi duyệt trong 1 transaction: `Draft/InReview → InReview`, đóng băng `SubmittedScriptManifest` (D2). Bible chưa đủ chỉ **cảnh báo**. |
+| 14 | Editor / Producer | ScriptEditor (chỉ đọc) | `POST /api/chapters/{id}/script-comments` `[Editor, Producer]` | Góp ý theo dòng. Writer đóng bằng `Fixed` / `Kept` (`.../close`), tác giả rút bằng `.../withdraw` (Q33). Writer rút bản gửi: `POST /api/chapters/{id}/recall-script` (`InReview → Draft`). |
+| 15 | Producer | `series/:s/production?chapter=&tab=pre` (`PreProductionTab`, `StartProductionModal`) | `GET /api/chapters/{id}/readiness` → `GetChapterReadinessQuery` | Xem lý do chặn từ API, số góp ý còn mở, thời kỳ chương cần kèm trạng thái. |
+| 16 | Producer | `StartProductionModal` → **Bắt đầu sản xuất** | `POST /api/chapters/{id}/start-production` `[Producer]` body `{ expectedSubmittedVersionId }` → `StartChapterProductionCommand` | Xem 2.2. Modal không còn chia việc; chỉ ghi chú "giao trên Lưới việc". |
+
+### 2.2 Gate 1 — thứ tự kiểm tra (trong 1 transaction, khoá dòng chương)
+
+1. Chương phải `PreProduction` (đã chạy → 409, Q32).
+2. `expectedSubmittedVersionId` bắt buộc (400). Khác bản nộp mới nhất → 409 `SCRIPT_VERSION_OUTDATED` kèm thay đổi (Q26).
+3. `ChapterCastGate`: còn mục nháp, mục chưa có bản, hoặc bản của chương / của khung chưa `CanonLocked` → 409 kèm danh sách `blockers` (BR-21, BR-35, Q21, Q23).
+4. Manifest Bible hiện tại khác manifest lúc nộp → 409 `SCRIPT_MANIFEST_OUTDATED` (D2).
+5. Chương chưa có trang → 400.
+6. `FreezeChapterScriptCommandHandler` kiểm lại: `InReview`, ≥ 1 dòng, hash nội dung bằng bản đã nộp, cast gate.
+
+Khi qua: kịch bản `Frozen` vĩnh viễn, chương `InProduction`, chụp cờ Quần chúng vào `chapter_bible_bindings`, báo Writer, **sinh lưới việc** (`GenerateStageTasksCommand`) trừ Series có `AiImageLevel = DraftPerStep` (Q45), ghi audit `START_CHAPTER_PRODUCTION { ChapterStatus, TaskCount }`, chạy kiểm tra nhất quán không chặn. Trường `Assignments` trong kết quả luôn rỗng (giữ cho client cũ).
+
+Sau Gate 1, `ScriptLayoutLock` chặn mọi thêm/xoá/đổi thứ tự trang, thêm/xoá khung, gắn/gỡ dòng (`SCRIPT_FROZEN`). Trước Gate 1, Artist/Letterer/Editor không được làm bố cục (`FORBIDDEN`) (TASK-74.1).
+
+### 2.3 Quy tắc chính
+
+- **Q15, Q32, BR-37:** `ScriptStatus` chỉ `Draft ↔ InReview → Frozen`. Không mở lại kịch bản sau Gate 1.
+- **Q16, Q19, BR-35:** tên mục Bible bất biến, unique theo tên chuẩn hoá; chỉ Writer bôi đen tham chiếu, gắn cờ Quần chúng, chọn thời kỳ.
+- **Q20, Q34, BR-38:** Editor xác nhận = khoá Canon. Writer / Editor / Producer được yêu cầu vẽ lại.
+- **Q40, Q53:** đổi thiết kế = tạo thời kỳ mới; xoá bản chưa chương nào dùng (`DELETE .../revisions/{r}`); chọn thời kỳ Mặc định (`PUT .../default-stage`).
+- **D10, Q44:** vai chuyên môn theo Series, Publisher theo Studio.
+- **D12, D13, Q51:** kho tài nguyên của chủ Studio; số Studio theo gói cao nhất; gói Miễn phí nhận 1 lần.
+
+### 2.4 Ngoại lệ và nhánh lỗi
+
+| Tình huống | Phản hồi |
+|---|---|
+| Mua gói khi giá vừa đổi | 409 `PRICE_CHANGED` |
+| Tạo Studio vượt số Studio / kho không đủ | 409 `STUDIO_LIMIT_REACHED` / `INSUFFICIENT_STUDIO_RESOURCES` |
+| Bật AI ảnh cho Series khi Studio không có AI | `AI_DISABLED` (đang đổi, xem 7.2) |
+| Sửa kịch bản / tạo thời kỳ cho chương đã chạy | 409 `SCRIPT_FROZEN` |
+| Writer sửa sau khi Producer mở modal | 409 `SCRIPT_VERSION_OUTDATED`, modal hiện bản mới để chốt lại |
+| Còn nhân vật chưa khoá Canon | 409 + `blockers`; Producer thấy chương bị Bible chặn ở tab Tiền sản xuất và Tổng quan series (Q47) |
+| Bible đổi sau khi nộp | 409 `SCRIPT_MANIFEST_OUTDATED`, Writer phải nộp lại |
+
+### 2.5 Sơ đồ
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as Người dùng
+    actor P as Producer
+    actor W as Writer
+    actor A as Artist
+    actor E as Editor
+    participant FE as Web Studio
+    participant API as BE API
+
+    U->>API: POST /api/wallet/studio-plans/{id}/purchase
+    API-->>U: CanCreateStudio, cộng kho tài nguyên
+    U->>API: POST /api/workspaces
+    API-->>U: Studio mới, người tạo là Producer
+    P->>API: POST /api/workspaces/{id}/members (Producer, Publisher, Member)
+    P->>API: POST /api/workspaces/{ws}/series (ReadingDirection, ReaderLayout, ColorMode)
+    P->>API: POST /api/series/{s}/members (Writer, Artist, Letterer, Editor)
+
+    W->>FE: Viết Trang, Khung, Dòng trong ScriptEditor
+    FE->>API: PUT /api/chapters/{id}/script
+    API-->>FE: ScriptVersion mới, tự tạo mục Bible nháp cho tên mới
+    W->>API: POST .../bible/entries/{e}/define hoặc /variants (thời kỳ)
+    E->>API: POST /api/series/{s}/bible/assignments (giao người vẽ)
+    A->>API: POST .../entries/{e}/concept
+    alt Chưa đạt
+        E->>API: POST .../revisions/{r}/request-rework (lý do)
+        API-->>A: Thông báo vẽ lại
+    else Đạt
+        E->>API: POST .../revisions/{r}/confirm (conceptEventId)
+        API-->>W: CanonLocked
+    end
+    W->>API: POST /api/chapters/{id}/script/submit
+    API-->>E: Kịch bản InReview, đóng băng manifest
+    E->>API: POST /api/chapters/{id}/script-comments
+    W->>API: POST .../script-comments/{c}/close (Fixed hoặc Kept)
+
+    P->>FE: tab Tiền sản xuất, bấm Bắt đầu sản xuất
+    FE->>API: POST /api/chapters/{id}/start-production {expectedSubmittedVersionId}
+    alt Bản lệch, Bible chặn hoặc manifest lệch
+        API-->>FE: 409 SCRIPT_VERSION_OUTDATED / blockers / SCRIPT_MANIFEST_OUTDATED
+    else Đủ điều kiện
+        API->>API: Frozen, InProduction, sinh lưới việc, audit
+        API-->>FE: 200, giao người trên Lưới việc
+    end
+```
+
+---
+
+## 3. CF2 — Chapter Production
+
+**Mục tiêu.** Chia việc theo trang × công đoạn trên Lưới việc, để Artist và Letterer làm song song theo kịch bản đã khoá.
+
+**Vai.** Producer (giao việc; Editor cũng được), Artist, Letterer, Editor (duyệt ở CF3).
+
+**Bắt đầu.** Chương vừa qua Gate 1, lưới có ô `Unassigned`.
+**Kết thúc.** Mọi ô trang đã nộp và đi qua CF3.
+
+### 3.1 Lưới việc
+
+Quy trình mặc định (`SeriesPipelineFactory`):
+
+| Thứ tự | Công đoạn | Vai | Nhánh | Có cổng duyệt | Cấp |
+|---|---|---|---|---|---|
+| 1 | Pencil | Artist | chung | Có | Trang |
+| 2 | Ink | Artist | A (tranh) | Không, nộp là `Approved` | Trang |
+| 3 | Color | Artist | A (tranh) | Không | Trang, chỉ trang màu (Q46); tắt với Series không màu |
+| 4 | Letter | Letterer | B (chữ) | Có (đây là cổng **Final**) | Trang |
+| 5 | Review | Editor | — | Có | Chương; **tắt mặc định**, Producer bật thì mới có ô Q42 |
+| 6 | Approved | — | — | — | Mốc cuối, không sinh ô |
+
+Không có công đoạn Layout, Thumbnail hay Dịch trong lưới. Bản dịch đi theo ấn bản ở CF5.
+
+### 3.2 Các bước
+
+| # | Ai | Màn hình | API / lệnh | Kết quả |
+|---|---|---|---|---|
+| 1 | Producer (Editor) | `production?chapter=&tab=grid` (Phân công) | `GET .../task-grid/auto-assign-plan`; `POST /api/chapters/{id}/task-grid/lots` → `AssignStageTaskLotsCommand` `{ Lots[{PipelineStageId, AssigneeUserId, TaskIds, Brief, DueDate}], DryRun, Reassign, ... }` | Giao lô trang cho người đúng vai Series kèm hạn. Sửa brief/hạn: `PATCH .../lots/{lotId}`. Gỡ: `POST .../tasks/unassign`. |
+| 2 | Artist / Letterer | `/my-work` hoặc bàn làm việc | `POST .../task-grid/tasks/{taskId}/start` → `StartStageTaskCommand` | Chỉ người giữ lô. BR-19: mọi công đoạn trước trực tiếp phải `Approved` và không lỗi thời (Ink←Pencil, Color←Ink, Letter←Pencil). |
+| 3 | Artist | `series/:s/artist/desk` (`ArtistDeskView`) | `POST /api/pages/{pageId}/frame-template` → `ApplyFrameTemplateCommand`; gợi ý tách khung `POST /api/pages/{pageId}/split-artwork` (OpenCV trong BE, chỉ trả toạ độ) | Sau Gate 1 phải giữ đúng tập khung của kịch bản. **Thứ tự đọc do BE tính** (`PanelReadingOrder`) theo hướng Series; số client gửi bị bỏ qua (Q54). |
+| 4 | Artist | ArtistDesk | `POST /api/chapters/{c}/pages/{p}/artwork` (multipart, `clientSha256`) | Ảnh theo khung hoặc cả trang, lưu CAS (CF4). |
+| 5 | Artist | ArtistDesk → **Nộp Pencil** | `POST .../task-grid/tasks/submit` `{ TaskIds }` → `SubmitStageTasksCommand` | Xét **theo từng trang** (`ArtworkBlockReasonAsync`): trang có khung, thứ tự đọc > 0 và không trùng, mỗi khung có vị trí, mỗi khung có ảnh hoặc trang có ảnh cả trang, sau khi bị trả thì ảnh phải mới hơn lúc trả. Nộp nhiều trang là tất cả hoặc không, báo mọi trang bị chặn. Mỗi lần nộp tạo `StageTaskSubmission` (bố cục, phiên bản canvas, `scriptVersionId`). |
+| 6 | Editor | CF3 | Duyệt Pencil | Mở song song Ink (nhánh A), Letter (nhánh B) và **bản dịch của trang** (Q41). |
+| 7 | Artist | ArtistDesk | `tasks/submit` cho Ink, Color | Ink/Color không có cổng nên nộp là `Approved`. |
+| 8 | Letterer | `series/:s/letterer/desk?chapter=&page=` (`LettererDeskView`) | `POST /api/pages/{pageId}/elements`, `PUT .../{id}/text|style|position`, `POST .../{id}/overflow-ack` | Bóng thoại là phần tử canvas lưu event stream Marten theo trang. `LetteringWarningRules` cảnh báo `TEXT_OVERFLOW`, `READING_ORDER_MISMATCH`, `OVERLAPS_KEY_ARTWORK_REGION`, `SFX_NEAR_PANEL_EDGE`. |
+| 9 | Letterer | LettererDesk → Nộp | `tasks/submit` | Chặn khi: còn kiểm tra vừa bóng chưa xong, phần tử lệch kịch bản, `TEXT_OVERFLOW` chưa xác nhận kèm lý do, dòng thoại/SFX chưa có phần tử (`LetteringPagesBlockReasonAsync`). |
+| 10 | Editor / Producer | Lưới việc | `POST .../tasks/{taskId}/rollback-to-pencil` `{Reason}`; `POST .../tasks/{taskId}/reopen`; `POST .../tasks/{taskId}/resolve-impact` `{Keep}` | Mở lại Pencil chỉ Editor/Producer, lý do bắt buộc, audit `PENCIL_REOPENED` (TASK-74.1). Ô phía sau bị gắn cờ `IsInputOutdated`, phải xem lại ảnh hưởng (giữ hoặc làm lại), audit `RESOLVE_IMPACT_REVIEW`. |
+
+### 3.3 Nhánh Series AI ảnh (Q45)
+
+Series có `AiImageLevel = DraftPerStep` không sinh lưới ở Gate 1. Editor sinh ảnh trên `series/:s/ai-images` (`EditorAiStudioView`, `CreateAiImageDraftCommand`, `UseAiImageDraftCommand`), nộp `SubmitAiChapterCommand`; Producer duyệt `ReviewAiPageCommand` / `ApproveAllAiPagesCommand`. **Đang đổi:** quyết định 2026-12-09 tách AI sinh ảnh khỏi `trungkien` (nhánh `feature/ai-config-*` gỡ lối vào, `feature/ai-image` giữ tính năng); cả hai chưa merge. Xem 7.2.
+
+### 3.4 Quy tắc chính
+
+- **BR-19:** công đoạn sau chỉ bắt đầu khi công đoạn trước trực tiếp đã duyệt; công đoạn tắt được bỏ qua.
+- **BR-23, BR-31:** người giữ lô mới thao tác; Artist mặc định có quyền đặt chữ trên trang mình.
+- **BR-05, BR-20:** bóng thoại gắn dòng kịch bản; tràn chữ chặn nộp nếu chưa xác nhận.
+- **Q54, TASK-74.2:** một hàm `PanelReadingOrder` cho mọi nơi; `ReaderLayout` không ảnh hưởng sản xuất.
+- **TASK-74.3:** cổng Pencil chỉ xét trang đang nộp, FE chỉ hiện lý do của BE.
+- **BR-27:** mở lại ô đã duyệt gắn cờ ảnh hưởng cho các ô phía sau.
+
+### 3.5 Ngoại lệ
+
+| Tình huống | Phản hồi |
+|---|---|
+| Bắt đầu ô khi công đoạn trước chưa duyệt / đầu vào lỗi thời | 409 kèm lý do |
+| Nộp Pencil thiếu ảnh khung, khung chưa có vị trí | 409 "Khung N chưa có artwork" / "chưa có vị trí", theo từng trang |
+| Nộp lại y nguyên bài cũ | 409 |
+| Thêm/xoá khung, đổi thứ tự trang sau Gate 1 | 409 `SCRIPT_FROZEN` |
+| Artist tự mở lại Pencil đã duyệt | 403 (chỉ Editor/Producer) |
+| Rollback khi ô phía sau đang `UnderReview` hoặc đã duyệt có cổng | 409 |
+
+### 3.6 Sơ đồ
+
+```mermaid
+flowchart TD
+    G1["Gate 1 xong: lưới trang × công đoạn, ô Unassigned"] --> AS["Producer giao lô + hạn<br/>POST task-grid/lots"]
+    AS --> ST["Người nhận bấm bắt đầu<br/>POST tasks/{id}/start, kiểm BR-19"]
+    ST --> PEN["Artist: khung mẫu, tách khung gợi ý,<br/>BE tự tính thứ tự đọc, tải ảnh"]
+    PEN --> SUBP{"Nộp Pencil<br/>POST tasks/submit<br/>xét theo từng trang"}
+    SUBP -->|"409 lý do theo trang"| PEN
+    SUBP -->|"Submitted"| REVP["CF3: Editor duyệt Pencil"]
+    REVP -->|"trả sửa"| PEN
+    REVP -->|"Approved"| SPLIT{"Mở song song"}
+    SPLIT --> INK["Nhánh A: Ink → Color (trang màu)<br/>nộp là Approved"]
+    SPLIT --> LET["Nhánh B: Letterer đặt bóng thoại<br/>Marten stream theo trang"]
+    SPLIT --> TR["Bản dịch của trang mở (CF5)"]
+    LET --> SUBL{"Nộp Letter<br/>chặn tràn chữ chưa xác nhận,<br/>dòng chưa có bóng"}
+    INK --> FIN["CF3: duyệt Final trên ô Letter<br/>cần nhánh A đã nộp"]
+    SUBL --> FIN
+    FIN -->|"lỗi lớp Tranh"| INK
+    FIN -->|"lỗi lớp Chữ"| LET
+    RB["Editor/Producer mở lại Pencil<br/>rollback-to-pencil + lý do"] -.-> PEN
+    RB -.->|"cờ IsInputOutdated"| INK
+```
+
+---
+
+## 4. CF3 — Quality Control
+
+**Mục tiêu.** Duyệt từng trang theo ba cổng (Pencil, Final, bản dịch), trả sửa đúng khung và đúng lớp, không tự duyệt bài mình.
+
+**Vai.** Editor (chính), Producer (dự phòng), Artist, Letterer, Writer (chỉ góp ý ghim).
+
+**Bắt đầu.** Ô có cổng ở `Submitted`.
+**Kết thúc.** Mọi ô trang `Approved`, không còn phiếu `Open`/`Resolved`; nếu bật ô Review chương thì Editor đã xác nhận duyệt chương.
+
+### 4.1 Các bước
+
+| # | Ai | Màn hình | API / lệnh | Kết quả |
+|---|---|---|---|---|
+| 1 | Editor | `/workspaces/:ws/review-queue` (`EditorReviewQueueView`) hoặc tab `review` của chương | `POST .../task-grid/tasks/{taskId}/open-review` → `ClaimStageTaskReviewCommand` | `Submitted → UnderReview`, giữ khoá duyệt. Nhả: `.../release-review`. |
+| 2 | Editor | `chapters/:c/review/:taskId` (`ReviewView`) | — | Xem toàn trang / chỉ tranh / so với bản phác. |
+| 3a | Editor | ReviewView → **Duyệt** | `POST .../tasks/{taskId}/approve` `{SubmissionId}` (hoặc lô `.../tasks/approve`) → `ApproveStageTaskCommand` | Kiểm lần lượt: chương còn sửa được; bài không cũ (409, BR-27); **BR-06** người duyệt ≠ người giữ lô và ≠ người nộp; không bị người khác giữ duyệt; nhánh song song đã nộp (`AwaitingSiblingBranch`); không còn kiểm tra vừa bóng; không còn phiếu mở; không còn dấu AI chưa xem. Qua: `Approved`, phiếu `Resolved → Verified`, mở công đoạn sau. |
+| 3b | Editor | ReviewView → **Yêu cầu sửa** | `POST .../tasks/{taskId}/request-changes` `{ Items[{PanelId, Layer, Comment, Reason, Region?}], ReworkDueDate }` → `RequestStageTaskChangesCommand` | Bắt buộc khung + lớp (`Artwork` / `Lettering`) + nhận xét; vùng khoanh 0..1 tuỳ chọn (Q35, BR-39). Mỗi mục một `ChangeRequest`. Lỗi Tranh về ô cuối nhánh tranh (Ink hoặc Color), lỗi Chữ về ô Letter (Q41). Ô → `ReworkRequired`, `ReworkRound++`, hạn sửa mặc định +2 ngày. |
+| 4 | Artist / Letterer | Bàn làm việc, vùng lỗi hiện đè lên khung | `tasks/submit` | Nộp lại: bài cũ `Superseded`, phiếu `Open → Resolved`. Không đồng ý: `POST /api/chapters/{c}/change-requests/{id}/object` (lý do bắt buộc, phiếu vẫn `Open`). |
+| 5 | Editor / Producer | Phiếu sửa | `.../change-requests/{id}/keep`, `/reject` (người tạo phiếu hoặc Producer) | Đóng phiếu `Rejected` khi lỗi không cần sửa (Q35). |
+| 6 | Editor (Producer dự phòng) | Trang đã duyệt | `POST .../tasks/{taskId}/reopen` `{Reason, PanelIds, Items}` → `ReopenStageTaskCommand` | Mở lại trang đã duyệt trước Gate 3: `Approved → ReworkRequired`, ô phía sau đã chạy gắn cờ lỗi thời, audit `STAGE_TASK_REOPENED` (Q27). |
+| 7 | Producer / Editor / Writer | tab `read` (đọc liền chương) | `POST /api/chapters/{c}/page-comments` | Góp ý ghim theo vị trí ảnh (Q31). |
+| 8 | Editor (Producer dự phòng) | Góp ý ghim | `POST /api/chapters/{c}/page-comments/{commentId}/rework` `{StageTaskId, Reason}` → `ConvertPageCommentToReworkCommand` | Chuyển góp ý thành phiếu sửa (Q48). Chương phải `InProduction`. Writer/Artist/Letterer gọi → 403. |
+| 9 | Editor | tab `read` → **Xác nhận duyệt chương** | `POST .../task-grid/chapter-review/confirm` → `ConfirmChapterReviewCommand` | Chỉ khi có ô Review cấp chương (Producer bật công đoạn Review), mọi trang đã qua Final, ô giao cho đúng Editor đó (Q42). |
+
+### 4.2 Ba cổng duyệt trang (Q41) theo code
+
+| Cổng | Ô | Điều kiện |
+|---|---|---|
+| Duyệt Pencil | Pencil | Bài nộp mới nhất, BR-06, không phiếu mở |
+| Duyệt Final | Letter | Thêm: ô cuối nhánh tranh (Ink/Color) đã `Submitted`/`UnderReview`/`Approved` |
+| Duyệt bản dịch | `PageTranslationReview` của ấn bản | Độc lập với Letter gốc; xem CF5 |
+
+### 4.3 Ngoại lệ
+
+| Tình huống | Phản hồi |
+|---|---|
+| Tự duyệt bài mình nộp hoặc lô mình giữ | Bị từ chối ở BE (BR-06), không chỉ ẩn nút |
+| Duyệt Letter khi nhánh tranh chưa nộp | 409 `AwaitingSiblingBranch` |
+| Trả sửa thiếu khung / lớp / nhận xét, vùng ngoài 0..1 | 400 |
+| Duyệt khi còn phiếu mở | 409 |
+| Duyệt bài đã có bản nộp mới hơn | 409 |
+| Chuyển góp ý ghim khi chương không `InProduction` hoặc góp ý đã chuyển | 409 |
+
+### 4.4 Sơ đồ
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor E as Editor
+    actor A as Artist
+    actor L as Letterer
+    participant FE as ReviewView
+    participant API as TaskGridController
+
+    E->>FE: Mở hàng chờ duyệt, chọn trang
+    FE->>API: POST tasks/{id}/open-review
+    API-->>FE: UnderReview, Editor giữ khoá
+    alt Đạt
+        FE->>API: POST tasks/{id}/approve {SubmissionId}
+        API->>API: BR-06, bài mới nhất, nhánh song song, phiếu mở
+        API-->>FE: Approved, mở công đoạn sau
+    else Cần sửa
+        E->>FE: Chọn khung, lớp, nhận xét, vùng khoanh tuỳ chọn
+        FE->>API: POST tasks/{id}/request-changes {Items}
+        alt Lớp Tranh
+            API-->>A: ChangeRequest Open trên ô Ink hoặc Color
+        else Lớp Chữ
+            API-->>L: ChangeRequest Open trên ô Letter
+        end
+        opt Không đồng ý
+            A->>API: POST change-requests/{id}/object (lý do)
+        end
+        A->>API: POST tasks/submit (bài mới)
+        API-->>E: Phiếu Resolved, ô chờ duyệt lại
+        E->>API: POST tasks/{id}/approve
+        API-->>E: Approved, phiếu Verified
+    end
+    opt Trang đã duyệt có lỗi (trước Gate 3)
+        E->>API: POST tasks/{id}/reopen hoặc page-comments/{c}/rework
+        API-->>A: ReworkRequired, ô sau gắn cờ lỗi thời
+    end
+    opt Ô Review cấp chương được bật
+        E->>API: POST task-grid/chapter-review/confirm
+    end
+```
+
+---
+
+## 5. CF4 — Version Control & Provenance
+
+**Mục tiêu.** Mọi lịch sử chỉ thêm, không sửa; file định danh bằng SHA-256; khôi phục luôn tạo bản mới; truy được AI đã đề xuất gì và ai chấp nhận.
+
+**Vai.** Chạy ngầm cho mọi vai. Producer/Editor xem lịch sử chương; Admin xem audit log.
+
+**Bắt đầu / kết thúc.** Không có điểm bắt đầu riêng: mỗi thao tác ở CF1–CF5 ghi vết trong cùng transaction.
+
+### 5.1 Thành phần theo code
+
+| Thành phần | Code | Quy tắc |
+|---|---|---|
+| Chặn sửa lịch sử | `PanelForgeDbContext.EnforceAppendOnly()` chạy trong `SaveChanges`/`SaveChangesAsync` | Không sửa, không xoá: `ChapterSnapshot`, `SubmittedScriptManifest`, `AuditLog`, `BibleRevisionEvent`, `ConsistencyFindingEvent`. `ScriptVersion` chỉ cho đổi `SubmittedAt/SubmittedById`; `AssetReference` chỉ cho đổi `PanelId`. Ngoại lệ duy nhất: event nháp của bản Bible đang bị xoá (Q53). BR-01, BR-18. |
+| Phiên bản kịch bản | `ScriptVersion` (`VersionNumber`, `ContentHash`, `RowsJson`); `Chapter.FrozenScriptVersionId` | Lưu = commit, nộp = đánh dấu bản đã nộp. Nội dung trùng thì dùng lại bản cũ. Khôi phục: `POST /api/chapters/{id}/script-versions/{v}/restore` (chỉ trước Gate 1). |
+| File tranh (CAS) | `Asset` unique (`WorkspaceId`, `Sha256`); `AssetReference` theo trang/khung/công đoạn | Upload multipart qua BE, server tính lại SHA-256, lệch → 400 (BR-04). Tải lại cùng file chỉ thêm tham chiếu. Khôi phục: `POST /api/chapters/{c}/artwork/{assetReferenceId}/restore` tạo bản n+1 (BR-08). |
+| Canvas trang | Marten, một stream theo trang (`MartenPageRepository`, `PageProjection`) | Phần tử chữ, bóng thoại, lớp dịch. Lịch sử: `GET /api/pages/{id}/history`, `.../compare`, `POST .../versions/{v}/restore`. Phần còn lại dùng EF Core chung transaction. |
+| Bài nộp | `StageTaskSubmission` | Mỗi lần nộp ghi ảnh, bố cục khung, phiên bản canvas, bản kịch bản đã khoá, `AttemptNumber`; bản cũ `Superseded`. |
+| Snapshot | `ChapterSnapshot` (`ManifestJson`, `ManifestHash` SHA-256, `LanguageCode`) | Tạo ở Gate 3 và khi duyệt ấn bản dịch. `GET /api/chapters/{id}/snapshots/{snapshotId}` kiểm lại hash. Xuất file từ chối khi hash lệch. |
+| Bible | `BibleRevisionEvent.EventHash` | Hash từng event (kiểm bằng `HasValidHash()`). |
+| AI | `AiSuggestion` (payload + hash bất biến), `AiSuggestionDecision`, provider/model/`PromptVersion` trên `AiAgentStep` | Chấp nhận đề xuất ghi kịch bản rồi tự lưu `ScriptVersion` (Q29). Truy vết: `GET /api/series/{s}/ai/chapters/{c}/provenance` (Run → Step → Suggestion → Decision → Revision → Snapshot). |
+| Audit | `AuditLog` tự sinh cho mọi thay đổi entity trong `SaveChangesAsync`, cộng các mã nghiệp vụ (`START_CHAPTER_PRODUCTION`, `PENCIL_REOPENED`, `STAGE_TASK_REOPENED`, `SET_EDITION_MONETIZATION`, `STUDIO_BANK_ACCOUNT_CHANGED`...) | Admin: `GET /api/admin/audit-logs`, `.../export` (CSV); FE `admin?tab=audit` (`AdminAuditLogView`). |
+| Khoá kịch bản | `ScriptLayoutLock`, `ScriptLineRules` | Sau Gate 1 kịch bản và bố cục chỉ đọc (Q32). |
+| Đồng thời | `xmin` / `RowVersion`, `expectedVersion` của stream Marten | Lệch phiên bản → 409 (BR-11). |
+
+FE: `ChapterHistoryDrawer` (Producer, Editor), `ChapterProvenanceModal` + `PageHistoryPanel`.
+
+### 5.2 Sơ đồ
+
+```mermaid
+flowchart LR
+    subgraph IN["Thao tác ở CF1-CF5"]
+        S1["Lưu kịch bản"]
+        S2["Tải ảnh tranh"]
+        S3["Đặt bóng thoại"]
+        S4["Nộp ô việc"]
+        S5["Gate 3 / duyệt ấn bản"]
+        S6["Chấp nhận đề xuất AI"]
+    end
+    S1 --> SV["ScriptVersion + ContentHash"]
+    S2 --> CAS["Asset (workspace, sha256)<br/>+ AssetReference"]
+    S3 --> MT["Marten stream theo trang"]
+    S4 --> SUB["StageTaskSubmission<br/>bản cũ Superseded"]
+    S5 --> SNAP["ChapterSnapshot + ManifestHash"]
+    S6 --> AI["AiSuggestion + Decision<br/>→ ScriptVersion mới"]
+    SV --> GUARD{"EnforceAppendOnly<br/>trong SaveChanges"}
+    SNAP --> GUARD
+    CAS --> GUARD
+    GUARD -->|"sửa hoặc xoá lịch sử"| ERR["Exception, huỷ transaction"]
+    GUARD -->|"thêm mới"| AUD["AuditLog cùng transaction"]
+    RES["Khôi phục bản cũ"] -->|"luôn tạo bản n+1"| SV
+    RES --> CAS
+    RES --> MT
+```
+
+---
+
+## 6. CF5 — Approval, Release & Export
+
+**Mục tiêu.** Duyệt khoá chương, bàn giao cho Publisher, làm ấn bản dịch, đặt giá, phát hành, xuất file, để độc giả mua và đọc; tiền về đúng tài khoản.
+
+**Vai.** Producer, Editor, Letterer (dịch), Publisher, Reader, Admin.
+
+**Bắt đầu.** Chương `InProduction`, mọi ô `Approved`.
+**Kết thúc.** Ấn bản `Published`; độc giả có `ChapterEntitlement` và đọc trang trả phí; giao dịch `Approved`.
+
+### 6.1 Các bước
+
+| # | Ai | Màn hình | API / lệnh | Kết quả |
+|---|---|---|---|---|
+| 1 | Producer | `production?chapter=&tab=postproduction` → Kiểm tra trước | `GET /api/chapters/{id}/lock-gate` → `GetChapterLockGateQuery` | Danh sách chặn / cảnh báo (6.2). |
+| 2 | Producer | **Duyệt chương** | `POST /api/chapters/{id}/approve` `[Producer]` → `ApproveChapterCommand` | Khoá dòng chương, chạy kiểm tra nhất quán, `ChapterLockGate`. Qua: `ChapterApproved`, `ChapterSnapshot` + `ManifestHash`, ấn bản gốc `vi` → `Approved` (D5), báo ê-kíp. |
+| 3 | Producer | Link xem thử (`PreviewLinksModal`) | `POST /api/chapters/{id}/preview-links` (email, 1–720 giờ, mặc định 72) | Chỉ lưu hash token. Người nhận mở `/review/invite/:token` (`PublicPreviewView`), ảnh phủ watermark chữ "Bản xem thử – email – không chia sẻ" bằng lớp CSS/SVG. Thu hồi: `.../{linkId}/revoke`. |
+| 4 | Producer | **Bàn giao Publisher** | `POST /api/chapters/{id}/hand-off` → `HandOffChapterCommand` | Cần `ChapterApproved`; `IsHandedOff = true`, báo Publisher. Lần 2 → 409. |
+| 5 | Producer | tab `translations` | `POST /api/chapters/{id}/editions/open` `{ items[{LanguageCode, AssigneeUserId, DueDate}] }` → `OpenEditionsCommand` | Mở nhiều ngôn ngữ (`en`, `ja`) một lần, tất cả hoặc không, lỗi trả theo từng ngôn ngữ (Q49). Chia trang: `PUT .../editions/{lang}/pages/assignee`. |
+| 6 | Letterer | `letterer/desk?chapter=&page=&lang=` | `PUT /api/pages/{p}/translations/{lang}/elements/{id}`; `POST .../editions/{lang}/pages/{pageId}/submit` → `SubmitPageTranslationCommand` | Bản dịch mở ngay khi Pencil trang được duyệt (Q41). Gợi ý dịch AI chỉ điền sẵn (Q30). |
+| 7 | Editor (Producer) | Duyệt bản dịch trang | `POST .../editions/{lang}/pages/{pageId}/review` → `ReviewPageTranslationCommand` | `Approved` hoặc `ReworkRequired` (phải chỉ bóng dịch cần sửa). |
+| 8 | Editor | Duyệt ấn bản | `POST .../editions/{lang}/review` → `ReviewEditionCommand` | `InReview → EditorApproved`; BR-06 người duyệt ≠ người dịch. |
+| 9 | Producer | Nghiệm thu ấn bản | `POST .../editions/{lang}/approve` → `ApproveEditionCommand` | Cần `EditorApproved`, mọi trang dịch `Approved`, mọi trang gốc qua Final. Tạo snapshot theo ngôn ngữ → `Approved`. Giao cho Publisher: `.../editions/{lang}/hand-over`. |
+| 10 | Publisher | `series/:s/chapters/:c/publishing` (`PublisherChapterManageView`) | `PUT /api/publisher/chapters/{c}/editions/{lang}/monetization` → `SetEditionMonetizationCommand` | Free (giá 0) hoặc trả phí 1.000–1.000.000đ, `0 ≤ trang xem thử < số trang`. Đổi trên ấn bản đã phát hành cần lý do. Audit `SET_EDITION_MONETIZATION`. Trả lại cho Producer: `.../send-back` (lý do). |
+| 11 | Publisher | Như trên → Phát hành ngay / Hẹn giờ | `POST /api/chapters/{id}/editions/{lang}/publish` hoặc `/schedule` → `PublishEditionCommand` | `EditionMonetizationGate` chặn khi chưa đặt giá (D4). `Approved → Published`, `PublishedAt` tương lai = hẹn giờ (catalog ẩn tới giờ). |
+| 12 | Producer (Editor chỉ JSON) | Xuất bản → Xuất file (`ChapterExportPanel`) | `POST /api/chapters/{c}/exports` → `CreateExportJobCommand`; `GET .../exports/{jobId}/file` | `PDF`, `CBZ` (kèm `ComicInfo.xml`), `WEBTOON`, `PAGE_IMAGES`, `OPEN_JSON`; `ExportWorker` chạy nền. Cần chương đã duyệt/phát hành và `ManifestHash` khớp. |
+| 13 | Reader / khách | `/catalog`, `/catalog/series/:id`, `/catalog/read/:chapterId` (công khai); mobile `explore`, `comic_reader_page` | `GET /api/catalog/series`, `.../chapters/{id}`, `.../chapters/{id}/pages/{pageId}/image?lang=` | `ChapterReadAccess`: trang khoá → 403 `CHAPTER_LOCKED`; ngôn ngữ chưa phát hành → 404 `EDITION_NOT_PUBLISHED`, không rơi về ngôn ngữ gốc (D9b). Khách bấm đăng nhập → `/login?redirect=...` rồi quay lại đúng trang. |
+| 14 | Reader | `/catalog/wallet` (cần đăng nhập), mobile `wallet_topup_dialog` | `POST /api/wallet/topup` → `CreateTopupCommand` (1.000–50.000.000đ, mục đích `Topup` hoặc `ChapterUnlock`) | Tạo giao dịch `Pending` + mã VietQR. Nạp Ví luôn về tài khoản nền tảng. Đơn mở khoá trả thẳng qua VietQR về **tài khoản Studio** nếu Studio đã khai (Q52), không thì về nền tảng. |
+| 15 | SePay | — | `POST /api/payments/sepay/webhook` (`Authorization: Apikey`) → `ProcessSePayWebhookCommand` | Khớp mã đơn `PF…`, tài khoản nhận, số tiền → `Approved`; không khớp → giữ `Pending`. Chống gửi lặp. |
+| 16 | Producer / Admin | `/workspaces/:ws/revenue/payments` (`StudioPaymentsView`); Admin tab Thanh toán | `POST /api/workspaces/{ws}/payments/{txId}/approve|reject`; `POST /api/platform/payments/{txId}/approve|reject` | Đối soát tay theo nơi tiền về: tiền vào tài khoản Studio → Producer/Owner; gói Studio và tài nguyên → Admin (Q52). |
+| 17 | Reader | Mở khoá chương | `POST /api/wallet/unlock-chapter` → `UnlockChapterCommand` | Trừ Ví theo giá server, chống mở trùng, giá đổi → 409 `PRICE_CHANGED`. Tạo `ChapterEntitlement` cho đúng ngôn ngữ. |
+| 18 | Producer / Publisher | `/workspaces/:ws/revenue`, `.../revenue/readers`, `series/:s/revenue` | `GET /api/publisher/revenue` (+ `/timeseries`), `GET /api/workspaces/{id}/reader-stats/timeseries`, `.../studio-sales` | Lượt đọc (heartbeat `POST /api/catalog/chapters/{id}/read-heartbeat`), doanh thu tách theo ngôn ngữ và nơi tiền về. |
+
+Producer khai tài khoản nhận tiền Studio: `PUT /api/workspaces/{ws}/payments/bank-account` → `UpdateStudioBankAccountCommand` (chỉ Producer, bắt buộc 2FA, lưu thêm dòng mới, audit `STUDIO_BANK_ACCOUNT_CHANGED` chỉ 4 số cuối). Publisher chỉ xem.
+
+### 6.2 Gate 3 — `ChapterLockGate`
+
+| Loại | Mã |
+|---|---|
+| Chặn | `NO_PAGES`, `TASK_GRID_NOT_APPROVED`, `OPEN_CHANGE_REQUESTS` (Open hoặc Resolved), `BLOCKING_FINDINGS`, `IMPACT_FLAGS` (ô gắn cờ lỗi thời) |
+| Chặn, chỉ Series AI ảnh | `AI_CHAPTER_NOT_SUBMITTED`, `AI_PAGES_NOT_APPROVED` |
+| Cảnh báo | `PAGES_WITHOUT_WORK`, `SCRIPT_NOT_FROZEN`, `PENDING_AI_SUGGESTIONS` |
+
+### 6.3 Quy tắc chính
+
+- **D1, Q10, BR-34:** xuất bản thuộc ấn bản ngôn ngữ; Chapter dừng ở `ChapterApproved`, bàn giao là sự kiện.
+- **D5, Q14:** ấn bản gốc `Approved` ngay ở Gate 3; ấn bản dịch `Draft → InReview → EditorApproved → Approved → Published`.
+- **D4, BR-33:** phải đặt Free/Trả phí trước khi phát hành; tiền VNĐ, không token.
+- **D9b:** mua ngôn ngữ nào đọc ngôn ngữ đó, không fallback.
+- **Q44, BR-32:** Publisher thao tác trong Studio mình; mọi thao tác sản xuất → 403.
+- **Q52:** tiền mở khoá về tài khoản Studio nếu có; đối soát theo nơi tiền về.
+- **BR-09:** ảnh gốc qua link ký ngắn hạn; link xem thử gắn email, có watermark.
+- **Mở lại chương:** `POST /api/chapters/{id}/reopen` chỉ Producer, cần lý do, `ChapterApproved → InProduction`; ấn bản chưa phát hành về `Draft`, link xem thử bị thu hồi. Chương `HandedOffAndPublished` không mở lại được. Lưu trữ: `.../archive` / `.../restore` (D3).
+
+### 6.4 Ngoại lệ
+
+| Tình huống | Phản hồi |
+|---|---|
+| Duyệt chương khi còn ô chưa duyệt / phiếu mở / cờ lỗi thời | 409 kèm mã chặn đầu tiên |
+| Bàn giao lần 2 | 409 |
+| Mở nhiều ngôn ngữ, 1 ngôn ngữ lỗi | Không ngôn ngữ nào được mở, lỗi theo từng ngôn ngữ |
+| Phát hành khi chưa đặt giá / giá sai | `MissingPricing` / `InvalidPrice` / `InvalidPreview` |
+| Đọc trang khoá / ngôn ngữ chưa phát hành | 403 `CHAPTER_LOCKED` / 404 `EDITION_NOT_PUBLISHED` |
+| Mở khoá khi giá vừa đổi / thiếu tiền | 409 `PRICE_CHANGED` / yêu cầu nạp Ví |
+| Webhook không khớp đơn | Giao dịch giữ `Pending`, đối soát tay (xem lệch L12) |
+| Xuất file khi hash snapshot lệch | Từ chối |
+| Lưu trữ chương đã phát hành | 409 |
+
+### 6.5 Sơ đồ
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor P as Producer
+    actor E as Editor
+    actor L as Letterer
+    actor Pub as Publisher
+    actor R as Reader
+    participant API as BE API
+    participant Pay as SePay / VietQR
+
+    P->>API: GET /api/chapters/{id}/lock-gate
+    P->>API: POST /api/chapters/{id}/approve
+    alt Còn mã chặn
+        API-->>P: 409 TASK_GRID_NOT_APPROVED / OPEN_CHANGE_REQUESTS / IMPACT_FLAGS
+    else Qua Gate 3
+        API->>API: ChapterApproved, ChapterSnapshot + ManifestHash, ấn bản vi Approved
+        API-->>P: 200
+    end
+    opt Link xem thử
+        P->>API: POST /api/chapters/{id}/preview-links (email, hạn)
+    end
+    P->>API: POST /api/chapters/{id}/hand-off
+    API-->>Pub: Thông báo chương đã bàn giao
+
+    P->>API: POST /api/chapters/{id}/editions/open (en, ja)
+    L->>API: POST editions/{lang}/pages/{p}/submit
+    E->>API: POST editions/{lang}/pages/{p}/review
+    E->>API: POST editions/{lang}/review
+    P->>API: POST editions/{lang}/approve
+    API->>API: Snapshot theo ngôn ngữ, ấn bản Approved
+
+    Pub->>API: PUT /api/publisher/chapters/{c}/editions/{lang}/monetization
+    Pub->>API: POST /api/chapters/{id}/editions/{lang}/publish hoặc /schedule
+    API-->>R: Ấn bản Published xuất hiện ở catalog
+
+    R->>API: GET /api/catalog/chapters/{id}/pages/{p}/image?lang=vi
+    API-->>R: 403 CHAPTER_LOCKED với trang ngoài phần xem thử
+    alt Đủ số dư Ví
+        R->>API: POST /api/wallet/unlock-chapter {ExpectedPriceVnd}
+        API-->>R: Entitlement, đọc tiếp
+    else Thanh toán VietQR
+        R->>API: POST /api/wallet/topup
+        API-->>R: Mã QR (tài khoản Studio nếu đã khai, không thì nền tảng)
+        R->>Pay: Chuyển khoản
+        Pay->>API: POST /api/payments/sepay/webhook
+        API->>API: Khớp mã đơn, tài khoản, số tiền
+        alt Không khớp
+            API-->>P: Pending, Producer hoặc Admin đối soát tay
+        end
+    end
+    P->>API: POST /api/chapters/{c}/exports (PDF, CBZ, WEBTOON, OPEN_JSON)
+```
+
+---
+
+## 7. Phần dùng chung giữa các flow
+
+### 7.1 Việc của tôi (CF6 cũ, cửa vào CF2/CF3)
+
+`/my-work` (`MyWorkHubView`) gọi `GET /api/me/work` (`GetMyWorkQuery`), gom việc của mọi Studio người đó tham gia: lô việc, hàng chờ duyệt, kịch bản, ô việc Bible (TASK-44.2). Bấm thẻ mở thẳng bàn làm việc; ô việc chuyển `Assigned → InProgress` qua `StartStageTaskCommand`.
+
+### 7.2 Cấu hình AI (Admin) — ảnh hưởng CF1, CF2, CF5
+
+Theo code trên `trungkien`:
+
+- Admin khai API ở một bảng `AiProviderCredential` (Gemini, OpenAI) và đặt tuyến `AiRoute` cho ba chức năng `Text`, `Image`, `Translation`: một API chính, tối đa một dự phòng (Q50, TASK-61). Route: `GET/POST /api/admin/ai-providers`, `PUT/DELETE .../{id}`, `POST .../{id}/test`, `GET /api/admin/ai-routes`, `PUT .../{capability}`, `PUT .../{capability}/enabled`. FE `AIConfigurationView` + `ai-config/`.
+- Chưa có tuyến → 503 `AI_NOT_CONFIGURED`; chính và dự phòng cùng lỗi → `AI_PROVIDERS_UNAVAILABLE`; tuyến tắt → 403 `AI_DISABLED`.
+- Hạn mức AI của Studio (`WorkspaceAiConfig`) do Admin sửa qua `PUT /api/admin/workspaces/{id}/ai-config`; Producer gọi `PUT /api/workspaces/{id}/ai-config` → 403. Token chia theo Studio từ `StudioResourcePool`.
+- Token trong gói Studio chỉ dành cho AI kịch bản; AI dịch và AI ảnh không định giá (Q51).
+
+**Đang đổi (quyết định Admin/Producer 2026-12-09, nhánh `feature/ai-config-be` `43c7b268` và `feature/ai-config-fe` `0343ce26`, chưa merge vào `trungkien`):** bỏ bật/tắt AI theo Studio; các Studio của một chủ dùng chung kho token; gỡ ô ép vừa bóng (`EnforceBalloonFit`) khỏi cấu hình dịch của Producer; từ cấm giữ ở cấp Studio; AI sinh ảnh tách sang nhánh `feature/ai-image`. Khi các nhánh này merge, mục này và mục 3.3 cần cập nhật.
+
+### 7.3 Bảo mật đường dẫn (TASK-63, TASK-66)
+
+- `RequireWorkspaceRoleFilter` tìm Studio từ `workspaceId` / `id` / `seriesId` / `chapterId` / `pageId` trên route rồi kiểm thành viên và vai; `RequireStudioPublisherAttribute` làm tương tự cho Publisher (kể cả `editionId`). Handler kiểm đối tượng con thuộc đúng đối tượng cha trên route (chặn IDOR).
+- Không đưa id người dùng lên URL: dùng `api/me/...`, `api/users/me/...`.
+- Reader: `/`, `/catalog`, `/catalog/series/:id`, `/catalog/read/:chapterId`, `/catalog/pricing`, `/review/invite/:token` là công khai; `/catalog/wallet`, `library`, `profile`, `notifications` cần đăng nhập và quay lại đúng trang sau đăng nhập.
+
+---
+
+## 8. Điểm lệch giữa spec và code
+
+Phát hiện khi viết lại tài liệu này (2026-12-09). Cột "Đề xuất" chỉ là gợi ý, chưa ai chốt.
+
+| # | Spec ghi | Code `trungkien` | Đề xuất |
+|---|---|---|---|
+| L1 | D5/Q14: đổi `EditorApproved` thành `Reviewed` | `EditionStatus.EditorApproved` vẫn dùng | Sửa spec theo code hoặc đổi tên enum |
+| L2 | Q21(1): Gửi duyệt kịch bản chỉ thành công khi Bible chương đã đủ | Nộp chỉ cảnh báo; chặn cứng ở Gate 1 | Ghi rõ trong spec là chặn ở Gate 1 |
+| L3 | BR-27(1): Artist tự quay Ink về Pencil | Chỉ Editor/Producer mở lại Pencil (TASK-74.1, Kiên chốt 2026-12-09) | Sửa BR-27(1) |
+| L4 | BR-09: link xem thử tối đa 72 giờ | 1–720 giờ, mặc định 72 | Chốt một con số |
+| L5 | Q2/BR-39: mỗi khung một `ChangeRequest` | Mỗi mục trả sửa một phiếu, không gộp khi trùng khung | Chấp nhận hoặc thêm gộp theo khung |
+| L6 | Q42: Bảng việc có cột Duyệt cả chương | Công đoạn Review cấp chương **tắt mặc định** trong `SeriesPipelineFactory` | Quyết định bật mặc định hay giữ tuỳ Producer |
+| L7 | "EditionSnapshot" (sơ đồ cũ, Q28) | Không có class riêng, dùng `ChapterSnapshot` có `LanguageCode` | Sửa tên trong spec |
+| L8 | Chuỗi hash sự kiện Bible | `EventHash` theo từng event, không nối chuỗi | Sửa chữ "chuỗi" trong spec |
+| L9 | BR-02 & BR-10: lưu `promptHash`; `AiSuggestionDecision` append-only | Lưu `PromptVersion` trên `AiAgentStep`; `AiSuggestionDecision` không nằm trong `EnforceAppendOnly` | Thêm vào danh sách chặn hoặc sửa spec |
+| L10 | Q25/Q29: `ContentRevision` không còn dùng cho kịch bản | Chấp nhận đề xuất AI vẫn tạo `ContentRevision` rồi mới ghi `ScriptVersion` | Rà khi gỡ Scene (GĐ4 cũng đụng `content_revisions`) |
+| L11 | BR-04, sơ đồ cũ: upload qua pre-signed URL thẳng lên R2 | Upload multipart qua BE | Sửa sơ đồ kiến trúc storage |
+| L12 | Q52: tiền vào tài khoản nền tảng do Admin đối soát | Đối soát tay Admin chỉ nhận `StudioPackage`/`StudioResources`; đơn **Nạp Ví** và mở khoá trả vào tài khoản nền tảng **không ai duyệt tay được**, chỉ dựa vào SePay | Lỗi nghiệp vụ, nên mở task |
+| L13 | Q50: bảng API gồm Gemini, Cloudflare, OpenAI | Chỉ Gemini, OpenAI | Sửa spec |
+| L14 | Q44: bỏ `SystemRole.Publisher` | Một số route Publisher vẫn dùng `[Authorize(Roles="Publisher")]` cùng `[RequireStudioPublisher]` | Kiểm lại claim còn được cấp không |
+| L15 | Quyết định Admin/Producer cấu hình AI 2026-12-09 | Chưa ghi vào nhật ký quyết định của spec (sau Q54 chưa có); code chưa merge | Thêm mục Q55 khi merge |
+| L16 | Brief ghi "từ cấm giữ ở cấp Studio" | Nhánh `feature/ai-config-fe` gỡ ô từ cấm của Studio (`ImageBlockedTerms` ở cấp Studio) | Cần Kiên xác nhận ý định trước khi merge |
+| L17 | Q45: Series AI ảnh dùng `ChapterLockGate` riêng | Có, nhưng `/task-grid/generate` gọi tay trên Series AI có thể vẫn sinh ô (chưa kiểm) | Kiểm khi tách AI ảnh |
+| L18 | D13 (TASK-74.4): gỡ hẳn Scene | `Scene.cs`, `ScenesController` vẫn còn trên `trungkien`; GĐ4 đang làm ở sandbox `scene-gd4` | Đang đổi |
+| L19 | Code chết | `SubmitScriptCommand` cũ (`FreezeScriptCommands.cs`) không controller nào gọi | Dọn ở task dọn code |
+
+---
+
+## 9. Đang đổi (chưa merge vào `trungkien` ngày 2026-12-09)
+
+| Thay đổi | Task / nhánh | Ảnh hưởng tài liệu |
+|---|---|---|
+| Gỡ hẳn Scene khỏi BE, FE, DB; `ScriptLine` gắn thẳng chương, `content_revisions` đánh số theo chương | TASK-74.4 (GĐ4), sandbox `panelforge-agent-scene-gd4` | CF1 bước 7, CF4 (bảng append-only, provenance `?sceneId=`) |
+| Admin/Producer cấu hình AI: bỏ bật/tắt AI Studio, kho token chung, gỡ ép vừa bóng | `feature/ai-config-be`, `feature/ai-config-fe` | Mục 7.2, CF1 bước 5 (`AI_DISABLED`) |
+| Tách AI sinh ảnh khỏi `trungkien` | `feature/ai-image` | Mục 3.3, Gate 3 mã AI |
