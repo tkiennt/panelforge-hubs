@@ -203,7 +203,7 @@ PanelForge_FA26SE251/
 **Được đặt:**
 - Entity/Aggregate có **hành vi**: `chapter.Approve(...)`, `chapter.StartProduction(...)`, `page.AddElement(...)`, `bibleEntry.AddRevision(...)`.
 - Invariant của Business Rule, ví dụ:
-  - D2 (Master Spec §1.2): cây Series → Chapter → Page → Panel → Content; mỗi Chương có một Scene mặc định ẩn, `scene_id` giữ NOT NULL.
+  - Q55 (Master Spec §1.2): cây Series → Chapter → Page → Panel → Content; không có Scene, dòng kịch bản gắn thẳng Chương (`script_lines.chapter_id`).
   - BR-05: mỗi ScriptLine gắn tối đa một text Element.
   - BR-12: không sửa nội dung khi Chapter đang `ChapterApproved` / `Published` (phải Reopen kèm lý do).
 - Enum, Domain Event, Value Object, DomainException.

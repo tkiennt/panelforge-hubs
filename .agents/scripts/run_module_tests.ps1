@@ -73,10 +73,10 @@ $MobileRoot = Join-Path $WorkspaceRoot "panelforge-mobile"
 $ModuleMatrix = @{
     "script" = @{
         Name = "01_SCRIPT (Kịch bản & Lời thoại)"
-        Description = "Script editor, ScriptLines, Dialogue, Scenes, Refreeze, Story Flow"
+        Description = "Script editor, ScriptLines, Dialogue, Refreeze, Story Flow"
         RelatedModules = @("bible", "assignment")
         Backend = @{
-            DirectFilter = "FullyQualifiedName~Application.ScriptLines|FullyQualifiedName~Application.Scenes"
+            DirectFilter = "FullyQualifiedName~Application.ScriptLines"
             RelatedFilter = "FullyQualifiedName~Application.Bible|FullyQualifiedName~Application.Assignments"
         }
         Frontend = @{

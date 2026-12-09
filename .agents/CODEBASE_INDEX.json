@@ -103,12 +103,12 @@
       "mobile": null
     },
     "script": {
-      "description": "Scenes, script lines, dialogue parsing, script freezing and approvals",
-      "endpoints": ["/api/scenes", "/api/scriptlines"],
+      "description": "Chapter script lines (no Scene since 2026-12-09), dialogue parsing, script freezing and approvals",
+      "endpoints": ["/api/chapters/{chapterId}/script", "/api/chapters/{chapterId}/script-lines", "/api/chapters/{chapterId}/script-versions"],
       "backend": {
-        "controller": "PanelForge_FA26SE251/src/PanelForge.API/Controllers/ScenesController.cs",
+        "controller": "PanelForge_FA26SE251/src/PanelForge.API/Controllers/ChaptersController.cs",
         "cqrs_folder": "PanelForge_FA26SE251/src/PanelForge.Application/Features/ScriptLines",
-        "entities": ["PanelForge_FA26SE251/src/PanelForge.Domain/Entities/Content/Scene.cs", "PanelForge_FA26SE251/src/PanelForge.Domain/Entities/Content/ScriptLine.cs"]
+        "entities": ["PanelForge_FA26SE251/src/PanelForge.Domain/Entities/Content/ScriptLine.cs"]
       },
       "frontend": {
         "services": ["panelforge-fe/src/services/scriptLine.service.ts"],

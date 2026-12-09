@@ -45,7 +45,7 @@
 | M0-04 | Marten Event Store cho thay đổi canvas (append-only) | ✅ | `Infrastructure/Persistence/EventStore/MartenPageRepository.cs`, `Page.Apply(IDomainEvent)` |
 | M0-05 | Máy trạng thái Chương 4 bước (`PreProduction → InProduction → ChapterApproved → HandedOffAndPublished`, Reopen) | 🟡 | `Domain/Enums/ChapterStatus.cs` = `InProduction, Approved, Locked, Published`. Thiếu `PreProduction`, `HandedOff`; `Locked` dư so với spec |
 | M0-06 | Thứ tự Page bằng LexoRank | 🟡 | BE dùng `Page.PageNumber:int` + `ReorderPageCommand`; LexoRank chỉ có ở FE offline `panelforge-fe/src/db/schema.ts:157` |
-| M0-07 | Bỏ Scene khỏi luồng soạn thảo (D2: Scene mặc định ẩn mỗi chương, `scene_id` giữ NOT NULL) | 🟡 | `Panel.SceneId` đã nullable ✅; `ScriptLine.SceneId` giữ bắt buộc theo D2. Còn thiếu: tự tạo Scene mặc định khi tạo chương + ẩn Scene trên UI → task SCR-05 của [01_SCRIPT_PLAN.md](plans/01_SCRIPT_PLAN.md) |
+| M0-07 | Bỏ Scene khỏi luồng soạn thảo (Q55, thay D2) | ✅ | 2026-12-09 TASK-74.4: gỡ hẳn Scene ở BE, FE, DB; dòng kịch bản gắn Chương, migration `20261209090904_RemoveScenesMoveToChapter` |
 | M0-08 | Audit log transactional cho mọi đổi trạng thái (BR-18) | ✅ | `Infrastructure/Persistence/PanelForgeDbContext.cs` `SaveChangesAsync` tự ghi `AuditLog` (CREATE/UPDATE/DELETE + changesJson) cho mọi entity EF trong cùng transaction. Thao tác cần lý do (vd Unfreeze) ghi thêm bản audit nghiệp vụ |
 | M0-09 | SignalR cho Kanban / cảnh báo liên đới realtime | ❌ | Chỉ có `API/Hubs/AiStreamHub.cs` (AI streaming); không có hub production theo `ChapterId/PageId` |
 | M0-10 | BoundingBox native PostgreSQL `box` + GiST | ❌ | `Panel.BoundingBox` là `string` JSON; giao thoa tính trong C# là đủ cho MVP (ưu tiên thấp) |
