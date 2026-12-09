@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-08T05:41:42Z'
-updated_date: '2026-12-08T16:49:31Z'
+updated_date: '2026-12-09T15:09:45Z'
 labels:
   - be
   - fe
@@ -106,4 +106,6 @@ Còn: test chuyển dự phòng tuyến Chữ (AIP-09); chạy migration AddAiRo
 2026-12-08 Chỉ còn Gemini + OpenAI (Kiên: Gemini chính, OpenAI phụ). Gỡ Cloudflare (validator, model picker, endpoint GetAiProviderModels, seed ảnh, Account ID). Thêm OpenAiImageGenerator (images/generations, images/edits multipart) để OpenAI làm dự phòng tuyến Ảnh. Sửa dự phòng chậm: API chính có dự phòng không retry, 429 cooldown bỏ qua ngay; dịch lỗi tạm thời sang dự phòng ngay. Sửa ghi sổ IsRouteFallback khi API dự phòng được đẩy lên. BE 6976d5e9, FE 12a2eb69, merge cục bộ trungkien, chưa push. Test lọc 573/573 + 286/286, FE 16/16. Còn: Admin đặt tuyến deploy Gemini chính + OpenAI dự phòng (model ảnh OpenAI vd gpt-image-2), xoá API Cloudflare cũ; mã lỗi moderation của OpenAI chưa đối chiếu thật; chạy migration AddAiRoutes trên DB deploy.
 
 2026-12-08 Admin tắt được sinh ảnh AI (Kiên): ai_routes.is_enabled + PUT /api/admin/ai-routes/{capability}/enabled. Tuyến tắt → 403 AI_DISABLED cho nháp panel, nháp Bible, nháp đang chờ; giữ API đã chọn. SeriesDetailDto.AiImageDisabledByAdmin: khoá công tắc AI ảnh của Series (Producer), AI Studio của Editor về trạng thái tắt, màn Ảnh AI Producer hiện thông báo. BE 64c5b69e (merge 72ab6bc4), FE 85017449 (merge bcb63652), chưa push. Migration AddAiRouteIsEnabled cần chạy trên DB deploy.
+
+2026-12-09 Kiểm tra luồng cấu hình AI (lỗi 503 AI_NOT_CONFIGURED khi gợi ý dịch AI). Nguyên nhân: AddAiRoutes không điền ai_routes. Kiên chốt và đã làm: bỏ công tắc AI theo Studio; Producer chỉ chia dung lượng, token dùng chung kho của chủ (sửa D12); bỏ ép vừa bóng (sửa Q6, AC #8); cài đặt AI Producer gom vào mục AI và dịch ở Cài đặt Series, khoá lựa chọn AI khi tuyến Dịch chưa đặt/tắt; câu lỗi song ngữ dùng 'Admin'; tách sinh ảnh AI sang nhánh feature/ai-image (cách A). Migration SplitAiImageAndShareTokenPool: thêm studio_resource_pools.used_tokens, sao lưu mức AI ảnh vào series_ai_image_backup rồi đưa Series về Off, dồn token về kho, Studio trong kho thành trả trước quota 0, điền ai_routes từ cấu hình cũ (ON CONFLICT DO NOTHING). Thử trên DB cục bộ rồi rollback: 8 Series sao lưu, 10 về Off, Text và Translation được điền OpenAI, Ảnh trống. BE fbc03f23, 43c7b268 (merge abd5ffe3); FE 0343ce26, 6efb8605 (merge 31c569ca). feature/ai-image BE a464dfcc (RestoreSeriesAiImageLevels), FE fcb051ab: chưa merge, chờ Kiên. Chưa push. Còn: deploy cần credential mặc định Chữ/Dịch để migration điền tuyến, không có thì Admin đặt tay ở tab Tuyến; 4 chương InProduction của Series AI chưa có phân công, cần giao Artist.
 <!-- SECTION:NOTES:END -->
