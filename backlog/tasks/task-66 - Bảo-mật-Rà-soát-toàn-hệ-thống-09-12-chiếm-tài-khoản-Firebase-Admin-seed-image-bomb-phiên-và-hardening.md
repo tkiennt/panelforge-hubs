@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-09T03:22:22Z'
-updated_date: '2026-12-09T03:50:42Z'
+updated_date: '2026-12-09T05:28:42Z'
 labels:
   - security
   - be
@@ -83,4 +83,8 @@ BE trong worktree sec-g1, merge local trungkien, không push.
 Test: 860 pass (Auth, Logout, Admin, Assets, Users, Bible, Consistency, Series, Workspaces, Chapters, Publisher, Exports, ImagePixelLimit). Lỗi còn lại không do thay đổi này: EditionBalloonChangeRequestTests (đã lỗi từ trước), HttpPipelineTests cần Postgres cục bộ (worktree không có chuỗi kết nối, 28P01) — chưa chạy được.
 
 Còn lại: mục 2 Admin seed trên dev chờ Kiên chọn; nhóm 2 hardening (5, 8–11, 13, 15, 16) chưa làm; việc vận hành (14 khoá SePay riêng, giới hạn Firebase API key theo referrer, kiểm provider Firebase) do Kiên tự làm.
+
+09/12 phiên public-routes (Kiên yêu cầu rà đường dẫn công khai sau đợt siết quyền): chạy thật bằng Playwright cô lập chưa đăng nhập — catalog, 'Truyện theo Studio', bảng giá gói Studio, trang series, chương miễn phí đều mở được; /api/catalog/* 200 cả khi cookie pf_access hỏng; Ví, thư viện, mở khoá, mua gói trả 401. Đợt siết quyền không chặn nhầm khách. Lỗi FE đã sửa (mục 16 một phần): ?redirect= sau đăng nhập bị bỏ (nay quay lại đúng trang, chỉ nhận đường dẫn nội bộ, chặn //host và /\host); đăng xuất ở trang riêng tư bật hộp đăng nhập thay vì về trang chủ. Thêm test: BE PublicReaderEndpointContractTests (chiều ngược của ratchet) + 2 test HTTP trong HttpPipelineTests (cần Postgres cục bộ, máy này sai mật khẩu nên chưa chạy, đã kiểm bằng curl); FE routes.public.test.tsx, AuthLayout.redirect.test.tsx. BE merge local trungkien cd11af3f.
+
+FE merge local trungkien ab44d2e9 (fix 17445506), không push. Đã kiểm lại trên app chạy: Reader đăng nhập từ /login?redirect=/catalog/series/<id> quay về đúng trang series; đăng xuất ở /catalog/profile về / không bật hộp đăng nhập; sau đó khách vào /catalog/wallet vẫn được mời đăng nhập. Test FE: routes.public + AuthLayout.redirect xanh. Lỗi cũ không do việc này: PublicPreviewView.test chờ chữ 'RTL: Phải qua Trái' (locale đã đổi chữ thường), routes.producer.test 'opens the selected chapter in the existing desk' hết giờ cả trên trungkien gốc; typecheck đỏ ở SeriesBibleView.test.tsx (subtitleInput) do commit bible của phiên khác.
 <!-- SECTION:NOTES:END -->
