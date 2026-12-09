@@ -80,10 +80,13 @@
 - [x] [BE] `StartChapterProductionCommand` nhận `StageAssignments` (công đoạn, người, dải trang, hạn) thay cho `PageAssignments` chung; đường cũ vẫn chạy. Công đoạn cấp chương bị từ chối.
 - **Ghi chú:** FE bắt buộc công đoạn Artist đầu có ít nhất một người; trang khác còn trống chỉ cảnh báo. Hạn gợi ý: cộng dồn số ngày ước tính của công đoạn (mặc định 3), co giãn để công đoạn cuối xong đúng ngày phát hành. Mode chưa lưu vào Series/chương (ASG-10).
 
+> **Thay thế 2026-12-09 (A7):** Gate 1 không còn chia việc. Hộp Gate 1 bỏ phần chọn mode/người/hạn; request chỉ còn `ExpectedSubmittedVersionId`, kết quả bỏ `Lots`. Phần chia đều/hạn gợi ý của ASG-09 nay chỉ còn ở Tự giao trên Bảng việc.
+
 #### ASG-10 · Lưu kế hoạch chia việc và cho R1 theo kế hoạch — BE + FE · ✅ · BE 77a28f1c, FE 145af4da
 - [x] Mode và cách chia đặt mặc định ở Series, từng chương được đổi khi qua Gate 1; lưu lại cùng chương.
 - [x] R1 (`TaskGridAutomation.AssignNextStagesAsync`) giao công đoạn sau theo kế hoạch của chương; thêm chế độ "giữ người của công đoạn" cho mode Theo công đoạn (hiện chỉ có KeepPageOwner / BalanceOnly theo cài đặt Studio).
 - **Ghi chú:** cột mới `series.default_split_mode`, `chapters.split_mode`, `chapters.split_plan` (jsonb), migration `20261203130000_AddChapterSplitPlan` (chưa áp vào DB dev). Mode mặc định của Series lưu từ hộp Gate 1 (tích "Lưu làm mặc định"), không có màn cài đặt riêng. R1 đi theo kế hoạch trước, người trong kế hoạch rời Series thì về chế độ Studio. Chế độ Studio mới `KeepStageHolder`.
+- **Thay thế 2026-12-09 (A7):** Gate 1 không còn ghi `chapters.split_plan` hay `series.default_split_mode`. R1 và gợi ý Tự giao vẫn đọc kế hoạch đã lưu của các chương cũ; chương mới không có kế hoạch nên R1 theo chế độ Studio.
 
 #### ASG-11 · Lưới cho biết việc nào đổi được và quy trình bàn giao — BE + FE · ✅ · BE 3eab5e8f, FE 18c5d68e + 32cc7c66
 - [x] Ba nhóm ô trên lưới: **chưa làm** (Chưa giao / Đã giao chưa bắt đầu: đổi tự do), **đang làm** (Đang làm / Cần sửa: đổi qua bàn giao), **khoá** (Đã nộp, Đang duyệt, Đã duyệt, Đầu vào đã đổi: rê chuột thấy lý do và việc cần làm). Lọc "Chỉ ô chưa bắt đầu"; tích cả cột tự bỏ ô khoá và báo số ô bỏ qua.
@@ -114,7 +117,7 @@
 | A4 | Mode Kết hợp | Có |
 | A5 | Sót trang ở Gate 1 | Chỉ cảnh báo |
 | A6 | Letter | Mặc định Letterer; Artist được nhận Letter, không được nhận việc dịch |
-| A7 | Gate 1 giao gì | Cho chọn hết / công đoạn đầu; mặc định hết |
+| A7 | Gate 1 giao gì | ~~Cho chọn hết / công đoạn đầu; mặc định hết~~ → **Không giao gì** (Kiên chốt 2026-12-09): Gate 1 chỉ đóng băng kịch bản, sinh lưới và chuyển chương sang InProduction; Producer giao người và hạn trên Lưới V3 |
 | A8 | Hạn ở Gate 1 | Gợi ý theo ngày phát hành, sửa được |
 | A9 | Trang thêm sau khi chia | Không xảy ra: chia sau khi khoá kịch bản, không đổi kịch bản |
 | A10 | Giao trước Gate 1 | Chặn, không có nháp |
@@ -146,3 +149,4 @@
 | 2026-12-03 | ASG-07 | ✅ | trungkien · BE `830a61f8` | Đường V2 chặn việc sản xuất trước Gate 1: `CreateAssignment`, `CreateAssignmentPlan`, `CreateBulkAssignment` (qua `AssignmentBatchPlanner`), `StartAssignment` trả 409 cho công đoạn Artist / Letterer / Editor khi chương còn `PreProduction`; `SubmitChapterManuscript` chặn luôn. Việc kịch bản của Writer không bị chặn. FE không cần đổi |
 | 2026-12-03 | ASG-09/10/12 | 🔧 | trungkien · BE `efbcb767`, FE `e150e8bb` | Rà modal giao việc theo luồng: Gate 1 luôn gửi đủ kế hoạch mọi công đoạn kể cả khi "Chỉ giao công đoạn đầu" (trước đây kế hoạch các công đoạn sau bị mất) và bắt buộc có hạn từng dải (FE + BE 400); hạn gợi ý theo ngày địa phương; Tự giao trên Bảng việc theo kế hoạch của chương, luôn gợi ý hạn (mặc định 3 ngày/công đoạn, ảnh hưởng cả hạn R1), chặn xác nhận khi thiếu hạn, Artist nhận được Letter (A6); hạn sửa ở mọi chỗ trả sửa (duyệt chương, duyệt trang, thẻ việc); quyền lưới theo vai trò Series |
 | 2026-12-03 | ASG-07 | 🔧 | trungkien · FE `d15756fa` | `GridTab` chỉ còn xem (bỏ khung chọn ô + giao việc cũ, giao việc qua Bảng việc); xoá `AutoAssignScriptLinesModal` và `pageService.autoAssignScriptLines` không còn dùng; màn đọc chương của Writer gửi hạn sửa |
+| 2026-12-09 | A7 / ASG-09 / ASG-10 | ✅ | trungkien · BE `158e01cc`, FE `64d77672` | Kiên chốt: Gate 1 không giao việc. `StartChapterProductionCommand` chỉ kiểm Bible, bản kịch bản (Q26) và manifest (D2), đóng băng kịch bản, sinh lưới (trừ Series AI, Q45), chuyển InProduction; request chỉ còn `ExpectedSubmittedVersionId`, kết quả bỏ `Lots`. FE bỏ bộ chia việc Gate 1, hộp nhắc giao trên lưới, sau khi bắt đầu mở tab Lưới; TASK-22.9 |
