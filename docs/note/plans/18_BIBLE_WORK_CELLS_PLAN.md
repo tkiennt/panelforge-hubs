@@ -163,6 +163,13 @@ Thứ tự: BWC-BE trước (ghi hợp đồng vào task), rồi BE-MW và FE-TB
 
 ## 9. Changelog
 
+### TASK-44.12 · Quản lý sản xuất Series Bible
+
+- Editor chọn **Quản lý sản xuất** tại Series Bible để xem nhân vật và các thời kỳ. Bảng hiển thị tiến độ nộp, trạng thái sản xuất và Canon, đồng thời dùng cùng quyền và quy tắc phân công với Hồ sơ chi tiết.
+- **Việc của tôi → Series Bible** lấy việc theo Artist của từng Series. Mỗi thời kỳ hiện một lần, kể cả việc đã nộp hoặc hoàn thành. Dòng việc mở thẳng Hồ sơ chi tiết của thời kỳ. Bắt đầu thực hiện ghi sự kiện 'DesignStarted' vào lịch sử phiên bản, còn nộp, yêu cầu sửa và khóa Canon đi qua các lệnh duyệt hiện có.
+- Thời kỳ mới kế thừa Artist và hạn từ nhân vật nếu chưa có phân công riêng. Giao lại chỉ đổi các thời kỳ đang kế thừa. Chỉnh hạn cho cùng Artist giữ tiến độ đã bắt đầu. Thời kỳ đã nộp hoặc đã khóa tuân theo điều kiện giao lại hiện hành.
+- Hàng đợi thiết kế có bộ lọc tùy chọn cho việc của Artist đang đăng nhập và cho bản đã khóa. Các bề mặt quản lý sản xuất làm mới theo tín hiệu thông báo nếu dùng cache truy vấn và tải lại định kỳ khi đang mở.
+
 | Ngày | Nội dung |
 |---|---|
 | 2026-12-05 | Lập plan (BE `08725612`, FE `9e55a6ae`). Kiên chốt Q-a: có giao người vẽ cho mục/thời kỳ (TASK-44.6, 44.7). |
