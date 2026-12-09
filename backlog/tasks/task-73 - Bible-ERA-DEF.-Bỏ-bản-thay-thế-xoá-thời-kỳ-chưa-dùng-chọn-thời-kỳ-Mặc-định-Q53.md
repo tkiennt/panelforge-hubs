@@ -3,11 +3,11 @@ id: TASK-73
 title: >-
   [Bible] ERA-DEF. Bỏ bản thay thế, xoá thời kỳ chưa dùng, chọn thời kỳ Mặc định
   (Q53)
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-09T06:14:27Z'
-updated_date: '2026-12-09T06:59:05Z'
+updated_date: '2026-12-09T07:00:20Z'
 labels:
   - bible
   - era
@@ -48,4 +48,12 @@ FE commit ecfdbace: supersede/cancel UI, service calls and strings removed. A lo
 Tests. BE: the Bible/Chapters/ScriptLines/Consistency suites pass, plus 9 new tests in EraDeleteAndDefaultTests. FE: series-bible/services/ScriptEditor pass, plus 2 new Q53 tests. Pre-existing failures not touched: EditionBalloonChangeRequestTests.ApproveEdition_WhenAllPagesApproved_DoesNotRequireChapterApproved (BE) and 2 modal tests that look for 'Các era / biến thể của nhân vật' (FE).
 
 Both commits are being merged into trungkien in the main BE/FE repos by another session (MERGE_HEAD = 6e049b5f / ecfdbace, not yet committed). Nothing pushed.
+
+Gộp local trungkien: backend a52b0995, frontend dc1a2221. Mobile đã cùng commit 7e8b4b6. Xử lý xung đột AddRevisionModal bằng cách giữ form tạo thời kỳ hiện tại và bỏ nhánh supersede. Kiểm thử backend theo phạm vi Bible, Script, Gate và quyền API đạt 374/374. Kiểm thử frontend đạt 216 bài qua hai lượt, typecheck và đối chiếu khóa dịch vi/en đạt.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Đã gộp Q53 vào trungkien. Writer có thể xoá thời kỳ chưa dùng và đổi thời kỳ mặc định. Mã nguồn chứa migration gỡ cơ chế bản thay thế. Kiểm thử tích hợp theo phạm vi thay đổi đạt.
+<!-- SECTION:FINAL_SUMMARY:END -->
