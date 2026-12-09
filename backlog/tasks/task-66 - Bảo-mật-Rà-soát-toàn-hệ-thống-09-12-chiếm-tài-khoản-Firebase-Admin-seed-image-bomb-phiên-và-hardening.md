@@ -1,0 +1,86 @@
+---
+id: TASK-66
+title: >-
+  [Bảo mật] Rà soát toàn hệ thống 09/12: chiếm tài khoản Firebase, Admin seed,
+  image bomb, phiên và hardening
+status: In Progress
+assignee:
+  - '@claude'
+created_date: '2026-12-09T03:22:22Z'
+updated_date: '2026-12-09T03:50:42Z'
+labels:
+  - security
+  - be
+  - fe
+  - mobile
+  - deploy
+dependencies:
+  - TASK-63
+priority: high
+type: bug
+ordinal: 428000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Kiên 09/12 yêu cầu tiếp tục kiểm tra bảo mật toàn hệ thống sau TASK-63 (IDOR). Rà soát chỉ đọc BE (xác thực, phiên, cấu hình, webhook; xử lý đầu vào), FE, mobile và phụ thuộc. Đã tự đọc code xác nhận các mục đánh dấu [XN].
+
+CAO
+1. [XN] Chiếm tài khoản qua đăng nhập Firebase: ExternalLoginCommand tìm user theo `FirebaseUid == uid || Email == email`, không kiểm claim email_verified, khớp cả user đã gắn uid khác rồi ConfirmEmail. Nếu bật provider Email/Password (hoặc provider không xác thực email) trên Firebase, kẻ tấn công tạo tài khoản Firebase bằng email nạn nhân (kể cả admin@...) và nhận phiên của nạn nhân (trừ khi bật 2FA).
+
+TRUNG BÌNH
+2. [XN] Môi trường dev/test công khai (deploy/staging api-dev, Seed__Demo=true) seed tài khoản Admin với mật khẩu ghi cứng trong DevUserSeeder → ai đọc repo cũng vào được Admin.
+3. [XN] Image bomb: SetMyAvatar (mọi user, kể cả Reader tự đăng ký) và artwork/cover/Bible chỉ kiểm dung lượng + magic bytes rồi SKBitmap.Decode không giới hạn số điểm ảnh → PNG vài MB khai 40000×40000 làm API hết RAM; ảnh bomb đã lưu bị giải nén lại ở thumbnail, preview, catalog công khai, export.
+4. [XN] BibleImageReader tra Asset theo GUID trong ReferenceImageUrl không lọc workspace → studio A đọc được ảnh của studio khác (gửi vào AI/kiểm nhất quán) nếu biết id asset.
+5. Brute-force mật khẩu chỉ giới hạn theo IP (10/phút), không khoá theo tài khoản.
+6. Đổi vai hệ thống / hạ Admin không thu hồi phiên: role nằm trong JWT tới khi hết hạn (60').
+7. Logout không gửi refresh token (client Bearer/mobile) không thu hồi phiên; nên thu hồi theo session_id.
+8. FE chưa có CSP; bản deploy nginx thiếu X-Frame-Options/nosniff (chỉ có ở public/_headers).
+
+THẤP
+9. Swagger luôn bật ở mọi môi trường; không HSTS/UseHttpsRedirection.
+10. OTP lưu plaintext, so sánh không constant-time; 2FA không đếm lần sai theo tài khoản.
+11. Lộ email tồn tại (register, reset, verify, timing login).
+12. /api/auth/external-login không rate limit và trả nguyên thông báo lỗi Firebase.
+13. Logout xoá cookie thiếu Secure/SameSite (AuthCookies.Clear không truyền Request).
+14. Dùng chung khoá webhook SePay cho main và dev.
+15. Bible data: URL không giới hạn kích thước; page rất lớn làm tràn Skip → 500; tên studio thô trong tiêu đề email mời.
+16. FE còn code chết ghi token vào localStorage và ?redirect= không kiểm (chưa chạm được hôm nay); mobile còn fallback http:// và hàm lưu token preview trong SharedPreferences (không ai gọi).
+17. npm: 4 cảnh báo high qua @grpc/grpc-js (kéo bởi firebase) — lỗi phía máy chủ gRPC Node, gần như không ảnh hưởng web. NuGet: không có gói lỗi.
+
+Đã kiểm và ổn: BCrypt, JWT validate đủ, cookie HttpOnly/Secure, chống CSRF bằng header, CORS danh sách cố định, refresh token xoay vòng + phát hiện dùng lại, AccessTokenGuard, webhook SePay so sánh constant-time + idempotent, khoá AI mã hoá Data Protection và không trả ra client, không mass-assignment role, không SSRF/SQL injection/XXE/zip slip, upload chỉ PNG/JPEG/WebP theo magic bytes, không XSS (không dangerouslySetInnerHTML/markdown), mobile lưu token bằng flutter_secure_storage. .env chứa khoá Gemini của FE không bị git theo dõi và không vào bundle.
+
+Chờ Kiên chọn nhóm cần sửa trước khi code.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Kiên chốt danh sách mục cần sửa và cách xử lý Admin seed trên môi trường dev
+- [ ] #2 Mỗi mục BE được sửa có test chứng minh chặn được kịch bản tấn công
+- [ ] #3 Mục không sửa được ghi lý do vào task
+<!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+BE trong worktree sec-g1, merge local trungkien, không push.
+1. ExternalLoginCommand: từ chối khi email_verified != true; chỉ gắn theo email khi user chưa có FirebaseUid; user có FirebaseUid khác uid → từ chối. FirebaseIdentityVerifier trả thêm EmailVerified. external-login thêm [EnableRateLimiting("auth")], không trả nguyên thông báo lỗi Firebase.
+2. Image bomb: đọc kích thước header (SKCodec) trước khi decode, giới hạn số điểm ảnh; áp ở upload (AssetRules/handler) và ở SkiaImageThumbnailer.
+3. BibleImageReader: tra Asset theo id chỉ trong workspace của series.
+4. AssignUserRole / vô hiệu hoá user: thu hồi mọi refresh token (RefreshTokenRevocation).
+5. LogoutCommand: không có refresh token thì thu hồi theo session_id của access token.
+6. Test cho từng mục; chạy test Auth/Assets/Bible/Admin liên quan.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+09/12 Kiên chọn sửa nhóm 1: mục 1 (Firebase), 3 (image bomb), 4 (Bible asset), 6 (đổi vai thu hồi phiên), 7 (logout theo session), 12 (rate limit external-login). Mục 2 (Admin seed dev) chờ Kiên chọn cách xử lý.
+
+09/12 Nhóm 1 xong, merge local vào BE trungkien 327737a2 (không push): c1e6e02d fix(auth) — Firebase chỉ ghép theo email khi email_verified và tài khoản chưa gắn uid, rate limit external-login, không trả lỗi Firebase thô; đổi vai hệ thống thu hồi mọi phiên (AssignUserRole thành ITransactionalCommand); logout không có refresh token thu hồi theo session_id. 75fb7071 fix(asset) — upload ảnh (artwork, Bible, cover chapter/series/workspace, ảnh series, cover bản dịch, avatar) từ chối header >100 MP; SkiaDecodeGuard kiểm kích thước trước mọi decode (thumbnail, ColorFraction, export, ghép chữ) nên cả ảnh bomb đã lưu cũng không giải nén; BibleImageReader chỉ đọc Asset cùng workspace của series. Header không đọc được không bị chặn lúc upload (17 file test dùng ảnh giả chỉ có magic bytes) mà để SkiaDecodeGuard chặn khi giải nén.
+
+Test: 860 pass (Auth, Logout, Admin, Assets, Users, Bible, Consistency, Series, Workspaces, Chapters, Publisher, Exports, ImagePixelLimit). Lỗi còn lại không do thay đổi này: EditionBalloonChangeRequestTests (đã lỗi từ trước), HttpPipelineTests cần Postgres cục bộ (worktree không có chuỗi kết nối, 28P01) — chưa chạy được.
+
+Còn lại: mục 2 Admin seed trên dev chờ Kiên chọn; nhóm 2 hardening (5, 8–11, 13, 15, 16) chưa làm; việc vận hành (14 khoá SePay riêng, giới hạn Firebase API key theo referrer, kiểm provider Firebase) do Kiên tự làm.
+<!-- SECTION:NOTES:END -->

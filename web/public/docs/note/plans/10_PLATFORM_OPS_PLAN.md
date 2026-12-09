@@ -278,6 +278,51 @@ Hợp đồng API:
 | `POST /api/admin/studio-plans` · `PUT /api/admin/studio-plans/{id}` | Admin | `SaveStudioPlanRequest { name, description, priceVnd, storageBytes, aiTokens, isHighlighted, sortOrder, isActive }` → `AdminStudioPlansDto`; 400 sai giới hạn |
 | `POST /api/wallet/studio-plans/{id}/purchase` | User (không phải Admin/Publisher) | `{ expectedPriceVnd }` → `{ planId, planName, priceVnd, storageBytesAdded, aiTokensAdded, remainingBalanceVnd, orderCode, openedStudio, canCreateStudio }`; 400 thiếu tiền, 403 sai vai trò, 404 gói ẩn, 409 `PRICE_CHANGED` |
 
+#### OPS-43 · Gói mở Studio, gói Miễn phí và gói mua thêm (spec Q51) — DB + BE + FE ✅ (08/12, TASK-64, BE `bd946701` merge `ba0d6228`, FE `a28c7143` merge `52d22499`)
+Kiên chốt 08/12: bậc giá Miễn phí / 50.000đ / 100.000đ; số Studio theo gói cao nhất; gói mua thêm cộng thật vào kho; token trong gói dành cho AI kịch bản, AI dịch và AI ảnh ngoài phạm vi; tính theo token, không theo lượt gọi AI.
+- [x] [DB] `studio_plans.kind` (`OpenStudio` / `TopUp`, gói cũ = `OpenStudio`), `studio_plans.max_studios` (gói mở Studio 1–100, gói mua thêm null; gói cũ = 1), `studio_resource_pools.max_studios` (null = không giới hạn, kho có trước OPS-43). Ràng buộc giá đổi thành `price_vnd > 0 OR (price_vnd = 0 AND kind = 'OpenStudio')`. Migration `AddStudioPlanKindAndStudioLimit`.
+- [x] [BE] Gói 0đ chỉ cho gói mở Studio. Nhận gói Miễn phí khi chưa có quyền tạo Studio: cấp quyền, cộng kho, đặt giới hạn Studio, không trừ Ví, không tạo giao dịch, audit `STUDIO_PLAN_FREE_CLAIMED` (EntityId = id gói); đã có quyền → 409 `ALREADY_OWNED`. Gói mua thêm khi chưa có quyền → 403. Gói mở Studio nâng `max_studios` của kho lên số của gói (không cộng dồn); kho null giữ null. Tạo Studio vượt giới hạn → 409 `STUDIO_LIMIT_REACHED`. Lượt mua ở Admin cộng lượt nhận Miễn phí.
+- [x] [BE] `StudioPlanCatalogSeeder` chạy mỗi lần khởi động, chèn 6 gói mặc định còn thiếu theo Id cố định (`5a3c0000-…`), người tạo là Admin seed hoặc Admin đầu tiên; gói cũ giữ nguyên để Admin tự ẩn.
+- [x] [FE] `StudioPlansCard` tách "Gói mở Studio" / "Gói mua thêm", chọn loại khi tạo, số Studio tối đa, giá 0đ hiện "Miễn phí". Bảng giá, landing, banner trang đọc chỉ hiện gói mở Studio; gói 0đ có nút "Dùng miễn phí" (ẩn với tài khoản đã có quyền). Màn Tài nguyên Studio hiện "Đã tạo x/y Studio" và thẻ `TopUpPlansCard` mua gói mua thêm; thẻ đơn giá mua lẻ giữ nguyên.
+- [x] [QA] BE `StudioPlanTests`, `StudioResourcePoolTests` (57/57). FE `StudioPlansCard`, `ReaderPricingView`, `TopUpPlansCard`, `ReaderWalletView`, `CreatorPlansBanner` (38/38). `PublicPreviewView`, `StudioOverviewView` đỏ sẵn trên `trungkien`, không liên quan.
+
+Hợp đồng API (thay đổi so với OPS-42):
+
+| Endpoint | Thay đổi |
+|---|---|
+| `GET /api/catalog/studio-plans` | Mỗi gói thêm `kind` (`OpenStudio` / `TopUp`), `maxStudios` (null với gói mua thêm). Trả cả hai loại; client tự lọc |
+| `GET /api/admin/studio-plans` | Mỗi gói thêm `kind`, `maxStudios`; thêm `maxStudiosLimit` (100). `purchaseCount` gồm lượt nhận Miễn phí |
+| `POST/PUT /api/admin/studio-plans` | Request thêm `kind` (chỉ dùng khi tạo), `maxStudios` (bắt buộc 1–100 với gói mở Studio) |
+| `POST /api/wallet/studio-plans/{id}/purchase` | Gói 0đ: `orderCode` rỗng; response thêm `maxStudios`. 403 gói mua thêm khi chưa có quyền; 409 `ALREADY_OWNED` khi nhận lại gói Miễn phí |
+| `GET /api/workspaces/resources` | Thêm `maxStudios` (null = không giới hạn) |
+| `POST /api/workspaces` | 409 `STUDIO_LIMIT_REACHED` khi đã tạo đủ số Studio của gói |
+
+`CreateWorkspaceModal` (FE `14fc7dae`): đã đủ số Studio thì hiện thông báo kèm nút "Xem gói mở Studio" và khoá nút tạo; server trả `STUDIO_LIMIT_REACHED` cũng hiện thông báo này. Phần chia mặc định cho Studio mới (BE `1f5149d1`) = min(chính sách Admin, phần kho còn lại), cả khi client không gửi phần chia lẫn giá trị gợi ý trong `GET /api/workspaces/resources`; kho gói Miễn phí (1 GB, 200.000 token) tạo được Studio đầu tiên ngay với toàn bộ kho. Gói Miễn phí nhận một lần cho mỗi tài khoản (BE `2beb6d1a`): đã có kho hoặc đã có audit `STUDIO_PLAN_FREE_CLAIMED` thì trả `ALREADY_OWNED` (409), kể cả sau khi Admin thu hồi quyền tạo Studio.
+
+#### OPS-44 · Tài khoản Studio nhận tiền mở khoá và dashboard tiền (spec Q52) — DB + BE + FE ✅ (09/12, BE `f82b300e` `336962ec`, FE `6b236533` `74b93a4b`)
+Cập nhật ngày 09/12 theo TASK-65.1. Phạm vi đối soát dưới đây thay thế các mô tả trước về quyền Admin xem doanh thu ấn bản, duyệt nạp ví và hoàn ví thủ công.
+
+- Khi trừ ví thành công hoặc SePay xác nhận đơn mua truyện, hệ thống ghi doanh thu cho Studio sở hữu truyện và cấp quyền đọc đúng chương, đúng ngôn ngữ trong cùng lần lưu. Thông báo lặp cho cùng đơn không tạo doanh thu hoặc quyền đọc lần hai.
+- Producer/Owner đối soát thủ công các đơn vào tài khoản Studio. Publisher của Studio xem giao dịch, quản lý giá và phát hành. Admin không xem dữ liệu doanh thu ấn bản, kể cả qua báo cáo độc giả.
+- Giữ cấu hình tài khoản hiện có. Đơn mở khóa qua tài khoản nền tảng và đơn nạp ví chờ xác nhận tự động. Ghi nhận doanh thu không thực hiện chuyển khoản từ nền tảng sang Studio.
+
+- [x] [DB] Bảng `studio_bank_accounts` (append-only, theo `workspace_id`), cột `payment_transactions.paid_to_studio`. Migration `AddStudioBankAccounts` (chưa chạy trên máy deploy).
+- [x] [BE] `CreateTopup` đơn mở khoá dùng tài khoản Studio nếu đã khai (`paid_to_studio = true`). Duyệt / từ chối tay: tiền vào tài khoản Studio chỉ Producer/Owner Studio, Admin chỉ duyệt hoặc từ chối giao dịch mua gói Studio và gói tài nguyên (`StudioBank.ReviewDeniedReasonAsync`). Quyền theo Studio kiểm trong handler (một người có thể là Publisher ở Studio này, Producer ở Studio khác). Tổng hợp giao dịch thêm `studioAccountRevenueVnd`, `pendingStudioCount`, `byLanguage`.
+- [x] [FE] `shared/features/payments`: `StudioBankAccountCard`, `PaymentLedger`, `StudioPaymentsView` ở `/workspaces/:id/revenue/payments` cho Producer và Publisher (thay `PublisherBankSettingsView` gọi API nền tảng chỉ Admin và bị 403). Tab Thanh toán của Admin chỉ hiện đơn mua gói Studio và tài nguyên. Doanh thu Publisher hiện thêm doanh thu theo ngôn ngữ ấn bản; đổi giá ấn bản đang hẹn giờ bắt buộc lý do như máy chủ.
+- [x] [QA] BE Payments, Publisher, ApiSecurityRatchet, ChapterPublishFlow (184/184). FE payments, publisher, Admin PaymentSettings, StudioRevenueView (52/52). `controllers.service.test.ts` (elementService) lỗi sẵn, không liên quan.
+
+Hợp đồng API:
+
+| Endpoint | Thay đổi |
+|---|---|
+| `GET /api/workspaces/{id}/payments/bank-account` | Mới. `{ current \| null, history[], canEdit }`; Producer/Owner hoặc Publisher của Studio |
+| `PUT /api/workspaces/{id}/payments/bank-account` | Mới. Body như tài khoản nền tảng (`bankBin, bankName, accountNo, accountName, twoFactorCode`); chỉ Producer/Owner, 403 khi chưa bật 2FA |
+| `GET /api/workspaces/{id}/payments` | Bỏ vai toàn cục `Publisher,Admin`: Admin, Producer/Owner, Publisher của Studio. Item thêm `paidToStudio`; summary thêm `studioAccountRevenueVnd`, `pendingStudioCount`, `byLanguage[]` |
+| `POST /api/workspaces/{id}/payments/{tx}/approve\|reject` | Bỏ `[Authorize(Roles=Admin)]`: handler kiểm theo nơi tiền về (403 khi sai người) |
+| `GET /api/platform/payments` | Summary thêm các trường như trên |
+
+Còn mở: màn Doanh thu Studio của Producer (`StudioRevenueView`, `SeriesRevenueView`) vẫn đọc `revenuePending.adapter` (chưa nối API doanh thu); API doanh thu theo thời gian chưa tách ngôn ngữ; chưa có đặt giá hàng loạt theo Series / ngôn ngữ (spec không bắt buộc).
+
 ### GĐ3 · Để sau
 Tách dung lượng sản xuất và phát hành; link R2 ký trực tiếp, CDN (thuộc `RDR`). Gói thuê bao, nhiều Publisher, chia doanh thu: ngoài phạm vi (gói mở Studio một lần làm ở OPS-40).
 

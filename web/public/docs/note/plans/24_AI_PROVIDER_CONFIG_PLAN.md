@@ -75,7 +75,7 @@ Kết luận cho migration: bỏ chọn API theo Studio (Q1) không làm Studio 
 
 ### 3.1. Một tuyến cho mỗi chức năng
 
-Admin khai báo API ở **một bảng** (`ai_provider_credentials`: Gemini, Cloudflare, OpenAI). Bỏ Azure (Q7), dịch chỉ chạy qua LLM. Rồi đặt **tuyến** cho từng chức năng:
+Admin khai báo API ở **một bảng** (`ai_provider_credentials`: chỉ Gemini và OpenAI; Cloudflare gỡ 2026-12-08, dòng cũ còn trong bảng bị bỏ qua khi chọn tuyến). Bỏ Azure (Q7), dịch chỉ chạy qua LLM. Rồi đặt **tuyến** cho từng chức năng:
 
 | Chức năng | Chính | Dự phòng | Ghi chú |
 |---|---|---|---|
@@ -97,6 +97,7 @@ Dữ liệu:
 |---|---|---|
 | `GET /api/admin/ai-providers` | Admin | Như cũ, thêm `routes` đang dùng mỗi API |
 | `GET /api/admin/ai-routes` | Admin | `AiRouteDto[] { capability, primary { id, name, providerType, model }, fallback \| null, lastFallbackAt, fallbackCount24h }` |
+| `PUT /api/admin/ai-routes/{capability}/enabled` | Admin | `{ isEnabled, version? }`. Tắt loại việc cho mọi Studio, giữ API đã chọn; gọi AI loại đó trả 403 `AI_DISABLED`. 400 khi tuyến chưa có API chính, 409 khi `xmin` lệch. Audit `AI_ROUTE_ENABLED` / `AI_ROUTE_DISABLED`. Màn Admin chỉ hiện công tắc ở tuyến Ảnh |
 | `PUT /api/admin/ai-routes/{capability}` | Admin | `{ primaryCredentialId, fallbackCredentialId? }`. 400: API tắt, thiếu model cho chức năng, chính trùng dự phòng, API dịch không có loại dịch được. 409 nếu `xmin` lệch. Audit `AI_ROUTE_CHANGED` (trước → sau) |
 | `GET /api/workspaces/{id}/ai-config` | Producer | Chỉ đọc: tuyến đang dùng (tên API, không lộ key), hạn mức. Bỏ `PUT` cho Producer nếu còn |
 | `GET/PUT /api/series/{id}/translation-config` | Producer | Chỉ còn `{ strategy, useBibleContext, enforceBalloonFit }` |
@@ -111,10 +112,10 @@ Lỗi mới:
 1. Thứ tự cố định: chính rồi dự phòng. Không quay vòng, không thử lại chính sau khi đã sang dự phòng trong cùng lượt.
 2. **Chuyển dự phòng khi** (Q4): timeout, HTTP 408, 429, 5xx, circuit breaker của API chính đang mở, 401/403 (key hỏng).
 3. **Không chuyển khi:** bị chặn an toàn, lỗi đầu vào (400 do nội dung), Studio hết hạn mức của PanelForge, provider không dịch được cặp ngôn ngữ (bỏ qua provider đó trước khi giữ quota, như hiện tại).
-4. Retry cùng API giữ như cũ (Polly), chỉ sau khi hết retry mới sang dự phòng.
+4. Tuyến có dự phòng: API chính **không retry**, lỗi tạm thời đầu tiên chuyển ngay sang dự phòng (trước đây Polly retry API chính tới khoảng 4,5 phút mới chuyển). API chính đang nghỉ sau 429 thì lượt sau bỏ qua nó ngay. Tuyến không có dự phòng và chính API dự phòng vẫn retry như cũ. Dịch: lỗi tạm thời ở API chính sang dự phòng ngay, cùng `requestId`.
 5. Hạn mức (Q5): một lượt người dùng tính **một lượt**. Token tính theo API đã trả lời. Lần thử lỗi không trừ token. Dịch giữ cách giữ chỗ theo `requestId` + `attempt` của TRN.
 6. Ảnh: thử model dự phòng cùng API trước. Đổi sang API dự phòng chỉ theo Q3. Series đã ghim model thì ghi lại model mới khi đổi.
-7. Mỗi lượt ghi API đã dùng và `is_fallback`. Kết quả trả về client có `isFallbackUsed` để giao diện hiện một dòng chữ phụ, không badge.
+7. Mỗi lượt ghi API đã dùng và `is_fallback`. `is_fallback` theo vai của API trong tuyến (`IsRouteFallback`), kể cả khi API chính không dùng được và API dự phòng được đẩy lên trả lời ngay từ đầu. Kết quả trả về client có `isFallbackUsed` để giao diện hiện một dòng chữ phụ, không badge.
 8. Admin được báo (Q8): API chính lỗi 401/403 thì gửi thông báo cho mọi Admin, tối đa một lần mỗi giờ mỗi API. System Health thêm tín hiệu "Dùng dự phòng 24 giờ" theo chức năng.
 9. Không có tuyến → `AI_NOT_CONFIGURED`. Không tự lấy API bất kỳ đang bật.
 10. API đang nằm trong tuyến không tắt hay xoá được. Admin đổi tuyến trước. 409 kèm tên tuyến.
@@ -163,13 +164,12 @@ AIP-03, AIP-04, AIP-05 chạm ba luồng khác nhau, làm song song được. AI
 
 ## 7. Ngoài phạm vi: Bảng giá gói Studio và gói mua thêm
 
-Ghi định hướng, không lập đợt trong plan này.
+Đã làm ở plan 10 **OPS-43** (TASK-64, spec Q51, 2026-12-08), không lập đợt trong plan này.
 
-- **Đã có** (plan 10 OPS-40/41/42): Admin cấu hình danh mục gói Studio (giá, dung lượng, token AI), người mua dùng Ví, tài nguyên vào kho của chủ rồi chia cho các Studio. Mua thêm theo đơn giá mỗi GB và mỗi triệu token.
-- **Hướng sau này:** một trang Bảng giá riêng của Admin; gói ghi thêm số thành viên và số series; gói mua thêm token AI và dung lượng do Admin cấu hình, cộng vào Studio.
-- **Ràng buộc giữ nguyên:** tiền VNĐ (BR-33, Q11), mua một lần, không thuê bao (Q4, D11), Admin không cộng tài nguyên miễn phí (C7 plan 10).
-- **Liên quan plan này:** token AI trong gói chỉ là hạn mức. Tuyến và dự phòng không đổi cách trừ hạn mức (quy tắc 5).
-- D12 và D13 hiện chỉ ghi ở plan 10, chưa vào Nhật ký quyết định của spec. Ghi khi mở lại phần này.
+- Admin cấu hình hai loại gói: gói mở Studio (Miễn phí 0đ / 50.000đ / 100.000đ, kèm số Studio 1 / 3 / 5) và gói mua thêm (token AI + dung lượng). Mọi con số do Admin đặt; seed chỉ chèn danh mục mặc định còn thiếu.
+- Token trong gói dành cho **AI kịch bản** (tuyến Chữ). AI dịch và AI ảnh không định giá, không gộp vào gói, không đổi hạn mức của chúng.
+- **Liên quan plan này:** gói tính theo token, không theo lượt gọi AI. Token tính theo API đã trả lời (quy tắc 5, Q5) nên dùng dự phòng Gemini ↔ OpenAI không làm sai hạn mức. Lượt gọi AI/tháng (OPS-24) vẫn là giới hạn chống lạm dụng chung.
+- D12, D13 và quyết định mới đã ghi vào Nhật ký quyết định của spec (D12, D13, Q51).
 
 ## 8. Câu hỏi đã chốt
 
@@ -194,4 +194,7 @@ Kiên chốt 2026-12-08: Q7 **bỏ Azure**, Q1–Q6, Q8, Q9 theo đề xuất. G
 | 2026-12-08 | Lập plan. Bản nháp đầu là Bảng giá gói Studio; Kiên đổi hướng cùng ngày: tinh gọn provider/AI, đủ dự phòng, Bảng giá ghi chung ở §7 vì ngoài phạm vi. Đo 2 hệ provider, 3 kiểu dự phòng, 19 endpoint; đề xuất tuyến chính + dự phòng cho Chữ, Ảnh, Dịch; 10 đợt AIP-00..09; Q1–Q9 chờ chốt |
 | 2026-12-08 | Kiên chốt Q1–Q9: Q7 bỏ Azure (dịch chỉ qua Gemini/OpenAI, `Machine` gộp vào `Ai`, ngưng đơn vị ký tự), còn lại theo đề xuất. Ghi spec Q50. AIP-00 phần ghi quyết định xong, còn đo DB và cập nhật plan 11 |
 | 2026-12-08 | AIP-00 xong: đo DB dev (3 Studio, 2 chọn cùng một API OpenAI, 1 thiếu API mặc định; 1 Series dịch `Machine`/OpenAI; 0 dòng Azure). Thêm quy tắc điền tuyến cho AIP-01. Plan 11 thêm mục Q50 |
+| 2026-12-08 | §7 cập nhật: Bảng giá gói Studio làm ở plan 10 OPS-43 (TASK-64), ghi spec D12, D13, Q51 |
 | 2026-12-08 | AIP-01..06 BE (`3b323048`). Sửa test AIP còn đỏ và lỗi ghim model ảnh (pin cặp model chính/dự phòng của API, Q3) `faabd83d`: lọc ai/translation/admin 1026/1026 xanh; 3 test Postgres tích hợp chỉ lỗi xác thực DB cục bộ. AIP-07/08 FE `f72a3f0f`, `60a4ebc8`: `AIConfigurationView` còn vỏ 3 tab, phần thân tách vào `modules/ai-config/` (`AiProvidersPanel`, `StudioAiPanel`, `AiRoutesPanel`, `AiUsageReportsPanel`); tuyến lưu kèm `version`, 409 tải lại; bỏ `AdminTranslationProviders`, API mặc định, API theo Studio; panel dịch Series còn 3 ô; Producer xem khai báo dữ liệu từng tuyến (`StudioAiRoutesDisclosure`); câu lỗi `AI_NOT_CONFIGURED`, `AI_PROVIDERS_UNAVAILABLE`; chữ phụ "Đã dùng API dự phòng" dưới đề xuất AI. Merge cục bộ `trungkien` (BE `c9e96ef4`, FE `01df16d0`), chưa push |
+| 2026-12-08 | Gỡ Cloudflare, chỉ còn Gemini và OpenAI (Kiên: Gemini chính, OpenAI phụ). Thêm sinh ảnh OpenAI (`OpenAiImageGenerator`: `images/generations` khi không có ảnh tham chiếu, `images/edits` multipart khi có; model mẫu `gpt-image-2`) để OpenAI làm dự phòng tuyến Ảnh. Bỏ endpoint Admin lấy danh sách model Cloudflare (`GetAiProviderModels`), seed ảnh, trường Account ID trên màn API. Sửa dự phòng chậm: API chính có dự phòng không retry. Sửa ghi sổ: API dự phòng được đẩy lên vẫn ghi `is_fallback`. BE `6976d5e9`, FE `12a2eb69`; merge cục bộ `trungkien`, chưa push. Test lọc AI/AiConfig/Translation/AiImage/Copilot 573/573, Consistency/Series/Thumbnail/Bible 286/286; FE AI config 16/16. Còn: Admin đặt tuyến deploy Gemini chính + OpenAI dự phòng; cột `account_id`, `seed` giữ, không đọc |
+| 2026-12-08 | Admin tắt được sinh ảnh AI (Kiên yêu cầu): cột `ai_routes.is_enabled` (migration `AddAiRouteIsEnabled`, mặc định bật), `PUT /api/admin/ai-routes/{capability}/enabled`. Tuyến tắt thì `AiRoutes.ResolveAsync` trả 403 `AI_DISABLED`: tạo nháp panel, nháp Model Sheet Bible và nháp đang chờ đều dừng, API đã chọn giữ nguyên. `SeriesDetailDto.AiImageDisabledByAdmin` để web khoá công tắc AI ảnh của Series (Producer), màn AI Studio của Editor về trạng thái tắt, màn Ảnh AI của Producer hiện thông báo. Màn Admin: ô "Cho phép sinh ảnh AI" ở tuyến Ảnh. BE `64c5b69e` (merge `72ab6bc4`), FE `85017449` (merge `bcb63652`), chưa push. Test AiConfig/AiImage/Series 311/311 + AiImageDraft 44/44; FE AI config, Editor AI Studio xanh. Còn: chạy migration trên DB deploy |
