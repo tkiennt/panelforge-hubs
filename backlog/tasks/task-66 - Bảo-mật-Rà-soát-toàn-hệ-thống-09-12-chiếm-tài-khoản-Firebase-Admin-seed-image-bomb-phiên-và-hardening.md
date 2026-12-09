@@ -3,7 +3,7 @@ id: TASK-66
 title: >-
   [Bảo mật] Rà soát toàn hệ thống 09/12: chiếm tài khoản Firebase, Admin seed,
   image bomb, phiên và hardening
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-09T03:22:22Z'
@@ -56,9 +56,9 @@ Chờ Kiên chọn nhóm cần sửa trước khi code.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Kiên chốt danh sách mục cần sửa và cách xử lý Admin seed trên môi trường dev
-- [ ] #2 Mỗi mục BE được sửa có test chứng minh chặn được kịch bản tấn công
-- [ ] #3 Mục không sửa được ghi lý do vào task
+- [x] #1 Kiên chốt danh sách mục cần sửa và cách xử lý Admin seed trên môi trường dev
+- [x] #2 Mỗi mục BE được sửa có test chứng minh chặn được kịch bản tấn công
+- [x] #3 Mục không sửa được ghi lý do vào task
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -87,4 +87,17 @@ Còn lại: mục 2 Admin seed trên dev chờ Kiên chọn; nhóm 2 hardening (
 09/12 phiên public-routes (Kiên yêu cầu rà đường dẫn công khai sau đợt siết quyền): chạy thật bằng Playwright cô lập chưa đăng nhập — catalog, 'Truyện theo Studio', bảng giá gói Studio, trang series, chương miễn phí đều mở được; /api/catalog/* 200 cả khi cookie pf_access hỏng; Ví, thư viện, mở khoá, mua gói trả 401. Đợt siết quyền không chặn nhầm khách. Lỗi FE đã sửa (mục 16 một phần): ?redirect= sau đăng nhập bị bỏ (nay quay lại đúng trang, chỉ nhận đường dẫn nội bộ, chặn //host và /\host); đăng xuất ở trang riêng tư bật hộp đăng nhập thay vì về trang chủ. Thêm test: BE PublicReaderEndpointContractTests (chiều ngược của ratchet) + 2 test HTTP trong HttpPipelineTests (cần Postgres cục bộ, máy này sai mật khẩu nên chưa chạy, đã kiểm bằng curl); FE routes.public.test.tsx, AuthLayout.redirect.test.tsx. BE merge local trungkien cd11af3f.
 
 FE merge local trungkien ab44d2e9 (fix 17445506), không push. Đã kiểm lại trên app chạy: Reader đăng nhập từ /login?redirect=/catalog/series/<id> quay về đúng trang series; đăng xuất ở /catalog/profile về / không bật hộp đăng nhập; sau đó khách vào /catalog/wallet vẫn được mời đăng nhập. Test FE: routes.public + AuthLayout.redirect xanh. Lỗi cũ không do việc này: PublicPreviewView.test chờ chữ 'RTL: Phải qua Trái' (locale đã đổi chữ thường), routes.producer.test 'opens the selected chapter in the existing desk' hết giờ cả trên trungkien gốc; typecheck đỏ ở SeriesBibleView.test.tsx (subtitleInput) do commit bible của phiên khác.
+
+09/12 Hoàn tất Mục 2 (Admin seed) + Nhóm 2 hardening (5, 8, 9, 10, 11, 13, 15, 16):
+- Mục 2 (BE): `DevUserSeeder.SeedAsync` chỉ seed tài khoản Admin khi truyền `Seed:AdminPassword` (`Seed__AdminPassword`) từ cấu hình/env; không còn dùng `DefaultPassword` cứng trong repo cho Admin.
+- Mục 5 (BE): `SecurityAudit.IsLoginBlockedAsync` + `LoginCommandHandler` khoá tạm thời theo tài khoản sau 10 lần sai mật khẩu trong 15 phút (từ chối cả mật khẩu đúng) và luôn chạy `VerifyPassword` với dummy hash để chống timing leak.
+- Mục 8 (FE): bổ sung `Content-Security-Policy` vào `public/_headers` và `nginx.conf`; đồng bộ `X-Frame-Options`, `X-Content-Type-Options: nosniff`, `Cross-Origin-Opener-Policy` vào `nginx.conf` (cả block asset).
+- Mục 9 (BE): `Program.cs` chỉ bật Swagger khi `IsDevelopment()` hoặc `Swagger:Enabled=true`; bật `UseHsts()` và `UseHttpsRedirection()` khi khác Development (sau `UseForwardedHeaders`).
+- Mục 10 (BE): `AuthSecrets.HashOtp` băm SHA-256 trước khi lưu OTP (Register, ForgotPassword, ResendVerification, AdminResendVerification, SendChangePasswordOtp, WorkspaceInvitation), `AuthSecrets.OtpMatches` so sánh bằng `CryptographicOperations.FixedTimeEquals`; bổ sung `IsTwoFactorBlockedAsync` + ghi `TwoFactorFailed` cho `DisableTwoFactorCommand` và `VerifyTwoFactorCommand.ConfirmSetupAsync`.
+- Mục 11 (BE): `RegisterCommand`, `ResendVerificationEmailCommand`, `VerifyEmailCommand`, `ResetPasswordCommand` trả phản hồi đồng nhất, không lộ email đã tồn tại/đã xác thực.
+- Mục 13 (BE): `AuthController` truyền `Request` vào mọi lời gọi `AuthCookies.Clear(Response, Request)` để giữ `Secure`/`SameSite` khớp khi xoá cookie.
+- Mục 15 (BE): `BibleImageReader` giới hạn `MaxDataUrlLength` (~7 MB); `PaginationGuard.SafeSkip` chống tràn số `int` ở 13 query `.Skip(...)`; `EmailService` lọc CR/LF và ký tự điều khiển khỏi tiêu đề/giá trị mời studio.
+- Mục 16 (FE & Mobile): xoá code ghi `token`/`refreshToken` vào `localStorage` ở `LoginPage.tsx`, `RegisterPage.tsx`, `App.tsx`; Mobile `ApiConfig` chặn fallback `http://` ở `kReleaseMode` (bắt buộc `https://` qua `API_BASE_URL`), xoá helper `RecentReviewToken` không dùng trong `PreferencesService`.
+- Mục không sửa trong code (theo phân loại của task): Mục 14 (khoá SePay riêng dev/main là việc vận hành) và Mục 17 (`@grpc/grpc-js` từ `firebase` SDK phía Node, không ảnh hưởng trình duyệt).
+- Kiểm tra: BE `dotnet test -c Release --filter "FullyQualifiedName~AuthCommandHandlerTests|FullyQualifiedName~SecurityHardeningGroup2Tests"` pass 74/74; Mobile `flutter analyze lib/services/api_config.dart lib/services/preferences_service.dart` 0 issues; FE `tsc --noEmit` không lỗi ở các file auth đã sửa (còn 5 lỗi cũ ở `ScriptEditorView.tsx`).
 <!-- SECTION:NOTES:END -->
