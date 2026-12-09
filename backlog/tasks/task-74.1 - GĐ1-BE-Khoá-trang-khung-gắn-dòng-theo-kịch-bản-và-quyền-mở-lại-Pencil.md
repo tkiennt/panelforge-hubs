@@ -5,7 +5,7 @@ status: Done
 assignee:
   - claude-scene-gd1
 created_date: '2026-12-09T06:42:35Z'
-updated_date: '2026-12-09T07:16:56Z'
+updated_date: '2026-12-09T08:43:28Z'
 labels:
   - script
   - artwork
@@ -81,6 +81,8 @@ RollbackToPencil: controller đổi RequireWorkspaceRole(Artist) → (Editor, Pr
 Kiểm tra: dotnet build xanh; bộ lọc module script+artwork+review (1349 test) chỉ còn 6 lỗi có sẵn (4 OTP/đăng nhập, 2 Integration Postgres). Kết quả merge trên trungkien: build xanh, 166 test Pages/Panels/TaskGrid/FrameTemplate/ScriptLayoutLock xanh. FE typecheck xanh; ArtistDeskView.test 33/34, lỗi 'renumbers remaining pages immediately after deleting an earlier page' có sẵn trên trungkien (đã chạy đối chứng repo chính). ApiSecurityRatchet báo BibleController.StartBibleDesign mới chưa review — của phiên Bible, không thuộc task này.
 
 Follow-up gợi ý: FE chưa có nút cho Editor/Producer gọi rollback-to-pencil (họ vẫn dùng Mở lại ô); ArtistDeskView vẫn còn nút thêm/xoá trang/khung sẽ nhận lỗi từ BE — nên ẩn theo trạng thái chương ở GĐ3/GĐ4.
+
+2026-12-09 sửa hồi quy: 4 test PageCommentTests (ReworkHandler_*) hỏng sau GĐ1 vì ReopenStageTask nay ghi audit STAGE_TASK_REOPENED qua _db.AuditLogs, mà fixture mock IPanelForgeDbContext của PageCommentTests không dựng AuditLogs (NullReferenceException khi ConvertPageCommentToRework mở lại ô Approved). Không phải lỗi luật khoá: sửa fixture (mock AuditLogs + khẳng định dòng audit). Commit c4e6fbb6, merge vào trungkien 113065bb. PageCommentTests 24/24; bộ lọc review+artwork+PageComments+TaskGrid 1305/1311, chỉ 6 lỗi có sẵn (4 OTP, 2 Postgres). Chưa push.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
