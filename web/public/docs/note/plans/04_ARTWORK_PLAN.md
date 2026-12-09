@@ -23,11 +23,11 @@
 
 ### Nghiệp vụ
 
-#### ART-01 · Thuật toán thứ tự đọc Panel đầy đủ — BE + FE · 🟡 · cũ P1-04
-- [ ] Hàm Domain thuần `PanelReadingOrder.Compute(panels, direction)`: tâm `cx, cy`; cùng hàng khi `|cyA−cyB| < min(hA,hB)/2`; RTL giảm dần `cx`, LTR tăng dần, `Vertical` bỏ phân hàng, sort theo `cy` (hiện RTL sort theo `X+W`, chưa có Vertical).
-- [ ] Gọi lại khi `ApplyFrameTemplate`, `CreatePanel`, `UpdatePanelCoordinates`, `DeletePanel`, trừ khi Artist đã sửa tay (cờ `Panel.IsReadingOrderManual`).
-- [ ] Endpoint `PUT /panels/{id}/reading-order` cho Artist giữ trang; UI đổi số trên `ArtistDeskView`.
-- [ ] Unit test 3 hướng đọc.
+#### ART-01 · Thuật toán thứ tự đọc Panel đầy đủ — BE + FE · ✅ · cũ P1-04 (TASK-74.2, Q54)
+- [x] Hàm Domain thuần `PanelReadingOrder.Compute(boxes, direction)` / `Apply(panels, direction)` theo Master Spec §1.3: tâm `cx, cy`; cùng hàng khi `|cyA−cyB| < min(hA,hB)/2`; RTL giảm dần `cx`, LTR tăng dần. Cuộn dọc là `ReaderLayout`, không phải hướng đọc.
+- [x] Gọi ở `ApplyFrameTemplate`, `ReplacePageLayout` (qua `PageLayoutReplacer`, vẫn ghép khung theo PanelNumber), `CreatePanel`, `UpdatePanelCoordinates`, layout AI và gợi ý tách khung (`SplitArtworkQuery`). Bộ tách OpenCV/Python chỉ trả toạ độ. ReadingOrder client gửi lên bị bỏ qua.
+- [x] ~~Endpoint sửa tay thứ tự đọc~~ — bỏ theo Q54: Artist không chỉnh tay, FE chỉ hiển thị số.
+- [x] Unit test manga, comic, hàng nhiều khung, khung lệch cao, series cuộn dọc (`PanelReadingOrderTests`).
 
 #### ART-02 · Self-Rollback Ink → Pencil (BR-27.1) — BE + FE · ✅ · cũ P1-05
 - [x] `RollbackToPencilCommand(ChapterId, TaskId, UserId, Reason)` trên lưới V3, `POST /api/chapters/{chapterId}/task-grid/tasks/{taskId}/rollback-to-pencil`: chỉ Artist giữ ô Pencil, chỉ khi chưa ô nào `UnderReview`/đã duyệt ở cổng; Pencil → `ReworkRequired`, ô nhánh tranh của chính Artist quay về chờ, ô người khác gắn cờ đầu vào lỗi thời; nhánh chữ không bị chặn, Letterer được nhắc.
