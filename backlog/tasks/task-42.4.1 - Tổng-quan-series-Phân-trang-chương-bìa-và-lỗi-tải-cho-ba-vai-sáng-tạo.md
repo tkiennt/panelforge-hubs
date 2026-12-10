@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@codex'
 created_date: '2026-12-10T07:30:54Z'
-updated_date: '2026-12-10T07:55:40Z'
+updated_date: '2026-12-10T08:02:04Z'
 labels: []
 dependencies: []
 documentation:
@@ -48,6 +48,8 @@ Chromium dùng API mô phỏng với series 101 chương. Cả ba vai chuyển t
 API chi tiết Series trả 500 hiển thị lỗi tải tại Overview và Dashboard cũ. HTTP 403 hiển thị thông báo từ chối truy cập.
 
 Typecheck và i18n đạt. Lượt Vitest mở rộng đạt 187/188 với một ca cũ điều hướng vào desk bị hết thời gian chờ. Hai ca Artist/Writer của cùng kịch bản đạt khi chạy riêng với thời gian chờ khung chương dài hơn, giữ nguyên các assert.
+
+Xác minh lại theo yêu cầu: ca điều hướng Artist/Writer chờ đúng chương và bàn làm việc tại từng điểm đến tải lười, kể cả khi quay về. Một lượt Vitest chạy cả 11 tệp đạt 188/188 ca, trong 93,43 giây.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
