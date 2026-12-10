@@ -115,6 +115,45 @@ Map backlog: DRAFT-9 → task cha khi duyệt; UIH-01..05 thành subtask. UIH-03
 - **Contributor — My Work:** khối chính = việc đang giao có hạn gần nhất; dải tóm tắt = việc mở, chờ duyệt, bị trả lại; hoạt động gần đây = phản hồi mới.
 - Trước khi làm mỗi vai: liệt kê số nào có API, số nào cần thêm, như §5.
 
+## 7a. Producer (UIH-04)
+
+> Minh hoạ: `layout-html/producer-dashboard-plan27.html` (dữ liệu giả). Đo trên FE `trungkien` `35ade039`.
+> Không đụng màn contributor (TASK-77) và `ContributorStudioOverview`.
+
+### 7a.1. Tổng quan Studio (`ProducerStudioOverview.tsx`)
+
+Hiện tại: tiêu đề + câu "bạn có N việc" → `NeedsYouPanel` → panel rủi ro → nhãn phạm vi + 4 `KpiCard` → panel tình trạng (`StageStackBar`) → panel "quá hạn theo bộ truyện" (`HBarList`, chuỗi vi/en ghi cứng) → `StudioDashboardTables` → thư viện bộ truyện. Bảy khối trắng cùng cỡ xếp dọc.
+
+| Hàng | Khối chính | Khối phụ | Nền | Nguồn dữ liệu |
+|---|---|---|---|---|
+| 0 | Tiêu đề "Chào {tên}" + nút "Bộ truyện mới" | — | Giấy | Bỏ câu mô tả dưới tiêu đề (§9a plan 26); số việc nằm ở chip của "Việc chờ bạn" |
+| 1 | **Tiến độ sản xuất** (8 cột): số chính = chương đang làm, dòng phụ tiền kỳ/sản xuất/hậu kỳ, `PhaseBar`, rồi `StageStackBar` từng bộ + `StageLegend`; ghi chú "chương nhiều sửa nhất" | **Việc chờ bạn** (4 cột): `NeedsYouPanel` hiện tại; Studio yên thì dải xanh một dòng | Giấy | `series/{id}/chapters`, `series/{id}/progress`, `assignments/series/{id}/review-stats`, `task-grid` (đã gọi) |
+| 2 | **Dải tóm tắt nền mực** (`SummaryBand`): Việc quá hạn (+ yêu cầu sửa quá hạn) · Chờ duyệt · Chương sắp đến hạn (+ chưa đặt hạn) · Doanh thu chương tháng này. Mỗi ô mở màn tương ứng (bảng việc lọc, lịch, doanh thu) | — | Giấy | 3 ô đầu: `computeAttentionKpis` (đang có). Ô doanh thu: `GET /workspaces/{id}/studio-sales` (gom tháng hiện tại) |
+| 3 | **Bộ truyện cần chú ý** (7 cột): danh sách rủi ro hiện tại | **Kho Studio** (5 cột): `StudioUsageChips` (dung lượng, token AI, ký tự dịch) có thanh khi có hạn mức thật | Cam nhạt (`--studio-zone-tint`) | `buildStudioSeriesRisks`; `GET /workspaces/{id}/usage` |
+| 4 | `StudioDashboardTables` (tab Chương / Thành viên / Lượt mua) giữ nguyên | — | Giấy | Có |
+| 5 | Thư viện bộ truyện giữ nguyên, bỏ chip kho ở đầu mục (đã lên hàng 3) | — | Giấy | Có |
+
+Bỏ: nhãn phạm vi `overviewScope.producerStudio` trên hàng KPI, 4 `KpiCard` rời (thành dải), panel "Việc quá hạn theo bộ truyện" (trùng số việc quá hạn trong "Bộ truyện cần chú ý").
+Không thêm: hoạt động gần đây. Studio chưa có API dòng hoạt động (nộp/duyệt) theo Studio; thông báo cá nhân không thay được. **Cần thêm** `GET /workspaces/{id}/activity` nếu Kiên muốn khối này.
+
+Primitive (OCP, chỉ thêm prop tuỳ chọn):
+- `SummaryBandItem.onActivate?` — có thì ô thành nút mở màn khác (không `aria-pressed`, khác `onSelect` là lọc tại chỗ).
+- `Panel.headline?` + `headlineNote?` — số chính cỡ lớn `tabular-nums` ngay dưới thanh tiêu đề (thay `HeroChartPanel` dự kiến ở §4; Admin đang tự dựng bằng `AdminCard`).
+- Token `--studio-zone-tint` (sáng + tối) cho vùng cam nhạt; dùng qua `Panel`/`section`, không ghi màu cứng.
+
+### 7a.2. Các màn Producer khác (chờ Kiên duyệt hướng trước khi code)
+
+| Màn | Hiện tại | Khối chính | Dải tóm tắt (nền mực) | Vùng chi tiết | Số cần API mới |
+|---|---|---|---|---|---|
+| Tổng quan bộ truyện (`SeriesOverviewView`) | 6 `KpiCard` + 9 `Panel` | Chương theo giai đoạn (`ChapterPhaseTabs`) | Chương đang làm · chờ duyệt · quá hạn · lượt đọc | Rủi ro, Bible gate, tiến độ thành viên | Không |
+| Sản xuất chương (`ChapterProductionView`) | Tab tiền kỳ/sản xuất/hậu kỳ | Lưới việc của tab đang mở | Không (màn làm việc, giữ mật độ) | — | Không |
+| Lịch phát hành (`StudioScheduleView`) | Gantt + 3 panel | Gantt | Chương trễ · sắp đến hạn · chưa đặt hạn | Danh sách trễ | Không |
+| Thành viên Studio (`StudioMembersView`) | 4 `KpiCard` + bảng | Bảng thành viên | Thành viên · lời mời chờ · việc mở · quá hạn (thay 4 KpiCard) | — | Không |
+| Đội bộ truyện (`SeriesCrewView`) | 2 panel | Bảng vai theo bộ | — | — | Không |
+| Doanh thu Studio (`StudioRevenueView`) | 4 `KpiCard` + biểu đồ cột | `StatBarChart` doanh thu tháng, số tổng tháng làm headline | Lượt mua · doanh thu chương · độc giả · theo ngôn ngữ | Bảng theo bộ truyện | Không |
+| Doanh thu bộ truyện (`SeriesRevenueView`) | Bảng chương | Bảng chương có thanh trong ô | Doanh thu · lượt đọc · độc giả | — | Không |
+| Cài đặt Studio / bộ truyện | Form | Form (không ép dải) | — | — | Không |
+
 ## 8. Kiểm tra
 
 - Mỗi khối đối chiếu plan 26 §4 (Hallmark) và §9a (chống AI slop).
@@ -131,3 +170,4 @@ Map backlog: DRAFT-9 → task cha khi duyệt; UIH-01..05 thành subtask. UIH-03
 | 2026-12-10 | Mockup đủ 18 màn Admin; thêm §5a khuôn từng màn và số cần API mới; thêm UIH-03b |
 | 2026-12-10 | Sidebar tối giản: rail icon + side tab theo nhóm (§4a); sửa tràn bảng/biểu đồ ở 375–1440; biểu đồ tháng 6 cột trên màn hẹp |
 | 2026-12-10 | Đổi side tab thành header tab dính đầu trang (§4a) |
+| 2026-12-10 | Thêm §7a Producer: thứ bậc Tổng quan Studio, nguồn API từng khối, khuôn các màn Producer khác; mockup `layout-html/producer-dashboard-plan27.html` |
