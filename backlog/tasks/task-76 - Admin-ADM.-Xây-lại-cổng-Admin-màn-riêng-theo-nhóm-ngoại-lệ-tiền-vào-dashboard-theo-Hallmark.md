@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-10T08:13:02Z'
+updated_date: '2026-12-10T08:47:06Z'
 labels:
   - admin
   - frontend
@@ -24,19 +25,18 @@ ordinal: 449000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Cổng Admin hiện là một route `/admin?tab=` với 12 tab. Khảo sát 2026-12-10 thấy: API có mà không có màn (khoá người dùng, cấp quyền tạo Studio, hoàn Ví), màn còn mà không còn việc (duyệt gói: gói trừ Ví và duyệt ngay nên không bao giờ chờ), hạn mức Studio sửa ở 3 chỗ, tiền vào mà Webhook SePay bỏ qua (trả hai lần, sai tài khoản) chỉ nằm trong log, dashboard thiếu tiền nạp Ví và có khối thừa.
+Cổng Admin hiện là một route `/admin?tab=` với 12 tab. Có API mà không có màn (khoá người dùng, cấp quyền tạo Studio, hoàn Ví), có màn mà không còn việc (duyệt gói), hạn mức sửa ở 3 chỗ, tiền vào SePay bỏ qua chỉ nằm trong log, dashboard thiếu tiền nạp Ví.
 
-Mục tiêu: Admin chỉ làm cấu hình, quyết định theo ca và xử lý ngoại lệ; mọi việc theo quy tắc chạy tự động. Mỗi màn có đường dẫn riêng, biểu đồ theo Hallmark data-viz, phần tử tương tác dùng primitive sẵn có hoặc Lucian UX/UI.
+Mục tiêu: Admin chỉ cấu hình, quyết định theo ca và xử lý ngoại lệ. Mỗi màn có đường dẫn riêng, biểu đồ theo Hallmark, phần tử theo primitive sẵn có hoặc Lucian.
 
-Kiên chốt 2026-12-10: mở khoá chương chỉ trừ Ví (gỡ VietQR mở khoá); Admin được cấp/thu quyền tạo Studio; chỉ bán gói mua thêm (bỏ đơn giá lẻ); bỏ từ cấm ảnh AI; SePay khoá cứng nội dung chuyển khoản nên không duyệt tay nạp Ví. Còn chờ: Q57(4) có làm màn doanh thu theo Studio không (subtask Draft).
-
-Toàn bộ màn, biểu đồ, hợp đồng API và thứ tự làm ở plan 26.
+Quyết định (Kiên, 2026-12-10) ở plan 26 §2: Q1–Q8, quyền tạo Studio đã cấp không thu hồi, hạn mức chỉ mua bằng gói, dung lượng R2 đo thật, tuyến AI chọn từ cấu hình Gemini/OpenAI. Luật chống AI slop ở §9a.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Mọi subtask ADM-01..ADM-14 và ADM-16 ở trạng thái Done
+- [ ] #1 Mọi subtask TASK-76.1..76.19 ở trạng thái Done
 - [ ] #2 Cổng Admin dùng đường dẫn /admin/<mục>, đường cũ ?tab= chuyển hướng một bước
 - [ ] #3 Không còn API hay màn nào cho việc đã bị quyết định 2026-12-10 loại bỏ
 - [ ] #4 Plan 26 cập nhật changelog và trạng thái khi xong
+- [ ] #5 Mọi màn và code ADM qua luật chống AI slop ở plan 26 §9a: không dòng mô tả/chú thích giải thích dài trên màn, không số ảo, không comment kể lại code
 <!-- AC:END -->

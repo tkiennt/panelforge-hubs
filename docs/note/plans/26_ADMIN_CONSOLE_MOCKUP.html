@@ -124,7 +124,7 @@
     <nav id="nav"></nav>
   </aside>
   <main>
-    <div class="banner">Bản minh hoạ tĩnh. Mọi con số là dữ liệu giả để thấy bố cục và cách vẽ biểu đồ (Hallmark data-viz, token Admin DESIGN_RULES §1.6). Không phải số thật của hệ thống.</div>
+    <div class="banner">Minh hoạ tĩnh · dữ liệu giả</div>
     <div id="screen"></div>
   </main>
 </div>
@@ -153,7 +153,7 @@ const fmt = n => n.toLocaleString('vi-VN');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 function header(eyebrow, title, sub, action = '') {
-  return `<div class="ph"><div><div class="eyebrow">${eyebrow}</div><h1>${title}</h1><p>${sub}</p></div><div>${action}</div></div>`;
+  return `<div class="ph"><div><div class="eyebrow">${eyebrow}</div><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div><div>${action}</div></div>`;
 }
 function bullet(value, max, target, unit) {
   const pct = Math.min(100, value / max * 100), t = target != null ? target / max * 100 : null;
@@ -219,9 +219,9 @@ const MONTHLY = [['T1', 9.2, 2.1], ['T2', 8.4, 1.6], ['T3', 10.9, 2.4], ['T4', 1
 
 const S = {};
 
-S.dashboard = () => header('Tổng quan', 'Bảng điều khiển', 'Việc chờ Admin, sự cố của phần tự động và số tháng này.') + `
+S.dashboard = () => header('Tổng quan', 'Bảng điều khiển', '') + `
 <div class="grid">
-  <section class="card c8"><div class="hd"><h2>Việc chờ bạn</h2><span>chỉ hiện dòng có việc</span></div><div class="bd"><ul class="todo">
+  <section class="card c8"><div class="hd"><h2>Việc chờ bạn</h2></div><div class="bd"><ul class="todo">
     <li><span class="n num">2</span><span class="lbl">Tiền vào không cộng được Ví<small>Trả hai lần 1 · Sai tài khoản 1</small></span><button class="btn" data-go="tx">Xử lý</button></li>
     <li><span class="n num">1</span><span class="lbl">Lệch đối soát SePay<small>09/12: hệ thống thiếu 50.000 ₫ so với SePay</small></span><button class="btn" data-go="tx">Đối soát</button></li>
     <li><span class="n num">1</span><span class="lbl">Báo lỗi giao dịch của độc giả<small>Cũ nhất 5 giờ trước</small></span><button class="btn" data-go="tx">Xem</button></li>
@@ -233,7 +233,7 @@ S.dashboard = () => header('Tổng quan', 'Bảng điều khiển', 'Việc ch�
     <div class="kpi"><div class="l">Token AI chữ</div><div class="v num">4,82 tr</div><div class="s">Chi phí ước tính <span class="num">$12,40</span></div></div>
     <div class="kpi"><div class="l">Dung lượng R2</div><div class="v num">186,4 GB</div><div class="s">48.210 file · đo từ R2 lúc 07:00</div></div>
   </section>
-  <section class="card c12"><div class="hd"><h2>Sự cố 24 giờ</h2><span>ô bằng 0 để mờ</span></div><div class="stats">
+  <section class="card c12"><div class="hd"><h2>Sự cố 24 giờ</h2></div><div class="stats">
     <div class="stat hot"><div class="v num">7</div><div class="l">Lỗi gọi AI</div><a href="#ai-usage" data-go="ai-usage">Xem</a></div>
     <div class="stat zero"><div class="v num">0</div><div class="l">Run AI kẹt</div></div>
     <div class="stat hot"><div class="v num">12</div><div class="l">Lượt dùng API dự phòng</div><a href="#ai-routes" data-go="ai-routes">Xem</a></div>
@@ -241,10 +241,9 @@ S.dashboard = () => header('Tổng quan', 'Bảng điều khiển', 'Việc ch�
     <div class="stat hot"><div class="v num">2</div><div class="l">Email lỗi</div><a href="#email-logs" data-go="email-logs">Xem</a></div>
     <div class="stat zero"><div class="v num">0</div><div class="l">Studio hết hạn mức</div></div>
   </div></section>
-  <section class="card c12"><div class="hd"><h2>Doanh thu theo tháng</h2><span>12 tháng · tiền vào tài khoản nền tảng · T12* tính đến hôm nay</span></div><div class="bd">
-    ${columns(MONTHLY, [{ key: 'topup', label: 'Nạp Ví', color: 'var(--accent)' }, { key: 'pkg', label: 'Bán gói', color: 'var(--accent-2)' }], { label: 'Doanh thu 12 tháng gần nhất' })}
-    <p class="note">Doanh thu chương trả bằng Ví đã nạp nên không cộng thêm, tránh đếm hai lần. Số mở khoá theo Studio xem ở Doanh thu Studio.</p></div></section>
-  <section class="card c12"><div class="hd"><h2>Sắp hết hạn mức</h2><span>dự báo theo 28 ngày gần nhất · vạch đen = mức cảnh báo 80%</span></div>
+  <section class="card c12"><div class="hd"><h2>Doanh thu theo tháng</h2><span>12 tháng · T12* đến hôm nay</span></div><div class="bd">
+    ${columns(MONTHLY, [{ key: 'topup', label: 'Nạp Ví', color: 'var(--accent)' }, { key: 'pkg', label: 'Bán gói', color: 'var(--accent-2)' }], { label: 'Doanh thu 12 tháng gần nhất' })}</div></section>
+  <section class="card c12"><div class="hd"><h2>Sắp hết hạn mức</h2><span>vạch = 80%</span></div>
   <table><thead><tr><th>Studio</th><th>Hạn mức gần hết</th><th style="width:42%">Đã dùng</th><th class="r">Còn khoảng</th></tr></thead><tbody>
     <tr><td>Studio Mây Trắng</td><td>Token AI chữ</td><td>${bullet(910000, 1000000, 800000, 'token')}</td><td class="r num">3 ngày</td></tr>
     <tr><td>Nhà Mực Tím</td><td>Dung lượng</td><td>${bullet(46, 50, 40, 'GB')}</td><td class="r num">6 ngày</td></tr>
@@ -252,7 +251,7 @@ S.dashboard = () => header('Tổng quan', 'Bảng điều khiển', 'Việc ch�
   </tbody></table></section>
 </div>`;
 
-S.users = () => header('Người dùng & Studio', 'Người dùng', 'Tìm, lọc và mở chi tiết để khoá hoặc cấp quyền tạo Studio.', '<button class="btn primary">Tạo người dùng</button>') + `
+S.users = () => header('Người dùng & Studio', 'Người dùng', '', '<button class="btn primary">Tạo người dùng</button>') + `
 <div class="filters"><input placeholder="Email hoặc tên"><select><option>Mọi vai</option><option>Admin</option><option>User</option></select>
 <select><option>Mọi trạng thái</option><option>Hoạt động</option><option>Khoá</option><option>Chưa xác minh</option></select><select><option>Quyền tạo Studio: tất cả</option><option>Có</option><option>Không</option></select><select><option>Chủ Studio (Producer): tất cả</option><option>Đang là chủ Studio</option><option>Chưa có Studio</option></select></div>
 <div class="card"><table><thead><tr><th>Người dùng</th><th>Vai</th><th>Trạng thái</th><th>Quyền tạo Studio</th><th class="r">Studio làm chủ</th><th>Ngày tạo</th></tr></thead><tbody>
@@ -260,12 +259,11 @@ ${[['Lan Nguyễn', 'lan@studio.vn', 'User', 'ok', 'Hoạt động', 'Có', 2, '
   .map(r => `<tr style="cursor:pointer" data-go="user"><td><b>${r[0]}</b><br><span class="plh" style="font-size:12px">${r[1]}</span></td><td>${r[2]}</td><td><span class="pill ${r[3]}">${r[4]}</span></td><td>${r[5]}</td><td class="r num">${r[6]}</td><td class="num">${r[7]}</td></tr>`).join('')}
 </tbody></table></div>`;
 
-S.user = () => header('Người dùng & Studio', 'Lan Nguyễn', 'lan@studio.vn · Hoạt động · có quyền tạo Studio (đã cấp thì không thu hồi)',
+S.user = () => header('Người dùng & Studio', 'Lan Nguyễn', 'lan@studio.vn · Hoạt động · có quyền tạo Studio',
   '<button class="btn">Đổi vai</button> <button class="btn">Khoá tài khoản</button>') + `
 <div class="grid">
   <section class="card c12"><div class="hd"><h2>Kho tài nguyên</h2><span>gói đã mua: Studio Cơ bản + 1 gói thêm 20 GB</span></div><div class="bd">
-    ${meter([{ label: 'Đã dùng', value: 21, color: 'var(--accent)' }, { label: 'Đã chia cho Studio, chưa dùng', value: 19, color: 'var(--accent-2)' }, { label: 'Còn trống', value: 30, color: 'var(--line-soft)' }], 70, 'GB')}
-    <p class="note">StorageMeter (Lucian #472): thanh ngang xếp chồng, thay cho vòng tròn.</p></div>
+    ${meter([{ label: 'Đã dùng', value: 21, color: 'var(--accent)' }, { label: 'Đã chia cho Studio, chưa dùng', value: 19, color: 'var(--accent-2)' }, { label: 'Còn trống', value: 30, color: 'var(--line-soft)' }], 70, 'GB')}</div>
     <table><thead><tr><th>Studio được chia</th><th class="r">Đã chia</th><th style="width:52%">Đã dùng trong phần chia</th></tr></thead><tbody>
       <tr><td>Studio Mây Trắng</td><td class="r num">30 GB</td><td>${bullet(17, 30, null, 'GB')}</td></tr>
       <tr><td>Studio Gió Bấc</td><td class="r num">10 GB</td><td>${bullet(4, 10, null, 'GB')}</td></tr>
@@ -277,18 +275,18 @@ S.user = () => header('Người dùng & Studio', 'Lan Nguyễn', 'lan@studio.vn 
     .map(r => `<tr><td class="num">${r[0]}</td><td>${r[1]}</td><td class="r num">${r[2]} ₫</td></tr>`).join('')}</tbody></table></section>
   <section class="card c6"><div class="hd"><h2>Studio tham gia</h2></div><table><tbody>
     <tr><td>Studio Mây Trắng</td><td>Producer (chủ)</td></tr><tr><td>Studio Gió Bấc</td><td>Producer (chủ)</td></tr><tr><td>Nhà Mực Tím</td><td>Writer</td></tr></tbody></table></section>
-  <section class="card c6"><div class="hd"><h2>Audit gần nhất</h2><span>mở Audit lọc theo người này</span></div><table><tbody>
+  <section class="card c6"><div class="hd"><h2>Audit gần nhất</h2></div><table><tbody>
     <tr><td class="num">09/12 10:12</td><td>Đăng nhập</td></tr><tr><td class="num">02/12 08:40</td><td>Mua gói thêm</td></tr><tr><td class="num">15/11 14:03</td><td>Admin cấp quyền tạo Studio</td></tr></tbody></table></section>
 </div>`;
 
-S.studios = () => header('Người dùng & Studio', 'Studio', 'Thấy ngay Studio nào dùng gần hết hạn mức.') + `
+S.studios = () => header('Người dùng & Studio', 'Studio', '') + `
 <div class="filters"><input placeholder="Tên Studio"><select><option>Chủ Studio (Producer): tất cả</option><option>Lan Nguyễn</option><option>Minh Trần</option><option>Hà Vũ</option><option>Tú Đặng</option></select><select><option>Mọi sức khoẻ</option><option>Gần hết hạn mức</option><option>Đã hết</option></select></div>
 <div class="card"><table><thead><tr><th>Studio</th><th>Chủ Studio (Producer)</th><th class="r">Thành viên</th><th style="width:24%">Dung lượng</th><th style="width:24%">Token AI tháng</th></tr></thead><tbody>
 ${[['Studio Mây Trắng', 'Lan Nguyễn', 6, 38, 50, 910, 1000], ['Nhà Mực Tím', 'Minh Trần', 4, 46, 50, 320, 1000], ['Kame Comics', 'Hà Vũ', 9, 22, 100, 1400, 2000], ['Giấy Đỏ', 'Tú Đặng', 2, 3, 20, 40, 500]]
   .map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="r num">${r[2]}</td><td>${bullet(r[3], r[4], r[4] * .8, 'GB')}</td><td>${bullet(r[5], r[6], r[6] * .8, 'k')}</td></tr>`).join('')}
-</tbody></table></div><p class="note">BulletBar (Lucian #163, đã có): thanh thực tế + vạch 80%. Hạn mức chỉ có được bằng cách mua gói; Admin không sửa tay.</p>`;
+</tbody></table></div>`;
 
-S.plans = () => header('Kinh doanh', 'Gói Studio', 'Gói mở Studio và gói mua thêm. Không còn bán lẻ theo đơn giá.', '<button class="btn primary">Tạo gói</button>') + `
+S.plans = () => header('Kinh doanh', 'Gói Studio', '', '<button class="btn primary">Tạo gói</button>') + `
 <div class="grid">
   <section class="card c6"><div class="hd"><h2>Gói mở Studio</h2></div><table><thead><tr><th>Gói</th><th class="r">Giá</th><th class="r">Studio · GB · token</th><th class="r">Đã bán</th><th>Hiện</th></tr></thead><tbody>
     <tr><td>Miễn phí</td><td class="r num">0 ₫</td><td class="r num">1 · 5 · 100k</td><td class="r num">—</td><td><span class="pill ok">Hiện</span></td></tr>
@@ -298,24 +296,23 @@ S.plans = () => header('Kinh doanh', 'Gói Studio', 'Gói mở Studio và gói m
     <tr><td>Thêm 20 GB</td><td class="r num">${vnd(120000)}</td><td class="r num">20 GB</td><td class="r num">21</td><td><span class="pill ok">Hiện</span></td></tr>
     <tr><td>Thêm 1 triệu token</td><td class="r num">${vnd(90000)}</td><td class="r num">1tr token</td><td class="r num">17</td><td><span class="pill ok">Hiện</span></td></tr>
     <tr><td>Thêm 1 Studio</td><td class="r num">${vnd(150000)}</td><td class="r num">1 Studio</td><td class="r num">4</td><td><span class="pill mute">Ẩn</span></td></tr></tbody></table></section>
-  <section class="card c12"><div class="hd"><h2>Lượt mua theo gói</h2><span>30 ngày, chỉ giao dịch thành công</span></div><div class="bd">
+  <section class="card c12"><div class="hd"><h2>Lượt mua theo gói</h2><span>30 ngày</span></div><div class="bd">
     ${hbars([{ l: 'Cơ bản', v: 12 }, { l: 'Thêm 20 GB', v: 9 }, { l: 'Thêm 1 triệu token', v: 7 }, { l: 'Chuyên nghiệp', v: 3 }, { l: 'Thêm 1 Studio', v: 1 }], ' lượt')}
   </div></section>
 </div>`;
 
 S.tx = () => {
   const daily = series(10, 1300000, 600000, 3, 1);
-  return header('Kinh doanh', 'Giao dịch', 'Mọi tiền vào tài khoản nền tảng và các ca cần xử lý tay.', '<button class="btn">Xuất CSV</button>') + `
+  return header('Kinh doanh', 'Giao dịch', '', '<button class="btn">Xuất CSV</button>') + `
 <div class="filters"><select><option>Tháng 12/2026</option><option>Tháng 11/2026</option></select></div>
 <div class="grid">
   <section class="card c4"><div class="kpi"><div class="l">Nạp Ví</div><div class="v num">${vnd(18450000)}</div></div></section>
   <section class="card c4"><div class="kpi"><div class="l">Bán gói</div><div class="v num">${vnd(6200000)}</div></div></section>
   <section class="card c4"><div class="kpi"><div class="l">Doanh thu chương</div><div class="v num">${vnd(9300000)}</div><div class="s">1.860 lượt mua · trả bằng Ví</div></div></section>
-  <section class="card c6"><div class="hd"><h2>Cơ cấu tiền trong kỳ</h2><span>không dùng biểu đồ tròn</span></div><div class="bd">
-    ${meter([{ label: 'Nạp Ví', value: 18.45, color: 'var(--accent)' }, { label: 'Bán gói', value: 6.2, color: 'var(--accent-2)' }], 24.65, 'tr ₫')}
-    <p class="note">Doanh thu chương trả bằng Ví đã nạp nên không cộng vào tiền vào; số này ở ô riêng và ở màn Doanh thu Studio.</p></div></section>
+  <section class="card c6"><div class="hd"><h2>Cơ cấu tiền trong kỳ</h2></div><div class="bd">
+    ${meter([{ label: 'Nạp Ví', value: 18.45, color: 'var(--accent)' }, { label: 'Bán gói', value: 6.2, color: 'var(--accent-2)' }], 24.65, 'tr ₫')}</div></section>
   <section class="card c6"><div class="hd"><h2>Tiền vào theo ngày</h2><span>nạp Ví + bán gói</span></div><div class="bd">${line(daily, { fmtY: kShort, label: 'Tiền vào theo ngày tháng 12' })}</div></section>
-  <section class="card c12"><div class="hd"><h2>Đối soát SePay</h2><span>mỗi ngày · tổng nạp Ví trong hệ thống so với SePay báo về</span></div>
+  <section class="card c12"><div class="hd"><h2>Đối soát SePay</h2><span>theo ngày</span></div>
   <table><thead><tr><th>Ngày</th><th class="r">Hệ thống</th><th class="r">SePay</th><th class="r">Chênh</th><th></th></tr></thead><tbody>
     <tr><td class="num">10/12</td><td class="r num">${vnd(1250000)}</td><td class="r num">${vnd(1250000)}</td><td class="r num">0</td><td><span class="pill ok">Khớp</span></td></tr>
     <tr><td class="num">09/12</td><td class="r num">${vnd(2100000)}</td><td class="r num">${vnd(2150000)}</td><td class="r num">-50.000 ₫</td><td><span class="pill warn">1 giao dịch chỉ có ở SePay</span></td></tr>
@@ -334,7 +331,7 @@ S.tx = () => {
 S.revenue = () => {
   const rows = [['Studio Mây Trắng', 812, 4060000, 'vi 70% · en 30%', 'Lan Nguyễn'], ['Kame Comics', 604, 3020000, 'vi 100%', 'Hà Vũ'], ['Nhà Mực Tím', 288, 1440000, 'vi 55% · ja 45%', 'Minh Trần'], ['Giấy Đỏ', 156, 780000, 'vi 100%', 'Tú Đặng']];
   const max = rows[0][2];
-  return header('Kinh doanh', 'Doanh thu Studio', 'Doanh thu chương của từng Studio (độc giả mua chương bằng Ví). Chỉ xem và xuất CSV.', '<button class="btn">Xuất CSV</button>') + `
+  return header('Kinh doanh', 'Doanh thu Studio', '', '<button class="btn">Xuất CSV</button>') + `
 <div class="filters"><select><option>Tháng 12/2026</option></select><select><option>Chủ Studio (Producer): tất cả</option><option>Lan Nguyễn</option><option>Hà Vũ</option></select></div>
 <div class="card"><table><thead><tr><th>Studio</th><th>Chủ Studio</th><th class="r">Lượt mua</th><th style="width:36%">Doanh thu</th><th>Theo ngôn ngữ ấn bản</th></tr></thead><tbody>
 ${rows.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[4]}</td><td class="r num">${fmt(r[1])}</td><td><div class="hbar" style="grid-template-columns:1fr 110px;padding:0"><div class="tr"><div style="width:${r[2] / max * 100}%"></div></div><span class="num">${vnd(r[2])}</span></div></td><td>${r[3]}</td></tr>`).join('')}
@@ -342,45 +339,43 @@ ${rows.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[4]}</td><td class="r num">${
 </tbody></table></div>`;
 };
 
-S['ai-usage'] = () => header('AI', 'Báo cáo AI', 'Mỗi đơn vị một biểu đồ riêng trục, không gộp chung.') + `
+S['ai-usage'] = () => header('AI', 'Báo cáo AI', '') + `
 <div class="small-multi">
   <section class="card"><div class="hd"><h2>Token chữ / ngày</h2></div><div class="bd">${line(series(10, 160000, 60000, 2), { w: 360, h: 170, fmtY: kShort, label: 'Token chữ theo ngày' })}</div></section>
   <section class="card"><div class="hd"><h2>Ký tự dịch / ngày</h2></div><div class="bd">${line(series(10, 52000, 25000, 1), { w: 360, h: 170, fmtY: kShort, label: 'Ký tự dịch theo ngày' })}</div></section>
   <section class="card"><div class="kpi"><div class="l">Chi phí ước tính tháng 12</div><div class="v num">$12,40</div><div class="s">theo bảng giá của API đang dùng</div></div></section>
 </div>`;
 
-S['ai-routes'] = () => header('AI', 'Tuyến và dự phòng', 'Mỗi chức năng chọn API chính và API dự phòng trong các cấu hình API đã khai báo.') + `
+S['ai-routes'] = () => header('AI', 'Tuyến và dự phòng', '') + `
 <div class="alert">1 chức năng chưa có tuyến: Dịch ấn bản. Gọi chức năng này sẽ lỗi cho tới khi gán API.</div>
 <div class="card"><table><thead><tr><th>Chức năng</th><th>API chính</th><th>Dự phòng</th><th class="r">Dùng dự phòng 24 giờ</th></tr></thead><tbody>
 ${[['Viết kịch bản', 'Gemini · gemini-2.5-pro', 'OpenAI · gpt-4.1', 12], ['Kiểm tra nhất quán', 'Gemini · gemini-2.5-flash', 'OpenAI · gpt-4.1-mini', 0], ['Tạo ảnh', 'OpenAI · gpt-image-1', 'Gemini · imagen', 0], ['Dịch ấn bản', '', '', null]]
   .map(r => `<tr><td>${r[0]}</td><td><select class="btn">${r[1] ? `<option>${r[1]}</option>` : '<option>Chọn cấu hình API…</option>'}<option>Gemini · gemini-2.5-pro</option><option>Gemini · gemini-2.5-flash</option><option>OpenAI · gpt-4.1</option><option>OpenAI · gpt-4.1-mini</option></select></td>
   <td><select class="btn">${r[2] ? `<option>${r[2]}</option>` : '<option>Không dự phòng</option>'}<option>Gemini · gemini-2.5-flash</option><option>OpenAI · gpt-4.1-mini</option></select></td><td class="r num">${r[3] ?? '—'}</td></tr>`).join('')}
-</tbody></table></div>
-<p class="note">Danh sách chọn lấy từ màn API (cấu hình Gemini và OpenAI đã khai báo, đã kiểm tra kết nối). Tên model trong bản minh hoạ chỉ là ví dụ.</p>`;
+</tbody></table></div>`;
 
-S['ai-providers'] = () => header('AI', 'API', 'Khai báo API Gemini và OpenAI dùng cho các tuyến.', '<button class="btn primary">Thêm cấu hình API</button>') + `
+S['ai-providers'] = () => header('AI', 'API', '', '<button class="btn primary">Thêm cấu hình API</button>') + `
 <div class="card"><table><thead><tr><th>Nhà cung cấp</th><th>Tên cấu hình</th><th>Model</th><th>Khoá</th><th>Kết nối</th><th></th></tr></thead><tbody>
 <tr><td>Gemini</td><td>Gemini chính</td><td class="num">gemini-2.5-pro</td><td class="num">••••7Q2a</td><td><span class="pill ok">Ổn</span></td><td class="r"><button class="btn">Kiểm tra</button> <button class="btn">Sửa</button></td></tr>
 <tr><td>Gemini</td><td>Gemini nhanh</td><td class="num">gemini-2.5-flash</td><td class="num">••••7Q2a</td><td><span class="pill ok">Ổn</span></td><td class="r"><button class="btn">Kiểm tra</button> <button class="btn">Sửa</button></td></tr>
 <tr><td>OpenAI</td><td>OpenAI chính</td><td class="num">gpt-4.1</td><td class="num">••••k9Xm</td><td><span class="pill warn">Chưa kiểm tra</span></td><td class="r"><button class="btn">Kiểm tra</button> <button class="btn">Sửa</button></td></tr>
-</tbody></table></div><p class="note">Khoá chỉ hiện 4 ký tự cuối. Mỗi lần thêm, đổi, xoá khoá ghi audit (không ghi khoá).</p>`;
+</tbody></table></div>`;
 
-S.storage = () => header('Hệ thống', 'Lưu trữ R2', 'Số đo thật bằng cách liệt kê object trong bucket R2, không ước tính từ cơ sở dữ liệu.', '<button class="btn">Đo lại</button> <button class="btn danger" id="purge">Xoá 214 file mồ côi</button>') + `
+S.storage = () => header('Hệ thống', 'Lưu trữ R2', '', '<button class="btn">Đo lại</button> <button class="btn danger" id="purge">Xoá 214 file mồ côi</button>') + `
 <div class="grid">
 <section class="card c4"><div class="kpi"><div class="l">Tổng trong bucket</div><div class="v num">186,4 GB</div><div class="s">48.210 file · đo lúc 10/12 07:00</div></div></section>
 <section class="card c4"><div class="kpi"><div class="l">File mồ côi</div><div class="v num">14,2 GB</div><div class="s">214 file không còn được dùng</div></div></section>
 <section class="card c4"><div class="kpi"><div class="l">Không gán được Studio</div><div class="v num">0,8 GB</div><div class="s">36 file</div></div></section>
 <section class="card c12"><div class="hd"><h2>Cơ cấu bucket</h2><span>phần của tổng 186,4 GB</span></div><div class="bd">
 ${meter([{ label: 'Studio đang dùng', value: 171.4, color: 'var(--accent)' }, { label: 'File mồ côi', value: 14.2, color: 'var(--accent-2)' }, { label: 'Không gán được Studio', value: 0.8, color: 'var(--muted)' }], 186.4, 'GB')}</div></section>
-<section class="card c12"><div class="hd"><h2>Theo Studio</h2><span>dung lượng thật trên R2 so với số đang ghi trong hệ thống</span></div>
+<section class="card c12"><div class="hd"><h2>Theo Studio</h2></div>
 <table><thead><tr><th>Studio</th><th class="r">Trên R2</th><th class="r">Đang ghi</th><th class="r">Lệch</th><th class="r">Mồ côi</th></tr></thead><tbody>
 <tr><td>Studio Mây Trắng</td><td class="r num">38,2 GB</td><td class="r num">38,0 GB</td><td class="r num">+0,2 GB</td><td class="r num">1,1 GB</td></tr>
 <tr><td>Kame Comics</td><td class="r num">22,6 GB</td><td class="r num">22,6 GB</td><td class="r num">0</td><td class="r num">0,4 GB</td></tr>
 <tr><td>Nhà Mực Tím</td><td class="r num">46,0 GB</td><td class="r num">44,1 GB</td><td class="r num">+1,9 GB</td><td class="r num">9,8 GB</td></tr>
-</tbody></table></section></div>
-<p class="note">Bấm nút xoá để xem hộp xác nhận phải gõ chữ (Lucian #269). R2 không có dung lượng tối đa nên không vẽ thanh "còn trống".</p>`;
+</tbody></table></section></div>`;
 
-S.health = () => header('Giám sát', 'Tình trạng hệ thống', 'Phụ thuộc và tín hiệu của phần tự động.') + `
+S.health = () => header('Giám sát', 'Tình trạng hệ thống', '') + `
 <div class="grid">
 <section class="card c4"><div class="hd"><h2>Phụ thuộc</h2></div><table><tbody>
 <tr><td>Cơ sở dữ liệu</td><td><span class="pill ok">Ổn</span></td></tr><tr><td>R2</td><td><span class="pill ok">Ổn</span></td></tr>

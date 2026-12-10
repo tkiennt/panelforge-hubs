@@ -4,7 +4,7 @@ title: '[Admin] ADM-16. [QA] Kiểm tra cuối cổng Admin mới'
 status: To Do
 assignee: []
 created_date: '2026-12-10T08:16:42Z'
-updated_date: '2026-12-10T08:44:24Z'
+updated_date: '2026-12-10T08:46:51Z'
 labels:
   - admin
   - qa
@@ -41,4 +41,5 @@ Sau khi các màn Admin được làm lại, cần một lượt kiểm tra chun
 - [ ] #3 Ảnh chụp mọi màn /admin* ở 1440 và 390, sáng và tối, không tràn ngang
 - [ ] #4 Mỗi biểu đồ được đối chiếu bảng plan 26 §4; chỗ lệch ghi thành task mới hoặc sửa
 - [ ] #5 Plan 26 cập nhật trạng thái và changelog
+- [ ] #6 Soát từng màn và diff theo plan 26 §9a (chống AI slop); chỗ vi phạm sửa trước khi đóng
 <!-- AC:END -->

@@ -183,6 +183,19 @@ Backlog: ADM-01..14 = TASK-76.1..76.14 · ADM-15 = TASK-76.16 · ADM-16 = TASK-7
 
 Thứ tự: ADM-01 → (BE ADM-02..06) song song với (FE ADM-07, 08) → FE ADM-09..14 → ADM-16. Có thể chạy 2 phiên (BE / FE) sau khi §8 ghi đủ hợp đồng. Commit cục bộ từng bước, không push.
 
+## 9a. Luật chống AI slop (mọi task ADM)
+
+Áp `.agents/AGENTS.md` §7 và skill `antislop`, `antislop-ui`, `antislop-copywriting`, `antislop-code`. Riêng cổng Admin:
+
+- Không dòng mô tả dưới tiêu đề trang, không chú thích giải thích cách hoạt động. Tiêu đề, nhãn cột, số liệu tự nói. Chỉ thêm chữ khi Admin cần nó để quyết định (vd "đo lúc 07:00", "đến hôm nay").
+- Chữ phụ của card tối đa vài từ (đơn vị, kỳ). Không câu trọn vẹn, không "vì sao".
+- Trạng thái rỗng một dòng: "Không có việc chờ". Không minh hoạ, không lời động viên.
+- Toast một câu ngắn: việc đã xảy ra ("Đã hoàn 50.000 ₫ vào Ví"). Lỗi: việc gì hỏng + làm gì tiếp.
+- Không số ảo, không xu hướng, không % so kỳ trước khi API không có. Không icon Sparkles ngoài chức năng AI thật. Không gradient, glass, glow.
+- Code: không comment kể lại tên hàm hay các bước; chỉ comment "vì sao" khi có luật nghiệp vụ không thấy từ code. Không TODO, không code chết, không try/catch nuốt lỗi, không helper bọc một dòng.
+- Commit, PR, ghi chú task: ngắn, nói việc đã làm. Không đoạn giải thích dài; lý do nằm ở plan này.
+- QA (ADM-16) soát từng màn theo danh sách này; chỗ vi phạm sửa trước khi đóng task.
+
 ## 10. Kiểm tra
 
 - BE: `dotnet build`, `run_module_tests.ps1 -Module auth` (admin) và module payments; `ApiSecurityRatchetTests`, `ControllerAuthorizationCoverageTests` sau khi gỡ/thêm route.
@@ -203,3 +216,4 @@ Thứ tự: ADM-01 → (BE ADM-02..06) song song với (FE ADM-07, 08) → FE AD
 | 2026-12-10 | Bỏ thống kê sinh ảnh ở Báo cáo AI |
 | 2026-12-10 | Quyền tạo Studio đã cấp không thu hồi; dung lượng R2 đo thật từ bucket (ADM-18); Tuyến chọn từ cấu hình API Gemini/OpenAI |
 | 2026-12-10 | Thêm đối soát SePay mỗi ngày (ADM-19), xuất CSV giao dịch, che khoá API + audit đổi khoá. Không làm: cảnh báo ẩn gói đang dùng, lý do bắt buộc khi cấp quyền tạo Studio |
+| 2026-12-10 | Thêm §9a luật chống AI slop; bỏ chú thích giải thích trong bản minh hoạ |
