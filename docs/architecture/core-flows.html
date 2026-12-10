@@ -57,6 +57,8 @@
   .notes li { margin-bottom: 6px; }
   .err { color: var(--no); }
   .ok { color: var(--ok); }
+  h3.sub { font-size: 17px; margin: 26px 0 4px; padding-top: 18px; border-top: 1px solid var(--line); scroll-margin-top: 70px; }
+  .subnote { margin: 0 0 12px; color: var(--ink-2); font-size: 13.5px; }
   .who td:first-child { white-space: nowrap; font-weight: 600; }
   .callout { border-left: 3px solid var(--brand); background: var(--brand-soft); padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: 13.5px; margin-top: 14px; }
   .fail { color: var(--no); font: 12px var(--mono); white-space: pre-wrap; }
@@ -72,7 +74,6 @@
   <a href="#cf1">CF1 Nền tảng &amp; Studio</a>
   <a href="#cf2">CF2 Tiền kỳ</a>
   <a href="#cf3">CF3 Sản xuất &amp; duyệt</a>
-<a href="#gan-viec">Gán việc</a>
   <a href="#cf4">CF4 Hậu kỳ &amp; phát hành</a>
   <a href="#cf5">CF5 Độc giả &amp; tiền</a>
   <a href="#xuyen-suot">Quy tắc xuyên suốt</a>
@@ -170,7 +171,7 @@
         <div class="notes">
           <ul>
             <li>Công đoạn: Pencil (có cổng) → Ink → Color (chỉ trang màu) ∥ Letter (cổng Final). Ink và Color nộp xong là tự duyệt.</li>
-            <li>Chi tiết giao việc, đổi người, gỡ người ở mục <a href="#gan-viec">Gán việc</a>.</li>
+            <li>Chi tiết giao việc, đổi người, gỡ người ở phần <a href="#gan-viec">Gán việc</a> bên dưới.</li>
             <li>Tự động hoá luôn bật (Q56): R1 giao công đoạn kế cho người đang giữ trang, R2 chuyển bài cho Editor duyệt, R3 nhắc trước hạn 24 giờ và báo Owner khi quá hạn 24 giờ.</li>
             <li>Cổng nộp Pencil xét từng trang: có khung, thứ tự đọc hợp lệ, khung có vị trí và có ảnh. Thứ tự đọc do BE tự tính (Q54).</li>
             <li>Trả sửa bắt buộc chọn khung, lớp Tranh/Chữ và ghi nhận xét. Lỗi Tranh trả về ô Ink/Color, lỗi Chữ trả về ô Letter (Q35, Q41).</li>
@@ -180,19 +181,9 @@
           </ul>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Gán việc -->
-  <section id="gan-viec">
-    <div class="card">
-      <div class="flow-head"><span class="id">CF3·A</span><h2>Gán việc trên Lưới việc</h2></div>
-      <div class="facts">
-        <div><b>Mục tiêu</b>Mỗi ô trang × công đoạn có đúng một người đúng vai và một hạn</div>
-        <div><b>Bắt đầu</b>Gate 1 sinh lưới, mọi ô <code>Unassigned</code></div>
-        <div><b>Kết thúc</b>Ô nằm trong một lô có người nhận, người nhận thấy ở Việc của tôi</div>
-        <div><b>Vai</b>Producer, Editor; người làm nhận việc</div>
-      </div>
+      <h3 id="gan-viec" class="sub">Gán việc trên Lưới việc</h3>
+      <p class="subnote">Gate 1 sinh lưới, mọi ô <code>Unassigned</code>. Gán việc xong khi mỗi ô nằm trong một lô có đúng một người đúng vai và một hạn, người nhận thấy ở Việc của tôi.</p>
       <div class="two stack">
         <div class="diagram narrow" data-src="d-assign"></div>
         <div class="notes">
@@ -206,7 +197,7 @@
           </ul>
         </div>
       </div>
-      <h3>Ai được làm gì</h3>
+      <h3>Ai được làm gì khi gán việc</h3>
       <table class="who">
         <thead><tr><th>Thao tác</th><th>API</th><th>Ai</th><th>Luật</th></tr></thead>
         <tbody>
