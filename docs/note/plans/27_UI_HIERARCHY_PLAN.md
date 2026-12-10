@@ -1,7 +1,7 @@
 # Plan 27 — Giao diện có thứ bậc (bắt đầu từ Admin) · mã `UIH`
 
 > Trạng thái: đề xuất 2026-12-10, chờ Kiên duyệt hướng. Chưa có code FE. Mọi API dashboard đã có ở BE `df81472b`.
-> Minh hoạ: [27_UI_HIERARCHY_MOCKUP.html](27_UI_HIERARCHY_MOCKUP.html) (dữ liệu giả).
+> Minh hoạ: [27_UI_HIERARCHY_MOCKUP.html](27_UI_HIERARCHY_MOCKUP.html) (dữ liệu giả, đủ 18 màn Admin, bấm menu để chuyển).
 > Liên quan: plan 26 (Admin, §4 Hallmark, §9a chống AI slop), `docs/spec/DESIGN_RULES.md`, `.agents/AGENTS.md` §7.2.
 > Backlog: DRAFT-9 (chuyển thành task và tạo subtask UIH-01..05 khi Kiên duyệt mockup).
 
@@ -64,6 +64,31 @@ Màu `ink` là nâu mực ấm (gợi ý `#3B2F28`, chữ `#FAF7F2`, độ tươ
 
 Không khối nào hiện số mà API chưa trả. Khi API chưa có, khối hiện trạng thái lỗi/rỗng một dòng, không số giả.
 
+## 5a. Các màn Admin khác (mockup có đủ 18 màn)
+
+Cùng một khuôn: **tiêu đề → khối chính (biểu đồ hoặc bảng chính) → dải tóm tắt nền mực → vùng nền cam nhạt chứa bảng/danh sách chi tiết**. Màn cấu hình (Email, Chính sách) chỉ có form, không ép dải tóm tắt.
+
+| Màn | Khối chính | Dải tóm tắt | Vùng chi tiết | Số cần API mới |
+|---|---|---|---|---|
+| Người dùng | Bảng lọc | Tổng · Chủ Studio · Chưa xác minh · Đang khoá | — | **Đếm theo trạng thái** (list hiện chỉ trả tổng trang) |
+| Chi tiết người dùng | Kho tài nguyên + bảng chia theo Studio | Ví: số dư · đã nạp · đã chi gói · đã mua chương | Giao dịch Ví, audit | **Tổng Ví theo loại** (ADM-06 chỉ trả số dư + 10 giao dịch) |
+| Studio | Bảng có thanh hạn mức | Đang hoạt động · Gần hết · Dung lượng đã cấp · Token tháng | — | **Đếm Studio theo mức dùng, tổng đã cấp** |
+| Chi tiết Studio | Bảng hạn mức chỉ đọc | Doanh thu chương · Token · Dung lượng tháng | Thành viên | Doanh thu chương lấy từ studio-revenue lọc Studio; còn lại có |
+| Gói Studio | Lượt mua theo gói (30 ngày) | Doanh thu gói · Studio mới | Bảng gói mở / gói thêm | Lượt mua theo gói: **cần thêm** (gom từ sổ giao dịch theo gói) |
+| Giao dịch | Tiền vào theo ngày + cơ cấu | Nạp Ví · Bán gói · Doanh thu chương | Đối soát SePay, sổ giao dịch | Có (ADM-04, ADM-19) |
+| Doanh thu Studio | Bảng có thanh doanh thu | Doanh thu chương · Lượt mua · Số Studio | — | Có (ADM-15) |
+| Tài khoản ngân hàng | Dải tài khoản | — | Lịch sử đổi tài khoản | Lịch sử đổi lấy từ audit lọc hành động |
+| API | Bảng cấu hình | Gemini · OpenAI · chức năng có tuyến | — | Có |
+| Tuyến và dự phòng | Bảng chọn tuyến | — | — | Có |
+| Báo cáo AI | Token chữ theo ngày | Chi phí · gọi dự phòng | Ký tự dịch, token theo Studio | Có (ai-usage) |
+| Email | Form SMTP | Đã gửi · Lỗi 24 giờ | Mẫu email | Đếm 24 giờ lấy từ nhật ký email |
+| Chính sách mặc định | Form | — | — | Có |
+| Lưu trữ R2 | Dải bucket + cơ cấu | (khối chính là dải) | Bảng theo Studio | Có (ADM-18) |
+| Tình trạng hệ thống | Phụ thuộc + tín hiệu | — | — | Có |
+| Nhật ký email, Audit | Bảng/danh sách lọc | — | — | Có |
+
+Số đánh **cần thêm** chưa có API thì khối đó không hiện số đến khi BE bổ sung; không dùng số đếm trên trang hiện tại thay cho tổng.
+
 ## 6. Task
 
 | ID | Repo | Việc | Phụ thuộc |
@@ -71,6 +96,7 @@ Không khối nào hiện số mà API chưa trả. Khi API chưa có, khối hi
 | UIH-01 | FE | Token `surface-ink`, `zone-tint` (sáng + tối); `Card.surface` | — |
 | UIH-02 | FE | `SummaryBand`, `HeroChartPanel`, `ActivityList`; `KpiCard.icon` + `status`; test primitive | UIH-01 |
 | UIH-03 | FE | Dashboard Admin xếp theo §3 | UIH-02, TASK-76.13 |
+| UIH-03b | FE+BE | 17 màn Admin còn lại theo §5a; BE thêm các số đánh "cần thêm" | UIH-02, các task ADM của từng màn |
 | UIH-04 | FE | Áp cho Producer (bước 2, §7) | UIH-03 được duyệt |
 | UIH-05 | FE | Áp cho contributor (bước 3, §7) | UIH-04 |
 
@@ -95,3 +121,4 @@ Map backlog: DRAFT-9 → task cha khi duyệt; UIH-01..05 thành subtask. UIH-03
 | Ngày | Thay đổi |
 |---|---|
 | 2026-12-10 | Tạo plan từ ảnh tham khảo của Kiên; mockup dashboard Admin |
+| 2026-12-10 | Mockup đủ 18 màn Admin; thêm §5a khuôn từng màn và số cần API mới; thêm UIH-03b |
