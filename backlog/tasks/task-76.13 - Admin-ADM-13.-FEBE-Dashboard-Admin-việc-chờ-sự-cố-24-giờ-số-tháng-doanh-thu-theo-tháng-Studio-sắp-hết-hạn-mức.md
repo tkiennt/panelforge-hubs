@@ -2,11 +2,11 @@
 id: TASK-76.13
 title: >-
   [Admin] ADM-13. [FE+BE] Dashboard Admin: việc chờ, sự cố 24 giờ, số tháng,
-  Studio sắp hết hạn mức
+  doanh thu theo tháng, Studio sắp hết hạn mức
 status: To Do
 assignee: []
 created_date: '2026-12-10T08:16:15Z'
-updated_date: '2026-12-10T08:26:13Z'
+updated_date: '2026-12-10T08:34:34Z'
 labels:
   - admin
   - frontend
@@ -42,4 +42,6 @@ Dashboard hiện có số liệu thật nhưng xếp theo kiểu tường KPI: k
 - [ ] #6 API system-stats gỡ weeks, planSales và tham số start/end, giữ forecasts; test BE liên quan cập nhật
 - [ ] #7 Mỗi nguồn lỗi riêng thì khối đó hiện trạng thái lỗi có thử lại, các khối khác vẫn hiện
 - [ ] #8 Ảnh chụp 1440 và 390, sáng và tối đính vào task; dotnet build, typecheck, i18n:check và test view xanh
+- [ ] #9 Khối Doanh thu theo tháng vẽ cột 12 tháng gần nhất, mỗi cột xếp chồng Nạp Ví và Bán gói, tổng ghi trên đầu cột, gốc 0, cột tối đa 24px, một trục y; tháng hiện tại ghi 'đến hôm nay'; mở khoá chương không cộng vào cột
+- [ ] #10 Khối Việc chờ bạn không có dòng yêu cầu tăng hạn mức
 <!-- AC:END -->

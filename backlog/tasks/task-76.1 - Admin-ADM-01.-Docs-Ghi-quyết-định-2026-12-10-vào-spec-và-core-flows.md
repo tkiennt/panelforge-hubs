@@ -4,6 +4,7 @@ title: '[Admin] ADM-01. [Docs] Ghi quyết định 2026-12-10 vào spec và core
 status: To Do
 assignee: []
 created_date: '2026-12-10T08:13:34Z'
+updated_date: '2026-12-10T08:34:35Z'
 labels:
   - admin
   - docs
@@ -30,4 +31,5 @@ Kiên chốt 2026-12-10 năm điểm làm đổi Q57, BR-22, D12, L16 nhưng spe
 - [ ] #2 core-flows: L12 và L16 đóng hoặc sửa theo quyết định; CF5 bước 16 và §7.2 không còn nói Admin duyệt gói hay từ cấm
 - [ ] #3 TASK-68 chuyển sang trạng thái phù hợp kèm ghi chú bị Q57 thay
 - [ ] #4 Plan 26 §2 ghi mã mục spec mới
+- [ ] #5 Spec ghi Q8: không có yêu cầu tăng hạn mức, hạn mức chỉ có được bằng cách mua gói, Admin không sửa hạn mức tay; các mục spec và core-flows nói về duyệt tăng hạn mức được sửa
 <!-- AC:END -->

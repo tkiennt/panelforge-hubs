@@ -4,6 +4,7 @@ title: '[Admin] ADM-04. [BE] Sổ giao dịch nền tảng đủ mọi loại, c
 status: To Do
 assignee: []
 created_date: '2026-12-10T08:14:07Z'
+updated_date: '2026-12-10T08:34:32Z'
 labels:
   - admin
   - backend
@@ -31,4 +32,5 @@ API sổ giao dịch nền tảng của Admin chỉ trả hai loại gói, và t
 - [ ] #3 Người không phải Admin gọi nhận 403
 - [ ] #4 Hợp đồng API ghi vào plan 26 §8 trước khi FE nối
 - [ ] #5 Test handler có ca lọc loại, kỳ rỗng và tổng theo kỳ; dotnet build xanh
+- [ ] #6 Có tổng theo tháng cho 12 tháng gần nhất: nạp Ví, bán gói, mở khoá chương (chỉ Approved); tháng hiện tại tính đến hôm nay, tháng không có giao dịch trả 0
 <!-- AC:END -->

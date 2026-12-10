@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-10T08:15:20Z'
+updated_date: '2026-12-10T08:36:11Z'
 labels:
   - admin
   - frontend
@@ -34,4 +35,6 @@ BE đã có API khoá/mở khoá tài khoản và cấp/thu quyền tạo Studio
 - [ ] #3 Chi tiết có khối Studio tham gia, Kho tài nguyên (StorageMeter), Ví (số dư, 10 giao dịch), audit gần nhất
 - [ ] #4 Admin không tự khoá hay hạ vai chính mình được (nút ẩn hoặc lỗi rõ)
 - [ ] #5 Chữ song ngữ; typecheck, i18n:check và test view xanh
+- [ ] #6 Chi tiết người dùng có bảng chia kho theo Studio: mỗi Studio được chia bao nhiêu và đã dùng bao nhiêu trong phần chia (BulletBar), dòng chưa chia; xem được cho dung lượng, token AI và ký tự dịch
+- [ ] #7 Danh sách lọc được theo chủ Studio (Producer): đang là chủ Studio hoặc chưa có Studio; cột số Studio làm chủ
 <!-- AC:END -->

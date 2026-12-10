@@ -4,6 +4,7 @@ title: '[Admin] ADM-11. [FE] Màn Giao dịch: sổ nền tảng, cơ cấu ti�
 status: To Do
 assignee: []
 created_date: '2026-12-10T08:15:46Z'
+updated_date: '2026-12-10T08:36:14Z'
 labels:
   - admin
   - frontend
@@ -29,7 +30,7 @@ Màn Thanh toán hiện chỉ có giao dịch gói và nút duyệt/từ chối 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Đầu màn có ba ô số kỳ: Nạp Ví, Bán gói, Mở khoá chương; một thanh ngang xếp chồng cơ cấu và một đường tiền theo ngày, theo bảng plan 26 §4
+- [ ] #1 Đầu màn có ba ô số kỳ: Nạp Ví, Bán gói, Doanh thu chương (kèm lượt mua); một thanh ngang xếp chồng cơ cấu và một đường tiền theo ngày, theo bảng plan 26 §4
 - [ ] #2 Bảng giao dịch lọc theo loại, trạng thái, kỳ, mã đơn hoặc email; không còn nút duyệt/từ chối gói
 - [ ] #3 Tab Cần xử lý liệt kê tiền vào không cộng được Ví và báo lỗi giao dịch; hành động Hoàn vào Ví (số tiền, lý do bắt buộc) và Đánh dấu đã xử lý
 - [ ] #4 Kỳ không có dữ liệu hiện ô chữ thay vì đường 0 giả

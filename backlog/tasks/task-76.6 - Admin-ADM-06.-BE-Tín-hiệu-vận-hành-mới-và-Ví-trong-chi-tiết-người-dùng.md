@@ -4,7 +4,7 @@ title: '[Admin] ADM-06. [BE] Tín hiệu vận hành mới và Ví trong chi ti�
 status: To Do
 assignee: []
 created_date: '2026-12-10T08:14:35Z'
-updated_date: '2026-12-10T08:26:10Z'
+updated_date: '2026-12-10T08:35:07Z'
 labels:
   - admin
   - backend
@@ -31,4 +31,5 @@ Dashboard mới (plan 26 §6) và màn Tình trạng hệ thống cần biết v
 - [ ] #2 Chi tiết người dùng có số dư Ví và 10 giao dịch gần nhất
 - [ ] #3 DB hỏng thì System Health vẫn trả kết quả phụ thuộc, không ném lỗi
 - [ ] #4 Hợp đồng API ghi vào plan 26 §8; test query xanh
+- [ ] #5 Chi tiết người dùng trả kho của chủ: tổng từ gói và phần chia cho từng Studio (đã chia, đã dùng) theo dung lượng, token AI, ký tự dịch; tổng các phần chia cộng phần chưa chia bằng tổng kho
 <!-- AC:END -->
