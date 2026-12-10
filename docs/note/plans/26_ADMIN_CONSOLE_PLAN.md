@@ -4,6 +4,8 @@
 > **Liên quan:** [10](10_PLATFORM_OPS_PLAN.md) (`OPS`, hạn mức, System Health), [24](24_AI_PROVIDER_CONFIG_PLAN.md) (`AIP`, tuyến AI), [22](22_UI_SLOP_AUDIT_PLAN.md)/[23](23_UI_BADGE_DIET_PLAN.md) (kiểm tra giao diện, badge).
 > **Giao diện:** `docs/spec/DESIGN_RULES.md` (§1.6 token Admin, §4, §10 bảng ghi đè). Biểu đồ theo skill **Hallmark** `references/data-viz.md` (§4 dưới đây). Phần tử tương tác lấy từ **Lucian UX/UI** (`.agents/skills/lucian-uxui`) khi `src/shared/ui` chưa có. Chuỗi song ngữ vi/en (`locales/*/admin.json`).
 >
+> **Minh hoạ:** [26_ADMIN_CONSOLE_MOCKUP.html](26_ADMIN_CONSOLE_MOCKUP.html) (HTML tĩnh, dữ liệu giả).
+>
 > **Lập ngày:** 2026-12-10.
 > **Đo trên:** BE `PanelForge_FA26SE251` `trungkien` `4948662b` · FE `panelforge-fe` `trungkien` `97889265`.
 > **Trạng thái:** Kiên chốt Q1–Q7 (§2) ngày 2026-12-10. Chưa code. Backlog: TASK-76 (xem §9).

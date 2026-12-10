@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PanelForge · Cổng Admin (minh hoạ plan 26)</title>
+<style>
+  :root {
+    --bg: #F3F0E9; --card: #FCFBF8; --line: #D8D2C5; --line-soft: #E7E2D7;
+    --accent: #F97316; --accent-hover: #EA580C; --accent-2: #FDBA74; --accent-3: #FED7AA;
+    --ink: #44403C; --ink-strong: #292524; --muted: #716B65;
+    --ok: #059669; --warn: #B45309; --err: #E11D48; --info: #2563EB;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 14px/1.5 "Be Vietnam Pro", "Plus Jakarta Sans", system-ui, sans-serif; }
+  .num { font-variant-numeric: tabular-nums; font-family: "JetBrains Mono", ui-monospace, monospace; }
+  .shell { display: grid; grid-template-columns: 248px 1fr; min-height: 100vh; }
+  aside { background: var(--card); border-right: 1px solid var(--line); padding: 16px 12px; position: sticky; top: 0; height: 100vh; overflow: auto; }
+  .brand { font-weight: 700; color: var(--ink-strong); padding: 4px 8px 16px; }
+  .brand small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .grp { margin: 12px 0 4px; padding: 0 8px; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .nav { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 7px 8px; border-radius: 6px; color: var(--ink); font: inherit; cursor: pointer; }
+  .nav:hover { background: #F1ECE2; }
+  .nav[aria-current="page"] { background: #FFF1E6; color: var(--accent-hover); font-weight: 600; }
+  .nav .path { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
+  main { padding: 24px 32px 48px; max-width: 1600px; }
+  .banner { font-size: 12px; color: var(--muted); border: 1px dashed var(--line); border-radius: 6px; padding: 6px 10px; margin-bottom: 16px; background: var(--card); }
+  .ph { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+  .ph .eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .ph h1 { margin: 2px 0 2px; font-size: 22px; color: var(--ink-strong); }
+  .ph p { margin: 0; color: var(--muted); }
+  .btn { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 6px; padding: 7px 12px; font: inherit; cursor: pointer; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .btn.primary:hover { background: var(--accent-hover); }
+  .btn.primary:disabled { opacity: .45; cursor: not-allowed; }
+  .btn.danger { color: var(--err); border-color: #FBCFD8; }
+  .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+  .c4 { grid-column: span 4; } .c6 { grid-column: span 6; } .c8 { grid-column: span 8; } .c12 { grid-column: span 12; } .c3 { grid-column: span 3; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+  .card h2 { font-size: 14px; margin: 0; color: var(--ink-strong); }
+  .card .hd { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 16px; border-bottom: 1px solid var(--line-soft); }
+  .card .hd span { font-size: 12px; color: var(--muted); }
+  .card .bd { padding: 12px 16px; }
+  .todo { list-style: none; margin: 0; padding: 0; }
+  .todo li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line-soft); }
+  .todo li:last-child { border-bottom: 0; }
+  .todo .n { min-width: 36px; text-align: right; font-weight: 700; color: var(--ink-strong); font-size: 16px; }
+  .todo .lbl { flex: 1; }
+  .todo .lbl small { display: block; color: var(--muted); font-size: 12px; }
+  .kpi { padding: 12px 16px; border-bottom: 1px solid var(--line-soft); }
+  .kpi:last-child { border-bottom: 0; }
+  .kpi .l { font-size: 12px; color: var(--muted); }
+  .kpi .v { font-size: 22px; font-weight: 700; color: var(--ink-strong); }
+  .kpi .s { font-size: 12px; color: var(--muted); }
+  .stats { display: grid; grid-template-columns: repeat(6, 1fr); }
+  .stat { padding: 12px 16px; border-right: 1px solid var(--line-soft); }
+  .stat:last-child { border-right: 0; }
+  .stat .v { font-size: 20px; font-weight: 700; color: var(--ink-strong); }
+  .stat .l { font-size: 12px; color: var(--muted); }
+  .stat.zero .v { color: #B8B0A4; font-weight: 500; }
+  .stat.hot { box-shadow: inset 3px 0 0 var(--err); }
+  .stat.hot a { font-size: 12px; color: var(--accent-hover); }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding: 8px 12px; border-bottom: 1px solid var(--line); }
+  td { padding: 9px 12px; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
+  tr:last-child td { border-bottom: 0; }
+  td.r, th.r { text-align: right; }
+  .pill { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid; }
+  .pill.ok { color: var(--ok); border-color: #A7F3D0; background: #ECFDF5; }
+  .pill.warn { color: var(--warn); border-color: #FDE68A; background: #FFFBEB; }
+  .pill.err { color: var(--err); border-color: #FECDD3; background: #FFF1F2; }
+  .pill.mute { color: var(--muted); border-color: var(--line); }
+  .bullet { position: relative; height: 10px; background: var(--line-soft); border-radius: 2px; min-width: 120px; }
+  .bullet .f { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 0 2px 2px 0; }
+  .bullet .f.over { background: var(--err); }
+  .bullet .t { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink-strong); }
+  .bcell { display: flex; align-items: center; gap: 10px; }
+  .bcell .num { font-size: 12px; color: var(--muted); min-width: 92px; text-align: right; }
+  .meter { display: flex; height: 20px; border-radius: 2px; overflow: hidden; background: var(--line-soft); }
+  .meter > div { height: 100%; }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 10px; font-size: 12px; color: var(--ink); }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .hbar { display: grid; grid-template-columns: 180px 1fr 90px; gap: 10px; align-items: center; padding: 5px 0; }
+  .hbar .tr { height: 16px; background: transparent; }
+  .hbar .tr div { height: 16px; background: var(--accent); border-radius: 0 2px 2px 0; }
+  .hbar .num { text-align: right; font-size: 12px; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .filters input, .filters select { border: 1px solid var(--line); background: var(--card); border-radius: 6px; padding: 6px 10px; font: inherit; color: var(--ink); }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+  .tabs button { border: 0; background: none; padding: 8px 12px; font: inherit; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tabs button[aria-selected="true"] { color: var(--ink-strong); border-color: var(--accent); font-weight: 600; }
+  .tabs .cnt { font-size: 12px; background: #FFF1E6; color: var(--accent-hover); border-radius: 999px; padding: 0 6px; margin-left: 4px; }
+  svg text { font-size: 12px; fill: var(--muted); font-family: "JetBrains Mono", ui-monospace, monospace; }
+  .small-multi { display: grid; grid-template-columns: repeat(3, 1fr) 220px; gap: 16px; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .alert { border: 1px solid #FDE68A; background: #FFFBEB; color: var(--warn); border-radius: 6px; padding: 8px 12px; margin-bottom: 12px; font-size: 13px; }
+  .plh { color: var(--muted); }
+  .plh ul { margin: 8px 0 0 18px; padding: 0; }
+  dialog { border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); width: 440px; padding: 0; }
+  dialog::backdrop { background: rgba(41,37,36,.35); }
+  dialog .bd input { width: 100%; border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; font: inherit; margin-top: 8px; }
+  dialog .ft { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line-soft); }
+  .kv { display: grid; grid-template-columns: 140px 1fr; gap: 6px 12px; font-size: 13px; }
+  .kv dt { color: var(--muted); }
+  .kv dd { margin: 0; }
+  @media (max-width: 900px) {
+    .shell { grid-template-columns: 1fr; }
+    aside { position: static; height: auto; }
+    .c4, .c6, .c8, .c3 { grid-column: span 12; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .small-multi { grid-template-columns: 1fr; }
+    main { padding: 16px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bullet .f, .hbar .tr div { transition: width .3s ease-out; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside>
+    <div class="brand">PanelForge Admin<small>Minh hoạ plan 26 · ADM</small></div>
+    <nav id="nav"></nav>
+  </aside>
+  <main>
+    <div class="banner">Bản minh hoạ tĩnh. Mọi con số là dữ liệu giả để thấy bố cục và cách vẽ biểu đồ (Hallmark data-viz, token Admin DESIGN_RULES §1.6). Không phải số thật của hệ thống.</div>
+    <div id="screen"></div>
+  </main>
+</div>
+
+<dialog id="confirm">
+  <div class="hd" style="display:flex;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line-soft)"><h2 style="margin:0;font-size:14px;color:var(--ink-strong)" id="cfTitle"></h2></div>
+  <div class="bd" style="padding:12px 16px">
+    <p id="cfBody" style="margin:0 0 4px"></p>
+    <label style="font-size:12px;color:var(--muted)">Gõ <b id="cfWord" class="num"></b> để xác nhận (Lucian #269)</label>
+    <input id="cfInput" autocomplete="off">
+  </div>
+  <div class="ft"><button class="btn" id="cfCancel">Huỷ</button><button class="btn primary" id="cfOk" disabled>Xác nhận</button></div>
+</dialog>
+
+<script>
+const NAV = [
+  ['Tổng quan', [['dashboard', 'Bảng điều khiển', '/admin']]],
+  ['Người dùng & Studio', [['users', 'Người dùng', '/admin/users'], ['user', 'Chi tiết người dùng', '/admin/users/:id'], ['studios', 'Studio', '/admin/studios'], ['quota', 'Yêu cầu tăng hạn mức', '/admin/quota-requests']]],
+  ['Kinh doanh', [['plans', 'Gói Studio', '/admin/plans'], ['tx', 'Giao dịch', '/admin/transactions'], ['revenue', 'Doanh thu Studio', '/admin/studio-revenue'], ['bank', 'Tài khoản ngân hàng', '/admin/bank-account']]],
+  ['AI', [['ai-providers', 'API', '/admin/ai/providers'], ['ai-routes', 'Tuyến và dự phòng', '/admin/ai/routes'], ['ai-usage', 'Báo cáo', '/admin/ai/usage']]],
+  ['Hệ thống', [['email', 'Email', '/admin/email'], ['policies', 'Chính sách mặc định', '/admin/policies'], ['storage', 'Lưu trữ R2', '/admin/storage']]],
+  ['Giám sát', [['health', 'Tình trạng hệ thống', '/admin/health'], ['email-logs', 'Nhật ký email', '/admin/email-logs'], ['audit', 'Audit', '/admin/audit']]],
+];
+const vnd = n => n.toLocaleString('vi-VN') + ' ₫';
+const fmt = n => n.toLocaleString('vi-VN');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function header(eyebrow, title, sub, action = '') {
+  return `<div class="ph"><div><div class="eyebrow">${eyebrow}</div><h1>${title}</h1><p>${sub}</p></div><div>${action}</div></div>`;
+}
+function bullet(value, max, target, unit) {
+  const pct = Math.min(100, value / max * 100), t = target != null ? target / max * 100 : null;
+  return `<div class="bcell"><div class="bullet" style="flex:1" role="img" aria-label="${fmt(value)} trên ${fmt(max)} ${unit}">
+    <div class="f${value >= max ? ' over' : ''}" style="width:${pct}%"></div>${t != null ? `<div class="t" style="left:calc(${t}% - 1px)"></div>` : ''}</div>
+    <span class="num">${fmt(value)} / ${fmt(max)} ${unit}</span></div>`;
+}
+function meter(parts, total, unit) {
+  return `<div class="meter" role="img" aria-label="${parts.map(p => p.label + ' ' + p.value + ' ' + unit).join(', ')}">
+    ${parts.map(p => `<div style="width:${p.value / total * 100}%;background:${p.color}"></div>`).join('')}</div>
+    <div class="legend">${parts.map(p => `<span><i style="background:${p.color}"></i>${p.label} <span class="num">${fmt(p.value)} ${unit}</span></span>`).join('')}</div>`;
+}
+function hbars(items, unit) {
+  const max = Math.max(...items.map(i => i.v));
+  return items.map(i => `<div class="hbar"><span>${i.l}</span><div class="tr"><div style="width:${i.v / max * 100}%"></div></div><span class="num">${fmt(i.v)}${unit}</span></div>`).join('');
+}
+// Đường: một chuỗi, nét 2px, lưới liền 1px 4 đường, gốc 0, một trục y.
+function line(data, { w = 560, h = 200, color = 'var(--accent)', fmtY = fmt, label = '' } = {}) {
+  const pl = 64, pr = 12, pt = 10, pb = 24, iw = w - pl - pr, ih = h - pt - pb;
+  const rawMax = Math.max(...data.map(d => d.v)) || 1;
+  const mag = Math.pow(10, Math.floor(Math.log10(rawMax)));
+  const max = Math.ceil(rawMax / mag) * mag;
+  const x = i => pl + i / (data.length - 1) * iw, y = v => pt + ih - v / max * ih;
+  let g = '';
+  for (let k = 0; k <= 3; k++) {
+    const v = max * k / 3, yy = y(v);
+    g += `<line x1="${pl}" x2="${w - pr}" y1="${yy}" y2="${yy}" stroke="var(--line-soft)" stroke-width="1"/>
+          <text x="${pl - 8}" y="${yy + 4}" text-anchor="end">${fmtY(v)}</text>`;
+  }
+  const step = Math.ceil(data.length / 6);
+  data.forEach((d, i) => { if (i % step === 0 || i === data.length - 1) g += `<text x="${x(i)}" y="${h - 6}" text-anchor="middle">${d.x}</text>`; });
+  const path = data.map((d, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(d.v).toFixed(1)}`).join('');
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${esc(label)}">${g}
+    <path d="${path}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+}
+const series = (n, base, amp, seed, start = 1) => Array.from({ length: n }, (_, i) => ({
+  x: String(start + i).padStart(2, '0'),
+  v: Math.max(0, Math.round(base + amp * Math.sin((i + seed) * 0.9) + amp * 0.6 * Math.cos((i * seed) % 7))),
+}));
+const kShort = v => v >= 1e6 ? (v / 1e6).toFixed(v % 1e6 ? 1 : 0) + 'tr' : v >= 1e3 ? Math.round(v / 1e3) + 'k' : String(Math.round(v));
+
+const S = {};
+
+S.dashboard = () => header('Tổng quan', 'Bảng điều khiển', 'Việc chờ Admin, sự cố của phần tự động và số tháng này.') + `
+<div class="grid">
+  <section class="card c8"><div class="hd"><h2>Việc chờ bạn</h2><span>chỉ hiện dòng có việc</span></div><div class="bd"><ul class="todo">
+    <li><span class="n num">2</span><span class="lbl">Tiền vào không cộng được Ví<small>Trả hai lần 1 · Sai tài khoản 1</small></span><button class="btn" data-go="tx">Xử lý</button></li>
+    <li><span class="n num">1</span><span class="lbl">Báo lỗi giao dịch của độc giả<small>Cũ nhất 5 giờ trước</small></span><button class="btn" data-go="tx">Xem</button></li>
+    <li><span class="n num">3</span><span class="lbl">Yêu cầu tăng hạn mức<small>Cũ nhất 2 ngày trước</small></span><button class="btn" data-go="quota">Duyệt</button></li>
+    <li><span class="n num">1</span><span class="lbl">Chức năng AI chưa có tuyến<small>Dịch ấn bản</small></span><button class="btn" data-go="ai-routes">Gán tuyến</button></li>
+  </ul></div></section>
+  <section class="card c4"><div class="hd"><h2>Tháng 12</h2><span>đến hôm nay</span></div>
+    <div class="kpi"><div class="l">Tiền nạp Ví</div><div class="v num">${vnd(18450000)}</div><div class="s">312 lượt nạp</div></div>
+    <div class="kpi"><div class="l">Doanh thu bán gói</div><div class="v num">${vnd(6200000)}</div><div class="s">14 gói</div></div>
+    <div class="kpi"><div class="l">Token AI chữ</div><div class="v num">4,82 tr</div><div class="s">Chi phí ước tính <span class="num">$12,40</span></div></div>
+    <div class="kpi"><div class="l">Dung lượng R2</div><div class="v num">186 GB</div><div class="s">trên 500 GB</div></div>
+  </section>
+  <section class="card c12"><div class="hd"><h2>Sự cố 24 giờ</h2><span>ô bằng 0 để mờ</span></div><div class="stats">
+    <div class="stat hot"><div class="v num">7</div><div class="l">Lỗi gọi AI</div><a href="#ai-usage" data-go="ai-usage">Xem</a></div>
+    <div class="stat zero"><div class="v num">0</div><div class="l">Run AI kẹt</div></div>
+    <div class="stat hot"><div class="v num">12</div><div class="l">Lượt dùng API dự phòng</div><a href="#ai-routes" data-go="ai-routes">Xem</a></div>
+    <div class="stat zero"><div class="v num">0</div><div class="l">Export lỗi hoặc kẹt</div></div>
+    <div class="stat hot"><div class="v num">2</div><div class="l">Email lỗi</div><a href="#email-logs" data-go="email-logs">Xem</a></div>
+    <div class="stat zero"><div class="v num">0</div><div class="l">Studio hết hạn mức</div></div>
+  </div></section>
+  <section class="card c12"><div class="hd"><h2>Sắp hết hạn mức</h2><span>dự báo theo 28 ngày gần nhất · vạch đen = mức cảnh báo 80%</span></div>
+  <table><thead><tr><th>Studio</th><th>Hạn mức gần hết</th><th style="width:42%">Đã dùng</th><th class="r">Còn khoảng</th></tr></thead><tbody>
+    <tr><td>Studio Mây Trắng</td><td>Token AI chữ</td><td>${bullet(910000, 1000000, 800000, 'token')}</td><td class="r num">3 ngày</td></tr>
+    <tr><td>Nhà Mực Tím</td><td>Dung lượng</td><td>${bullet(46, 50, 40, 'GB')}</td><td class="r num">6 ngày</td></tr>
+    <tr><td>Kame Comics</td><td>Ký tự dịch</td><td>${bullet(172000, 200000, 160000, 'ký tự')}</td><td class="r num">9 ngày</td></tr>
+  </tbody></table></section>
+</div>`;
+
+S.users = () => header('Người dùng & Studio', 'Người dùng', 'Tìm, lọc và mở chi tiết để khoá hoặc cấp quyền tạo Studio.', '<button class="btn primary">Tạo người dùng</button>') + `
+<div class="filters"><input placeholder="Email hoặc tên"><select><option>Mọi vai</option><option>Admin</option><option>User</option></select>
+<select><option>Mọi trạng thái</option><option>Hoạt động</option><option>Khoá</option><option>Chưa xác minh</option></select><select><option>Quyền tạo Studio: tất cả</option><option>Có</option><option>Không</option></select></div>
+<div class="card"><table><thead><tr><th>Người dùng</th><th>Vai</th><th>Trạng thái</th><th>Quyền tạo Studio</th><th class="r">Số Studio</th><th>Ngày tạo</th></tr></thead><tbody>
+${[['Lan Nguyễn', 'lan@studio.vn', 'User', 'ok', 'Hoạt động', 'Có', 2, '02/11/2026'], ['Minh Trần', 'minh@kame.vn', 'User', 'ok', 'Hoạt động', 'Có', 1, '15/10/2026'], ['Hoà Lê', 'hoa@mail.vn', 'User', 'warn', 'Chưa xác minh', 'Không', 0, '08/12/2026'], ['Quân Phạm', 'quan@mail.vn', 'User', 'err', 'Khoá', 'Không', 0, '21/09/2026'], ['Admin PF', 'admin@panelforge.vn', 'Admin', 'ok', 'Hoạt động', '—', 0, '01/08/2026']]
+  .map(r => `<tr style="cursor:pointer" data-go="user"><td><b>${r[0]}</b><br><span class="plh" style="font-size:12px">${r[1]}</span></td><td>${r[2]}</td><td><span class="pill ${r[3]}">${r[4]}</span></td><td>${r[5]}</td><td class="r num">${r[6]}</td><td class="num">${r[7]}</td></tr>`).join('')}
+</tbody></table></div>`;
+
+S.user = () => header('Người dùng & Studio', 'Lan Nguyễn', 'lan@studio.vn · Hoạt động · có quyền tạo Studio',
+  '<button class="btn">Đổi vai</button> <button class="btn">Khoá tài khoản</button> <button class="btn danger" id="revoke">Thu quyền tạo Studio</button>') + `
+<div class="grid">
+  <section class="card c6"><div class="hd"><h2>Kho tài nguyên</h2><span>gói đã mua: Studio Cơ bản + 1 gói thêm 20 GB</span></div><div class="bd">
+    ${meter([{ label: 'Đã dùng', value: 21, color: 'var(--accent)' }, { label: 'Đã chia cho Studio, chưa dùng', value: 19, color: 'var(--accent-2)' }, { label: 'Còn trống', value: 30, color: 'var(--line-soft)' }], 70, 'GB')}
+    <p class="note">StorageMeter (Lucian #472): thanh ngang xếp chồng, thay cho vòng tròn.</p></div></section>
+  <section class="card c6"><div class="hd"><h2>Ví</h2><span>số dư <b class="num" style="color:var(--ink-strong)">${vnd(45000)}</b></span></div>
+  <table><tbody>${[['09/12', 'Mở khoá chương', '-5.000'], ['07/12', 'Nạp Ví (SePay)', '+50.000'], ['02/12', 'Mua gói thêm 20 GB', '-120.000'], ['28/11', 'Nạp Ví (SePay)', '+120.000']]
+    .map(r => `<tr><td class="num">${r[0]}</td><td>${r[1]}</td><td class="r num">${r[2]} ₫</td></tr>`).join('')}</tbody></table></section>
+  <section class="card c6"><div class="hd"><h2>Studio tham gia</h2></div><table><tbody>
+    <tr><td>Studio Mây Trắng</td><td>Producer (chủ)</td></tr><tr><td>Nhà Mực Tím</td><td>Writer</td></tr></tbody></table></section>
+  <section class="card c6"><div class="hd"><h2>Audit gần nhất</h2><span>mở Audit lọc theo người này</span></div><table><tbody>
+    <tr><td class="num">09/12 10:12</td><td>Đăng nhập</td></tr><tr><td class="num">02/12 08:40</td><td>Mua gói thêm</td></tr><tr><td class="num">15/11 14:03</td><td>Admin cấp quyền tạo Studio</td></tr></tbody></table></section>
+</div>`;
+
+S.studios = () => header('Người dùng & Studio', 'Studio', 'Thấy ngay Studio nào dùng gần hết hạn mức.') + `
+<div class="filters"><input placeholder="Tên Studio hoặc chủ"><select><option>Mọi sức khoẻ</option><option>Gần hết hạn mức</option><option>Đã hết</option></select></div>
+<div class="card"><table><thead><tr><th>Studio</th><th>Chủ</th><th class="r">Thành viên</th><th style="width:24%">Dung lượng</th><th style="width:24%">Token AI tháng</th></tr></thead><tbody>
+${[['Studio Mây Trắng', 'Lan Nguyễn', 6, 38, 50, 910, 1000], ['Nhà Mực Tím', 'Minh Trần', 4, 46, 50, 320, 1000], ['Kame Comics', 'Hà Vũ', 9, 22, 100, 1400, 2000], ['Giấy Đỏ', 'Tú Đặng', 2, 3, 20, 40, 500]]
+  .map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="r num">${r[2]}</td><td>${bullet(r[3], r[4], r[4] * .8, 'GB')}</td><td>${bullet(r[5], r[6], r[6] * .8, 'k')}</td></tr>`).join('')}
+</tbody></table></div><p class="note">BulletBar (Lucian #163, đã có): thanh thực tế + vạch 80%. Chi tiết Studio gom một form hạn mức duy nhất.</p>`;
+
+S.quota = () => header('Người dùng & Studio', 'Yêu cầu tăng hạn mức', 'Duyệt hoặc từ chối, kèm ghi chú.') + `
+<div class="tabs"><button aria-selected="true">Chờ<span class="cnt">3</span></button><button>Đã xử lý</button></div>
+<div class="card"><table><thead><tr><th>Studio</th><th>Loại</th><th class="r">Hiện tại</th><th class="r">Xin</th><th>Lý do</th><th></th></tr></thead><tbody>
+<tr><td>Studio Mây Trắng</td><td>Token AI chữ</td><td class="r num">1.000.000</td><td class="r num">2.000.000</td><td>Đang dịch 3 ấn bản</td><td class="r"><button class="btn">Từ chối</button> <button class="btn primary">Duyệt</button></td></tr>
+<tr><td>Nhà Mực Tím</td><td>Dung lượng</td><td class="r num">50 GB</td><td class="r num">80 GB</td><td>Thêm series mới</td><td class="r"><button class="btn">Từ chối</button> <button class="btn primary">Duyệt</button></td></tr>
+</tbody></table></div>`;
+
+S.plans = () => header('Kinh doanh', 'Gói Studio', 'Gói mở Studio và gói mua thêm. Không còn bán lẻ theo đơn giá.', '<button class="btn primary">Tạo gói</button>') + `
+<div class="grid">
+  <section class="card c6"><div class="hd"><h2>Gói mở Studio</h2></div><table><thead><tr><th>Gói</th><th class="r">Giá</th><th class="r">Studio · GB · token</th><th class="r">Đã bán</th><th>Hiện</th></tr></thead><tbody>
+    <tr><td>Miễn phí</td><td class="r num">0 ₫</td><td class="r num">1 · 5 · 100k</td><td class="r num">—</td><td><span class="pill ok">Hiện</span></td></tr>
+    <tr><td>Cơ bản</td><td class="r num">${vnd(199000)}</td><td class="r num">2 · 50 · 1tr</td><td class="r num">38</td><td><span class="pill ok">Hiện</span></td></tr>
+    <tr><td>Chuyên nghiệp</td><td class="r num">${vnd(499000)}</td><td class="r num">5 · 200 · 5tr</td><td class="r num">9</td><td><span class="pill ok">Hiện</span></td></tr></tbody></table></section>
+  <section class="card c6"><div class="hd"><h2>Gói mua thêm</h2></div><table><thead><tr><th>Gói</th><th class="r">Giá</th><th class="r">Thêm</th><th class="r">Đã bán</th><th>Hiện</th></tr></thead><tbody>
+    <tr><td>Thêm 20 GB</td><td class="r num">${vnd(120000)}</td><td class="r num">20 GB</td><td class="r num">21</td><td><span class="pill ok">Hiện</span></td></tr>
+    <tr><td>Thêm 1 triệu token</td><td class="r num">${vnd(90000)}</td><td class="r num">1tr token</td><td class="r num">17</td><td><span class="pill ok">Hiện</span></td></tr>
+    <tr><td>Thêm 1 Studio</td><td class="r num">${vnd(150000)}</td><td class="r num">1 Studio</td><td class="r num">4</td><td><span class="pill mute">Ẩn</span></td></tr></tbody></table></section>
+  <section class="card c12"><div class="hd"><h2>Lượt mua theo gói</h2><span>30 ngày, chỉ giao dịch thành công</span></div><div class="bd">
+    ${hbars([{ l: 'Cơ bản', v: 12 }, { l: 'Thêm 20 GB', v: 9 }, { l: 'Thêm 1 triệu token', v: 7 }, { l: 'Chuyên nghiệp', v: 3 }, { l: 'Thêm 1 Studio', v: 1 }], ' lượt')}
+  </div></section>
+</div>`;
+
+S.tx = () => {
+  const daily = series(10, 1300000, 600000, 3, 1);
+  return header('Kinh doanh', 'Giao dịch', 'Mọi tiền vào tài khoản nền tảng và các ca cần xử lý tay.') + `
+<div class="filters"><select><option>Tháng 12/2026</option><option>Tháng 11/2026</option></select></div>
+<div class="grid">
+  <section class="card c4"><div class="kpi"><div class="l">Nạp Ví</div><div class="v num">${vnd(18450000)}</div></div></section>
+  <section class="card c4"><div class="kpi"><div class="l">Bán gói</div><div class="v num">${vnd(6200000)}</div></div></section>
+  <section class="card c4"><div class="kpi"><div class="l">Mở khoá chương (trừ Ví)</div><div class="v num">${vnd(9300000)}</div></div></section>
+  <section class="card c6"><div class="hd"><h2>Cơ cấu tiền trong kỳ</h2><span>không dùng biểu đồ tròn</span></div><div class="bd">
+    ${meter([{ label: 'Nạp Ví', value: 18.45, color: 'var(--accent)' }, { label: 'Bán gói', value: 6.2, color: 'var(--accent-2)' }], 24.65, 'tr ₫')}
+    <p class="note">Mở khoá chương trả bằng Ví đã nạp nên không cộng vào tiền vào; số này ở ô riêng và ở màn Doanh thu Studio.</p></div></section>
+  <section class="card c6"><div class="hd"><h2>Tiền vào theo ngày</h2><span>nạp Ví + bán gói</span></div><div class="bd">${line(daily, { fmtY: kShort, label: 'Tiền vào theo ngày tháng 12' })}</div></section>
+  <section class="card c12"><div class="bd">
+    <div class="tabs"><button aria-selected="true">Cần xử lý<span class="cnt">3</span></button><button>Tất cả giao dịch</button></div>
+    <table><thead><tr><th>Loại</th><th>Mã đơn</th><th>Người</th><th class="r">Số tiền</th><th>Thời điểm</th><th></th></tr></thead><tbody>
+      <tr><td><span class="pill warn">Trả hai lần</span></td><td class="num">PF8K2Q1</td><td>hoa@mail.vn</td><td class="r num">${vnd(50000)}</td><td class="num">10/12 07:14</td><td class="r"><button class="btn">Đã xử lý</button> <button class="btn primary">Hoàn vào Ví</button></td></tr>
+      <tr><td><span class="pill warn">Sai tài khoản</span></td><td class="num">PF7Z0A4</td><td>quan@mail.vn</td><td class="r num">${vnd(100000)}</td><td class="num">09/12 21:40</td><td class="r"><button class="btn">Đã xử lý</button> <button class="btn primary">Hoàn vào Ví</button></td></tr>
+      <tr><td><span class="pill err">Báo lỗi</span></td><td class="num">PF6M3C9</td><td>lan@studio.vn</td><td class="r num">${vnd(20000)}</td><td class="num">10/12 03:02</td><td class="r"><button class="btn">Đã xử lý</button> <button class="btn primary">Hoàn vào Ví</button></td></tr>
+    </tbody></table></div></section>
+</div>`;
+};
+
+S.revenue = () => {
+  const rows = [['Studio Mây Trắng', 812, 4060000, 'vi 70% · en 30%'], ['Kame Comics', 604, 3020000, 'vi 100%'], ['Nhà Mực Tím', 288, 1440000, 'vi 55% · ja 45%'], ['Giấy Đỏ', 156, 780000, 'vi 100%']];
+  const max = rows[0][2];
+  return header('Kinh doanh', 'Doanh thu Studio', 'Tiền độc giả mở khoá chương, ghi cho từng Studio. Chỉ xem và xuất CSV.', '<button class="btn">Xuất CSV</button>') + `
+<div class="filters"><select><option>Tháng 12/2026</option></select></div>
+<div class="card"><table><thead><tr><th>Studio</th><th class="r">Lượt mở khoá</th><th style="width:36%">Doanh thu</th><th>Theo ngôn ngữ ấn bản</th></tr></thead><tbody>
+${rows.map(r => `<tr><td><b>${r[0]}</b></td><td class="r num">${fmt(r[1])}</td><td><div class="hbar" style="grid-template-columns:1fr 110px;padding:0"><div class="tr"><div style="width:${r[2] / max * 100}%"></div></div><span class="num">${vnd(r[2])}</span></div></td><td>${r[3]}</td></tr>`).join('')}
+<tr><td><b>Tổng</b></td><td class="r num">1.860</td><td class="num" style="text-align:right">${vnd(9300000)}</td><td class="plh">khớp ô Mở khoá chương ở Giao dịch</td></tr>
+</tbody></table></div>`;
+};
+
+S['ai-usage'] = () => header('AI', 'Báo cáo AI', 'Mỗi đơn vị một biểu đồ riêng trục, không gộp chung.') + `
+<div class="small-multi">
+  <section class="card"><div class="hd"><h2>Token chữ / ngày</h2></div><div class="bd">${line(series(10, 160000, 60000, 2), { w: 360, h: 170, fmtY: kShort, label: 'Token chữ theo ngày' })}</div></section>
+  <section class="card"><div class="hd"><h2>Ảnh tạo / ngày</h2></div><div class="bd">${line(series(10, 40, 18, 5), { w: 360, h: 170, label: 'Số ảnh theo ngày' })}</div></section>
+  <section class="card"><div class="hd"><h2>Ký tự dịch / ngày</h2></div><div class="bd">${line(series(10, 52000, 25000, 1), { w: 360, h: 170, fmtY: kShort, label: 'Ký tự dịch theo ngày' })}</div></section>
+  <section class="card"><div class="kpi"><div class="l">Chi phí ước tính tháng 12</div><div class="v num">$12,40</div><div class="s">theo bảng giá của API đang dùng</div></div></section>
+</div>`;
+
+S['ai-routes'] = () => header('AI', 'Tuyến và dự phòng', 'Mỗi chức năng AI một API chính và một API dự phòng.') + `
+<div class="alert">1 chức năng chưa có tuyến: Dịch ấn bản. Gọi chức năng này sẽ lỗi cho tới khi gán API.</div>
+<div class="card"><table><thead><tr><th>Chức năng</th><th>API chính</th><th>Dự phòng</th><th class="r">Dùng dự phòng 24 giờ</th></tr></thead><tbody>
+<tr><td>Viết kịch bản</td><td>Claude Sonnet</td><td>Gemini Flash</td><td class="r num">12</td></tr>
+<tr><td>Tạo ảnh</td><td>Imagen</td><td>—</td><td class="r num">0</td></tr>
+<tr><td>Dịch ấn bản</td><td><span class="pill err">Chưa gán</span></td><td>—</td><td class="r num">—</td></tr>
+</tbody></table></div>`;
+
+S.storage = () => header('Hệ thống', 'Lưu trữ R2', 'Đối soát file trên R2 với cơ sở dữ liệu, xoá file mồ côi.', '<button class="btn danger" id="purge">Xoá 214 file mồ côi</button>') + `
+<div class="grid"><section class="card c12"><div class="hd"><h2>Dung lượng bucket</h2><span>500 GB</span></div><div class="bd">
+${meter([{ label: 'Đang dùng', value: 172, color: 'var(--accent)' }, { label: 'File mồ côi', value: 14, color: 'var(--err)' }, { label: 'Còn trống', value: 314, color: 'var(--line-soft)' }], 500, 'GB')}
+<p class="note">Bấm nút xoá để xem hộp xác nhận phải gõ chữ (Lucian #269).</p></div></section></div>`;
+
+S.health = () => header('Giám sát', 'Tình trạng hệ thống', 'Phụ thuộc và tín hiệu của phần tự động.') + `
+<div class="grid">
+<section class="card c4"><div class="hd"><h2>Phụ thuộc</h2></div><table><tbody>
+<tr><td>Cơ sở dữ liệu</td><td><span class="pill ok">Ổn</span></td></tr><tr><td>R2</td><td><span class="pill ok">Ổn</span></td></tr>
+<tr><td>SMTP</td><td><span class="pill warn">Chậm</span></td></tr><tr><td>API AI</td><td><span class="pill ok">Ổn</span></td></tr></tbody></table></section>
+<section class="card c8"><div class="hd"><h2>Tín hiệu</h2><span>số · cũ nhất</span></div><table><tbody>
+<tr><td>Tiền vào không cộng được Ví</td><td class="r num">2</td><td class="num">10/12 07:14</td><td><span class="pill warn">Cần xử lý</span></td></tr>
+<tr><td>Báo lỗi giao dịch</td><td class="r num">1</td><td class="num">10/12 03:02</td><td><span class="pill warn">Cần xử lý</span></td></tr>
+<tr><td>Chức năng AI chưa có tuyến</td><td class="r num">1</td><td class="num">—</td><td><span class="pill err">Lỗi</span></td></tr>
+<tr><td>API AI lỗi xác thực</td><td class="r num">0</td><td class="num">—</td><td><span class="pill ok">Ổn</span></td></tr>
+<tr><td>Run AI kẹt</td><td class="r num">0</td><td class="num">—</td><td><span class="pill ok">Ổn</span></td></tr>
+<tr><td>Email lỗi 24 giờ</td><td class="r num">2</td><td class="num">09/12 22:10</td><td><span class="pill warn">Cần xem</span></td></tr></tbody></table></section>
+</div>`;
+
+const PLACEHOLDER = {
+  bank: ['Giữ màn hiện có (PaymentSettings): số tài khoản, ngân hàng, đổi cần 2FA.'],
+  'ai-providers': ['Giữ màn hiện có (plan 24): danh sách API, khoá, kiểm tra kết nối.'],
+  email: ['Cài đặt SMTP', 'Mẫu email hệ thống'],
+  policies: ['Hạn mức mặc định cho Studio mới', 'Giới hạn upload', 'Chính sách phiên mặc định'],
+  'email-logs': ['Bảng email đã gửi, lọc theo trạng thái và người nhận.'],
+  audit: ['Bảng audit, lọc theo người, Studio, hành động và kỳ.'],
+};
+
+function render(id) {
+  if (!S[id] && !PLACEHOLDER[id]) id = 'dashboard';
+  let title = id;
+  NAV.forEach(([, items]) => items.forEach(([k, l]) => { if (k === id) title = l; }));
+  document.getElementById('screen').innerHTML = S[id] ? S[id]() :
+    header('Màn giữ chức năng', title, 'Không đổi bố cục, chỉ chuyển vào đường dẫn mới.') + `<div class="card"><div class="bd plh">Cấu trúc:<ul>${PLACEHOLDER[id].map(x => `<li>${x}</li>`).join('')}</ul></div></div>`;
+  document.querySelectorAll('.nav').forEach(b => b.setAttribute('aria-current', b.dataset.id === id ? 'page' : 'false'));
+  const revoke = document.getElementById('revoke'), purge = document.getElementById('purge');
+  if (revoke) revoke.onclick = () => ask('Thu quyền tạo Studio', 'Lan Nguyễn không tạo được Studio mới. Studio đã có giữ nguyên.', 'lan@studio.vn');
+  if (purge) purge.onclick = () => ask('Xoá 214 file mồ côi', 'Xoá vĩnh viễn 14 GB trên R2. Không hoàn tác được.', 'XOA 214 FILE');
+  window.scrollTo(0, 0);
+}
+function ask(title, body, word) {
+  const d = document.getElementById('confirm'), inp = document.getElementById('cfInput'), ok = document.getElementById('cfOk');
+  document.getElementById('cfTitle').textContent = title;
+  document.getElementById('cfBody').textContent = body;
+  document.getElementById('cfWord').textContent = word;
+  inp.value = ''; ok.disabled = true;
+  inp.oninput = () => { ok.disabled = inp.value.trim() !== word; };
+  ok.onclick = () => d.close();
+  document.getElementById('cfCancel').onclick = () => d.close();
+  d.showModal(); inp.focus();
+}
+document.getElementById('nav').innerHTML = NAV.map(([g, items]) => `<div class="grp">${g}</div>` +
+  items.map(([id, l, p]) => `<button class="nav" data-id="${id}">${l}<span class="path">${p}</span></button>`).join('')).join('');
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-id],[data-go]');
+  if (!t) return;
+  e.preventDefault();
+  const id = t.dataset.id || t.dataset.go;
+  render(id);
+  try { history.replaceState(null, '', '#' + id); } catch {}
+});
+window.addEventListener('hashchange', () => render(location.hash.slice(1)));
+render(location.hash.slice(1));
+</script>
+</body>
+</html>
