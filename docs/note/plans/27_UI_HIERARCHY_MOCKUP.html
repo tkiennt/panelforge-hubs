@@ -13,8 +13,19 @@
 }
 *{box-sizing:border-box} body{margin:0;font:14px/1.45 "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink-2);background:var(--bg)}
 .num{font-variant-numeric:tabular-nums}
-.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
-aside{background:var(--card);border-right:1px solid var(--line);padding:20px 14px}
+.app{display:grid;grid-template-columns:64px 208px minmax(0,1fr);min-height:100vh}
+.app.solo{grid-template-columns:64px minmax(0,1fr)}
+.app.solo .side{display:none}
+.rail{background:var(--surface-ink);display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0;position:sticky;top:0;height:100vh}
+.rail .logo{margin-bottom:12px}
+.rail button{all:unset;box-sizing:border-box;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--surface-ink-muted);cursor:pointer;position:relative}
+.rail button:hover{background:var(--surface-ink-line);color:var(--surface-ink-text)}
+.rail button[aria-current=true]{background:var(--accent);color:#fff}
+.rail button:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+.rail button .tip{position:absolute;left:54px;top:50%;transform:translateY(-50%);background:var(--ink);color:#fff;font-size:12px;padding:4px 8px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;z-index:5}
+.rail button:hover .tip,.rail button:focus-visible .tip{opacity:1}
+.side{background:var(--card);border-right:1px solid var(--line);padding:20px 12px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.side h2{margin:4px 10px 14px;font-size:15px;color:var(--ink)}
 .brand{display:flex;gap:10px;align-items:center;font-weight:700;color:var(--ink);margin-bottom:22px}
 .logo{width:32px;height:32px;border-radius:9px;background:var(--accent);display:grid;place-items:center;color:#fff}
 nav a{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:10px;color:var(--ink-2);text-decoration:none;font-size:14px}
@@ -26,7 +37,7 @@ h1{margin:0;font-size:26px;color:var(--ink);letter-spacing:-.01em}
 .btn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;color:var(--ink-2);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
 .btn.dark{background:var(--surface-ink);color:var(--surface-ink-text);border-color:var(--surface-ink)}
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
-.c4{grid-column:span 4}.c5{grid-column:span 5}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+.c4{grid-column:span 4}.c6{grid-column:span 6}.c5{grid-column:span 5}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
 .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .hd h2{margin:0;font-size:16px;color:var(--ink)}
@@ -86,11 +97,11 @@ svg.i{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke
 .t-in{background:var(--ok-bg);color:var(--ok)}.t-pack{background:var(--accent-3);color:var(--accent-d)}.t-ref{background:var(--warn-bg);color:var(--warn)}.t-err{background:var(--bad-bg);color:var(--bad)}
 .banner{font-size:12px;color:var(--muted);margin-bottom:10px}
 @media (max-width:1100px){.tiles{grid-template-columns:repeat(3,1fr)}.q{grid-template-columns:1fr 1fr}}
-@media (max-width:860px){.app{grid-template-columns:1fr}aside{display:none}.c4,.c5,.c7,.c8{grid-column:span 12}.band{grid-template-columns:1fr 1fr;row-gap:16px}.band .m:nth-child(odd of .m){border-left:0}.tiles{grid-template-columns:1fr 1fr}.q{grid-template-columns:1fr}main{padding:16px}}
+@media (max-width:860px){.app{grid-template-columns:1fr}.c4,.c5,.c7,.c8{grid-column:span 12}.band{grid-template-columns:1fr 1fr;row-gap:16px}.band .m:nth-child(odd of .m){border-left:0}.tiles{grid-template-columns:1fr 1fr}.q{grid-template-columns:1fr}main{padding:16px}}
 
-nav button{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:center;width:100%;padding:8px 12px;border-radius:10px;color:var(--ink-2);font-size:14px;cursor:pointer}
+nav button{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:center;width:100%;padding:9px 12px;border-radius:10px;color:var(--ink-2);font-size:14px;cursor:pointer;border-left:3px solid transparent}
 nav button:hover{background:var(--bg)}
-nav button[aria-current=page]{background:var(--surface-ink);color:var(--surface-ink-text)}
+nav button[aria-current=page]{background:var(--zone-tint);color:var(--ink);font-weight:600;border-left-color:var(--accent)}
 nav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .eyebrow{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .ph .who{font-size:13px;color:var(--muted);margin-top:4px}
@@ -135,6 +146,22 @@ dialog input{width:100%;font:inherit;border:1px solid var(--line);border-radius:
 .form input,.form select{min-width:0}
 .filters input{min-width:0;flex:1 1 200px}
 .filters select{max-width:100%}
+@media (max-width:860px){
+  .app,.app.solo{grid-template-columns:minmax(0,1fr);padding-bottom:64px}
+  .rail{position:fixed;inset:auto 0 0 0;top:auto;height:60px;flex-direction:row;justify-content:space-around;padding:0 6px;z-index:10}
+  .rail .logo{display:none}.rail button .tip{display:none}
+  .side,.app.solo .side{display:block;position:sticky;top:0;height:auto;padding:8px 12px;border-right:0;border-bottom:1px solid var(--line);z-index:4}
+  .app.solo .side{display:none}
+  .side h2{display:none}
+  .side nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+  .side nav button{width:auto;white-space:nowrap;border-left:0;border-bottom:3px solid transparent;border-radius:8px 8px 0 0}
+  .side nav button[aria-current=page]{border-bottom-color:var(--accent)}
+}
+.form{grid-template-columns:minmax(0,170px) minmax(0,1fr)}
+.hb{grid-template-columns:minmax(0,130px) minmax(40px,1fr) auto}
+.hb span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:1100px){.c6{grid-column:span 12}}
+th,td.r,td.num,.chip{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -157,10 +184,8 @@ dialog input{width:100%;font:inherit;border:1px solid var(--line);border-radius:
   <symbol id="chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
 </svg>
 <div class="app">
-<aside>
-  <div class="brand"><span class="logo"><svg class="i"><use href="#home"/></svg></span>PanelForge Admin</div>
-  <nav id="nav"></nav>
-</aside>
+<div class="rail" id="rail" aria-label="Nhóm Admin"></div>
+<aside class="side"><h2 id="sideTitle"></h2><nav id="nav"></nav></aside>
 <main>
   <div class="banner">Minh hoạ plan 27 · dữ liệu giả</div>
   <div id="screen"></div>
@@ -171,12 +196,12 @@ dialog input{width:100%;font:inherit;border:1px solid var(--line);border-radius:
   <button class="btn" id="cfCancel">Huỷ</button><button class="btn danger" id="cfOk" disabled>Xoá</button></div></dialog>
 <script>
 const NAV = [
-  ['', [['dashboard', 'Bảng điều khiển', 'home']]],
-  ['Người dùng & Studio', [['users', 'Người dùng', 'users'], ['user', 'Chi tiết người dùng', 'users'], ['studios', 'Studio', 'package'], ['studio', 'Chi tiết Studio', 'package']]],
-  ['Kinh doanh', [['plans', 'Gói Studio', 'package'], ['tx', 'Giao dịch', 'wallet'], ['revenue', 'Doanh thu Studio', 'arrow-in'], ['bank', 'Tài khoản ngân hàng', 'wallet']]],
-  ['AI', [['ai-providers', 'API', 'key'], ['ai-routes', 'Tuyến và dự phòng', 'route'], ['ai-usage', 'Báo cáo AI', 'cpu']]],
-  ['Hệ thống', [['email', 'Email', 'mail'], ['policies', 'Chính sách mặc định', 'file'], ['storage', 'Lưu trữ R2', 'db']]],
-  ['Giám sát', [['health', 'Tình trạng hệ thống', 'alert'], ['email-logs', 'Nhật ký email', 'mail'], ['audit', 'Audit', 'clock']]],
+  ['Tổng quan', [['dashboard', 'Bảng điều khiển', 'home']], 'home'],
+  ['Người dùng & Studio', [['users', 'Người dùng', 'users'], ['user', 'Chi tiết người dùng', 'users'], ['studios', 'Studio', 'package'], ['studio', 'Chi tiết Studio', 'package']], 'users'],
+  ['Kinh doanh', [['plans', 'Gói Studio', 'package'], ['tx', 'Giao dịch', 'wallet'], ['revenue', 'Doanh thu Studio', 'arrow-in'], ['bank', 'Tài khoản ngân hàng', 'wallet']], 'wallet'],
+  ['AI', [['ai-providers', 'API', 'key'], ['ai-routes', 'Tuyến và dự phòng', 'route'], ['ai-usage', 'Báo cáo AI', 'cpu']], 'cpu'],
+  ['Hệ thống', [['email', 'Email', 'mail'], ['policies', 'Chính sách mặc định', 'file'], ['storage', 'Lưu trữ R2', 'db']], 'db'],
+  ['Giám sát', [['health', 'Tình trạng hệ thống', 'alert'], ['email-logs', 'Nhật ký email', 'mail'], ['audit', 'Audit', 'clock']], 'alert'],
 ];
 const vnd = n => n.toLocaleString('vi-VN') + ' ₫';
 const fmt = n => n.toLocaleString('vi-VN');
@@ -208,10 +233,11 @@ const seq = (n, base, amp, seed) => Array.from({ length: n }, (_, i) => Math.rou
 
 const MONTHS = [['T1', 9.2, 3.1], ['T2', 10.4, 2.8], ['T3', 12.1, 4.0], ['T4', 11.0, 3.6], ['T5', 13.8, 4.4], ['T6', 15.2, 5.0], ['T7', 14.6, 4.1], ['T8', 16.9, 5.6], ['T9', 18.2, 5.9], ['T10', 19.4, 6.8], ['T11', 21.0, 7.2], ['T12*', 18.45, 6.2]];
 function columns() {
-  const W = 760, H = 230, pl = 44, pb = 26, pt = 18, max = 30, ih = H - pb - pt, step = (W - pl - 10) / MONTHS.length, bw = Math.min(24, step * .5);
+  const data = innerWidth < 640 ? MONTHS.slice(-6) : MONTHS;
+  const W = innerWidth < 640 ? 380 : 760, H = 230, pl = 44, pb = 26, pt = 18, max = 30, ih = H - pb - pt, step = (W - pl - 10) / data.length, bw = Math.min(24, step * .5);
   let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Doanh thu 12 tháng">`;
   for (let v = 0; v <= max; v += 10) { const y = pt + ih - v / max * ih; s += `<line x1="${pl}" x2="${W - 6}" y1="${y}" y2="${y}" stroke="#D8D2C5"/><text x="${pl - 8}" y="${y + 4}" text-anchor="end" font-size="12" fill="#716B65">${v} tr</text>`; }
-  MONTHS.forEach(([m, a, b], i) => { const x = pl + step * i + (step - bw) / 2, ha = a / max * ih, hb = b / max * ih, y0 = pt + ih;
+  data.forEach(([m, a, b], i) => { const x = pl + step * i + (step - bw) / 2, ha = a / max * ih, hb = b / max * ih, y0 = pt + ih;
     s += `<rect x="${x}" y="${y0 - ha}" width="${bw}" height="${ha}" fill="#F97316"/><rect x="${x}" y="${y0 - ha - hb}" width="${bw}" height="${hb}" rx="3" fill="#FDBA74"/>`;
     s += `<text x="${x + bw / 2}" y="${y0 - ha - hb - 5}" text-anchor="middle" font-size="12" fill="#44403C">${(a + b).toFixed(1).replace('.', ',')}</text><text x="${x + bw / 2}" y="${H - 6}" text-anchor="middle" font-size="12" fill="#716B65">${m}</text>`; });
   return s + '</svg>';
@@ -430,8 +456,13 @@ S.audit = () => head('Giám sát', 'Audit', '<button class="btn">Xuất CSV</but
 <section class="card">${activity([['t-ref', 'undo', 'Hoàn vào Ví 50.000 ₫', 'admin@panelforge.vn → hoa@mail.vn', '', '10/12 09:30'], ['t-pack', 'key', 'Đổi khoá API OpenAI chính', 'admin@panelforge.vn', '', '09/12 16:02'], ['t-in', 'users', 'Cấp quyền tạo Studio', 'admin@panelforge.vn → lan@studio.vn', '', '15/11 14:03'], ['t-err', 'key', 'Khoá tài khoản', 'admin@panelforge.vn → quan@mail.vn', '', '14/11 11:20'], ['t-pack', 'route', 'Đổi tuyến Viết kịch bản', 'admin@panelforge.vn', '', '12/11 08:15']])}</section>`;
 
 function renderNav(active) {
-  document.getElementById('nav').innerHTML = NAV.map(([g, items]) => (g ? `<div class="g">${g}</div>` : '') +
-    items.map(([id, l, i]) => `<button data-id="${id}" aria-current="${id === active ? 'page' : 'false'}">${ic(i)}${l}</button>`).join('')).join('');
+  const group = NAV.find(([, items]) => items.some(([id]) => id === active));
+  document.getElementById('rail').innerHTML = `<span class="logo">${ic('home')}</span>` + NAV.map(([g, items, gi]) =>
+    `<button data-id="${items[0][0]}" aria-label="${g}" aria-current="${g === group[0]}">${ic(gi)}<span class="tip">${g}</span></button>`).join('');
+  document.getElementById('sideTitle').textContent = group[0];
+  document.getElementById('nav').innerHTML = group[1].map(([id, l, i]) =>
+    `<button data-id="${id}" aria-current="${id === active ? 'page' : 'false'}">${ic(i)}${l}</button>`).join('');
+  document.querySelector('.app').classList.toggle('solo', group[1].length === 1);
 }
 function render(id) {
   if (!S[id]) id = 'dashboard';
