@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PanelForge · Sơ đồ 5 core flow</title>
+<style>
+  :root {
+    --paper: #FAF9F5;
+    --card: #FFFFFF;
+    --line: #E7E5E4;
+    --line-soft: #F0EEEA;
+    --ink: #1C1917;
+    --ink-2: #44403C;
+    --ink-3: #78716C;
+    --brand: #EA580C;
+    --brand-soft: #FFF3EB;
+    --gate: #B45309;  --gate-soft: #FEF6E7;
+    --ok: #047857;    --ok-soft: #E9F7F1;
+    --no: #BE123C;    --no-soft: #FFF1F3;
+    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+    --sans: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.6 var(--sans); }
+  code { font-family: var(--mono); font-size: 12.5px; background: var(--line-soft); padding: 1px 5px; border-radius: 4px; }
+  .bar { position: sticky; top: 0; z-index: 5; background: rgba(250,249,245,.95); border-bottom: 1px solid var(--line); }
+  .bar .in { max-width: 1180px; margin: 0 auto; padding: 10px 24px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .bar b { margin-right: 10px; font-size: 14px; }
+  .bar a { text-decoration: none; font-size: 13px; padding: 5px 10px; border-radius: 999px; color: var(--ink-2); border: 1px solid var(--line); background: var(--card); }
+  .bar a:hover { border-color: var(--brand); color: var(--brand); }
+  main { max-width: 1180px; margin: 0 auto; padding: 28px 24px 80px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -.01em; }
+  h2 { font-size: 22px; margin: 0; }
+  h3 { font-size: 15px; margin: 18px 0 8px; }
+  .lead { color: var(--ink-2); max-width: 820px; margin: 0; }
+  .meta { color: var(--ink-3); font-size: 13px; margin-top: 10px; }
+  section { margin-top: 36px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-3); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  td { padding: 10px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  td a { color: var(--ink); font-weight: 700; text-decoration: none; }
+  td a:hover { color: var(--brand); }
+  .gate { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--gate-soft); color: var(--gate); white-space: nowrap; }
+  .flow-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .flow-head .id { font: 700 13px var(--mono); color: var(--brand); background: var(--brand-soft); padding: 3px 9px; border-radius: 6px; }
+  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .facts div { background: var(--paper); border: 1px solid var(--line-soft); border-radius: 8px; padding: 9px 12px; font-size: 13px; }
+  .facts b { display: block; font-size: 12px; color: var(--ink-3); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+  .two { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+  .diagram { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; overflow-x: auto; }
+  .diagram svg { max-width: 100%; height: auto; }
+  .notes { font-size: 13.5px; }
+  .notes ul { margin: 0; padding-left: 18px; }
+  .notes li { margin-bottom: 6px; }
+  .err { color: var(--no); }
+  .ok { color: var(--ok); }
+  .callout { border-left: 3px solid var(--brand); background: var(--brand-soft); padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: 13.5px; margin-top: 14px; }
+  .fail { color: var(--no); font: 12px var(--mono); white-space: pre-wrap; }
+  .two.stack { grid-template-columns: 1fr; }
+  .narrow svg { max-width: 760px; display: block; margin: 0 auto; }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } .facts { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<nav class="bar"><div class="in">
+  <b>PanelForge · Core flow</b>
+  <a href="#tong-quan">Tổng quan</a>
+  <a href="#cf1">CF1 Nền tảng &amp; Studio</a>
+  <a href="#cf2">CF2 Tiền kỳ</a>
+  <a href="#cf3">CF3 Sản xuất &amp; duyệt</a>
+  <a href="#cf4">CF4 Hậu kỳ &amp; phát hành</a>
+  <a href="#cf5">CF5 Độc giả &amp; tiền</a>
+  <a href="#xuyen-suot">Quy tắc xuyên suốt</a>
+</div></nav>
+
+<main>
+  <h1>Sơ đồ 5 core flow của PanelForge</h1>
+  <p class="lead">Bộ 5 flow chia lại theo code ngày 2026-12-10. Mỗi flow có người khởi động, điểm bắt đầu và điểm kết thúc. Ba cổng duyệt nằm ở CF2, CF3, CF4. Phiên bản và truy vết không còn là một flow riêng mà là quy tắc áp cho mọi flow.</p>
+  <p class="meta">Đối chiếu code nhánh <code>trungkien</code> (BE, FE, mobile) ngày 2026-12-10, gồm quyết định Q55–Q58. Đây là bản đề xuất; tài liệu chi tiết <a href="core-flows-sequence-diagrams.md">core-flows-sequence-diagrams.md</a> vẫn dùng cách chia cũ cho tới khi Kiên chốt.</p>
+
+  <section id="tong-quan">
+    <div class="card">
+      <div class="flow-head"><h2>Tổng quan</h2></div>
+      <div class="diagram narrow" data-src="d-overview"></div>
+      <h3>Bảng tóm tắt</h3>
+      <table>
+        <thead><tr><th>Flow</th><th>Bắt đầu → kết thúc</th><th>Vai</th><th>Cổng / trạng thái</th></tr></thead>
+        <tbody>
+          <tr><td><a href="#cf1">CF1 Nền tảng &amp; Studio</a></td><td>Admin cấu hình nền tảng → Series có ê-kíp</td><td>Admin, người dùng, Producer, Publisher</td><td>Gói <code>OpenStudio</code> / <code>TopUp</code>, giới hạn số Studio, kho tài nguyên</td></tr>
+          <tr><td><a href="#cf2">CF2 Tiền kỳ</a></td><td>Writer viết chương → chương <code>InProduction</code></td><td>Writer, Artist, Editor, Producer</td><td><span class="gate">Gate 1</span> <code>ScriptStatus</code>, <code>BibleRevisionStatus</code></td></tr>
+          <tr><td><a href="#cf3">CF3 Sản xuất &amp; duyệt trang</a></td><td>Lưới việc vừa sinh → mọi ô <code>Approved</code></td><td>Producer, Artist, Letterer, Editor</td><td><span class="gate">Gate 2</span> <code>StageTaskStatus</code>, <code>ChangeRequestStatus</code></td></tr>
+          <tr><td><a href="#cf4">CF4 Hậu kỳ &amp; phát hành</a></td><td>Producer duyệt chương → ấn bản <code>Published</code></td><td>Producer, Editor, Letterer, Publisher</td><td><span class="gate">Gate 3</span> <code>ChapterLockGate</code>, <code>EditionStatus</code></td></tr>
+          <tr><td><a href="#cf5">CF5 Độc giả, Ví &amp; tiền</a></td><td>Khách vào catalog → đọc chương trả phí, tiền khớp sổ</td><td>Reader, Admin, Producer/Publisher (chỉ xem)</td><td><code>PaymentTransactionStatus</code>, không rơi về ngôn ngữ gốc (D9b)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CF1 -->
+  <section id="cf1">
+    <div class="card">
+      <div class="flow-head"><span class="id">CF1</span><h2>Nền tảng &amp; Studio</h2></div>
+      <div class="facts">
+        <div><b>Mục tiêu</b>Có Studio, Series và ê-kíp đúng vai để bắt đầu viết</div>
+        <div><b>Bắt đầu</b>Admin đặt gói, tuyến AI, tài khoản nền tảng</div>
+        <div><b>Kết thúc</b>Series có Writer, Artist, Letterer, Editor</div>
+        <div><b>Vai</b>Admin, người dùng, Producer, Publisher</div>
+      </div>
+      <div class="two">
+        <div class="diagram" data-src="d-cf1"></div>
+        <div class="notes">
+          <ul>
+            <li>Gói có hai loại: mở Studio và mua thêm. Mặc định: Miễn phí 0đ, Cơ bản 50.000đ, Nâng cao 100.000đ (Q51).</li>
+            <li>Mua gói trừ Ví và được duyệt ngay (Q58). Admin cũng cấp quyền tạo Studio bằng tay và không thu hồi.</li>
+            <li>Số Studio lấy theo gói cao nhất: vượt thì <span class="err">409 STUDIO_LIMIT_REACHED</span>, kho thiếu thì <span class="err">409 INSUFFICIENT_STUDIO_RESOURCES</span>.</li>
+            <li>Vai ở Studio chỉ là Producer, Publisher hoặc Member. Vai chuyên môn gán theo Series (D10, Q44).</li>
+            <li>Mọi Series dùng chung một quy trình (<code>SystemFlowPolicy</code>, STANDARD_MANGA) và phát hành vi/en/ja. Không còn màn Cài đặt Series (Q56).</li>
+            <li>Hướng đọc khoá khi Series đã có chương. <code>ReaderLayout</code> chỉ là kiểu hiển thị (Q54).</li>
+            <li>Admin đặt tuyến AI Chữ/Ảnh/Dịch, mỗi tuyến một API chính và một API dự phòng (Q50). Hạn mức AI chỉ đến từ gói đã mua.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CF2 -->
+  <section id="cf2">
+    <div class="card">
+      <div class="flow-head"><span class="id">CF2</span><h2>Tiền kỳ: kịch bản, Series Bible và Gate 1</h2></div>
+      <div class="facts">
+        <div><b>Mục tiêu</b>Không vẽ khi kịch bản và tạo hình chưa chốt</div>
+        <div><b>Bắt đầu</b>Writer mở ScriptEditor của chương</div>
+        <div><b>Kết thúc</b>Kịch bản <code>Frozen</code>, chương <code>InProduction</code>, lưới việc đã sinh</div>
+        <div><b>Vai</b>Writer, Artist, Editor, Producer</div>
+      </div>
+      <div class="two">
+        <div class="diagram" data-src="d-cf2"></div>
+        <div class="notes">
+          <ul>
+            <li>Lưu tạo <code>ScriptVersion</code> bất biến có SHA-256. Tên người nói mới tự tạo mục Bible nháp.</li>
+            <li>Writer tạo thời kỳ ngay trong kịch bản, áp cho chương hoặc từng khung (Q40). Đổi thiết kế thì tạo thời kỳ mới (Q53).</li>
+            <li>Editor giao người vẽ và đặt hạn, Artist nộp bản tạo hình, Editor khoá Canon. Người khoá phải khác Artist đã nộp (BR-06).</li>
+            <li>Editor và Producer chỉ góp ý theo dòng. Writer đóng góp ý bằng <code>Fixed</code> hoặc <code>Kept</code> (Q33).</li>
+            <li>Gate 1 chỉ kiểm tra, khoá kịch bản và dựng lưới việc. Gate 1 <b>không giao việc</b> (TASK-22.9).</li>
+            <li>Bị chặn khi: <span class="err">SCRIPT_VERSION_OUTDATED</span>, Bible chưa khoá (kèm danh sách chặn), <span class="err">SCRIPT_MANIFEST_OUTDATED</span>, chương chưa có trang.</li>
+            <li>Sau Gate 1 không đổi trang, khung hay gắn dòng nữa (<code>ScriptLayoutLock</code>).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CF3 -->
+  <section id="cf3">
+    <div class="card">
+      <div class="flow-head"><span class="id">CF3</span><h2>Sản xuất và kiểm duyệt trang</h2></div>
+      <div class="facts">
+        <div><b>Mục tiêu</b>Làm song song theo trang, sửa đúng khung và đúng lớp</div>
+        <div><b>Bắt đầu</b>Lưới trang × công đoạn sau Gate 1</div>
+        <div><b>Kết thúc</b>Mọi ô <code>Approved</code>, không còn phiếu sửa mở</div>
+        <div><b>Vai</b>Producer, Artist, Letterer, Editor</div>
+      </div>
+      <div class="two stack">
+        <div class="diagram narrow" data-src="d-cf3"></div>
+        <div class="notes">
+          <ul>
+            <li>Công đoạn: Pencil (có cổng) → Ink → Color (chỉ trang màu) ∥ Letter (cổng Final). Ink và Color nộp xong là tự duyệt.</li>
+            <li>Tự động hoá luôn bật (Q56): R1 giao công đoạn kế cho người đang giữ trang, R2 chuyển bài cho Editor duyệt, R3 nhắc trước hạn 24 giờ và báo Owner khi quá hạn 24 giờ.</li>
+            <li>Cổng nộp Pencil xét từng trang: có khung, thứ tự đọc hợp lệ, khung có vị trí và có ảnh. Thứ tự đọc do BE tự tính (Q54).</li>
+            <li>Trả sửa bắt buộc chọn khung, lớp Tranh/Chữ và ghi nhận xét. Lỗi Tranh trả về ô Ink/Color, lỗi Chữ trả về ô Letter (Q35, Q41).</li>
+            <li>Người nhận phiếu có thể Phản đối kèm lý do; phiếu vẫn giữ <code>Open</code>.</li>
+            <li>Chỉ Editor hoặc Producer mở lại Pencil hoặc ô đã duyệt, và phải ghi lý do. Các ô phía sau bị gắn cờ lỗi thời, cần xem lại ảnh hưởng.</li>
+            <li>Người duyệt phải khác người giữ lô và người nộp. Luật này kiểm ở BE, không chỉ ẩn nút (BR-06).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CF4 -->
+  <section id="cf4">
+    <div class="card">
+      <div class="flow-head"><span class="id">CF4</span><h2>Hậu kỳ, đa ngôn ngữ và phát hành</h2></div>
+      <div class="facts">
+        <div><b>Mục tiêu</b>Khoá chương, dịch, đặt giá, phát hành, xuất file</div>
+        <div><b>Bắt đầu</b>Producer mở tab Hậu kỳ, kiểm tra Gate 3</div>
+        <div><b>Kết thúc</b>Ấn bản <code>Published</code>, có file xuất</div>
+        <div><b>Vai</b>Producer, Editor, Letterer, Publisher</div>
+      </div>
+      <div class="two stack">
+        <div class="diagram narrow" data-src="d-cf4"></div>
+        <div class="notes">
+          <ul>
+            <li>Gate 3 chặn khi: <span class="err">NO_PAGES</span>, <span class="err">TASK_GRID_NOT_APPROVED</span>, <span class="err">OPEN_CHANGE_REQUESTS</span>, <span class="err">BLOCKING_FINDINGS</span>, <span class="err">IMPACT_FLAGS</span>.</li>
+            <li>Qua Gate 3, hệ thống tạo <code>ChapterSnapshot</code> + <code>ManifestHash</code>, và ấn bản tiếng Việt tự chuyển <code>Approved</code> (D5).</li>
+            <li>Link xem thử gắn email người nhận, có hạn và hiện watermark chữ. Bàn giao Publisher chỉ một lần; bàn giao lần 2 trả 409.</li>
+            <li>Ấn bản dịch: <code>Draft → InReview → EditorApproved → Approved → Published</code>. Bản dịch của mỗi trang mở ngay khi Pencil trang đó được duyệt (Q41).</li>
+            <li>Publisher phải chọn Free hoặc trả phí 1.000–1.000.000đ trước khi phát hành (D4). Phát hành ngay hoặc hẹn giờ.</li>
+            <li>Mở lại chương chỉ Producer làm, phải có lý do. Chương đã phát hành thì không mở lại được.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CF5 -->
+  <section id="cf5">
+    <div class="card">
+      <div class="flow-head"><span class="id">CF5</span><h2>Độc giả, Ví và dòng tiền</h2></div>
+      <div class="facts">
+        <div><b>Mục tiêu</b>Độc giả đọc và trả tiền, tiền khớp sổ</div>
+        <div><b>Bắt đầu</b>Khách mở <code>/catalog</code> (không cần đăng nhập)</div>
+        <div><b>Kết thúc</b>Có quyền đọc ấn bản; giao dịch <code>Approved</code></div>
+        <div><b>Vai</b>Reader, Admin; Producer và Publisher chỉ xem</div>
+      </div>
+      <div class="two">
+        <div class="diagram" data-src="d-cf5"></div>
+        <div class="notes">
+          <ul>
+            <li>Trang khoá trả <span class="err">403 CHAPTER_LOCKED</span> từ server. Ngôn ngữ chưa phát hành trả <span class="err">404 EDITION_NOT_PUBLISHED</span> và không rơi về tiếng Việt (D9b).</li>
+            <li>Chỉ nạp Ví mới đi qua VietQR, vào <b>tài khoản nền tảng</b> (Q57, Q58).</li>
+            <li>Mở khoá chương chỉ trừ Ví. Giá đổi giữa chừng trả <span class="err">409 PRICE_CHANGED</span>; mở trùng không trừ tiền lần hai.</li>
+            <li>Webhook SePay khớp mã đơn, tài khoản và số tiền thì tự duyệt. Không khớp thì lưu ca ngoại lệ, Admin xem rồi hoàn vào Ví kèm lý do và Audit. Có đối soát SePay mỗi ngày.</li>
+            <li>Producer và Publisher chỉ xem sổ giao dịch và doanh thu của Studio, xuất CSV. Nền tảng không tự chuyển tiền cho Studio.</li>
+            <li>Khách bấm đăng nhập sẽ quay về đúng trang đang đọc. Ví, Thư viện, Hồ sơ cần đăng nhập.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Xuyên suốt -->
+  <section id="xuyen-suot">
+    <div class="card">
+      <div class="flow-head"><h2>Quy tắc xuyên suốt: phiên bản, truy vết, phân quyền</h2></div>
+      <div class="two">
+        <div class="diagram" data-src="d-cross"></div>
+        <div class="notes">
+          <ul>
+            <li><code>EnforceAppendOnly()</code> trong <code>SaveChanges</code> chặn sửa và xoá <code>ScriptVersion</code>, <code>ChapterSnapshot</code>, <code>SubmittedScriptManifest</code>, <code>AuditLog</code>, <code>BibleRevisionEvent</code> (BR-01, BR-18).</li>
+            <li>File tranh lưu theo SHA-256 trong từng Studio. Server tự tính lại hash, lệch thì trả 400 (BR-04).</li>
+            <li>Khôi phục kịch bản, tranh hoặc canvas đều tạo bản mới n+1, không ghi đè (BR-08).</li>
+            <li>Mỗi lần nộp lưu ảnh, bố cục, phiên bản canvas và bản kịch bản đã khoá; bài cũ chuyển <code>Superseded</code>.</li>
+            <li>Đề xuất AI lưu provider, model, phiên bản prompt và quyết định của người dùng (BR-02).</li>
+            <li>Mọi route kiểm thành viên và vai theo Studio/Series lấy từ chính route. URL không chứa id người dùng (TASK-63).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">Phần này trước là CF4 "Version Control &amp; Provenance". Nó không có người khởi động riêng nên được chuyển thành quy tắc. Phần "sửa sau khi duyệt" nằm ở CF3 (mở lại ô) và CF4 (mở lại chương).</div>
+    </div>
+  </section>
+</main>
+
+<!-- Mã sơ đồ Mermaid -->
+<script type="text/x-mermaid" id="d-overview">
+flowchart TD
+    CF1["CF1 Nền tảng & Studio<br/>gói, Studio, Series, ê-kíp"] --> CF2["CF2 Tiền kỳ<br/>kịch bản, Bible"]
+    CF2 --> G1{{"Gate 1<br/>Bắt đầu sản xuất"}}
+    G1 --> CF3["CF3 Sản xuất & duyệt trang<br/>Pencil → Ink/Color ∥ Letter"]
+    CF3 --> G2{{"Gate 2<br/>duyệt Pencil, duyệt Final"}}
+    G2 -->|"trả sửa theo khung"| CF3
+    G2 --> G3{{"Gate 3<br/>Duyệt chương"}}
+    G3 --> CF4["CF4 Hậu kỳ & phát hành<br/>ấn bản vi/en/ja, giá, xuất file"]
+    CF4 --> CF5["CF5 Độc giả, Ví & tiền<br/>đọc, nạp Ví, mở khoá"]
+    CF5 -.->|"doanh thu Studio (chỉ xem)"| CF1
+    X["Quy tắc xuyên suốt<br/>append-only, SHA-256, audit, phân quyền"] -.-> CF2
+    X -.-> CF3
+    X -.-> CF4
+    X -.-> CF5
+    classDef gate fill:#FEF6E7,stroke:#B45309,color:#7C2D12
+    classDef flow fill:#FFFFFF,stroke:#D6D3D1,color:#1C1917
+    classDef cross fill:#F5F3EF,stroke:#A8A29E,color:#44403C,stroke-dasharray:4 3
+    class G1,G2,G3 gate
+    class CF1,CF2,CF3,CF4,CF5 flow
+    class X cross
+</script>
+
+<script type="text/x-mermaid" id="d-cf1">
+sequenceDiagram
+    autonumber
+    actor Ad as Admin
+    actor U as Người dùng
+    actor P as Producer
+    participant API as BE API
+    Ad->>API: POST /api/admin/studio-plans (gói mở Studio, gói mua thêm)
+    Ad->>API: PUT /api/admin/ai-routes/{capability} (API chính, dự phòng)
+    alt Nhận gói
+        U->>API: POST /api/wallet/studio-plans/{id}/purchase
+        API-->>U: Trừ Ví, CanCreateStudio, cộng kho tài nguyên
+    else Admin cấp tay
+        Ad->>API: POST /api/admin/users/{id}/grant-studio-permission
+    end
+    U->>API: POST /api/workspaces
+    alt Vượt số Studio hoặc kho thiếu
+        API-->>U: 409 STUDIO_LIMIT_REACHED / INSUFFICIENT_STUDIO_RESOURCES
+    else Hợp lệ
+        API-->>U: Studio mới, người tạo là Producer
+    end
+    P->>API: POST /api/workspaces/{id}/members (Producer, Publisher, Member)
+    P->>API: POST /api/workspaces/{ws}/series (hướng đọc, kiểu màu)
+    Note over API: Luồng chung SystemFlowPolicy, phát hành vi/en/ja
+    P->>API: POST /api/series/{s}/members (Writer, Artist, Letterer, Editor)
+</script>
+
+<script type="text/x-mermaid" id="d-cf2">
+sequenceDiagram
+    autonumber
+    actor W as Writer
+    actor A as Artist
+    actor E as Editor
+    actor P as Producer
+    participant API as BE API
+    W->>API: PUT /api/chapters/{id}/script
+    API-->>W: ScriptVersion mới, tự tạo mục Bible nháp
+    W->>API: POST .../bible/entries/{e}/variants (thời kỳ)
+    E->>API: POST /api/series/{s}/bible/assignments (người vẽ, hạn)
+    A->>API: POST .../entries/{e}/concept
+    alt Chưa đạt
+        E->>API: POST .../revisions/{r}/request-rework (lý do)
+    else Đạt
+        E->>API: POST .../revisions/{r}/confirm
+        API-->>A: CanonLocked
+    end
+    W->>API: POST /api/chapters/{id}/script/submit
+    API-->>E: InReview, đóng băng manifest
+    E->>API: POST /api/chapters/{id}/script-comments
+    W->>API: POST .../script-comments/{c}/close (Fixed hoặc Kept)
+    P->>API: POST /api/chapters/{id}/start-production {expectedSubmittedVersionId}
+    alt Bản cũ, Bible chưa khoá, manifest lệch
+        API-->>P: 409 kèm lý do chặn
+    else Đủ điều kiện
+        API->>API: Frozen, InProduction, sinh lưới việc, audit
+        API-->>P: 200, giao người trên Lưới việc
+    end
+</script>
+
+<script type="text/x-mermaid" id="d-cf3">
+flowchart TD
+    A0["Lưới trang × công đoạn"] --> A1["Producer giao lô + hạn<br/>POST task-grid/lots"]
+    A1 --> A2["Artist bắt đầu ô Pencil<br/>BR-19 kiểm công đoạn trước"]
+    A2 --> A3{"Nộp Pencil<br/>xét từng trang"}
+    A3 -->|"409 lý do theo trang"| A2
+    A3 -->|"R2 chuyển Editor"| R1{"Editor duyệt Pencil<br/>BR-06"}
+    R1 -->|"trả sửa: khung + lớp + nhận xét"| A2
+    R1 -->|"Approved, R1 tự giao công đoạn kế"| S{"Mở song song"}
+    S --> INK["Ink → Color (trang màu)<br/>nộp là duyệt"]
+    S --> LET["Letterer đặt bóng thoại<br/>chặn tràn chữ chưa xác nhận"]
+    S -.-> TR["Bản dịch trang mở (CF4)"]
+    INK --> F{"Editor duyệt Final<br/>trên ô Letter"}
+    LET --> F
+    F -->|"lỗi Tranh"| INK
+    F -->|"lỗi Chữ"| LET
+    F -->|"Approved"| DONE["Mọi ô Approved<br/>sang Gate 3"]
+    RO["Editor/Producer mở lại ô<br/>lý do + cờ lỗi thời ô sau"] -.-> A2
+    RO -.-> INK
+    classDef gate fill:#FEF6E7,stroke:#B45309,color:#7C2D12
+    class R1,F gate
+</script>
+
+<script type="text/x-mermaid" id="d-cf4">
+flowchart TD
+    B0["Producer: Kiểm tra trước<br/>GET lock-gate"] --> G3{"Gate 3<br/>POST chapters/{id}/approve"}
+    G3 -->|"409 mã chặn"| BACK["Về CF3 xử lý"]
+    G3 -->|"qua"| SNAP["ChapterApproved<br/>ChapterSnapshot + ManifestHash<br/>ấn bản vi Approved"]
+    SNAP --> PV["Link xem thử<br/>email + hạn + watermark"]
+    SNAP --> HO["Bàn giao Publisher<br/>POST hand-off"]
+    SNAP --> OPEN["Mở ấn bản en, ja<br/>POST editions/open"]
+    OPEN --> TL["Letterer dịch từng trang<br/>nộp trang"]
+    TL --> TR{"Editor duyệt trang dịch<br/>rồi duyệt ấn bản"}
+    TR -->|"ReworkRequired"| TL
+    TR --> EA["Producer nghiệm thu ấn bản<br/>snapshot theo ngôn ngữ"]
+    HO --> PR["Publisher đặt giá<br/>Free hoặc 1.000–1.000.000đ"]
+    EA --> PR
+    PR --> PUB["Phát hành ngay / hẹn giờ<br/>Published"]
+    SNAP --> EXP["Xuất file<br/>PDF, CBZ, WEBTOON, JSON"]
+    RE["Producer mở lại chương<br/>lý do, chưa phát hành"] -.-> BACK
+    classDef gate fill:#FEF6E7,stroke:#B45309,color:#7C2D12
+    class G3,TR gate
+</script>
+
+<script type="text/x-mermaid" id="d-cf5">
+sequenceDiagram
+    autonumber
+    actor R as Reader
+    participant API as BE API
+    participant S as SePay
+    actor Ad as Admin
+    R->>API: GET /api/catalog/chapters/{id}/pages/{p}/image?lang=en
+    alt Ngôn ngữ chưa phát hành
+        API-->>R: 404 EDITION_NOT_PUBLISHED
+    else Trang ngoài phần xem thử
+        API-->>R: 403 CHAPTER_LOCKED
+    end
+    opt Ví không đủ
+        R->>API: POST /api/wallet/topup
+        API-->>R: Mã VietQR tài khoản nền tảng, đơn Pending
+        R->>S: Chuyển khoản
+        S->>API: POST /api/payments/sepay/webhook
+        alt Khớp mã đơn, tài khoản, số tiền
+            API-->>R: Approved, cộng Ví
+        else Không khớp
+            API->>API: Lưu ca ngoại lệ tiền vào
+            Ad->>API: POST /api/admin/users/{id}/wallet-refund (lý do)
+        end
+    end
+    R->>API: POST /api/wallet/unlock-chapter {ExpectedPriceVnd}
+    alt Giá vừa đổi
+        API-->>R: 409 PRICE_CHANGED
+    else Hợp lệ
+        API-->>R: Trừ Ví, quyền đọc đúng ngôn ngữ
+    end
+    Note over API: Producer, Publisher chỉ xem sổ giao dịch và doanh thu Studio
+</script>
+
+<script type="text/x-mermaid" id="d-cross">
+flowchart LR
+    S1["Lưu kịch bản"] --> SV["ScriptVersion<br/>+ SHA-256"]
+    S2["Tải ảnh tranh"] --> CAS["Asset (Studio, sha256)<br/>+ AssetReference"]
+    S3["Đặt bóng thoại"] --> MT["Marten stream<br/>theo trang"]
+    S4["Gate 3 / duyệt ấn bản"] --> SN["ChapterSnapshot<br/>+ ManifestHash"]
+    SV --> GD{"EnforceAppendOnly"}
+    SN --> GD
+    CAS --> GD
+    GD -->|"sửa hoặc xoá lịch sử"| ERR["Huỷ transaction"]
+    GD -->|"thêm mới"| AU["AuditLog<br/>cùng transaction"]
+    RS["Khôi phục"] -->|"bản n+1"| SV
+    RS --> CAS
+    RS --> MT
+</script>
+
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({
+    startOnLoad: false,
+    theme: 'base',
+    themeVariables: {
+      fontFamily: '"Be Vietnam Pro", "Segoe UI", system-ui, sans-serif',
+      fontSize: '14px',
+      primaryColor: '#FFFFFF',
+      primaryBorderColor: '#D6D3D1',
+      primaryTextColor: '#1C1917',
+      lineColor: '#78716C',
+      secondaryColor: '#FFF3EB',
+      tertiaryColor: '#FAF9F5',
+      actorBkg: '#FFF3EB',
+      actorBorder: '#EA580C',
+      actorTextColor: '#1C1917',
+      signalColor: '#44403C',
+      noteBkgColor: '#FEF6E7',
+      noteBorderColor: '#B45309',
+      labelBoxBkgColor: '#F5F3EF',
+      labelBoxBorderColor: '#A8A29E'
+    },
+    flowchart: { htmlLabels: true, curve: 'basis' },
+    sequence: { mirrorActors: false, useMaxWidth: true }
+  });
+  let i = 0;
+  for (const box of document.querySelectorAll('.diagram[data-src]')) {
+    const src = document.getElementById(box.dataset.src).textContent.trim();
+    try {
+      const { svg } = await mermaid.render('mmd-' + (i++), src);
+      box.innerHTML = svg;
+    } catch (e) {
+      box.innerHTML = '<div class="fail">Không vẽ được sơ đồ: ' + String(e.message || e) + '</div>';
+    }
+  }
+</script>
+</body>
+</html>
