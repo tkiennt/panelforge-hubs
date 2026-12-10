@@ -51,9 +51,9 @@ Màu `ink` là nâu mực ấm (gợi ý `#3B2F28`, chữ `#FAF7F2`, độ tươ
 ## 4a. Điều hướng Admin
 
 - **Thanh icon (rail) 64px**, nền mực ấm: 6 nhóm (Tổng quan, Người dùng & Studio, Kinh doanh, AI, Hệ thống, Giám sát). Icon Lucide `w-4`, nhãn hiện khi rê chuột hoặc focus, có `aria-label`. Nhóm đang mở nền cam.
-- **Side tab** 208px cạnh rail: tên nhóm + các màn của nhóm, màn đang mở có vạch cam bên trái và nền `zone-tint`. Nhóm chỉ có một màn (Tổng quan) thì ẩn side tab.
-- **Màn hẹp (< 860px):** rail thành thanh dưới đáy (60px, chạm ≥ 44px); side tab thành dải tab ngang cuộn được, dính ở đầu trang.
-- Thay `Sidebar` Admin hiện có bằng biến thể mới của `src/shared/ui/Sidebar.tsx` (`variant="rail"`, OCP); không đổi sidebar của các vai khác ở bước này.
+- **Header tab** dính ở đầu vùng nội dung: tên nhóm + các màn của nhóm thành tab ngang; tab đang mở chữ đậm, gạch dưới cam. Nhóm chỉ có một màn (Tổng quan) thì ẩn header tab. Không còn cột sidebar thứ hai, nội dung rộng hơn 208px.
+- **Màn hẹp (< 860px):** rail thành thanh dưới đáy (60px, chạm ≥ 44px); header tab cuộn ngang, tab đang mở tự cuộn vào khung, bỏ tên nhóm.
+- FE: `Sidebar variant="rail"` (OCP) + dùng lại `Tabs`/`SegTabs` cho header tab; không đổi sidebar của các vai khác ở bước này.
 
 ## 5. Khối ↔ API
 
@@ -101,7 +101,7 @@ Số đánh **cần thêm** chưa có API thì khối đó không hiện số đ
 | ID | Repo | Việc | Phụ thuộc |
 |---|---|---|---|
 | UIH-01 | FE | Token `surface-ink`, `zone-tint` (sáng + tối); `Card.surface` | — |
-| UIH-02 | FE | `SummaryBand`, `HeroChartPanel`, `ActivityList`; `KpiCard.icon` + `status`; `Sidebar variant="rail"` + side tab (§4a); test primitive | UIH-01 |
+| UIH-02 | FE | `SummaryBand`, `HeroChartPanel`, `ActivityList`; `KpiCard.icon` + `status`; `Sidebar variant="rail"` + header tab (§4a); test primitive | UIH-01 |
 | UIH-03 | FE | Dashboard Admin xếp theo §3 | UIH-02, TASK-76.13 |
 | UIH-03b | FE+BE | 17 màn Admin còn lại theo §5a; BE thêm các số đánh "cần thêm" | UIH-02, các task ADM của từng màn |
 | UIH-04 | FE | Áp cho Producer (bước 2, §7) | UIH-03 được duyệt |
@@ -130,3 +130,4 @@ Map backlog: DRAFT-9 → task cha khi duyệt; UIH-01..05 thành subtask. UIH-03
 | 2026-12-10 | Tạo plan từ ảnh tham khảo của Kiên; mockup dashboard Admin |
 | 2026-12-10 | Mockup đủ 18 màn Admin; thêm §5a khuôn từng màn và số cần API mới; thêm UIH-03b |
 | 2026-12-10 | Sidebar tối giản: rail icon + side tab theo nhóm (§4a); sửa tràn bảng/biểu đồ ở 375–1440; biểu đồ tháng 6 cột trên màn hẹp |
+| 2026-12-10 | Đổi side tab thành header tab dính đầu trang (§4a) |

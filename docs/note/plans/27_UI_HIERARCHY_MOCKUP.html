@@ -13,9 +13,7 @@
 }
 *{box-sizing:border-box} body{margin:0;font:14px/1.45 "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink-2);background:var(--bg)}
 .num{font-variant-numeric:tabular-nums}
-.app{display:grid;grid-template-columns:64px 208px minmax(0,1fr);min-height:100vh}
-.app.solo{grid-template-columns:64px minmax(0,1fr)}
-.app.solo .side{display:none}
+.app{display:grid;grid-template-columns:64px minmax(0,1fr);min-height:100vh}
 .rail{background:var(--surface-ink);display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0;position:sticky;top:0;height:100vh}
 .rail .logo{margin-bottom:12px}
 .rail button{all:unset;box-sizing:border-box;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--surface-ink-muted);cursor:pointer;position:relative}
@@ -24,8 +22,15 @@
 .rail button:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
 .rail button .tip{position:absolute;left:54px;top:50%;transform:translateY(-50%);background:var(--ink);color:#fff;font-size:12px;padding:4px 8px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;z-index:5}
 .rail button:hover .tip,.rail button:focus-visible .tip{opacity:1}
-.side{background:var(--card);border-right:1px solid var(--line);padding:20px 12px;position:sticky;top:0;height:100vh;overflow-y:auto}
-.side h2{margin:4px 10px 14px;font-size:15px;color:var(--ink)}
+.htabs{position:sticky;top:0;z-index:6;display:flex;align-items:flex-end;gap:20px;background:var(--bg);border-bottom:1px solid var(--line);margin:-24px -28px 20px;padding:14px 28px 0}
+.htabs h2{margin:0 0 12px;font-size:13px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.htabs nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.htabs nav button{all:unset;box-sizing:border-box;display:flex;gap:8px;align-items:center;padding:8px 12px 10px;color:var(--muted);font-size:14px;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;border-radius:8px 8px 0 0}
+.htabs nav button:hover{color:var(--ink);background:var(--card)}
+.htabs nav button[aria-current=page]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}
+.htabs nav button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.app.solo .htabs{display:none}
+.ph .eyebrow{display:none}
 .brand{display:flex;gap:10px;align-items:center;font-weight:700;color:var(--ink);margin-bottom:22px}
 .logo{width:32px;height:32px;border-radius:9px;background:var(--accent);display:grid;place-items:center;color:#fff}
 nav a{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:10px;color:var(--ink-2);text-decoration:none;font-size:14px}
@@ -99,10 +104,6 @@ svg.i{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke
 @media (max-width:1100px){.tiles{grid-template-columns:repeat(3,1fr)}.q{grid-template-columns:1fr 1fr}}
 @media (max-width:860px){.app{grid-template-columns:1fr}.c4,.c5,.c7,.c8{grid-column:span 12}.band{grid-template-columns:1fr 1fr;row-gap:16px}.band .m:nth-child(odd of .m){border-left:0}.tiles{grid-template-columns:1fr 1fr}.q{grid-template-columns:1fr}main{padding:16px}}
 
-nav button{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:center;width:100%;padding:9px 12px;border-radius:10px;color:var(--ink-2);font-size:14px;cursor:pointer;border-left:3px solid transparent}
-nav button:hover{background:var(--bg)}
-nav button[aria-current=page]{background:var(--zone-tint);color:var(--ink);font-weight:600;border-left-color:var(--accent)}
-nav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .eyebrow{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .ph .who{font-size:13px;color:var(--muted);margin-top:4px}
 .btn.primary{background:var(--accent-d);border-color:var(--accent-d);color:#fff}
@@ -147,15 +148,11 @@ dialog input{width:100%;font:inherit;border:1px solid var(--line);border-radius:
 .filters input{min-width:0;flex:1 1 200px}
 .filters select{max-width:100%}
 @media (max-width:860px){
-  .app,.app.solo{grid-template-columns:minmax(0,1fr);padding-bottom:64px}
+  .app{grid-template-columns:minmax(0,1fr);padding-bottom:64px}
   .rail{position:fixed;inset:auto 0 0 0;top:auto;height:60px;flex-direction:row;justify-content:space-around;padding:0 6px;z-index:10}
   .rail .logo{display:none}.rail button .tip{display:none}
-  .side,.app.solo .side{display:block;position:sticky;top:0;height:auto;padding:8px 12px;border-right:0;border-bottom:1px solid var(--line);z-index:4}
-  .app.solo .side{display:none}
-  .side h2{display:none}
-  .side nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
-  .side nav button{width:auto;white-space:nowrap;border-left:0;border-bottom:3px solid transparent;border-radius:8px 8px 0 0}
-  .side nav button[aria-current=page]{border-bottom-color:var(--accent)}
+  .htabs{margin:-16px -16px 16px;padding:10px 16px 0;gap:12px}
+  .htabs h2{display:none}
 }
 .form{grid-template-columns:minmax(0,170px) minmax(0,1fr)}
 .hb{grid-template-columns:minmax(0,130px) minmax(40px,1fr) auto}
@@ -185,8 +182,8 @@ th,td.r,td.num,.chip{white-space:nowrap}
 </svg>
 <div class="app">
 <div class="rail" id="rail" aria-label="Nhóm Admin"></div>
-<aside class="side"><h2 id="sideTitle"></h2><nav id="nav"></nav></aside>
 <main>
+  <header class="htabs"><h2 id="sideTitle"></h2><nav id="nav" aria-label="Màn trong nhóm"></nav></header>
   <div class="banner">Minh hoạ plan 27 · dữ liệu giả</div>
   <div id="screen"></div>
 </main>
@@ -463,6 +460,8 @@ function renderNav(active) {
   document.getElementById('nav').innerHTML = group[1].map(([id, l, i]) =>
     `<button data-id="${id}" aria-current="${id === active ? 'page' : 'false'}">${ic(i)}${l}</button>`).join('');
   document.querySelector('.app').classList.toggle('solo', group[1].length === 1);
+  document.querySelector('#nav [aria-current=page]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  window.scrollTo(0, 0);
 }
 function render(id) {
   if (!S[id]) id = 'dashboard';
