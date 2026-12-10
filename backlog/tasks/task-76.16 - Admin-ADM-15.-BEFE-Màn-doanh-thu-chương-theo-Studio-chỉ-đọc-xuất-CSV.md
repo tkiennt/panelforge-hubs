@@ -1,10 +1,10 @@
 ---
 id: TASK-76.16
 title: '[Admin] ADM-15. [BE+FE] Màn doanh thu chương theo Studio (chỉ đọc, xuất CSV)'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-10T08:16:41Z'
-updated_date: '2026-12-10T08:36:09Z'
+updated_date: '2026-12-10T09:40:23Z'
 labels:
   - admin
   - backend

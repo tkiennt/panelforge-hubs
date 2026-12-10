@@ -1,9 +1,10 @@
 ---
 id: TASK-76.7
 title: '[Admin] ADM-07. [FE] Đường dẫn /admin/* và menu Admin 6 nhóm'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-10T08:14:47Z'
+updated_date: '2026-12-10T09:22:51Z'
 labels:
   - admin
   - frontend
@@ -31,3 +32,9 @@ Cổng Admin dồn 12 tab vào một route `/admin?tab=`, chi tiết người d�
 - [ ] #4 Người không phải Admin vào mọi đường /admin/* bị chuyển đi như hiện nay
 - [ ] #5 Nhãn menu song ngữ vi/en; npm run typecheck, i18n:check và test route/AppShell liên quan xanh
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implemented /admin/* routes, 6-group AppShell sidebar, and 1-step ?tab= redirects.
+<!-- SECTION:NOTES:END -->

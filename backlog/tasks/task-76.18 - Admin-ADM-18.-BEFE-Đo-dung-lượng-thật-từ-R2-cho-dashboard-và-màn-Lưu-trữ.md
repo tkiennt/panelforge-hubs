@@ -1,9 +1,10 @@
 ---
 id: TASK-76.18
 title: '[Admin] ADM-18. [BE+FE] Đo dung lượng thật từ R2 cho dashboard và màn Lưu trữ'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-10T08:40:20Z'
+updated_date: '2026-12-10T09:40:28Z'
 labels:
   - admin
   - backend

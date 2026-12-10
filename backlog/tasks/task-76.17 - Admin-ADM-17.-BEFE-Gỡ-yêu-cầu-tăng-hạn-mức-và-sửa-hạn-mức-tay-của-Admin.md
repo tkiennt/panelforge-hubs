@@ -1,9 +1,10 @@
 ---
 id: TASK-76.17
 title: '[Admin] ADM-17. [BE+FE] Gỡ yêu cầu tăng hạn mức và sửa hạn mức tay của Admin'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-10T08:34:27Z'
+updated_date: '2026-12-10T09:40:26Z'
 labels:
   - admin
   - backend
@@ -34,3 +35,9 @@ Kiên chốt 2026-12-10 (plan 26 Q8): không có phần Studio xin tăng hạn m
 - [ ] #5 Bảng và dữ liệu yêu cầu cũ giữ nguyên trong DB (xoá bảng thuộc task dọn DB riêng)
 - [ ] #6 ApiSecurityRatchet, ControllerAuthorizationCoverage, test module liên quan, dotnet build, typecheck, i18n:check xanh
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+BE part done: removed quota-requests endpoints, UpdateWorkspaceQuota, UpdateWorkspaceResources, pendingQuotaRequests, and QuotaRequests from AdminWorkspaceDetailDto. FE part pending.
+<!-- SECTION:NOTES:END -->

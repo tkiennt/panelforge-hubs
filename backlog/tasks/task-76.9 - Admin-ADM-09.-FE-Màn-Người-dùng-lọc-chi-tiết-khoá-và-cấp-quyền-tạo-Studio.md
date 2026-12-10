@@ -3,10 +3,10 @@ id: TASK-76.9
 title: >-
   [Admin] ADM-09. [FE] Màn Người dùng: lọc, chi tiết, khoá và cấp quyền tạo
   Studio
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-10T08:15:20Z'
-updated_date: '2026-12-10T08:40:31Z'
+updated_date: '2026-12-10T09:40:08Z'
 labels:
   - admin
   - frontend

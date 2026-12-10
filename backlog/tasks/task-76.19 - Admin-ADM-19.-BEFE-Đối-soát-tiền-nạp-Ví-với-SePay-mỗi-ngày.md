@@ -1,9 +1,10 @@
 ---
 id: TASK-76.19
 title: '[Admin] ADM-19. [BE+FE] Đối soát tiền nạp Ví với SePay mỗi ngày'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-10T08:43:34Z'
+updated_date: '2026-12-10T09:40:30Z'
 labels:
   - admin
   - backend

@@ -1,10 +1,10 @@
 ---
 id: TASK-76.11
 title: '[Admin] ADM-11. [FE] Màn Giao dịch: sổ nền tảng, cơ cấu tiền và việc cần xử lý'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-10T08:15:46Z'
-updated_date: '2026-12-10T08:44:12Z'
+updated_date: '2026-12-10T09:40:13Z'
 labels:
   - admin
   - frontend

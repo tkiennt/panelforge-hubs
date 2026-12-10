@@ -3,10 +3,10 @@ id: TASK-76.14
 title: >-
   [Admin] ADM-14. [FE] AI, Hệ thống và Giám sát vào đường dẫn mới, thêm tín hiệu
   vận hành
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-10T08:16:40Z'
-updated_date: '2026-12-10T08:44:17Z'
+updated_date: '2026-12-10T09:40:19Z'
 labels:
   - admin
   - frontend

@@ -3,10 +3,10 @@ id: TASK-76
 title: >-
   [Admin] ADM. Xây lại cổng Admin: màn riêng theo nhóm, ngoại lệ tiền vào,
   dashboard theo Hallmark
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-10T08:13:02Z'
-updated_date: '2026-12-10T08:50:20Z'
+updated_date: '2026-12-10T09:40:33Z'
 labels:
   - admin
   - frontend

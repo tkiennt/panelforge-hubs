@@ -1,10 +1,10 @@
 ---
 id: TASK-76.4
 title: '[Admin] ADM-04. [BE] Sổ giao dịch nền tảng đủ mọi loại, có tóm tắt theo kỳ'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-10T08:14:07Z'
-updated_date: '2026-12-10T08:44:05Z'
+updated_date: '2026-12-10T09:20:47Z'
 labels:
   - admin
   - backend
@@ -35,3 +35,9 @@ API sổ giao dịch nền tảng của Admin chỉ trả hai loại gói, và t
 - [ ] #6 Có tổng theo tháng cho 12 tháng gần nhất: nạp Ví, bán gói, mở khoá chương (chỉ Approved); tháng hiện tại tính đến hôm nay, tháng không có giao dịch trả 0
 - [ ] #7 Xuất được CSV sổ giao dịch theo cùng bộ lọc (loại, trạng thái, kỳ, tìm kiếm); chỉ Admin gọi được
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implemented all-types platform ledger, monthly 12m endpoint, and CSV export.
+<!-- SECTION:NOTES:END -->

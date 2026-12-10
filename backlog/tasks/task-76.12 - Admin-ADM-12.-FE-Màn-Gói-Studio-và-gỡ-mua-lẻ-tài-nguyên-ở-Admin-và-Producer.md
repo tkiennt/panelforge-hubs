@@ -3,9 +3,10 @@ id: TASK-76.12
 title: >-
   [Admin] ADM-12. [FE] Màn Gói Studio và gỡ mua lẻ tài nguyên ở Admin và
   Producer
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-10T08:15:58Z'
+updated_date: '2026-12-10T09:40:15Z'
 labels:
   - admin
   - frontend

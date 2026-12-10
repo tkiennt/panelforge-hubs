@@ -1,9 +1,10 @@
 ---
 id: TASK-76.3
 title: '[Admin] ADM-03. [BE] Gỡ từ cấm ảnh AI'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-10T08:13:55Z'
+updated_date: '2026-12-10T09:01:22Z'
 labels:
   - admin
   - backend
@@ -31,3 +32,9 @@ Kiên chốt 2026-12-10 bỏ từ cấm ảnh AI (lệch L16). Hiện lệnh đ�
 - [ ] #3 Không có migration xoá cột trong task này
 - [ ] #4 Test module ai xanh; dotnet build và npm run typecheck xanh
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Removed ImageBlockedTerms checks from CreateAiImageDraftCommand & CreateBibleAiImageDraftCommand, and removed ImageBlockedTerms from WorkspaceAiConfigDto & GetWorkspaceAiConfigQuery.
+<!-- SECTION:NOTES:END -->

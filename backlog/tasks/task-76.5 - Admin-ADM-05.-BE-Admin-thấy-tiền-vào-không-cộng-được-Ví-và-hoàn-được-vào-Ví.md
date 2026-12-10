@@ -3,9 +3,10 @@ id: TASK-76.5
 title: >-
   [Admin] ADM-05. [BE] Admin thấy tiền vào không cộng được Ví và hoàn được vào
   Ví
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-10T08:14:22Z'
+updated_date: '2026-12-10T09:20:49Z'
 labels:
   - admin
   - backend
@@ -35,3 +36,9 @@ SePay khoá cứng nội dung chuyển khoản nên không có đơn sai mã, nh
 - [ ] #5 Hoàn tiền hai lần cho cùng ngoại lệ bị chặn (409)
 - [ ] #6 Hợp đồng API ghi vào plan 26 §8; test webhook và hoàn tiền xanh
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implemented PaymentException entity, webhook capture, reader dispute capture, resolve endpoint, and admin wallet-refund endpoint.
+<!-- SECTION:NOTES:END -->

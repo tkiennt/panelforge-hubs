@@ -1,10 +1,10 @@
 ---
 id: TASK-76.15
 title: '[Admin] ADM-16. [QA] Kiểm tra cuối cổng Admin mới'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-10T08:16:42Z'
-updated_date: '2026-12-10T08:46:51Z'
+updated_date: '2026-12-10T09:40:21Z'
 labels:
   - admin
   - qa

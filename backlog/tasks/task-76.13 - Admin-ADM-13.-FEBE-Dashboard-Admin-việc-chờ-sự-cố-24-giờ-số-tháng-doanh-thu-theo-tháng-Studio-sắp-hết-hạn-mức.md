@@ -3,10 +3,10 @@ id: TASK-76.13
 title: >-
   [Admin] ADM-13. [FE+BE] Dashboard Admin: việc chờ, sự cố 24 giờ, số tháng,
   doanh thu theo tháng, Studio sắp hết hạn mức
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-10T08:16:15Z'
-updated_date: '2026-12-10T08:40:48Z'
+updated_date: '2026-12-10T09:40:17Z'
 labels:
   - admin
   - frontend

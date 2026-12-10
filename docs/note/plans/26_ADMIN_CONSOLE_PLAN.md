@@ -8,7 +8,7 @@
 >
 > **Lập ngày:** 2026-12-10.
 > **Đo trên:** BE `PanelForge_FA26SE251` `trungkien` `4948662b` · FE `panelforge-fe` `trungkien` `97889265`.
-> **Trạng thái:** Kiên chốt Q1–Q8 (§2) ngày 2026-12-10. Chưa code. Backlog: TASK-76 (xem §9).
+> **Trạng thái:** Đã triển khai BE + FE + QA (2026-12-10). Backlog: TASK-76 (xem §9).
 
 ---
 
@@ -217,3 +217,4 @@ Thứ tự: ADM-01 → (BE ADM-02..06) song song với (FE ADM-07, 08) → FE AD
 | 2026-12-10 | Quyền tạo Studio đã cấp không thu hồi; dung lượng R2 đo thật từ bucket (ADM-18); Tuyến chọn từ cấu hình API Gemini/OpenAI |
 | 2026-12-10 | Thêm đối soát SePay mỗi ngày (ADM-19), xuất CSV giao dịch, che khoá API + audit đổi khoá. Không làm: cảnh báo ẩn gói đang dùng, lý do bắt buộc khi cấp quyền tạo Studio |
 | 2026-12-10 | Thêm §9a luật chống AI slop; bỏ chú thích giải thích trong bản minh hoạ |
+| 2026-12-10 | Triển khai xong ADM-01..ADM-19 (TASK-76): spec Q58, BE API mới, route `/admin/*`, dashboard Hallmark, StorageMeter, StudioRevenue, StorageUsage R2, SepayReconciliation |

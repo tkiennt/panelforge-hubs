@@ -1,10 +1,10 @@
 ---
 id: TASK-76.10
 title: '[Admin] ADM-10. [FE] Màn Studio: danh sách và chi tiết, hạn mức chỉ đọc'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-10T08:15:33Z'
-updated_date: '2026-12-10T08:34:31Z'
+updated_date: '2026-12-10T09:40:10Z'
 labels:
   - admin
   - frontend

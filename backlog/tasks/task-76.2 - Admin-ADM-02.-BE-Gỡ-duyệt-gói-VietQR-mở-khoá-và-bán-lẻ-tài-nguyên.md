@@ -1,10 +1,10 @@
 ---
 id: TASK-76.2
 title: '[Admin] ADM-02. [BE] Gỡ duyệt gói, VietQR mở khoá và bán lẻ tài nguyên'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-10T08:13:45Z'
-updated_date: '2026-12-10T08:40:34Z'
+updated_date: '2026-12-10T09:01:14Z'
 labels:
   - admin
   - backend
@@ -34,3 +34,9 @@ Theo quyết định 2026-12-10: mở khoá chương chỉ trừ Ví, nên đơn
 - [ ] #5 Test module payments và ApiSecurityRatchet/ControllerAuthorizationCoverage cập nhật và xanh; dotnet build xanh
 - [ ] #6 Không còn API thu hồi quyền tạo Studio; quyền đã cấp giữ vĩnh viễn (Kiên chốt 2026-12-10)
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Removed ChapterUnlock from CreateTopupCommand, removed PlatformPayments approve/reject, removed studio-resources/price & wallet/studio-resources, removed revoke-studio-permission, removed pendingPackages from GetSystemHealthQuery.
+<!-- SECTION:NOTES:END -->

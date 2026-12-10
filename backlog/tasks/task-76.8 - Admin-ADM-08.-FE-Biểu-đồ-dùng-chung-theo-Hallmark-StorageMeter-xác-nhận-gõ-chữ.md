@@ -3,10 +3,10 @@ id: TASK-76.8
 title: >-
   [Admin] ADM-08. [FE] Biểu đồ dùng chung theo Hallmark: StorageMeter, xác nhận
   gõ chữ
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-10T08:15:06Z'
-updated_date: '2026-12-10T08:40:40Z'
+updated_date: '2026-12-10T09:22:55Z'
 labels:
   - admin
   - frontend
@@ -42,3 +42,9 @@ Các màn Admin mới cần hai thứ `src/shared/ui` chưa có: thanh ngang x�
 - [ ] #5 Test primitive và npm run typecheck xanh
 - [ ] #6 StatBarChart vẽ được cột xếp chồng nhiều phần (màu theo dải sáng của cam), cột tối đa 24px, tổng ghi trên đầu cột; mặc định vẫn một chuỗi
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implemented StorageMeter (#472), verified ConfirmDialog type-to-confirm (#269), and capped StackedBarChart barWidth at 24px per Hallmark.
+<!-- SECTION:NOTES:END -->
