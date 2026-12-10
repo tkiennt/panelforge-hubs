@@ -1,9 +1,10 @@
 ---
 id: TASK-77
 title: '[Màn 4 cấp] CUX. Sửa màn Writer, Artist, Letterer theo audit 10/12'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-10T09:07:50Z'
+updated_date: '2026-12-10T09:20:59Z'
 labels:
   - writer
   - artist
