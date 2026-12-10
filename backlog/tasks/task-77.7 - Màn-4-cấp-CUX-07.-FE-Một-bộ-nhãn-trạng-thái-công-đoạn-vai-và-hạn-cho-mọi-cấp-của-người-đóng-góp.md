@@ -3,9 +3,10 @@ id: TASK-77.7
 title: >-
   [Màn 4 cấp] CUX-07. [FE] Một bộ nhãn trạng thái, công đoạn, vai và hạn cho mọi
   cấp của người đóng góp
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-10T09:10:27Z'
+updated_date: '2026-12-10T10:12:44Z'
 labels:
   - writer
   - artist
@@ -40,11 +41,11 @@ Dùng sổ nhãn chuẩn của TASK-58.1; không làm lại phần TASK-58.3 đa
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Mỗi khái niệm (cần sửa, sẵn sàng làm, đang làm, chờ duyệt) dùng một khoá nhãn ở cả /my-work, Tổng quan studio, Tổng quan series, Khung chương và sidebar
-- [ ] #2 Tên công đoạn luôn tiếng Việt ở bản VI (Phác thảo, Đi nét, Lên màu, Đặt chữ)
-- [ ] #3 Tên vai Letterer giống nhau ở chip vai, tab và công đoạn
-- [ ] #4 Mọi chỗ hiện "Hạn" ghi rõ hạn việc của bạn hay ngày phát hành
-- [ ] #5 Không còn "người điều phối", "đóng băng", "Accept", "Storyboard" trong chuỗi VI của màn người đóng góp
-- [ ] #6 Nút quay về của Letterer đi đúng đích ghi trên nhãn
-- [ ] #7 Chuỗi ghi cứng đã nêu chuyển vào i18n; i18n:check và copy:check đạt
+- [x] #1 Mỗi khái niệm (cần sửa, sẵn sàng làm, đang làm, chờ duyệt) dùng một khoá nhãn ở cả /my-work, Tổng quan studio, Tổng quan series, Khung chương và sidebar
+- [x] #2 Tên công đoạn luôn tiếng Việt ở bản VI (Phác thảo, Đi nét, Lên màu, Đặt chữ)
+- [x] #3 Tên vai Letterer giống nhau ở chip vai, tab và công đoạn
+- [x] #4 Mọi chỗ hiện "Hạn" ghi rõ hạn việc của bạn hay ngày phát hành
+- [x] #5 Không còn "người điều phối", "đóng băng", "Accept", "Storyboard" trong chuỗi VI của màn người đóng góp
+- [x] #6 Nút quay về của Letterer đi đúng đích ghi trên nhãn
+- [x] #7 Chuỗi ghi cứng đã nêu chuyển vào i18n; i18n:check và copy:check đạt
 <!-- AC:END -->

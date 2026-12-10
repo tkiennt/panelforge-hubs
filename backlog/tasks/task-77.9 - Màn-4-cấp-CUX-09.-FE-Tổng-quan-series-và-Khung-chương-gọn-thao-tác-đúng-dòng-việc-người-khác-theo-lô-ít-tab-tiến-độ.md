@@ -3,9 +3,10 @@ id: TASK-77.9
 title: >-
   [Màn 4 cấp] CUX-09. [FE] Tổng quan series và Khung chương gọn: thao tác đúng
   dòng, việc người khác theo lô, ít tab tiến độ
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-10T09:10:37Z'
+updated_date: '2026-12-10T10:13:02Z'
 labels:
   - writer
   - artist
@@ -39,11 +40,11 @@ Sidebar: đổi series từ ô chọn đưa Writer vào màn Kịch bản, Artis
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Mọi dòng chương người dùng có việc đều có một nút hành động
-- [ ] #2 Việc của người khác gộp theo lô (chương, dải trang, công đoạn, người), ngày định dạng theo Intl như nơi khác, ẩn cột toàn 0
-- [ ] #3 Writer xem yêu cầu sửa ngay trong dòng việc như Artist/Letterer; link cũ `?view=feedback` vẫn chuyển hướng đúng
-- [ ] #4 Người đóng góp thấy ít hơn ba cách xem tiến độ trong khung chương; phụ đề mô tả tính năng bị bỏ
-- [ ] #5 Breadcrumb không ghi "Chưa có chương" khi URL đã có chương
-- [ ] #6 Đổi series từ sidebar mở Tổng quan series với mọi vai người đóng góp
-- [ ] #7 Test liên quan cập nhật; i18n:check và typecheck đạt
+- [x] #1 Mọi dòng chương người dùng có việc đều có một nút hành động
+- [x] #2 Việc của người khác gộp theo lô (chương, dải trang, công đoạn, người), ngày định dạng theo Intl như nơi khác, ẩn cột toàn 0
+- [x] #3 Writer xem yêu cầu sửa ngay trong dòng việc như Artist/Letterer; link cũ `?view=feedback` vẫn chuyển hướng đúng
+- [x] #4 Người đóng góp thấy ít hơn ba cách xem tiến độ trong khung chương; phụ đề mô tả tính năng bị bỏ
+- [x] #5 Breadcrumb không ghi "Chưa có chương" khi URL đã có chương
+- [x] #6 Đổi series từ sidebar mở Tổng quan series với mọi vai người đóng góp
+- [x] #7 Test liên quan cập nhật; i18n:check và typecheck đạt
 <!-- AC:END -->

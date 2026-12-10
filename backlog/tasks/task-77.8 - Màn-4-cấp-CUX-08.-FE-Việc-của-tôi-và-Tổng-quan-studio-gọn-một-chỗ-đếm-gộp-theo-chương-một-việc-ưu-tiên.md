@@ -3,9 +3,10 @@ id: TASK-77.8
 title: >-
   [Màn 4 cấp] CUX-08. [FE] Việc của tôi và Tổng quan studio gọn: một chỗ đếm,
   gộp theo chương, một việc ưu tiên
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-10T09:10:32Z'
+updated_date: '2026-12-10T10:12:52Z'
 labels:
   - writer
   - artist
@@ -37,10 +38,10 @@ Làm sau TASK-58.3 vì cùng file.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 /my-work còn một hàng ô đếm đặt trên danh sách và dùng làm bộ lọc; không còn khối thống kê lặp lại các con số đó
-- [ ] #2 Việc cùng chương của cùng người gộp một dòng, công đoạn và trạng thái hiện trong dòng
-- [ ] #3 Có một khối việc nên làm ngay ở đầu /my-work
-- [ ] #4 Tổng quan studio không lặp nguyên danh sách cấp 1 và chỉ còn một lối sang danh sách đầy đủ
-- [ ] #5 Chip vai ẩn khi người dùng chỉ có một vai; dòng có nhận xét của Editor luôn thấy nút xem ghi chú
-- [ ] #6 Ảnh trước/sau 1440 và 390 cho ba vai; test danh sách việc cập nhật; i18n:check và typecheck đạt
+- [x] #1 /my-work còn một hàng ô đếm đặt trên danh sách và dùng làm bộ lọc; không còn khối thống kê lặp lại các con số đó
+- [x] #2 Việc cùng chương của cùng người gộp một dòng, công đoạn và trạng thái hiện trong dòng
+- [x] #3 Có một khối việc nên làm ngay ở đầu /my-work
+- [x] #4 Tổng quan studio không lặp nguyên danh sách cấp 1 và chỉ còn một lối sang danh sách đầy đủ
+- [x] #5 Chip vai ẩn khi người dùng chỉ có một vai; dòng có nhận xét của Editor luôn thấy nút xem ghi chú
+- [x] #6 Ảnh trước/sau 1440 và 390 cho ba vai; test danh sách việc cập nhật; i18n:check và typecheck đạt
 <!-- AC:END -->
