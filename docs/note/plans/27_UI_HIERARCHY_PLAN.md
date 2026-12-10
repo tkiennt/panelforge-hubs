@@ -141,7 +141,10 @@ Primitive (OCP, chỉ thêm prop tuỳ chọn):
 - `Panel.headline?` + `headlineNote?` — số chính cỡ lớn `tabular-nums` ngay dưới thanh tiêu đề (thay `HeroChartPanel` dự kiến ở §4; Admin đang tự dựng bằng `AdminCard`).
 - Token `--studio-zone-tint` (sáng + tối) cho vùng cam nhạt; dùng qua `Panel`/`section`, không ghi màu cứng.
 
-### 7a.2. Các màn Producer khác (chờ Kiên duyệt hướng trước khi code)
+### 7a.2. Các màn Producer khác
+
+> Cập nhật 2026-12-10 (Kiên yêu cầu): dải tóm tắt Producer dùng `SummaryBand variant='tinted'`, mỗi ô một thẻ nền nhạt theo màu ngữ nghĩa (rose trễ, amber chờ duyệt, cam sắp hạn, xanh lam đang làm, ngọc doanh thu/đã xuất bản) thay khối nền mực nâu. Dải mực (`ink`, mặc định) giữ nguyên cho màn contributor.
+> Đã làm: Tổng quan Studio (thêm biểu đồ cột chồng "Chương theo bộ truyện" đang sản xuất/đã xuất bản, theo bộ lọc bộ truyện của trang), Tổng quan bộ truyện, Nhân sự, Doanh thu Studio. Còn lại: Lịch phát hành, Đội bộ truyện, Doanh thu bộ truyện.
 
 | Màn | Hiện tại | Khối chính | Dải tóm tắt (nền mực) | Vùng chi tiết | Số cần API mới |
 |---|---|---|---|---|---|
@@ -171,3 +174,4 @@ Primitive (OCP, chỉ thêm prop tuỳ chọn):
 | 2026-12-10 | Sidebar tối giản: rail icon + side tab theo nhóm (§4a); sửa tràn bảng/biểu đồ ở 375–1440; biểu đồ tháng 6 cột trên màn hẹp |
 | 2026-12-10 | Đổi side tab thành header tab dính đầu trang (§4a) |
 | 2026-12-10 | Thêm §7a Producer: thứ bậc Tổng quan Studio, nguồn API từng khối, khuôn các màn Producer khác; mockup `layout-html/producer-dashboard-plan27.html` |
+| 2026-12-10 | Producer: dải tóm tắt đổi sang thẻ màu ngữ nghĩa (`variant='tinted'`); biểu đồ chương theo bộ truyện; làm xong Tổng quan bộ truyện, Nhân sự, Doanh thu Studio |
