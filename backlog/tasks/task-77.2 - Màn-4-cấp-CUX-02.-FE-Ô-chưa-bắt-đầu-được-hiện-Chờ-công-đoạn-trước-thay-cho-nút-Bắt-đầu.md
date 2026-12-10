@@ -3,9 +3,10 @@ id: TASK-77.2
 title: >-
   [Màn 4 cấp] CUX-02. [FE] Ô chưa bắt đầu được hiện "Chờ công đoạn trước" thay
   cho nút Bắt đầu
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-10T09:09:56Z'
+updated_date: '2026-12-10T09:42:41Z'
 labels:
   - artist
   - letterer
@@ -26,9 +27,9 @@ BR-19: công đoạn sau chỉ bắt đầu khi công đoạn trước trực ti
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Ở /my-work, Tổng quan studio và Tổng quan series, việc chưa bắt đầu được hiện trạng thái "Chờ {công đoạn trước}" và không có nút chính "Bắt đầu"
-- [ ] #2 Số nút "Bắt đầu" trên danh sách bằng con số ô "Có thể bắt đầu" với cùng bộ lọc
-- [ ] #3 Tab Vẽ (Artist) và tab Đặt chữ (Letterer) của khung chương ghi rõ trang/công đoạn đang chờ gì, không chỉ "Đang khoá"
-- [ ] #4 Việc chờ công đoạn trước không tính vào số "việc cần bạn" trên tiêu đề
-- [ ] #5 Test cho ô có và không có `isStartable` ở danh sách việc
+- [x] #1 Ở /my-work, Tổng quan studio và Tổng quan series, việc chưa bắt đầu được hiện trạng thái "Chờ {công đoạn trước}" và không có nút chính "Bắt đầu"
+- [x] #2 Số nút "Bắt đầu" trên danh sách bằng con số ô "Có thể bắt đầu" với cùng bộ lọc
+- [x] #3 Tab Vẽ (Artist) và tab Đặt chữ (Letterer) của khung chương ghi rõ trang/công đoạn đang chờ gì, không chỉ "Đang khoá"
+- [x] #4 Việc chờ công đoạn trước không tính vào số "việc cần bạn" trên tiêu đề
+- [x] #5 Test cho ô có và không có `isStartable` ở danh sách việc
 <!-- AC:END -->

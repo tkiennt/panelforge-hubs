@@ -3,9 +3,10 @@ id: TASK-77.1
 title: >-
   [Màn 4 cấp] CUX-01. [FE] Link từ Việc của tôi và khung chương mở bàn vẽ đúng
   công đoạn
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-10T09:09:41Z'
+updated_date: '2026-12-10T09:42:31Z'
 labels:
   - artist
   - fe
@@ -25,8 +26,8 @@ Trên app thật (Artist seed): bấm "Bắt đầu" ở dòng "Đi nét · Drag
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Link từ /my-work, tab Vẽ của khung chương và Lưới chương mở bàn vẽ đúng công đoạn của dòng được bấm
-- [ ] #2 Khi công đoạn đó chưa mở được, bàn vẽ vẫn hiện công đoạn đó ở chế độ chỉ đọc kèm lý do (chờ công đoạn nào được duyệt), không tự nhảy sang công đoạn khác
-- [ ] #3 Link cũ còn dùng `stageId` vẫn mở đúng
-- [ ] #4 Có test cho đường từ URL dựng bởi hàm link tới công đoạn được chọn trên bàn vẽ
+- [x] #1 Link từ /my-work, tab Vẽ của khung chương và Lưới chương mở bàn vẽ đúng công đoạn của dòng được bấm
+- [x] #2 Khi công đoạn đó chưa mở được, bàn vẽ vẫn hiện công đoạn đó ở chế độ chỉ đọc kèm lý do (chờ công đoạn nào được duyệt), không tự nhảy sang công đoạn khác
+- [x] #3 Link cũ còn dùng `stageId` vẫn mở đúng
+- [x] #4 Có test cho đường từ URL dựng bởi hàm link tới công đoạn được chọn trên bàn vẽ
 <!-- AC:END -->

@@ -3,9 +3,10 @@ id: TASK-77.4
 title: >-
   [Màn 4 cấp] CUX-04. [FE] Artist thấy việc Đặt chữ của mình ở Khung chương, số
   đếm khớp danh sách
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-10T09:10:10Z'
+updated_date: '2026-12-10T09:42:58Z'
 labels:
   - artist
   - fe
@@ -25,7 +26,7 @@ BR-31 cho phép giao việc Đặt chữ cho Artist. Trên app thật (Artist se
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Việc Đặt chữ giao cho Artist hiện trong Khung chương của Artist và mở đúng bàn chữ
-- [ ] #2 Số "Việc của bạn" trên bộ chọn chương bằng số dòng việc hiện trong khung chương của vai đó (cả Writer, Artist, Letterer)
-- [ ] #3 Test cho Artist có lô Đặt chữ
+- [x] #1 Việc Đặt chữ giao cho Artist hiện trong Khung chương của Artist và mở đúng bàn chữ
+- [x] #2 Số "Việc của bạn" trên bộ chọn chương bằng số dòng việc hiện trong khung chương của vai đó (cả Writer, Artist, Letterer)
+- [x] #3 Test cho Artist có lô Đặt chữ
 <!-- AC:END -->
