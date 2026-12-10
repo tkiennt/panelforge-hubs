@@ -2,6 +2,7 @@
 
 > Trạng thái: đề xuất 2026-12-10, chờ Kiên duyệt hướng. Chưa có code FE. Mọi API dashboard đã có ở BE `df81472b`.
 > Minh hoạ: [27_UI_HIERARCHY_MOCKUP.html](27_UI_HIERARCHY_MOCKUP.html) (dữ liệu giả, đủ 18 màn Admin, bấm menu để chuyển).
+> Minh hoạ `/my-work` (người đóng góp): [27_MY_WORK_MOCKUP.html](27_MY_WORK_MOCKUP.html). Báo cáo kiểm màn người đóng góp: [AUDIT_CREATOR_SCREENS_2026-12-10.md](../../tracking/AUDIT_CREATOR_SCREENS_2026-12-10.md).
 > Liên quan: plan 26 (Admin, §4 Hallmark, §9a chống AI slop), `docs/spec/DESIGN_RULES.md`, `.agents/AGENTS.md` §7.2.
 > Backlog: DRAFT-9 (chuyển thành task và tạo subtask UIH-01..05 khi Kiên duyệt mockup).
 
@@ -175,3 +176,4 @@ Primitive (OCP, chỉ thêm prop tuỳ chọn):
 | 2026-12-10 | Đổi side tab thành header tab dính đầu trang (§4a) |
 | 2026-12-10 | Thêm §7a Producer: thứ bậc Tổng quan Studio, nguồn API từng khối, khuôn các màn Producer khác; mockup `layout-html/producer-dashboard-plan27.html` |
 | 2026-12-10 | Producer: dải tóm tắt đổi sang thẻ màu ngữ nghĩa (`variant='tinted'`); biểu đồ chương theo bộ truyện; làm xong Tổng quan bộ truyện, Nhân sự, Doanh thu Studio |
+| 2026-12-11 | Thêm mockup `/my-work` (27_MY_WORK_MOCKUP.html) và trỏ tới báo cáo kiểm màn người đóng góp |
