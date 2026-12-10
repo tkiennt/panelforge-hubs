@@ -4,6 +4,7 @@ title: '[Admin] ADM-02. [BE] Gỡ duyệt gói, VietQR mở khoá và bán lẻ 
 status: To Do
 assignee: []
 created_date: '2026-12-10T08:13:45Z'
+updated_date: '2026-12-10T08:40:34Z'
 labels:
   - admin
   - backend
@@ -31,4 +32,5 @@ Theo quyết định 2026-12-10: mở khoá chương chỉ trừ Ví, nên đơn
 - [ ] #3 Không còn endpoint mua lẻ tài nguyên bằng Ví và đặt đơn giá tài nguyên; mua gói mua thêm vẫn cộng đúng vào kho
 - [ ] #4 Giao dịch cũ loại StudioResources vẫn đọc được trong sổ giao dịch
 - [ ] #5 Test module payments và ApiSecurityRatchet/ControllerAuthorizationCoverage cập nhật và xanh; dotnet build xanh
+- [ ] #6 Không còn API thu hồi quyền tạo Studio; quyền đã cấp giữ vĩnh viễn (Kiên chốt 2026-12-10)
 <!-- AC:END -->

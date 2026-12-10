@@ -28,7 +28,7 @@ Mục tiêu: **Admin chỉ làm cấu hình, quyết định theo ca và xử l�
 | # | Câu hỏi | Kiên chốt 2026-12-10 | Hệ quả |
 |---|---|---|---|
 | Q1 | Q57(3) tiền mở khoá và gói | Tự trừ Ví và mở chương | Gỡ VietQR mở khoá (`CreateTopupCommand` nhận `ChapterUnlock`). Gỡ duyệt/từ chối gói, `pendingPackages`. Chỉ còn nạp Ví đi qua ngân hàng |
-| Q2 | BR-22 cấp quyền tạo Studio tay | Cho | Nút Cấp/Thu ở chi tiết người dùng. Không cộng tài nguyên (C7) |
+| Q2 | BR-22 cấp quyền tạo Studio tay | Cho; đã cấp thì không thu hồi | Chỉ có nút Cấp ở chi tiết người dùng; gỡ API thu hồi (`revoke-studio-permission`). Không cộng tài nguyên (C7) |
 | Q3 | D12 bán lẻ theo đơn giá | Chỉ bán gói mua thêm | Gỡ `studio-resources/price`, `POST /wallet/studio-resources`, `StudioResourcePriceCard`, khối mua lẻ ở `StudioResourcesView` |
 | Q4 | L16 từ cấm ảnh AI | Bỏ | Gỡ code đọc/ghi `ImageBlockedTerms`; cột DB giữ, xoá ở task dọn DB |
 | Q5 | Đơn nạp Ví SePay không khớp | SePay khoá cứng nội dung chuyển khoản | Không có nút duyệt tay nạp Ví. Thay bằng: lưu ca "tiền vào không cộng được Ví" + hoàn Ví |
@@ -42,7 +42,7 @@ Mục tiêu: **Admin chỉ làm cấu hình, quyết định theo ca và xử l�
 |---|---|
 | Tự động | Nạp Ví (SePay khớp mã); mở khoá chương, mua gói (trừ Ví); gói Miễn phí; hạn mức mặc định cho Studio mới; chặn khi hết hạn mức; chuyển API AI dự phòng; audit; email hệ thống; tín hiệu sức khoẻ, dự báo hết hạn mức |
 | Cấu hình một lần | Tài khoản ngân hàng (2FA); API AI và tuyến; SMTP và mẫu email; danh mục gói; hạn mức mặc định, giới hạn upload, chính sách phiên |
-| Quyết định theo ca | Cấp/thu quyền tạo Studio; khoá/mở khoá; đổi vai hệ thống; xác minh email tay |
+| Quyết định theo ca | Cấp quyền tạo Studio (không thu hồi); khoá/mở khoá; đổi vai hệ thống; xác minh email tay |
 | Ngoại lệ | Tiền vào không cộng được Ví → hoàn Ví; báo lỗi giao dịch; API AI hỏng khoá; run AI kẹt; email/export lỗi; xoá file mồ côi R2 |
 
 Dashboard khối "Việc chờ bạn" = hai nhóm cuối; "Sự cố 24 giờ" = tự động bị hỏng.
@@ -89,7 +89,7 @@ Ghi đè giữ nguyên: header cột bảng chữ hoa và eyebrow của `PageHea
 | ID | Phần tử | Dùng làm | Đổi gì |
 |---|---|---|---|
 | #472 | Storage meter | `StorageMeter` cho kho chủ Studio và R2 | Đoạn: đã dùng / đã chia chưa dùng / còn trống; nhãn theo §4 |
-| #269 | Type-the-name delete confirmation | Tuỳ chọn `confirmText` của `ConfirmDialog` (OCP) | Dùng cho xoá file mồ côi R2, thu quyền tạo Studio |
+| #269 | Type-the-name delete confirmation | Tuỳ chọn `confirmText` của `ConfirmDialog` (OCP) | Dùng cho xoá file mồ côi R2 |
 
 Không dùng: #097 donut, #099 vòng (Hallmark cấm), các phần tử động trang trí.
 
@@ -98,7 +98,7 @@ Không dùng: #097 donut, #099 vòng (Hallmark cấm), các phần tử động 
 Thứ tự trên xuống, khung 1600px, lưới 12 cột:
 
 1. **Việc chờ bạn** (8 cột) — danh sách, mỗi dòng: nhãn, số, nút mở màn xử lý. Chỉ hiện dòng > 0; trống hết thì một dòng "Không có việc chờ". Dòng: Tiền vào không cộng được Ví*, Báo lỗi giao dịch*, Chức năng AI chưa có tuyến*, API AI lỗi xác thực*.
-   **Tháng này** (4 cột) — 4 `KpiCard` xếp dọc: Tiền nạp Ví*, Doanh thu bán gói, Token AI chữ (+ chi phí USD), Dung lượng R2. Chỉ số của tháng hiện tại, không so kỳ trước.
+   **Tháng này** (4 cột) — 4 `KpiCard` xếp dọc: Tiền nạp Ví*, Doanh thu bán gói, Token AI chữ (+ chi phí USD), Dung lượng R2 (đo thật từ bucket, ghi kèm thời điểm đo; không có mẫu số dung lượng tối đa vì R2 không giới hạn). Chỉ số của tháng hiện tại, không so kỳ trước.
 2. **Sự cố 24 giờ** (12 cột) — `KpiRow` 6 ô: lỗi gọi AI, run AI kẹt, dùng API dự phòng*, export lỗi/kẹt, email lỗi, Studio hết hạn mức. Ô 0 mờ, ô > 0 viền trạng thái và link.
 3. **Doanh thu theo tháng** (12 cột) — cột 12 tháng gần nhất, mỗi cột xếp chồng Nạp Ví (cam) + Bán gói (cam nhạt), tổng ghi trên đầu cột; tháng hiện tại ghi "đến hôm nay". Chỉ tiền thật vào tài khoản nền tảng; mở khoá chương trả bằng Ví nên không cộng thêm (tránh đếm hai lần).
 4. **Sắp hết hạn mức** (12 cột) — bảng: Studio, `BulletBar`, số ngày còn lại (dự báo theo 28 ngày gần nhất, đã có trong API).
@@ -125,15 +125,15 @@ Thứ tự trên xuống, khung 1600px, lưới 12 cột:
 Mọi màn: `PageHeader` (tiêu đề + 1 câu + hành động chính) → thanh lọc (nếu là danh sách) → nội dung. Danh sách dùng `DataTable`; chi tiết dùng `Card` theo khối; lỗi `DashboardErrorState`; trống `EmptyState`.
 
 **7.1 Người dùng.** Lọc: tìm email/tên, vai hệ thống, trạng thái (hoạt động/khoá/chưa xác minh), có quyền tạo Studio, chủ Studio (Producer: đang là chủ / chưa có Studio). Cột: người dùng, vai, trạng thái, quyền tạo Studio, số Studio làm chủ, ngày tạo. Hành động: Tạo người dùng.
-**7.2 Chi tiết người dùng.** Đầu: tên, email, trạng thái; hành động: Khoá/Mở khoá, Cấp/Thu quyền tạo Studio (thu cần gõ email xác nhận, #269), Đổi vai, Gửi lại xác minh, Xem audit. Khối: Studio tham gia và vai · Kho tài nguyên (`StorageMeter` tổng: đã dùng / đã chia chưa dùng / còn trống; bảng chia theo Studio: Studio, đã chia, đã dùng bằng `BulletBar`; áp cho dung lượng, token AI, ký tự dịch; gói đã mua) · Ví: số dư + 10 giao dịch gần nhất · Audit gần nhất.
+**7.2 Chi tiết người dùng.** Đầu: tên, email, trạng thái; hành động: Khoá/Mở khoá, Cấp quyền tạo Studio (không có thu hồi), Đổi vai, Gửi lại xác minh, Xem audit. Khối: Studio tham gia và vai · Kho tài nguyên (`StorageMeter` tổng: đã dùng / đã chia chưa dùng / còn trống; bảng chia theo Studio: Studio, đã chia, đã dùng bằng `BulletBar`; áp cho dung lượng, token AI, ký tự dịch; gói đã mua) · Ví: số dư + 10 giao dịch gần nhất · Audit gần nhất.
 **7.3 Studio.** Lọc: tên, chủ Studio (Producer), sức khoẻ. Cột: Studio, chủ, thành viên, dung lượng (`BulletBar`), token tháng (`BulletBar`), ngày tạo.
 **7.4 Chi tiết Studio.** Khối: Hạn mức chỉ đọc (token AI chữ, lượt AI/tháng, ký tự dịch, dung lượng; mỗi dòng `BulletBar` và gói tạo ra mức đó) · Thành viên và vai · Chính sách phiên · Gói đã mua (lấy từ sổ giao dịch).
 **7.6 Gói Studio.** Hai bảng: Gói mở Studio, Gói mua thêm (giá, số Studio, GB, token, đã bán, hiện/ẩn); `HBarList` lượt mua theo gói 30 ngày. Tạo/sửa trong `Modal`; loại không đổi sau khi tạo.
 **7.7 Giao dịch.** Ô số kỳ: Nạp Ví, Bán gói, Doanh thu chương (kèm lượt mua); `StackedBarChart` cơ cấu; `StatLineChart` tiền theo ngày. Lọc: loại, trạng thái, kỳ, mã đơn/email. Bảng: mã đơn, người, loại, số tiền, trạng thái, thời điểm. Tab **Cần xử lý**: tiền vào không cộng được Ví (trả hai lần, sai tài khoản, thiếu tiền) + báo lỗi giao dịch; hành động Hoàn vào Ví (ghi lý do, audit) / Đánh dấu đã xử lý.
 **7.8 Doanh thu Studio.** Chọn tháng, lọc theo chủ Studio (Producer); `DataTable`: Studio, chủ Studio, lượt mua, doanh thu chương, theo ngôn ngữ ấn bản, thanh trong ô; xuất CSV.
 **7.9 Tài khoản ngân hàng.** Giữ `PaymentSettings`.
-**7.10 AI.** Giữ 3 view (plan 24). Tuyến: băng cảnh báo khi một chức năng chưa có tuyến. Báo cáo: 2 đường nhỏ theo §4.1 (token chữ, ký tự dịch), ô chi phí USD; không có thống kê sinh ảnh.
-**7.11 Hệ thống.** Email = cài đặt + mẫu; Chính sách mặc định = hạn mức mặc định + giới hạn upload + phiên mặc định; Lưu trữ = đối soát R2, xoá mồ côi (xác nhận gõ chữ).
+**7.10 AI.** Giữ 3 view (plan 24). Tuyến: mỗi chức năng chọn API chính và dự phòng trong các cấu hình API đã khai báo (Gemini, OpenAI), không gõ tay tên model; băng cảnh báo khi một chức năng chưa có tuyến. Báo cáo: 2 đường nhỏ theo §4.1 (token chữ, ký tự dịch), ô chi phí USD; không có thống kê sinh ảnh.
+**7.11 Hệ thống.** Email = cài đặt + mẫu; Chính sách mặc định = hạn mức mặc định + giới hạn upload + phiên mặc định; Lưu trữ = dung lượng thật đọc từ R2 (liệt kê object qua `IAssetStorage.ListAsync`): tổng, số file, theo Studio, mồ côi, thời điểm đo; nút Đo lại; xoá mồ côi (xác nhận gõ chữ). Không dùng số ước tính từ DB.
 **7.12 Tình trạng hệ thống.** Phụ thuộc (DB, R2, SMTP, AI) + tín hiệu; thêm tín hiệu mới §8, bỏ `pendingPackages`.
 
 Bỏ: tab `session-policy` riêng (thành khối trong chi tiết Studio + chính sách mặc định), màn Yêu cầu tăng hạn mức, `StudioAiPanel` ở Cấu hình AI, `ConfigureStudioModal`, `StudioResourcePriceCard`, khối lối tắt.
@@ -150,11 +150,12 @@ Bỏ: tab `session-policy` riêng (thành khối trong chi tiết Studio + chín
 | `GET /api/admin/system-health` | Tín hiệu mới: `paymentExceptions`, `paymentDisputes`, `aiRoutesMissing`, `aiAuthFailing`, `aiFallback24h`; bỏ `pendingPackages` | ADM-06 |
 | `GET /api/admin/system-stats` | Gỡ `weeks[]`, `planSales` và tham số `start`/`end` (không màn nào còn dùng); giữ `forecasts`. Lượt mua theo gói 30 ngày ở màn Gói lấy từ sổ giao dịch (ADM-04) | ADM-13 |
 | `GET /api/admin/users/{id}` | Thêm ví: số dư, 10 giao dịch gần nhất; kho của chủ: tổng từ gói, phần chia cho từng Studio (đã chia, đã dùng) theo dung lượng, token AI, ký tự dịch | ADM-06 |
+| `GET /api/admin/storage/usage` | Bản đo R2 gần nhất: `measuredAt`, `totalBytes`, `objectCount`, theo Studio (`usedBytes` thật), `orphanBytes`, `unattributedBytes`. Đo bằng liệt kê bucket thật, lưu bản đo; `POST .../storage/usage/refresh` đo lại (chạy nền, chặn đo chồng) | ADM-18 |
 | `GET /api/admin/studio-revenue?month=` | Doanh thu mở khoá theo Studio trong tháng; tổng khớp sổ giao dịch | ADM-15 |
 
 ## 9. Task (`ADM-xx` ↔ backlog TASK-76)
 
-Backlog: ADM-01..14 = TASK-76.1..76.14 · ADM-15 = TASK-76.16 · ADM-16 = TASK-76.15.
+Backlog: ADM-01..14 = TASK-76.1..76.14 · ADM-15 = TASK-76.16 · ADM-16 = TASK-76.15 · ADM-17 = TASK-76.17 · ADM-18 = TASK-76.18.
 
 | Mã | Vai | Việc | Phụ thuộc |
 |---|---|---|---|
@@ -174,6 +175,7 @@ Backlog: ADM-01..14 = TASK-76.1..76.14 · ADM-15 = TASK-76.16 · ADM-16 = TASK-7
 | ADM-14 | FE | AI, Hệ thống, Giám sát vào route mới; tín hiệu mới | ADM-06, ADM-07 |
 | ADM-15 | BE+FE | Doanh thu theo Studio, chỉ đọc, xuất CSV | ADM-04, ADM-07, ADM-08 |
 | ADM-17 | BE+FE | Gỡ yêu cầu tăng hạn mức và sửa hạn mức tay của Admin (Q8) | ADM-01 |
+| ADM-18 | BE+FE | Đo dung lượng thật từ R2, lưu bản đo, dashboard và màn Lưu trữ đọc bản đo | ADM-07 |
 | ADM-16 | QA | Kiểm tra cuối: test module payments/admin, i18n, `ui:check`, ảnh 1440/390 sáng/tối | ADM-09..15 |
 
 Thứ tự: ADM-01 → (BE ADM-02..06) song song với (FE ADM-07, 08) → FE ADM-09..14 → ADM-16. Có thể chạy 2 phiên (BE / FE) sau khi §8 ghi đủ hợp đồng. Commit cục bộ từng bước, không push.
@@ -196,3 +198,4 @@ Thứ tự: ADM-01 → (BE ADM-02..06) song song với (FE ADM-07, 08) → FE AD
 | 2026-12-10 | Chi tiết người dùng thêm bảng chia kho theo Studio (dung lượng, token, ký tự dịch) |
 | 2026-12-10 | Gọi mở khoá chương là "doanh thu chương" và "lượt mua"; thêm lọc theo chủ Studio (Producer) ở Người dùng, Studio, Doanh thu Studio |
 | 2026-12-10 | Bỏ thống kê sinh ảnh ở Báo cáo AI |
+| 2026-12-10 | Quyền tạo Studio đã cấp không thu hồi; dung lượng R2 đo thật từ bucket (ADM-18); Tuyến chọn từ cấu hình API Gemini/OpenAI |

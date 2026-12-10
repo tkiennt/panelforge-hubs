@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-10T08:15:06Z'
-updated_date: '2026-12-10T08:26:11Z'
+updated_date: '2026-12-10T08:40:40Z'
 labels:
   - admin
   - frontend
@@ -30,7 +30,7 @@ ordinal: 457000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Các màn Admin mới cần hai thứ `src/shared/ui` chưa có: thanh ngang xếp chồng cho kho tài nguyên (đã dùng / đã chia / còn trống) và hộp xác nhận phải gõ lại tên cho việc không hoàn tác (xoá file mồ côi R2, thu quyền tạo Studio). Kiên chọn Hallmark data-viz cho biểu đồ và Lucian UX/UI cho phần tử: lấy Lucian #472 (storage meter) và #269 (gõ tên để xác nhận). Các biểu đồ đã có (StatLineChart, HBarList, StackedBarChart, BulletBar) cũng phải khớp luật Hallmark ở plan 26 §4, vì hiện chưa ai đối chiếu. Kiên bỏ phần xu hướng 8 tuần nên không làm sparkline.
+Các màn Admin mới cần hai thứ `src/shared/ui` chưa có: thanh ngang xếp chồng cho kho tài nguyên (đã dùng / đã chia / còn trống) và hộp xác nhận phải gõ lại chữ cho việc không hoàn tác (xoá file mồ côi R2). Kiên chọn Hallmark data-viz cho biểu đồ và Lucian UX/UI cho phần tử: lấy Lucian #472 (storage meter) và #269 (gõ chữ để xác nhận). Các biểu đồ đã có (StatLineChart, HBarList, StackedBarChart, BulletBar, StatBarChart) cũng phải khớp luật Hallmark ở plan 26 §4. StatBarChart cần xếp chồng cho biểu đồ doanh thu theo tháng.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
@@ -40,4 +40,5 @@ Các màn Admin mới cần hai thứ `src/shared/ui` chưa có: thanh ngang x�
 - [ ] #3 StatLineChart, HBarList, StackedBarChart, BulletBar đối chiếu bảng plan 26 §4 (gốc 0, một trục y, lưới liền 3-5 đường, đường 2px, tabular-nums, chữ không mang màu dữ liệu); chỗ lệch được sửa theo OCP
 - [ ] #4 Mọi chuyển động có nhánh prefers-reduced-motion; file port giữ dòng license Lucian; đúng chế độ sáng và tối
 - [ ] #5 Test primitive và npm run typecheck xanh
+- [ ] #6 StatBarChart vẽ được cột xếp chồng nhiều phần (màu theo dải sáng của cam), cột tối đa 24px, tổng ghi trên đầu cột; mặc định vẫn một chuỗi
 <!-- AC:END -->

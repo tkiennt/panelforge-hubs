@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-10T08:15:20Z'
-updated_date: '2026-12-10T08:36:11Z'
+updated_date: '2026-12-10T08:40:31Z'
 labels:
   - admin
   - frontend
@@ -31,7 +31,7 @@ BE đã có API khoá/mở khoá tài khoản và cấp/thu quyền tạo Studio
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 Danh sách lọc được theo email/tên, vai hệ thống, trạng thái (hoạt động, khoá, chưa xác minh), có quyền tạo Studio; bộ lọc giữ khi quay lại từ chi tiết
-- [ ] #2 Chi tiết có hành động Khoá/Mở khoá và Cấp/Thu quyền tạo Studio; thu quyền phải gõ lại email; mỗi hành động có toast và hiện trạng thái mới
+- [ ] #2 Chi tiết có hành động Khoá/Mở khoá và Cấp quyền tạo Studio; không có thu hồi quyền đã cấp; mỗi hành động có toast và hiện trạng thái mới
 - [ ] #3 Chi tiết có khối Studio tham gia, Kho tài nguyên (StorageMeter), Ví (số dư, 10 giao dịch), audit gần nhất
 - [ ] #4 Admin không tự khoá hay hạ vai chính mình được (nút ẩn hoặc lỗi rõ)
 - [ ] #5 Chữ song ngữ; typecheck, i18n:check và test view xanh

@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-10T08:16:15Z'
-updated_date: '2026-12-10T08:34:34Z'
+updated_date: '2026-12-10T08:40:48Z'
 labels:
   - admin
   - frontend
@@ -17,6 +17,7 @@ dependencies:
   - TASK-76.6
   - TASK-76.7
   - TASK-76.8
+  - TASK-76.18
 documentation:
   - docs/note/plans/26_ADMIN_CONSOLE_PLAN.md
   - .agents/skills/hallmark/references/data-viz.md
@@ -44,4 +45,5 @@ Dashboard hiện có số liệu thật nhưng xếp theo kiểu tường KPI: k
 - [ ] #8 Ảnh chụp 1440 và 390, sáng và tối đính vào task; dotnet build, typecheck, i18n:check và test view xanh
 - [ ] #9 Khối Doanh thu theo tháng vẽ cột 12 tháng gần nhất, mỗi cột xếp chồng Nạp Ví và Bán gói, tổng ghi trên đầu cột, gốc 0, cột tối đa 24px, một trục y; tháng hiện tại ghi 'đến hôm nay'; mở khoá chương không cộng vào cột
 - [ ] #10 Khối Việc chờ bạn không có dòng yêu cầu tăng hạn mức
+- [ ] #11 Ô Dung lượng R2 lấy từ bản đo R2 thật (ADM-18), ghi thời điểm đo, không có mẫu số dung lượng tối đa
 <!-- AC:END -->

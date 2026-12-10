@@ -230,7 +230,7 @@ S.dashboard = () => header('Tổng quan', 'Bảng điều khiển', 'Việc ch�
     <div class="kpi"><div class="l">Tiền nạp Ví</div><div class="v num">${vnd(18450000)}</div><div class="s">312 lượt nạp</div></div>
     <div class="kpi"><div class="l">Doanh thu bán gói</div><div class="v num">${vnd(6200000)}</div><div class="s">14 gói</div></div>
     <div class="kpi"><div class="l">Token AI chữ</div><div class="v num">4,82 tr</div><div class="s">Chi phí ước tính <span class="num">$12,40</span></div></div>
-    <div class="kpi"><div class="l">Dung lượng R2</div><div class="v num">186 GB</div><div class="s">trên 500 GB</div></div>
+    <div class="kpi"><div class="l">Dung lượng R2</div><div class="v num">186,4 GB</div><div class="s">48.210 file · đo từ R2 lúc 07:00</div></div>
   </section>
   <section class="card c12"><div class="hd"><h2>Sự cố 24 giờ</h2><span>ô bằng 0 để mờ</span></div><div class="stats">
     <div class="stat hot"><div class="v num">7</div><div class="l">Lỗi gọi AI</div><a href="#ai-usage" data-go="ai-usage">Xem</a></div>
@@ -259,8 +259,8 @@ ${[['Lan Nguyễn', 'lan@studio.vn', 'User', 'ok', 'Hoạt động', 'Có', 2, '
   .map(r => `<tr style="cursor:pointer" data-go="user"><td><b>${r[0]}</b><br><span class="plh" style="font-size:12px">${r[1]}</span></td><td>${r[2]}</td><td><span class="pill ${r[3]}">${r[4]}</span></td><td>${r[5]}</td><td class="r num">${r[6]}</td><td class="num">${r[7]}</td></tr>`).join('')}
 </tbody></table></div>`;
 
-S.user = () => header('Người dùng & Studio', 'Lan Nguyễn', 'lan@studio.vn · Hoạt động · có quyền tạo Studio',
-  '<button class="btn">Đổi vai</button> <button class="btn">Khoá tài khoản</button> <button class="btn danger" id="revoke">Thu quyền tạo Studio</button>') + `
+S.user = () => header('Người dùng & Studio', 'Lan Nguyễn', 'lan@studio.vn · Hoạt động · có quyền tạo Studio (đã cấp thì không thu hồi)',
+  '<button class="btn">Đổi vai</button> <button class="btn">Khoá tài khoản</button>') + `
 <div class="grid">
   <section class="card c12"><div class="hd"><h2>Kho tài nguyên</h2><span>gói đã mua: Studio Cơ bản + 1 gói thêm 20 GB</span></div><div class="bd">
     ${meter([{ label: 'Đã dùng', value: 21, color: 'var(--accent)' }, { label: 'Đã chia cho Studio, chưa dùng', value: 19, color: 'var(--accent-2)' }, { label: 'Còn trống', value: 30, color: 'var(--line-soft)' }], 70, 'GB')}
@@ -342,18 +342,36 @@ S['ai-usage'] = () => header('AI', 'Báo cáo AI', 'Mỗi đơn vị một biể
   <section class="card"><div class="kpi"><div class="l">Chi phí ước tính tháng 12</div><div class="v num">$12,40</div><div class="s">theo bảng giá của API đang dùng</div></div></section>
 </div>`;
 
-S['ai-routes'] = () => header('AI', 'Tuyến và dự phòng', 'Mỗi chức năng AI một API chính và một API dự phòng.') + `
+S['ai-routes'] = () => header('AI', 'Tuyến và dự phòng', 'Mỗi chức năng chọn API chính và API dự phòng trong các cấu hình API đã khai báo.') + `
 <div class="alert">1 chức năng chưa có tuyến: Dịch ấn bản. Gọi chức năng này sẽ lỗi cho tới khi gán API.</div>
 <div class="card"><table><thead><tr><th>Chức năng</th><th>API chính</th><th>Dự phòng</th><th class="r">Dùng dự phòng 24 giờ</th></tr></thead><tbody>
-<tr><td>Viết kịch bản</td><td>Claude Sonnet</td><td>Gemini Flash</td><td class="r num">12</td></tr>
-<tr><td>Tạo ảnh</td><td>Imagen</td><td>—</td><td class="r num">0</td></tr>
-<tr><td>Dịch ấn bản</td><td><span class="pill err">Chưa gán</span></td><td>—</td><td class="r num">—</td></tr>
+${[['Viết kịch bản', 'Gemini · gemini-2.5-pro', 'OpenAI · gpt-4.1', 12], ['Kiểm tra nhất quán', 'Gemini · gemini-2.5-flash', 'OpenAI · gpt-4.1-mini', 0], ['Tạo ảnh', 'OpenAI · gpt-image-1', 'Gemini · imagen', 0], ['Dịch ấn bản', '', '', null]]
+  .map(r => `<tr><td>${r[0]}</td><td><select class="btn">${r[1] ? `<option>${r[1]}</option>` : '<option>Chọn cấu hình API…</option>'}<option>Gemini · gemini-2.5-pro</option><option>Gemini · gemini-2.5-flash</option><option>OpenAI · gpt-4.1</option><option>OpenAI · gpt-4.1-mini</option></select></td>
+  <td><select class="btn">${r[2] ? `<option>${r[2]}</option>` : '<option>Không dự phòng</option>'}<option>Gemini · gemini-2.5-flash</option><option>OpenAI · gpt-4.1-mini</option></select></td><td class="r num">${r[3] ?? '—'}</td></tr>`).join('')}
+</tbody></table></div>
+<p class="note">Danh sách chọn lấy từ màn API (cấu hình Gemini và OpenAI đã khai báo, đã kiểm tra kết nối). Tên model trong bản minh hoạ chỉ là ví dụ.</p>`;
+
+S['ai-providers'] = () => header('AI', 'API', 'Khai báo API Gemini và OpenAI dùng cho các tuyến.', '<button class="btn primary">Thêm cấu hình API</button>') + `
+<div class="card"><table><thead><tr><th>Nhà cung cấp</th><th>Tên cấu hình</th><th>Model</th><th>Khoá</th><th>Kết nối</th><th></th></tr></thead><tbody>
+<tr><td>Gemini</td><td>Gemini chính</td><td class="num">gemini-2.5-pro</td><td class="num">••••7Q2a</td><td><span class="pill ok">Ổn</span></td><td class="r"><button class="btn">Kiểm tra</button> <button class="btn">Sửa</button></td></tr>
+<tr><td>Gemini</td><td>Gemini nhanh</td><td class="num">gemini-2.5-flash</td><td class="num">••••7Q2a</td><td><span class="pill ok">Ổn</span></td><td class="r"><button class="btn">Kiểm tra</button> <button class="btn">Sửa</button></td></tr>
+<tr><td>OpenAI</td><td>OpenAI chính</td><td class="num">gpt-4.1</td><td class="num">••••k9Xm</td><td><span class="pill warn">Chưa kiểm tra</span></td><td class="r"><button class="btn">Kiểm tra</button> <button class="btn">Sửa</button></td></tr>
 </tbody></table></div>`;
 
-S.storage = () => header('Hệ thống', 'Lưu trữ R2', 'Đối soát file trên R2 với cơ sở dữ liệu, xoá file mồ côi.', '<button class="btn danger" id="purge">Xoá 214 file mồ côi</button>') + `
-<div class="grid"><section class="card c12"><div class="hd"><h2>Dung lượng bucket</h2><span>500 GB</span></div><div class="bd">
-${meter([{ label: 'Đang dùng', value: 172, color: 'var(--accent)' }, { label: 'File mồ côi', value: 14, color: 'var(--err)' }, { label: 'Còn trống', value: 314, color: 'var(--line-soft)' }], 500, 'GB')}
-<p class="note">Bấm nút xoá để xem hộp xác nhận phải gõ chữ (Lucian #269).</p></div></section></div>`;
+S.storage = () => header('Hệ thống', 'Lưu trữ R2', 'Số đo thật bằng cách liệt kê object trong bucket R2, không ước tính từ cơ sở dữ liệu.', '<button class="btn">Đo lại</button> <button class="btn danger" id="purge">Xoá 214 file mồ côi</button>') + `
+<div class="grid">
+<section class="card c4"><div class="kpi"><div class="l">Tổng trong bucket</div><div class="v num">186,4 GB</div><div class="s">48.210 file · đo lúc 10/12 07:00</div></div></section>
+<section class="card c4"><div class="kpi"><div class="l">File mồ côi</div><div class="v num">14,2 GB</div><div class="s">214 file không còn được dùng</div></div></section>
+<section class="card c4"><div class="kpi"><div class="l">Không gán được Studio</div><div class="v num">0,8 GB</div><div class="s">36 file</div></div></section>
+<section class="card c12"><div class="hd"><h2>Cơ cấu bucket</h2><span>phần của tổng 186,4 GB</span></div><div class="bd">
+${meter([{ label: 'Studio đang dùng', value: 171.4, color: 'var(--accent)' }, { label: 'File mồ côi', value: 14.2, color: 'var(--accent-2)' }, { label: 'Không gán được Studio', value: 0.8, color: 'var(--muted)' }], 186.4, 'GB')}</div></section>
+<section class="card c12"><div class="hd"><h2>Theo Studio</h2><span>dung lượng thật trên R2 so với số đang ghi trong hệ thống</span></div>
+<table><thead><tr><th>Studio</th><th class="r">Trên R2</th><th class="r">Đang ghi</th><th class="r">Lệch</th><th class="r">Mồ côi</th></tr></thead><tbody>
+<tr><td>Studio Mây Trắng</td><td class="r num">38,2 GB</td><td class="r num">38,0 GB</td><td class="r num">+0,2 GB</td><td class="r num">1,1 GB</td></tr>
+<tr><td>Kame Comics</td><td class="r num">22,6 GB</td><td class="r num">22,6 GB</td><td class="r num">0</td><td class="r num">0,4 GB</td></tr>
+<tr><td>Nhà Mực Tím</td><td class="r num">46,0 GB</td><td class="r num">44,1 GB</td><td class="r num">+1,9 GB</td><td class="r num">9,8 GB</td></tr>
+</tbody></table></section></div>
+<p class="note">Bấm nút xoá để xem hộp xác nhận phải gõ chữ (Lucian #269). R2 không có dung lượng tối đa nên không vẽ thanh "còn trống".</p>`;
 
 S.health = () => header('Giám sát', 'Tình trạng hệ thống', 'Phụ thuộc và tín hiệu của phần tự động.') + `
 <div class="grid">
@@ -371,7 +389,6 @@ S.health = () => header('Giám sát', 'Tình trạng hệ thống', 'Phụ thu�
 
 const PLACEHOLDER = {
   bank: ['Giữ màn hiện có (PaymentSettings): số tài khoản, ngân hàng, đổi cần 2FA.'],
-  'ai-providers': ['Giữ màn hiện có (plan 24): danh sách API, khoá, kiểm tra kết nối.'],
   email: ['Cài đặt SMTP', 'Mẫu email hệ thống'],
   policies: ['Hạn mức mặc định cho Studio mới', 'Giới hạn upload', 'Chính sách phiên mặc định'],
   'email-logs': ['Bảng email đã gửi, lọc theo trạng thái và người nhận.'],
@@ -385,8 +402,7 @@ function render(id) {
   document.getElementById('screen').innerHTML = S[id] ? S[id]() :
     header('Màn giữ chức năng', title, 'Không đổi bố cục, chỉ chuyển vào đường dẫn mới.') + `<div class="card"><div class="bd plh">Cấu trúc:<ul>${PLACEHOLDER[id].map(x => `<li>${x}</li>`).join('')}</ul></div></div>`;
   document.querySelectorAll('.nav').forEach(b => b.setAttribute('aria-current', b.dataset.id === id ? 'page' : 'false'));
-  const revoke = document.getElementById('revoke'), purge = document.getElementById('purge');
-  if (revoke) revoke.onclick = () => ask('Thu quyền tạo Studio', 'Lan Nguyễn không tạo được Studio mới. Studio đã có giữ nguyên.', 'lan@studio.vn');
+  const purge = document.getElementById('purge');
   if (purge) purge.onclick = () => ask('Xoá 214 file mồ côi', 'Xoá vĩnh viễn 14 GB trên R2. Không hoàn tác được.', 'XOA 214 FILE');
   window.scrollTo(0, 0);
 }

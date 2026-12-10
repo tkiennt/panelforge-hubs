@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-10T08:16:40Z'
-updated_date: '2026-12-10T08:36:07Z'
+updated_date: '2026-12-10T08:40:45Z'
 labels:
   - admin
   - frontend
@@ -36,4 +36,5 @@ Các màn AI (API, Tuyến, Báo cáo), Email, Lưu trữ R2, Tình trạng hệ
 - [ ] #4 Tình trạng hệ thống hiện các tín hiệu mới, không còn tín hiệu gói chờ đối soát
 - [ ] #5 Chính sách mặc định gom hạn mức mặc định, giới hạn upload và phiên mặc định; xoá file mồ côi R2 phải gõ chữ xác nhận
 - [ ] #6 Chữ song ngữ; typecheck, i18n:check và test view xanh
+- [ ] #7 Màn Tuyến chọn API chính và dự phòng từ các cấu hình API đã khai báo (Gemini, OpenAI), không gõ tay tên model; cấu hình chưa kiểm tra kết nối được đánh dấu khi chọn
 <!-- AC:END -->
