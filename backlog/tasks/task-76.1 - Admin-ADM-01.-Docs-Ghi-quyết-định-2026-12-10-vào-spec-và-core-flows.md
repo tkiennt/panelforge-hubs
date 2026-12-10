@@ -1,10 +1,10 @@
 ---
 id: TASK-76.1
 title: '[Admin] ADM-01. [Docs] Ghi quyết định 2026-12-10 vào spec và core-flows'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-10T08:13:34Z'
-updated_date: '2026-12-10T08:34:35Z'
+updated_date: '2026-12-10T08:51:03Z'
 labels:
   - admin
   - docs
@@ -33,3 +33,9 @@ Kiên chốt 2026-12-10 năm điểm làm đổi Q57, BR-22, D12, L16 nhưng spe
 - [ ] #4 Plan 26 §2 ghi mã mục spec mới
 - [ ] #5 Spec ghi Q8: không có yêu cầu tăng hạn mức, hạn mức chỉ có được bằng cách mua gói, Admin không sửa hạn mức tay; các mục spec và core-flows nói về duyệt tăng hạn mức được sửa
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Added Q58 to Master Spec V2.6, updated core-flows (CF5, §7.2, L12, L16), linked Q58 in Plan 26 §2, and cancelled TASK-68.
+<!-- SECTION:NOTES:END -->

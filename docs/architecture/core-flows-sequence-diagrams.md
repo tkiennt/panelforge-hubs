@@ -476,7 +476,7 @@ Producer khai tài khoản nhận tiền Studio: `PUT /api/workspaces/{ws}/payme
 | Phát hành khi chưa đặt giá / giá sai | `MissingPricing` / `InvalidPrice` / `InvalidPreview` |
 | Đọc trang khoá / ngôn ngữ chưa phát hành | 403 `CHAPTER_LOCKED` / 404 `EDITION_NOT_PUBLISHED` |
 | Mở khoá khi giá vừa đổi / thiếu tiền | 409 `PRICE_CHANGED` / yêu cầu nạp Ví |
-| Webhook không khớp đơn | Giao dịch giữ `Pending`, đối soát tay (xem lệch L12) |
+| Webhook không khớp đơn | Lưu ca ngoại lệ tiền vào, Admin hoàn vào Ví (Q58, đóng L12) |
 | Xuất file khi hash snapshot lệch | Từ chối |
 | Lưu trữ chương đã phát hành | 409 |
 
@@ -523,14 +523,14 @@ sequenceDiagram
     alt Đủ số dư Ví
         R->>API: POST /api/wallet/unlock-chapter {ExpectedPriceVnd}
         API-->>R: Entitlement, đọc tiếp
-    else Thanh toán VietQR
+    else Nạp Ví qua VietQR (Q58: chỉ nạp Ví qua ngân hàng nền tảng)
         R->>API: POST /api/wallet/topup
-        API-->>R: Mã QR (tài khoản Studio nếu đã khai, không thì nền tảng)
+        API-->>R: Mã QR (tài khoản nền tảng)
         R->>Pay: Chuyển khoản
         Pay->>API: POST /api/payments/sepay/webhook
         API->>API: Khớp mã đơn, tài khoản, số tiền
         alt Không khớp
-            API-->>P: Pending, Producer hoặc Admin đối soát tay
+            API->>API: Lưu ca ngoại lệ tiền vào (Admin hoàn vào Ví)
         end
     end
     P->>API: POST /api/chapters/{c}/exports (PDF, CBZ, WEBTOON, OPEN_JSON)
@@ -550,10 +550,8 @@ Theo code trên `trungkien`:
 
 - Admin khai API ở một bảng `AiProviderCredential` (Gemini, OpenAI) và đặt tuyến `AiRoute` cho ba chức năng `Text`, `Image`, `Translation`: một API chính, tối đa một dự phòng (Q50, TASK-61). Route: `GET/POST /api/admin/ai-providers`, `PUT/DELETE .../{id}`, `POST .../{id}/test`, `GET /api/admin/ai-routes`, `PUT .../{capability}`, `PUT .../{capability}/enabled`. FE `AIConfigurationView` + `ai-config/`.
 - Chưa có tuyến → 503 `AI_NOT_CONFIGURED`; chính và dự phòng cùng lỗi → `AI_PROVIDERS_UNAVAILABLE`; tuyến tắt → 403 `AI_DISABLED`.
-- Hạn mức AI của Studio (`WorkspaceAiConfig`) do Admin sửa qua `PUT /api/admin/workspaces/{id}/ai-config`; Producer gọi `PUT /api/workspaces/{id}/ai-config` → 403. Token chia theo Studio từ `StudioResourcePool`.
-- Token trong gói Studio chỉ dành cho AI kịch bản; AI dịch và AI ảnh không định giá (Q51).
-
-**Đang đổi (quyết định Admin/Producer 2026-12-09, nhánh `feature/ai-config-be` `43c7b268` và `feature/ai-config-fe` `0343ce26`, chưa merge vào `trungkien`):** bỏ bật/tắt AI theo Studio; các Studio của một chủ dùng chung kho token; gỡ ô ép vừa bóng (`EnforceBalloonFit`) khỏi cấu hình dịch của Producer; từ cấm giữ ở cấp Studio; AI sinh ảnh tách sang nhánh `feature/ai-image`. Khi các nhánh này merge, mục này và mục 3.3 cần cập nhật.
+- Hạn mức AI của Studio đến từ gói đã mua (Q58, gỡ sửa hạn mức tay và yêu cầu tăng hạn mức). Token chia theo Studio từ `StudioResourcePool`.
+- Bỏ bật/tắt AI theo Studio, bỏ từ cấm ảnh AI (`ImageBlockedTerms`, Q58 đóng L16), tách AI sinh ảnh sang nhánh `feature/ai-image`.
 
 ### 7.3 Bảo mật đường dẫn (TASK-63, TASK-66)
 
@@ -580,11 +578,11 @@ Phát hiện khi viết lại tài liệu này (2026-12-09). Cột "Đề xuất
 | L9 | BR-02 & BR-10: lưu `promptHash`; `AiSuggestionDecision` append-only | Lưu `PromptVersion` trên `AiAgentStep`; `AiSuggestionDecision` không nằm trong `EnforceAppendOnly` | Thêm vào danh sách chặn hoặc sửa spec |
 | L10 | Q25/Q29: `ContentRevision` không còn dùng cho kịch bản | Chấp nhận đề xuất AI vẫn tạo `ContentRevision` rồi mới ghi `ScriptVersion` | Rà khi gỡ Scene (GĐ4 cũng đụng `content_revisions`) |
 | L11 | BR-04, sơ đồ cũ: upload qua pre-signed URL thẳng lên R2 | Upload multipart qua BE | Sửa sơ đồ kiến trúc storage |
-| L12 | Q57: nạp Ví và mở khoá do SePay tự xác nhận | Đối soát tay Admin chỉ nhận `StudioPackage`/`StudioResources`; đơn **Nạp Ví** và mở khoá trả vào tài khoản nền tảng **không ai duyệt tay được**, chỉ dựa vào SePay | Đúng thiết kế Q57; rủi ro đơn kẹt `Pending` khi SePay không khớp, quyết định riêng nếu cần duyệt tay |
+| L12 | Q57: nạp Ví và mở khoá do SePay tự xác nhận | Q58 (2026-12-10): gỡ VietQR mở khoá và duyệt gói; webhook không khớp lưu ca ngoại lệ tiền vào để Admin hoàn vào Ví | Đã đóng (Q58) |
 | L13 | Q50: bảng API gồm Gemini, Cloudflare, OpenAI | Chỉ Gemini, OpenAI | Sửa spec |
 | L14 | Q44: bỏ `SystemRole.Publisher` | Một số route Publisher vẫn dùng `[Authorize(Roles="Publisher")]` cùng `[RequireStudioPublisher]` | Kiểm lại claim còn được cấp không |
 | L15 | Quyết định Admin/Producer cấu hình AI 2026-12-09 | Chưa ghi vào nhật ký quyết định của spec (sau Q54 chưa có); code chưa merge | Thêm mục Q55 khi merge |
-| L16 | Brief ghi "từ cấm giữ ở cấp Studio" | Nhánh `feature/ai-config-fe` gỡ ô từ cấm của Studio (`ImageBlockedTerms` ở cấp Studio) | Cần Kiên xác nhận ý định trước khi merge |
+| L16 | Brief ghi "từ cấm giữ ở cấp Studio" | Q58 (2026-12-10): bỏ hẳn từ cấm ảnh AI, gỡ code đọc/ghi `ImageBlockedTerms` | Đã đóng (Q58) |
 | L17 | Q45: Series AI ảnh dùng `ChapterLockGate` riêng | Có, nhưng `/task-grid/generate` gọi tay trên Series AI có thể vẫn sinh ô (chưa kiểm) | Kiểm khi tách AI ảnh |
 | L18 | D13 (TASK-74.4): gỡ hẳn Scene | `Scene.cs`, `ScenesController` vẫn còn trên `trungkien`; GĐ4 đang làm ở sandbox `scene-gd4` | Đang đổi |
 | L19 | Code chết | `SubmitScriptCommand` cũ (`FreezeScriptCommands.cs`) không controller nào gọi | Dọn ở task dọn code |

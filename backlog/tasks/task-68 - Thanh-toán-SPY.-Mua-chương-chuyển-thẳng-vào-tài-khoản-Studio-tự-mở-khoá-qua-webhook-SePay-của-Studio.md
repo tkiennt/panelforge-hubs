@@ -3,9 +3,10 @@ id: TASK-68
 title: >-
   [Thanh toán] SPY. Mua chương chuyển thẳng vào tài khoản Studio, tự mở khoá qua
   webhook SePay của Studio
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-09T04:26:32Z'
+updated_date: '2026-12-10T08:51:09Z'
 labels:
   - be
   - fe
@@ -41,3 +42,9 @@ Kiên chốt 09/12: có 2 dòng tiền tách biệt. Tiền mua gói Studio vào
 - [ ] #7 Test BE webhook và test FE màn sửa xanh; dotnet build, typecheck, i18n:check xanh
 - [ ] #8 Spec, plan 10 và checklist deploy ghi lại quyết định
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Replaced by Q57 and Q58 (2026-12-10): platform bank account only, chapter unlock deducts Wallet only.
+<!-- SECTION:NOTES:END -->

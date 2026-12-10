@@ -23,7 +23,7 @@ Cổng Admin hiện là một route `/admin?tab=` với 12 tab dồn trong `Admi
 
 Mục tiêu: **Admin chỉ làm cấu hình, quyết định theo ca và xử lý ngoại lệ; mọi việc theo quy tắc chạy tự động** (§3). Mỗi màn có đường dẫn riêng, biểu đồ đọc được trong một lần nhìn.
 
-## 2. Quyết định
+## 2. Quyết định (Spec `Q58`)
 
 | # | Câu hỏi | Kiên chốt 2026-12-10 | Hệ quả |
 |---|---|---|---|
