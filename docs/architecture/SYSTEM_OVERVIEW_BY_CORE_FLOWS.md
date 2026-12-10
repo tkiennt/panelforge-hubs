@@ -190,9 +190,7 @@ Mỗi trang đi qua: **Pencil** (có cổng duyệt) → **Ink** → **Color** (
 
 ### 7.4 Duyệt cả chương
 
-Quyết định 2026-12-10: sau khi duyệt hết trang, hệ thống mở ô Duyệt cả chương. **Producer giao ô này cho một Editor, hoặc tự làm.** Người duyệt đọc lại cả chương liền mạch ở tab Đọc chương: đạt thì xác nhận, chưa đạt thì trả sửa trang cụ thể (về lại vòng 7.3). Xác nhận xong, lưới việc mới tính là duyệt hết và Producer sang Gate 3.
-
-Code hiện tại chưa khớp quyết định này (xem điểm mở số 1): công đoạn Review cấp chương tắt mặc định trong `SeriesPipelineFactory`, và `ConfirmChapterReview` chỉ cho Editor của Series xác nhận.
+Quyết định Q59 (2026-12-10): sau khi duyệt hết trang, hệ thống mở ô Duyệt cả chương. Ô chưa có người thì Producer và Owner nhận thông báo một lần. **Producer giao ô này cho một Editor của Series, hoặc tự nhận.** Người duyệt đọc lại cả chương liền mạch ở tab Đọc chương: đạt thì xác nhận, chưa đạt thì trả sửa trang cụ thể (về lại vòng 7.3). Ô đã giao cho ai thì chỉ người đó xác nhận. Chưa xác nhận thì Gate 3 vẫn chặn vì lưới chưa duyệt hết.
 
 **Trạng thái ô.** `Unassigned → Assigned → InProgress → Submitted → UnderReview → Approved`, nhánh `ReworkRequired` quay lại `InProgress`.
 
@@ -317,12 +315,13 @@ Hệ thống báo khi được giao việc, đổi người, có bài chờ duy�
 - Chỉ còn tài khoản ngân hàng nền tảng; mở khoá chương và mua gói trừ Ví; ca ngoại lệ SePay có đường hoàn tiền (Q57, Q58).
 - Gỡ kế hoạch chia việc lưu ở Gate 1 và chế độ chia theo Series (BE `efa112f8`).
 - Xây lại cổng Admin: đối soát, dung lượng R2, doanh thu Studio (plan 26).
+- Duyệt cả chương luôn bật; Producer giao cho Editor hoặc tự duyệt, có thông báo khi ô mở (Q59).
 
 **Còn mở.**
 
 | # | Vấn đề | Ảnh hưởng | Đề xuất |
 |---|---|---|---|
-| 1 | Quyết định 2026-12-10: duyệt hết trang thì mở Duyệt cả chương, Producer giao hoặc tự làm. Code: công đoạn Review tắt mặc định (từ Q56 Producer không còn API bật lại); `ConfirmChapterReview` chỉ nhận Editor | Bước duyệt cả chương hiện không chạy | Bật Review trong mẫu STANDARD_MANGA; cho Producer xác nhận và tự nhận ô; ghi quyết định vào spec |
+| 1 | Migration `EnableChapterReviewStage` (Q59) chưa chạy trên VM deploy | Series trên VM vẫn chưa có ô duyệt cả chương cho tới khi chạy migration | Chạy khi triển khai |
 | 2 | Gửi duyệt kịch bản chỉ cảnh báo Bible thiếu, chặn cứng ở Gate 1 | Spec Q21(1) ghi chặn lúc gửi | Sửa spec theo code |
 | 3 | `EditionStatus.EditorApproved` (spec ghi `Reviewed`) | Lệch tên | Chốt một tên |
 | 4 | Link xem thử 1–720 giờ (spec ghi tối đa 72 giờ) | Lệch BR-09 | Chốt một con số |
