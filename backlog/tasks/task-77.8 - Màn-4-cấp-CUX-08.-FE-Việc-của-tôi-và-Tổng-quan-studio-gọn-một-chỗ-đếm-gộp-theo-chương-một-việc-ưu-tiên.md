@@ -6,7 +6,7 @@ title: >-
 status: Done
 assignee: []
 created_date: '2026-12-10T09:10:32Z'
-updated_date: '2026-12-10T10:12:52Z'
+updated_date: '2026-12-10T11:14:55Z'
 labels:
   - writer
   - artist
@@ -44,4 +44,6 @@ Làm sau TASK-58.3 vì cùng file.
 - [x] #4 Tổng quan studio không lặp nguyên danh sách cấp 1 và chỉ còn một lối sang danh sách đầy đủ
 - [x] #5 Chip vai ẩn khi người dùng chỉ có một vai; dòng có nhận xét của Editor luôn thấy nút xem ghi chú
 - [x] #6 Ảnh trước/sau 1440 và 390 cho ba vai; test danh sách việc cập nhật; i18n:check và typecheck đạt
+- [x] #7 4 ô đếm phản ánh đúng tập việc và làm mờ viền ô bằng 0; tiêu đề khớp số dòng thực tế
+- [x] #8 Bỏ câu mô tả thừa dưới tiêu đề Việc cần làm; gọn badge trùng giữa chuông, sidebar và thẻ studio
 <!-- AC:END -->
