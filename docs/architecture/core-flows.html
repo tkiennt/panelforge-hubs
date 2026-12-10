@@ -57,6 +57,7 @@
   .notes li { margin-bottom: 6px; }
   .err { color: var(--no); }
   .ok { color: var(--ok); }
+  .who td:first-child { white-space: nowrap; font-weight: 600; }
   .callout { border-left: 3px solid var(--brand); background: var(--brand-soft); padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: 13.5px; margin-top: 14px; }
   .fail { color: var(--no); font: 12px var(--mono); white-space: pre-wrap; }
   .two.stack { grid-template-columns: 1fr; }
@@ -71,6 +72,7 @@
   <a href="#cf1">CF1 Nền tảng &amp; Studio</a>
   <a href="#cf2">CF2 Tiền kỳ</a>
   <a href="#cf3">CF3 Sản xuất &amp; duyệt</a>
+<a href="#gan-viec">Gán việc</a>
   <a href="#cf4">CF4 Hậu kỳ &amp; phát hành</a>
   <a href="#cf5">CF5 Độc giả &amp; tiền</a>
   <a href="#xuyen-suot">Quy tắc xuyên suốt</a>
@@ -168,6 +170,7 @@
         <div class="notes">
           <ul>
             <li>Công đoạn: Pencil (có cổng) → Ink → Color (chỉ trang màu) ∥ Letter (cổng Final). Ink và Color nộp xong là tự duyệt.</li>
+            <li>Chi tiết giao việc, đổi người, gỡ người ở mục <a href="#gan-viec">Gán việc</a>.</li>
             <li>Tự động hoá luôn bật (Q56): R1 giao công đoạn kế cho người đang giữ trang, R2 chuyển bài cho Editor duyệt, R3 nhắc trước hạn 24 giờ và báo Owner khi quá hạn 24 giờ.</li>
             <li>Cổng nộp Pencil xét từng trang: có khung, thứ tự đọc hợp lệ, khung có vị trí và có ảnh. Thứ tự đọc do BE tự tính (Q54).</li>
             <li>Trả sửa bắt buộc chọn khung, lớp Tranh/Chữ và ghi nhận xét. Lỗi Tranh trả về ô Ink/Color, lỗi Chữ trả về ô Letter (Q35, Q41).</li>
@@ -177,6 +180,49 @@
           </ul>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Gán việc -->
+  <section id="gan-viec">
+    <div class="card">
+      <div class="flow-head"><span class="id">CF3·A</span><h2>Gán việc trên Lưới việc</h2></div>
+      <div class="facts">
+        <div><b>Mục tiêu</b>Mỗi ô trang × công đoạn có đúng một người đúng vai và một hạn</div>
+        <div><b>Bắt đầu</b>Gate 1 sinh lưới, mọi ô <code>Unassigned</code></div>
+        <div><b>Kết thúc</b>Ô nằm trong một lô có người nhận, người nhận thấy ở Việc của tôi</div>
+        <div><b>Vai</b>Producer, Editor; người làm nhận việc</div>
+      </div>
+      <div class="two stack">
+        <div class="diagram narrow" data-src="d-assign"></div>
+        <div class="notes">
+          <ul>
+            <li><b>Lần giao đầu luôn làm tay.</b> Gate 1 không giao người. Producer hoặc Editor mở phương án gợi ý (<code>GET task-grid/auto-assign-plan</code>, không ghi gì), sửa nếu cần, rồi xác nhận bằng <code>POST task-grid/lots</code>.</li>
+            <li><b>Phương án gợi ý</b> chia dải trang liền nhau sao cho tổng panel chưa xong của từng người trong Studio cân nhau. Trang đã có người làm ở công đoạn trước thì giữ người đó. Hoà thì ưu tiên người lâu chưa được giao.</li>
+            <li><b>Kiểm tra khi giao lô:</b> lô không rỗng, mỗi ô chỉ nằm trong một lô, mọi ô của lô cùng một công đoạn, người nhận là thành viên đang hoạt động và đúng vai của công đoạn (D10). Chương phải đang <code>InProduction</code> và chưa khoá, nếu không trả <span class="err">409</span>.</li>
+            <li><b>R1 tự giao</b> chỉ chạy khi một ô vừa được duyệt (hoặc nộp ở công đoạn không có cổng). Nó giao các ô kế tiếp của cùng trang đã đủ điều kiện: (1) giữ người làm trang ở công đoạn trước nếu đúng vai; (2) không thì chọn người đúng vai ít panel chưa xong nhất; (3) không có ai đúng vai thì giao người làm trang trước (BR-31); (4) không còn ai thì để trống và báo Producer. Trang liền nhau của cùng người gom thành một lô "Tự động giao trang a–b".</li>
+            <li><b>Hạn của lô tự giao</b> lấy mốc sớm hơn giữa hạn gợi ý theo ngày phát hành dự kiến và số ngày ước tính của công đoạn.</li>
+            <li><b>Ô của trang sau mới mở dần:</b> ô chỉ bắt đầu được khi các công đoạn trước của trang đó đã duyệt (BR-19). Ô giao sớm vẫn ở <code>Assigned</code>, chưa bấm Bắt đầu được.</li>
+          </ul>
+        </div>
+      </div>
+      <h3>Ai được làm gì</h3>
+      <table class="who">
+        <thead><tr><th>Thao tác</th><th>API</th><th>Ai</th><th>Luật</th></tr></thead>
+        <tbody>
+          <tr><td>Xem gợi ý</td><td><code>GET auto-assign-plan</code></td><td>Producer, Editor</td><td>Chỉ đọc, chưa giao ai</td></tr>
+          <tr><td>Giao lô</td><td><code>POST lots</code></td><td>Producer, Editor</td><td>Đúng vai, mỗi ô một lô, chương đang sản xuất</td></tr>
+          <tr><td>Đổi người (ASG-11)</td><td><code>POST lots</code> với <code>Reassign</code></td><td>Producer mọi ô; Editor chỉ ô ở công đoạn mình duyệt</td><td>Editor đổi thì Producer được báo. Ô đang làm dở phải xác nhận, chọn lý do (nghỉ, chậm, chất lượng, khác); "khác" bắt buộc ghi chú bàn giao</td></tr>
+          <tr><td>Đổi hạn lô</td><td><code>PATCH lots/{lotId}</code></td><td>Producer, Editor</td><td>Hạn mới ở tương lai; lô vừa bị người khác sửa thì <span class="err">409</span></td></tr>
+          <tr><td>Gỡ người</td><td><code>POST tasks/unassign</code></td><td>Producer</td><td>Tất cả hoặc không; ô về <code>Unassigned</code>, lô hết ô thì đóng</td></tr>
+          <tr><td>Bắt đầu, nộp</td><td><code>tasks/{id}/start</code>, <code>tasks/submit</code></td><td>Người giữ lô</td><td>BR-19; cổng nộp Pencil theo trang</td></tr>
+          <tr><td>Rút bài đã nộp</td><td><code>tasks/{id}/withdraw</code></td><td>Người giữ lô</td><td>Chỉ khi Editor chưa mở duyệt; bài cũ thành <code>Superseded</code></td></tr>
+          <tr><td>Nhận việc</td><td><code>GET /api/me/work</code>, <code>my-task-lots</code></td><td>Mọi vai</td><td>Màn Việc của tôi, kèm thông báo khi được giao hoặc đổi người</td></tr>
+          <tr><td>Giao ấn bản dịch</td><td><code>editions/.../assign</code>, chia trang</td><td>Producer</td><td>Đổi người chính khi ấn bản còn <code>Draft</code>. Chia trang cho nhiều Letterer; trang đang chờ duyệt hoặc đã duyệt không đổi người</td></tr>
+          <tr><td>Giao người vẽ Bible</td><td><code>POST series/{s}/bible/assignments</code></td><td>Editor</td><td>Thuộc CF2, có hạn nộp</td></tr>
+        </tbody>
+      </table>
+      <div class="callout">Kế hoạch chia việc lưu ở Gate 1 và chế độ chia theo Series đã bị gỡ (commit BE <code>efa112f8</code>, 2026-12-10). Mọi chia việc giờ nằm trên Lưới việc. Comment của <code>GetAutoAssignPlanQuery</code> vẫn còn nhắc kế hoạch cũ (ASG-10), cần dọn.</div>
     </div>
   </section>
 
@@ -198,6 +244,7 @@
             <li>Qua Gate 3, hệ thống tạo <code>ChapterSnapshot</code> + <code>ManifestHash</code>, và ấn bản tiếng Việt tự chuyển <code>Approved</code> (D5).</li>
             <li>Link xem thử gắn email người nhận, có hạn và hiện watermark chữ. Bàn giao Publisher chỉ một lần; bàn giao lần 2 trả 409.</li>
             <li>Ấn bản dịch: <code>Draft → InReview → EditorApproved → Approved → Published</code>. Bản dịch của mỗi trang mở ngay khi Pencil trang đó được duyệt (Q41).</li>
+            <li>Producer giao ấn bản dịch cho một Letterer chính và hạn nộp, có thể chia trang cho nhiều Letterer (xem <a href="#gan-viec">Gán việc</a>).</li>
             <li>Publisher phải chọn Free hoặc trả phí 1.000–1.000.000đ trước khi phát hành (D4). Phát hành ngay hoặc hẹn giờ.</li>
             <li>Mở lại chương chỉ Producer làm, phải có lý do. Chương đã phát hành thì không mở lại được.</li>
           </ul>
@@ -358,6 +405,29 @@ flowchart TD
     RO -.-> INK
     classDef gate fill:#FEF6E7,stroke:#B45309,color:#7C2D12
     class R1,F gate
+</script>
+
+<script type="text/x-mermaid" id="d-assign">
+flowchart TD
+    G1["Gate 1: sinh lưới<br/>mọi ô Unassigned"] --> PL["Producer/Editor xem gợi ý<br/>GET auto-assign-plan"]
+    PL --> LOT{"Giao lô<br/>POST lots"}
+    LOT -->|"409: sai vai, ô trùng lô,<br/>chương chưa sản xuất"| PL
+    LOT --> AS["Ô Assigned<br/>báo người nhận, Việc của tôi"]
+    AS --> ST["Người nhận bắt đầu<br/>khi công đoạn trước đã duyệt"]
+    ST --> SUB["Nộp → R2 chuyển Editor"]
+    SUB -->|"rút bài khi chưa mở duyệt"| ST
+    SUB --> APR{"Editor duyệt"}
+    APR -->|"trả sửa"| ST
+    APR -->|"Approved"| R1{"R1: giao ô kế tiếp<br/>của cùng trang"}
+    R1 -->|"1. người làm trang trước, đúng vai"| AS
+    R1 -->|"2. người đúng vai ít panel nhất"| AS
+    R1 -->|"3. không ai đúng vai: người làm trang trước"| AS
+    R1 -->|"4. không còn ai"| EMPTY["Để trống, báo Producer"]
+    EMPTY --> PL
+    RA["Đổi người: Producer mọi ô,<br/>Editor ô mình duyệt, lý do"] -.-> AS
+    UN["Producer gỡ người<br/>ô về Unassigned"] -.-> PL
+    classDef gate fill:#FEF6E7,stroke:#B45309,color:#7C2D12
+    class LOT,APR,R1 gate
 </script>
 
 <script type="text/x-mermaid" id="d-cf4">
