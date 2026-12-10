@@ -6,10 +6,11 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-10T08:16:40Z'
-updated_date: '2026-12-10T08:40:45Z'
+updated_date: '2026-12-10T08:44:17Z'
 labels:
   - admin
   - frontend
+  - backend
 dependencies:
   - TASK-76.6
   - TASK-76.7
@@ -37,4 +38,5 @@ Các màn AI (API, Tuyến, Báo cáo), Email, Lưu trữ R2, Tình trạng hệ
 - [ ] #5 Chính sách mặc định gom hạn mức mặc định, giới hạn upload và phiên mặc định; xoá file mồ côi R2 phải gõ chữ xác nhận
 - [ ] #6 Chữ song ngữ; typecheck, i18n:check và test view xanh
 - [ ] #7 Màn Tuyến chọn API chính và dự phòng từ các cấu hình API đã khai báo (Gemini, OpenAI), không gõ tay tên model; cấu hình chưa kiểm tra kết nối được đánh dấu khi chọn
+- [ ] #8 Màn API chỉ hiện 4 ký tự cuối của khoá; API trả khoá đã che, không trả khoá đầy đủ; mỗi lần thêm, đổi, xoá khoá ghi audit (ai, lúc nào, cấu hình nào, không ghi khoá). Chỗ nào đã có thì giữ, thiếu thì bổ sung cả BE
 <!-- AC:END -->

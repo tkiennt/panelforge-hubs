@@ -4,7 +4,7 @@ title: '[Admin] ADM-16. [QA] Kiểm tra cuối cổng Admin mới'
 status: To Do
 assignee: []
 created_date: '2026-12-10T08:16:42Z'
-updated_date: '2026-12-10T08:41:06Z'
+updated_date: '2026-12-10T08:44:24Z'
 labels:
   - admin
   - qa
@@ -18,6 +18,7 @@ dependencies:
   - TASK-76.16
   - TASK-76.17
   - TASK-76.18
+  - TASK-76.19
 documentation:
   - docs/note/plans/26_ADMIN_CONSOLE_PLAN.md
   - docs/standards/MODULE_TEST_EXECUTION_MATRIX.md

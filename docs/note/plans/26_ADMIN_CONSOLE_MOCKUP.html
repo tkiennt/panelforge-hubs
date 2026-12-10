@@ -223,6 +223,7 @@ S.dashboard = () => header('Tổng quan', 'Bảng điều khiển', 'Việc ch�
 <div class="grid">
   <section class="card c8"><div class="hd"><h2>Việc chờ bạn</h2><span>chỉ hiện dòng có việc</span></div><div class="bd"><ul class="todo">
     <li><span class="n num">2</span><span class="lbl">Tiền vào không cộng được Ví<small>Trả hai lần 1 · Sai tài khoản 1</small></span><button class="btn" data-go="tx">Xử lý</button></li>
+    <li><span class="n num">1</span><span class="lbl">Lệch đối soát SePay<small>09/12: hệ thống thiếu 50.000 ₫ so với SePay</small></span><button class="btn" data-go="tx">Đối soát</button></li>
     <li><span class="n num">1</span><span class="lbl">Báo lỗi giao dịch của độc giả<small>Cũ nhất 5 giờ trước</small></span><button class="btn" data-go="tx">Xem</button></li>
     <li><span class="n num">1</span><span class="lbl">Chức năng AI chưa có tuyến<small>Dịch ấn bản</small></span><button class="btn" data-go="ai-routes">Gán tuyến</button></li>
   </ul></div></section>
@@ -304,7 +305,7 @@ S.plans = () => header('Kinh doanh', 'Gói Studio', 'Gói mở Studio và gói m
 
 S.tx = () => {
   const daily = series(10, 1300000, 600000, 3, 1);
-  return header('Kinh doanh', 'Giao dịch', 'Mọi tiền vào tài khoản nền tảng và các ca cần xử lý tay.') + `
+  return header('Kinh doanh', 'Giao dịch', 'Mọi tiền vào tài khoản nền tảng và các ca cần xử lý tay.', '<button class="btn">Xuất CSV</button>') + `
 <div class="filters"><select><option>Tháng 12/2026</option><option>Tháng 11/2026</option></select></div>
 <div class="grid">
   <section class="card c4"><div class="kpi"><div class="l">Nạp Ví</div><div class="v num">${vnd(18450000)}</div></div></section>
@@ -314,8 +315,14 @@ S.tx = () => {
     ${meter([{ label: 'Nạp Ví', value: 18.45, color: 'var(--accent)' }, { label: 'Bán gói', value: 6.2, color: 'var(--accent-2)' }], 24.65, 'tr ₫')}
     <p class="note">Doanh thu chương trả bằng Ví đã nạp nên không cộng vào tiền vào; số này ở ô riêng và ở màn Doanh thu Studio.</p></div></section>
   <section class="card c6"><div class="hd"><h2>Tiền vào theo ngày</h2><span>nạp Ví + bán gói</span></div><div class="bd">${line(daily, { fmtY: kShort, label: 'Tiền vào theo ngày tháng 12' })}</div></section>
+  <section class="card c12"><div class="hd"><h2>Đối soát SePay</h2><span>mỗi ngày · tổng nạp Ví trong hệ thống so với SePay báo về</span></div>
+  <table><thead><tr><th>Ngày</th><th class="r">Hệ thống</th><th class="r">SePay</th><th class="r">Chênh</th><th></th></tr></thead><tbody>
+    <tr><td class="num">10/12</td><td class="r num">${vnd(1250000)}</td><td class="r num">${vnd(1250000)}</td><td class="r num">0</td><td><span class="pill ok">Khớp</span></td></tr>
+    <tr><td class="num">09/12</td><td class="r num">${vnd(2100000)}</td><td class="r num">${vnd(2150000)}</td><td class="r num">-50.000 ₫</td><td><span class="pill warn">1 giao dịch chỉ có ở SePay</span></td></tr>
+    <tr><td class="num">08/12</td><td class="r num">${vnd(980000)}</td><td class="r num">${vnd(980000)}</td><td class="r num">0</td><td><span class="pill ok">Khớp</span></td></tr>
+  </tbody></table></section>
   <section class="card c12"><div class="bd">
-    <div class="tabs"><button aria-selected="true">Cần xử lý<span class="cnt">3</span></button><button>Tất cả giao dịch</button></div>
+    <div class="tabs"><button aria-selected="true">Cần xử lý<span class="cnt">3</span></button><button>Đối soát SePay<span class="cnt">1</span></button><button>Tất cả giao dịch</button></div>
     <table><thead><tr><th>Loại</th><th>Mã đơn</th><th>Người</th><th class="r">Số tiền</th><th>Thời điểm</th><th></th></tr></thead><tbody>
       <tr><td><span class="pill warn">Trả hai lần</span></td><td class="num">PF8K2Q1</td><td>hoa@mail.vn</td><td class="r num">${vnd(50000)}</td><td class="num">10/12 07:14</td><td class="r"><button class="btn">Đã xử lý</button> <button class="btn primary">Hoàn vào Ví</button></td></tr>
       <tr><td><span class="pill warn">Sai tài khoản</span></td><td class="num">PF7Z0A4</td><td>quan@mail.vn</td><td class="r num">${vnd(100000)}</td><td class="num">09/12 21:40</td><td class="r"><button class="btn">Đã xử lý</button> <button class="btn primary">Hoàn vào Ví</button></td></tr>
@@ -356,7 +363,7 @@ S['ai-providers'] = () => header('AI', 'API', 'Khai báo API Gemini và OpenAI d
 <tr><td>Gemini</td><td>Gemini chính</td><td class="num">gemini-2.5-pro</td><td class="num">••••7Q2a</td><td><span class="pill ok">Ổn</span></td><td class="r"><button class="btn">Kiểm tra</button> <button class="btn">Sửa</button></td></tr>
 <tr><td>Gemini</td><td>Gemini nhanh</td><td class="num">gemini-2.5-flash</td><td class="num">••••7Q2a</td><td><span class="pill ok">Ổn</span></td><td class="r"><button class="btn">Kiểm tra</button> <button class="btn">Sửa</button></td></tr>
 <tr><td>OpenAI</td><td>OpenAI chính</td><td class="num">gpt-4.1</td><td class="num">••••k9Xm</td><td><span class="pill warn">Chưa kiểm tra</span></td><td class="r"><button class="btn">Kiểm tra</button> <button class="btn">Sửa</button></td></tr>
-</tbody></table></div>`;
+</tbody></table></div><p class="note">Khoá chỉ hiện 4 ký tự cuối. Mỗi lần thêm, đổi, xoá khoá ghi audit (không ghi khoá).</p>`;
 
 S.storage = () => header('Hệ thống', 'Lưu trữ R2', 'Số đo thật bằng cách liệt kê object trong bucket R2, không ước tính từ cơ sở dữ liệu.', '<button class="btn">Đo lại</button> <button class="btn danger" id="purge">Xoá 214 file mồ côi</button>') + `
 <div class="grid">

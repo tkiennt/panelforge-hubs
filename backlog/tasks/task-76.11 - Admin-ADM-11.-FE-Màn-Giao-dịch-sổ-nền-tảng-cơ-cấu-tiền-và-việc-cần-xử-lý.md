@@ -4,7 +4,7 @@ title: '[Admin] ADM-11. [FE] Màn Giao dịch: sổ nền tảng, cơ cấu ti�
 status: To Do
 assignee: []
 created_date: '2026-12-10T08:15:46Z'
-updated_date: '2026-12-10T08:36:14Z'
+updated_date: '2026-12-10T08:44:12Z'
 labels:
   - admin
   - frontend
@@ -14,6 +14,7 @@ dependencies:
   - TASK-76.5
   - TASK-76.7
   - TASK-76.8
+  - TASK-76.19
 documentation:
   - docs/note/plans/26_ADMIN_CONSOLE_PLAN.md
 parent_task_id: TASK-76
@@ -35,4 +36,6 @@ Màn Thanh toán hiện chỉ có giao dịch gói và nút duyệt/từ chối 
 - [ ] #3 Tab Cần xử lý liệt kê tiền vào không cộng được Ví và báo lỗi giao dịch; hành động Hoàn vào Ví (số tiền, lý do bắt buộc) và Đánh dấu đã xử lý
 - [ ] #4 Kỳ không có dữ liệu hiện ô chữ thay vì đường 0 giả
 - [ ] #5 Chữ song ngữ; typecheck, i18n:check và test view xanh
+- [ ] #6 Nút Xuất CSV tải đúng các dòng của bộ lọc đang xem
+- [ ] #7 Tab Đối soát SePay hiện kết quả theo ngày của ADM-19
 <!-- AC:END -->
