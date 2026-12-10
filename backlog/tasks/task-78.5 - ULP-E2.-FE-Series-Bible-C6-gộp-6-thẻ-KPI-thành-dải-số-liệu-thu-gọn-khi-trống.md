@@ -3,9 +3,10 @@ id: TASK-78.5
 title: >-
   ULP-E2. [FE] Series Bible (C6): gộp 6 thẻ KPI thành dải số liệu, thu gọn khi
   trống
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-10T18:21:42Z'
+updated_date: '2026-12-10T18:54:02Z'
 labels:
   - ui-loop
   - agy
@@ -30,3 +31,9 @@ C6 nằm trong `ui-loop-contributor.md` và mục "Còn lại" của `ui-loop-ed
 - [ ] #3 Bỏ chip đếm 0 trên các tab
 - [ ] #4 Luồng khoá Canon và các hành động của Editor giữ nguyên; test SeriesBible liên quan đều qua
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Làn Editor tự làm ở `6dd722bf`, merge vào trungkien `68bc056f`, 35/35 test pass. Hàng đợi agy e2 đã huỷ.
+<!-- SECTION:NOTES:END -->

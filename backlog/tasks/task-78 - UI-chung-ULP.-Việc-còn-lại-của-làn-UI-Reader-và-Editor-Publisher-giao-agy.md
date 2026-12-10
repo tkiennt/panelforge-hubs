@@ -4,6 +4,7 @@ title: '[UI chung] ULP. Việc còn lại của làn UI Reader và Editor/Publis
 status: To Do
 assignee: []
 created_date: '2026-12-10T18:20:27Z'
+updated_date: '2026-12-10T18:53:58Z'
 labels:
   - ui-loop
   - agy
@@ -36,3 +37,14 @@ Kiên đã duyệt:
 
 Không push.
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Dừng 2026-12-11:
+- 78.4 xong: agy `2e45c2b9`, merge vào FE trungkien `94e1c41d`.
+- 78.5 (C6) xong: làn Editor tự làm ở `6dd722bf`, merge `68bc056f`.
+- 78.1: agy đã làm (`3be98ac6`, tsc và eslint sạch), nằm trên `feature/ui-reader-header` nhưng CHƯA merge vì chưa kiểm tra bằng mắt ở 375 và 1440 px. Worktree `panelforge-agent-ui-reader-header`.
+- 78.2 và 78.3 chưa chạy, đã dừng hàng đợi agy.
+- Pagination dùng chung đã có, nên 78.6 không còn bị chặn.
+<!-- SECTION:NOTES:END -->

@@ -1,0 +1,22 @@
+---
+id: TASK-80
+title: '[UI chung] ULP-2. Việc còn lại của 4 làn UI sau khi dừng 2026-12-11'
+status: To Do
+assignee: []
+created_date: '2026-12-10T18:53:11Z'
+labels:
+  - ui-loop
+  - frontend
+dependencies: []
+priority: medium
+type: enhancement
+ordinal: 488000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Đêm 2026-12-11 Kiên dừng mọi làn để tắt máy. Mỗi làn đã ghi mục "Dừng 2026-12-11" trong `ui-loop-<lane>.md` ở `side-session-notes/local_afff247e-48ba-4c5d-8007-035dcf62eab9/`. Phần của Reader và Editor/Publisher nằm ở TASK-78; phần Publisher có thêm ở TASK-79.
+
+Kiên đã duyệt mọi đề xuất giảm thẻ, không cần mockup. Primitive dùng chung `Pagination` và `useClientPagination` có sẵn ở `@/shared/ui` (FE `bcce8027`). Trước khi xoá một worktree, phải `rmdir` junction `node_modules`.
+<!-- SECTION:DESCRIPTION:END -->

@@ -1,0 +1,39 @@
+---
+id: TASK-80.4
+title: >-
+  ULP2-W. [FE] Workbench: sửa và merge nhánh Codex, giảm khối inspector, gắn
+  phân trang lịch sử
+status: To Do
+assignee: []
+created_date: '2026-12-10T18:53:55Z'
+labels:
+  - ui-loop
+  - workbench
+dependencies: []
+parent_task_id: TASK-80
+priority: medium
+type: enhancement
+ordinal: 492000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Đã merge: bàn vẽ chỉ mở một panel phụ mỗi lần, và breadcrumb dùng i18n (`2c6e8132`).
+
+Chưa merge: nhánh `feature/ui-workbench-cx` (`1a4fbdae`, worktree `panelforge-agent-ui-workbench-cx`). Lượt Codex thứ hai bị chặn. Trước khi merge phải sửa 3 điểm trong `LettererDeskShell.tsx`:
+1. `showStatus` đang so sánh nhãn đã dịch.
+2. Số bóng đang lấy bằng regex cắt chuỗi `detail`, cần lấy từ dữ liệu.
+3. `p.badge` đã bị bỏ, cần xem lại badge này chứa gì.
+Writer Bible cũng chưa được xem trên màn hình.
+
+Chưa làm:
+- Gộp 2 tầng lọc ở bàn chữ. Việc này đụng component dùng chung `LetteringScriptPanel`, cần Main cho phép.
+- Hồ sơ Artist đổi sang danh sách dòng.
+- Inspector Artist giảm từ 5 khối còn 2.
+- Gộp thanh trên của bàn viết.
+- Gộp 2 rail ở bàn vẽ.
+- Thêm "Xem thêm" hoặc phân trang cho lịch sử trang, lịch sử chương và phiên bản kịch bản.
+
+Worktree còn giữ: `panelforge-agent-ui-workbench` và `panelforge-agent-ui-workbench-cx`.
+<!-- SECTION:DESCRIPTION:END -->

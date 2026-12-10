@@ -1,9 +1,10 @@
 ---
 id: TASK-78.4
 title: 'ULP-E1. [FE] Editor/Publisher: bỏ ngày và tiền tệ viết cứng theo ngôn ngữ'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-10T18:21:38Z'
+updated_date: '2026-12-10T18:54:00Z'
 labels:
   - ui-loop
   - agy
@@ -25,7 +26,7 @@ Hai mục P3 trong `ui-loop-editor-publisher.md`, phần "Còn lại":
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Ngày được định dạng bằng Intl theo locale hiện tại, không còn nhánh lang==='en'
-- [ ] #2 Nhãn tiền tệ lấy từ i18n vi/en
-- [ ] #3 tsc, eslint và i18n:check của namespace liên quan đều sạch
+- [x] #1 Ngày được định dạng bằng Intl theo locale hiện tại, không còn nhánh lang==='en'
+- [x] #2 Nhãn tiền tệ lấy từ i18n vi/en
+- [x] #3 tsc, eslint và i18n:check của namespace liên quan đều sạch
 <!-- AC:END -->

@@ -1,9 +1,10 @@
 ---
 id: TASK-78.1
 title: ULP-R1. [FE] Hoàn tất header Reader phương án A (tab dưới có chữ)
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-10T18:21:32Z'
+updated_date: '2026-12-10T18:54:03Z'
 labels:
   - ui-loop
   - agy
@@ -28,3 +29,9 @@ Làm tiếp phần dở trong worktree `panelforge-agent-ui-reader-header`, mock
 - [ ] #3 Logo và tab Truyện dùng hai icon khác nhau; ở 1440 px không có nút chỉ có icon
 - [ ] #4 Chuỗi mới có đủ vi/en; tsc và eslint các file đã đổi sạch
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+agy đã làm ở `3be98ac6` trên `feature/ui-reader-header`, tsc và eslint sạch. Chưa merge: cần kiểm tra bằng mắt ở 375 và 1440 px rồi mới merge.
+<!-- SECTION:NOTES:END -->
