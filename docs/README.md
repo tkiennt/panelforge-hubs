@@ -27,6 +27,7 @@
 ### 3. Kiến trúc Kỹ thuật & Sơ đồ (`docs/architecture/`)
 - **[clean-architecture-structure.md](./architecture/clean-architecture-structure.md)**: Kiến trúc Clean Architecture, CQRS, MediatR, Repository Pattern của Backend .NET 9.
 - **[core-flows-sequence-diagrams.md](./architecture/core-flows-sequence-diagrams.md)**: 5 Core Flow CF1–CF5 viết theo code `trungkien` (2026-12-09): bảng tóm tắt, vai, bước theo màn hình và API, cổng duyệt, ngoại lệ, sơ đồ Mermaid, danh sách điểm lệch spec–code và phần đang đổi.
+- **[SYSTEM_OVERVIEW_BY_CORE_FLOWS.md](./architecture/SYSTEM_OVERVIEW_BY_CORE_FLOWS.md)**: Báo cáo tổng quan hệ thống qua 5 core flow (đối chiếu code 2026-12-10): bài toán, kiến trúc, vai trò, diễn biến từng flow, quy tắc xuyên suốt và các điểm còn mở. Đọc đầu tiên khi cần hiểu cả hệ thống.
 - **[core-flows.html](./architecture/core-flows.html)**: Trang HTML sơ đồ bộ 5 core flow đề xuất ngày 2026-12-10 (Nền tảng & Studio, Tiền kỳ, Sản xuất & duyệt trang, Hậu kỳ & phát hành, Độc giả & tiền) cùng quy tắc xuyên suốt. Sơ đồ Mermaid tải từ CDN nên cần mạng khi mở.
 - **[workflow-sequence-diagrams.md](./architecture/workflow-sequence-diagrams.md)**: Sơ đồ tuần tự (Sequence Diagrams) mô tả chi tiết tương tác đa thành phần cho các Workflow cốt lõi của nền tảng V2.6.
 - **[PANELFORGE_CORE_FLOWS_AND_EXCEPTION_HANDLING_GUIDE.md](./architecture/PANELFORGE_CORE_FLOWS_AND_EXCEPTION_HANDLING_GUIDE.md)**: Đặc tả chi tiết các luồng hệ thống, điểm kiểm tra an toàn (Quality Gates), chế độ thất bại và chiến lược xử lý lỗi tập trung RFC 7807 (ProblemDetails).
