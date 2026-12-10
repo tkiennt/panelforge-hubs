@@ -77,7 +77,7 @@ Hệ thống chạy trên một VM: bản chính ở cổng 443, bản thử ở
 | **Editor** | Series | Khoá Canon Bible, duyệt trang, trả sửa, duyệt bản dịch |
 | **Reader** | Công khai | Đọc, nạp Ví, mở khoá chương |
 
-Ở cấp Studio chỉ có Producer, Publisher và Member. Vai chuyên môn gán theo từng Series (D10). Mọi route kiểm thành viên và vai dựa trên Studio/Series lấy từ chính route; frontend chỉ ẩn nút cho dễ dùng, không thay cho kiểm quyền ở BE. Người duyệt luôn phải khác người làm (BR-06).
+Ở cấp Studio chỉ có Producer, Publisher và Member. Vai chuyên môn gán theo từng Series (D10). **Publisher là vai theo Studio, không còn là vai hệ thống** (Q44): một người có thể là Publisher ở Studio này và chỉ là Member ở Studio khác, và chỉ thấy, đặt giá, phát hành truyện của Studio mình làm Publisher. Mọi route kiểm thành viên và vai dựa trên Studio/Series lấy từ chính route; frontend chỉ ẩn nút cho dễ dùng, không thay cho kiểm quyền ở BE. Người duyệt luôn phải khác người làm (BR-06).
 
 ---
 
@@ -168,7 +168,7 @@ So với cách chia cũ (CF1 Setup, CF2 Production, CF3 QC, CF4 Version Control,
 
 ### 7.1 Quy trình công đoạn
 
-Mỗi trang đi qua: **Pencil** (có cổng duyệt) → **Ink** → **Color** (chỉ trang màu), song song với **Letter** (cổng duyệt Final). Ink và Color nộp xong là tự duyệt. Một ô chỉ bắt đầu được khi các công đoạn trước của trang đó đã duyệt (BR-19).
+Mỗi trang đi qua: **Pencil** (có cổng duyệt) → **Ink** → **Color** (chỉ trang màu), song song với **Letter** (cổng duyệt Final). Ink và Color nộp xong là tự duyệt. Khi mọi trang đã qua duyệt Final, ô **Duyệt cả chương** mở ra (Q42). Một ô chỉ bắt đầu được khi các công đoạn trước của trang đó đã duyệt (BR-19).
 
 ### 7.2 Gán việc
 
@@ -187,6 +187,12 @@ Mỗi trang đi qua: **Pencil** (có cổng duyệt) → **Ink** → **Color** (
 4. Letterer đặt bóng thoại; bóng tràn chữ phải được xác nhận trước khi nộp. Editor duyệt Final trên ô Letter.
 5. **R3** nhắc trước hạn 24 giờ và báo Owner khi quá hạn 24 giờ.
 6. Editor hoặc Producer mở lại ô đã duyệt (phải có lý do). Các ô phía sau bị gắn cờ lỗi thời, phải xem lại ảnh hưởng trước khi khoá chương.
+
+### 7.4 Duyệt cả chương
+
+Quyết định 2026-12-10: sau khi duyệt hết trang, hệ thống mở ô Duyệt cả chương. **Producer giao ô này cho một Editor, hoặc tự làm.** Người duyệt đọc lại cả chương liền mạch ở tab Đọc chương: đạt thì xác nhận, chưa đạt thì trả sửa trang cụ thể (về lại vòng 7.3). Xác nhận xong, lưới việc mới tính là duyệt hết và Producer sang Gate 3.
+
+Code hiện tại chưa khớp quyết định này (xem điểm mở số 1): công đoạn Review cấp chương tắt mặc định trong `SeriesPipelineFactory`, và `ConfirmChapterReview` chỉ cho Editor của Series xác nhận.
 
 **Trạng thái ô.** `Unassigned → Assigned → InProgress → Submitted → UnderReview → Approved`, nhánh `ReworkRequired` quay lại `InProgress`.
 
@@ -267,7 +273,34 @@ Mỗi trang đi qua: **Pencil** (có cổng duyệt) → **Ink** → **Color** (
 - AI viết kịch bản và dịch dùng ngữ cảnh Bible. Kiểm tra nhất quán chỉ đối chiếu Bible (Q56).
 - AI sinh ảnh đang ẩn khỏi mọi màn hình web.
 
-### 10.4 Thông báo
+### 10.4 Đề xuất và quyết định AI
+
+**Nguyên tắc: AI chỉ đề xuất, người quyết định** (BR-02, BR-10). Không đề xuất nào tự ghi vào kịch bản, bóng thoại hay Series khi chưa có người chấp nhận, và chấp nhận không bao giờ đổi công đoạn hay duyệt chương.
+
+Mỗi lần gọi AI để lại ba lớp hồ sơ:
+
+| Lớp | Bảng | Ghi gì |
+|---|---|---|
+| Lần chạy và từng bước | `AiWorkflowRun`, `AiAgentStep` | Agent, provider, model, phiên bản prompt, tham số, đầu vào, đầu ra, số token, số lần sửa định dạng, lỗi |
+| Đề xuất | `AiSuggestion` | Loại đề xuất, nội dung và hash nội dung, chương, phiên bản chương lúc AI chạy, bản kịch bản gốc, các bản Bible đã dùng làm ngữ cảnh, có lỗi nhất quán chặn hay không |
+| Quyết định | `AiSuggestionDecision` | Ai quyết định, lúc nào, Chấp nhận / Từ chối / Yêu cầu sửa, lý do, phiên bản chương người đó đã thấy, bản nội dung mới tạo ra khi chấp nhận |
+
+**Các loại đề xuất đang dùng.** Viết hoặc viết lại kịch bản, viết lại một dòng thoại, chèn một dòng mới, rút gọn chữ trong bóng thoại, tóm tắt và thể loại Series cho Publisher, hồ sơ nháp cho mục Bible, gợi ý giữ hay làm lại các ô bị ảnh hưởng khi sửa kịch bản. Các loại gắn với ảnh (bố cục, prompt ảnh, thumbnail) còn trong code nhưng màn hình đã ẩn.
+
+**Khi người dùng bấm Chấp nhận** (`POST /api/series/{s}/ai/suggestions/{id}/accept`), BE kiểm lại như khi người đó tự sửa tay:
+
+1. Chương không ở trạng thái chỉ đọc (đã duyệt hoặc đã khoá).
+2. Đề xuất không còn lỗi nhất quán chặn; nếu còn, chỉ được Từ chối hoặc Yêu cầu sửa.
+3. Phiên bản chương và bản kịch bản chưa đổi kể từ lúc AI chạy; đổi rồi thì trả `409`, người dùng phải chạy lại AI.
+4. Người bấm có quyền sửa phần đó: Writer được giao và kịch bản chưa `Frozen`; Letterer theo đúng luật sửa chữ của mình; Producer với gợi ý ô bị ảnh hưởng.
+
+Qua đủ bốn điều kiện, BE ghi trong **một transaction**: bản nội dung mới (`ContentRevision`, với kịch bản thêm một `ScriptVersion`), bản ghi quyết định và trạng thái mới của đề xuất. Từ chối và Yêu cầu sửa chỉ ghi quyết định kèm lý do.
+
+**Truy vết.** Báo cáo nguồn gốc của chương (`GET .../ai/chapters/{chapterId}/provenance`) cho biết dòng hoặc bản nào đến từ AI, model nào, ai chấp nhận. Lịch sử bản nội dung có so sánh hai bản (`.../revisions/compare`).
+
+**Điểm còn yếu.** Bản ghi quyết định chỉ được bảo vệ bằng thuộc tính chỉ đọc trong Domain; nó chưa nằm trong `EnforceAppendOnly`, nên một đoạn code sau này lỡ sửa vẫn lưu được. Trường mức chỉnh sửa (`ModificationLevel`) luôn là "None" vì hiện chỉ áp dụng nguyên văn đề xuất.
+
+### 10.5 Thông báo
 
 Hệ thống báo khi được giao việc, đổi người, có bài chờ duyệt, bị trả sửa, sắp hết hạn, quá hạn. Thông báo dồn về chuông trên web và màn Việc của tôi.
 
@@ -289,13 +322,13 @@ Hệ thống báo khi được giao việc, đổi người, có bài chờ duy�
 
 | # | Vấn đề | Ảnh hưởng | Đề xuất |
 |---|---|---|---|
-| 1 | Công đoạn Duyệt cả chương tắt mặc định; từ Q56 Producer không còn API bật lại | Cột duyệt cấp chương (Q42) thực tế không dùng được | Chốt bỏ hẳn hoặc bật mặc định |
+| 1 | Quyết định 2026-12-10: duyệt hết trang thì mở Duyệt cả chương, Producer giao hoặc tự làm. Code: công đoạn Review tắt mặc định (từ Q56 Producer không còn API bật lại); `ConfirmChapterReview` chỉ nhận Editor | Bước duyệt cả chương hiện không chạy | Bật Review trong mẫu STANDARD_MANGA; cho Producer xác nhận và tự nhận ô; ghi quyết định vào spec |
 | 2 | Gửi duyệt kịch bản chỉ cảnh báo Bible thiếu, chặn cứng ở Gate 1 | Spec Q21(1) ghi chặn lúc gửi | Sửa spec theo code |
 | 3 | `EditionStatus.EditorApproved` (spec ghi `Reviewed`) | Lệch tên | Chốt một tên |
 | 4 | Link xem thử 1–720 giờ (spec ghi tối đa 72 giờ) | Lệch BR-09 | Chốt một con số |
 | 5 | Mỗi mục trả sửa một phiếu, không gộp theo khung | Lệch Q2/BR-39 | Chấp nhận hoặc thêm gộp |
-| 6 | `AiSuggestionDecision` không nằm trong danh sách chỉ ghi thêm | Quyết định AI sửa được | Thêm vào `EnforceAppendOnly` |
-| 7 | `[Authorize(Roles="Publisher")]` còn ở `ChaptersController`, `PublisherController`, `PublisherMonetizationController`, `Program.cs` | Q44 đã bỏ vai hệ thống Publisher | Kiểm claim, gỡ nếu thừa |
+| 6 | `AiSuggestionDecision` chưa nằm trong `EnforceAppendOnly`; hiện không có code nào sửa nó, chỉ dựa vào thuộc tính chỉ đọc (xem 10.4) | Lịch sử quyết định AI có thể bị sửa nếu sau này có code lỡ ghi đè | Thêm vào `EnforceAppendOnly` |
+| 7 | `[Authorize(Roles="Publisher")]` còn ở `ChaptersController`, `PublisherController`, `PublisherMonetizationController` | Không phải lỗi quyền: `Program.cs` chỉ cấp claim "Publisher" khi người dùng là Publisher ở ít nhất một Studio, và phạm vi Studio vẫn do `RequireStudioPublisher` hoặc bộ lọc phạm vi Publisher kiểm. Chỉ là tên gây hiểu nhầm là vai hệ thống | Đổi sang một policy tên rõ (vd `StudioPublisher`) khi dọn code |
 | 8 | Spec ghi Cloudflare là nhà cung cấp AI; code chỉ có Gemini, OpenAI | Lệch Q50 | Sửa spec |
 | 9 | Spec ghi tải ảnh bằng pre-signed URL; code tải qua BE | Lệch sơ đồ storage | Sửa sơ đồ |
 | 10 | Comment `GetAutoAssignPlanQuery` còn nhắc kế hoạch chia việc đã gỡ (ASG-10) | Đọc code dễ hiểu sai | Dọn comment |

@@ -177,6 +177,7 @@
             <li>Trả sửa bắt buộc chọn khung, lớp Tranh/Chữ và ghi nhận xét. Lỗi Tranh trả về ô Ink/Color, lỗi Chữ trả về ô Letter (Q35, Q41).</li>
             <li>Người nhận phiếu có thể Phản đối kèm lý do; phiếu vẫn giữ <code>Open</code>.</li>
             <li>Chỉ Editor hoặc Producer mở lại Pencil hoặc ô đã duyệt, và phải ghi lý do. Các ô phía sau bị gắn cờ lỗi thời, cần xem lại ảnh hưởng.</li>
+            <li>Duyệt hết trang thì mở ô Duyệt cả chương; Producer giao cho Editor hoặc tự làm (quyết định 2026-12-10). Code hiện tắt công đoạn này và chỉ cho Editor xác nhận.</li>
             <li>Người duyệt phải khác người giữ lô và người nộp. Luật này kiểm ở BE, không chỉ ẩn nút (BR-06).</li>
           </ul>
         </div>
@@ -391,11 +392,13 @@ flowchart TD
     LET --> F
     F -->|"lỗi Tranh"| INK
     F -->|"lỗi Chữ"| LET
-    F -->|"Approved"| DONE["Mọi ô Approved<br/>sang Gate 3"]
+    F -->|"duyệt hết trang"| CR{"Duyệt cả chương<br/>Producer giao Editor hoặc tự làm"}
+    CR -->|"trả sửa trang"| INK
+    CR -->|"xác nhận"| DONE["Mọi ô Approved<br/>sang Gate 3"]
     RO["Editor/Producer mở lại ô<br/>lý do + cờ lỗi thời ô sau"] -.-> A2
     RO -.-> INK
     classDef gate fill:#FEF6E7,stroke:#B45309,color:#7C2D12
-    class R1,F gate
+    class R1,F,CR gate
 </script>
 
 <script type="text/x-mermaid" id="d-assign">
