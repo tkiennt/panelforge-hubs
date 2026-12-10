@@ -3,9 +3,10 @@ id: TASK-77.6
 title: >-
   [Màn 4 cấp] CUX-06. [FE] Bàn vẽ báo lý do chưa nộp được trước khi bấm, bỏ tên
   series demo
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-10T09:10:20Z'
+updated_date: '2026-12-10T09:56:40Z'
 labels:
   - artist
   - fe
@@ -25,8 +26,8 @@ Bàn chữ Letterer nói trước vì sao chưa nộp được ("Còn N lời ch
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Nút Nộp của bàn vẽ hiện bị khoá kèm lý do khi biết trước trang chưa nộp được (thiếu ảnh khung, công đoạn trước chưa duyệt, chưa được giao), theo cách bàn chữ đang làm
-- [ ] #2 Không còn tên series giả nào hiện trên bàn vẽ; lúc tải hiện skeleton, lỗi hiện thông báo lỗi
-- [ ] #3 Ô Artist không mở được trên Lưới chương có tooltip lý do
-- [ ] #4 Test cho trạng thái nút Nộp bị khoá có lý do
+- [x] #1 Nút Nộp của bàn vẽ hiện bị khoá kèm lý do khi biết trước trang chưa nộp được (thiếu ảnh khung, công đoạn trước chưa duyệt, chưa được giao), theo cách bàn chữ đang làm
+- [x] #2 Không còn tên series giả nào hiện trên bàn vẽ; lúc tải hiện skeleton, lỗi hiện thông báo lỗi
+- [x] #3 Ô Artist không mở được trên Lưới chương có tooltip lý do
+- [x] #4 Test cho trạng thái nút Nộp bị khoá có lý do
 <!-- AC:END -->
