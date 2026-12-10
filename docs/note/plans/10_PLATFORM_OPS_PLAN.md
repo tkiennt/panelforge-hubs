@@ -299,7 +299,8 @@ Hợp đồng API (thay đổi so với OPS-42):
 
 `CreateWorkspaceModal` (FE `14fc7dae`): đã đủ số Studio thì hiện thông báo kèm nút "Xem gói mở Studio" và khoá nút tạo; server trả `STUDIO_LIMIT_REACHED` cũng hiện thông báo này. Phần chia mặc định cho Studio mới (BE `1f5149d1`) = min(chính sách Admin, phần kho còn lại), cả khi client không gửi phần chia lẫn giá trị gợi ý trong `GET /api/workspaces/resources`; kho gói Miễn phí (1 GB, 200.000 token) tạo được Studio đầu tiên ngay với toàn bộ kho. Gói Miễn phí nhận một lần cho mỗi tài khoản (BE `2beb6d1a`): đã có kho hoặc đã có audit `STUDIO_PLAN_FREE_CLAIMED` thì trả `ALREADY_OWNED` (409), kể cả sau khi Admin thu hồi quyền tạo Studio.
 
-#### OPS-44 · Tài khoản Studio nhận tiền mở khoá và dashboard tiền (spec Q52) — DB + BE + FE ✅ (09/12, BE `f82b300e` `336962ec`, FE `6b236533` `74b93a4b`)
+#### OPS-44 · Tài khoản Studio nhận tiền mở khoá và dashboard tiền (spec Q52) — DB + BE + FE ✅ (09/12, BE `f82b300e` `336962ec`, FE `6b236533` `74b93a4b`) — **đã gỡ 10/12 theo Q57**
+> **10/12 (Q57):** Kiên chốt theo nhánh `payment` của Danh (BE `3eac3db3`, FE `a0009fbc`, merge vào `trungkien` BE `99033e19`, FE `bd0da267`). Gỡ tài khoản Studio, `paid_to_studio`, API `payments/bank-account` và duyệt cấp Studio; sổ giao dịch Studio chỉ xem cho Producer/Owner và Publisher (`StudioLedgerAccess`); mọi tiền vào tài khoản nền tảng; Admin chỉ duyệt tay gói Studio và tài nguyên, nạp Ví và mở khoá chờ SePay tự xác nhận. Migration `RemoveStudioBankAccounts` chưa chạy trên máy deploy. Phần dưới giữ làm lịch sử.
 Cập nhật ngày 09/12 theo TASK-65.1. Phạm vi đối soát dưới đây thay thế các mô tả trước về quyền Admin xem doanh thu ấn bản, duyệt nạp ví và hoàn ví thủ công.
 
 - Khi trừ ví thành công hoặc SePay xác nhận đơn mua truyện, hệ thống ghi doanh thu cho Studio sở hữu truyện và cấp quyền đọc đúng chương, đúng ngôn ngữ trong cùng lần lưu. Thông báo lặp cho cùng đơn không tạo doanh thu hoặc quyền đọc lần hai.

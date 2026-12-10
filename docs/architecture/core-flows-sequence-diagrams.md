@@ -439,9 +439,9 @@ flowchart LR
 | 11 | Publisher | Như trên → Phát hành ngay / Hẹn giờ | `POST /api/chapters/{id}/editions/{lang}/publish` hoặc `/schedule` → `PublishEditionCommand` | `EditionMonetizationGate` chặn khi chưa đặt giá (D4). `Approved → Published`, `PublishedAt` tương lai = hẹn giờ (catalog ẩn tới giờ). |
 | 12 | Producer (Editor chỉ JSON) | Xuất bản → Xuất file (`ChapterExportPanel`) | `POST /api/chapters/{c}/exports` → `CreateExportJobCommand`; `GET .../exports/{jobId}/file` | `PDF`, `CBZ` (kèm `ComicInfo.xml`), `WEBTOON`, `PAGE_IMAGES`, `OPEN_JSON`; `ExportWorker` chạy nền. Cần chương đã duyệt/phát hành và `ManifestHash` khớp. |
 | 13 | Reader / khách | `/catalog`, `/catalog/series/:id`, `/catalog/read/:chapterId` (công khai); mobile `explore`, `comic_reader_page` | `GET /api/catalog/series`, `.../chapters/{id}`, `.../chapters/{id}/pages/{pageId}/image?lang=` | `ChapterReadAccess`: trang khoá → 403 `CHAPTER_LOCKED`; ngôn ngữ chưa phát hành → 404 `EDITION_NOT_PUBLISHED`, không rơi về ngôn ngữ gốc (D9b). Khách bấm đăng nhập → `/login?redirect=...` rồi quay lại đúng trang. |
-| 14 | Reader | `/catalog/wallet` (cần đăng nhập), mobile `wallet_topup_dialog` | `POST /api/wallet/topup` → `CreateTopupCommand` (1.000–50.000.000đ, mục đích `Topup` hoặc `ChapterUnlock`) | Tạo giao dịch `Pending` + mã VietQR. Nạp Ví luôn về tài khoản nền tảng. Đơn mở khoá trả thẳng qua VietQR về **tài khoản Studio** nếu Studio đã khai (Q52), không thì về nền tảng. |
+| 14 | Reader | `/catalog/wallet` (cần đăng nhập), mobile `wallet_topup_dialog` | `POST /api/wallet/topup` → `CreateTopupCommand` (1.000–50.000.000đ, mục đích `Topup` hoặc `ChapterUnlock`) | Tạo giao dịch `Pending` + mã VietQR. Nạp Ví luôn về tài khoản nền tảng. Mọi đơn (nạp Ví, mở khoá) về **tài khoản nền tảng** (Q57). |
 | 15 | SePay | — | `POST /api/payments/sepay/webhook` (`Authorization: Apikey`) → `ProcessSePayWebhookCommand` | Khớp mã đơn `PF…`, tài khoản nhận, số tiền → `Approved`; không khớp → giữ `Pending`. Chống gửi lặp. |
-| 16 | Producer / Admin | `/workspaces/:ws/revenue/payments` (`StudioPaymentsView`); Admin tab Thanh toán | `POST /api/workspaces/{ws}/payments/{txId}/approve|reject`; `POST /api/platform/payments/{txId}/approve|reject` | Đối soát tay theo nơi tiền về: tiền vào tài khoản Studio → Producer/Owner; gói Studio và tài nguyên → Admin (Q52). |
+| 16 | Admin; Producer / Publisher chỉ xem | Admin tab Thanh toán; `/workspaces/:ws/revenue/payments` (`StudioPaymentsView`, chỉ xem) | `POST /api/platform/payments/{txId}/approve|reject`; `GET /api/workspaces/{ws}/payments` | Admin duyệt tay gói Studio và tài nguyên; nạp Ví và mở khoá do SePay tự xác nhận. Studio không duyệt (Q57). |
 | 17 | Reader | Mở khoá chương | `POST /api/wallet/unlock-chapter` → `UnlockChapterCommand` | Trừ Ví theo giá server, chống mở trùng, giá đổi → 409 `PRICE_CHANGED`. Tạo `ChapterEntitlement` cho đúng ngôn ngữ. |
 | 18 | Producer / Publisher | `/workspaces/:ws/revenue`, `.../revenue/readers`, `series/:s/revenue` | `GET /api/publisher/revenue` (+ `/timeseries`), `GET /api/workspaces/{id}/reader-stats/timeseries`, `.../studio-sales` | Lượt đọc (heartbeat `POST /api/catalog/chapters/{id}/read-heartbeat`), doanh thu tách theo ngôn ngữ và nơi tiền về. |
 
@@ -462,7 +462,7 @@ Producer khai tài khoản nhận tiền Studio: `PUT /api/workspaces/{ws}/payme
 - **D4, BR-33:** phải đặt Free/Trả phí trước khi phát hành; tiền VNĐ, không token.
 - **D9b:** mua ngôn ngữ nào đọc ngôn ngữ đó, không fallback.
 - **Q44, BR-32:** Publisher thao tác trong Studio mình; mọi thao tác sản xuất → 403.
-- **Q52:** tiền mở khoá về tài khoản Studio nếu có; đối soát theo nơi tiền về.
+- **Q57 (thay Q52):** mọi tiền VietQR về tài khoản nền tảng; Studio chỉ xem sổ giao dịch; Admin duyệt tay gói Studio/tài nguyên, còn lại SePay tự xác nhận.
 - **BR-09:** ảnh gốc qua link ký ngắn hạn; link xem thử gắn email, có watermark.
 - **Mở lại chương:** `POST /api/chapters/{id}/reopen` chỉ Producer, cần lý do, `ChapterApproved → InProduction`; ấn bản chưa phát hành về `Draft`, link xem thử bị thu hồi. Chương `HandedOffAndPublished` không mở lại được. Lưu trữ: `.../archive` / `.../restore` (D3).
 
@@ -580,7 +580,7 @@ Phát hiện khi viết lại tài liệu này (2026-12-09). Cột "Đề xuất
 | L9 | BR-02 & BR-10: lưu `promptHash`; `AiSuggestionDecision` append-only | Lưu `PromptVersion` trên `AiAgentStep`; `AiSuggestionDecision` không nằm trong `EnforceAppendOnly` | Thêm vào danh sách chặn hoặc sửa spec |
 | L10 | Q25/Q29: `ContentRevision` không còn dùng cho kịch bản | Chấp nhận đề xuất AI vẫn tạo `ContentRevision` rồi mới ghi `ScriptVersion` | Rà khi gỡ Scene (GĐ4 cũng đụng `content_revisions`) |
 | L11 | BR-04, sơ đồ cũ: upload qua pre-signed URL thẳng lên R2 | Upload multipart qua BE | Sửa sơ đồ kiến trúc storage |
-| L12 | Q52: tiền vào tài khoản nền tảng do Admin đối soát | Đối soát tay Admin chỉ nhận `StudioPackage`/`StudioResources`; đơn **Nạp Ví** và mở khoá trả vào tài khoản nền tảng **không ai duyệt tay được**, chỉ dựa vào SePay | Lỗi nghiệp vụ, nên mở task |
+| L12 | Q57: nạp Ví và mở khoá do SePay tự xác nhận | Đối soát tay Admin chỉ nhận `StudioPackage`/`StudioResources`; đơn **Nạp Ví** và mở khoá trả vào tài khoản nền tảng **không ai duyệt tay được**, chỉ dựa vào SePay | Đúng thiết kế Q57; rủi ro đơn kẹt `Pending` khi SePay không khớp, quyết định riêng nếu cần duyệt tay |
 | L13 | Q50: bảng API gồm Gemini, Cloudflare, OpenAI | Chỉ Gemini, OpenAI | Sửa spec |
 | L14 | Q44: bỏ `SystemRole.Publisher` | Một số route Publisher vẫn dùng `[Authorize(Roles="Publisher")]` cùng `[RequireStudioPublisher]` | Kiểm lại claim còn được cấp không |
 | L15 | Quyết định Admin/Producer cấu hình AI 2026-12-09 | Chưa ghi vào nhật ký quyết định của spec (sau Q54 chưa có); code chưa merge | Thêm mục Q55 khi merge |
