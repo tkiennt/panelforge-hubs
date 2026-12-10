@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-10T08:16:40Z'
+updated_date: '2026-12-10T08:26:14Z'
 labels:
   - admin
   - frontend
@@ -24,7 +25,7 @@ ordinal: 463000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Các màn AI (API, Tuyến, Báo cáo), Email, Lưu trữ R2, Tình trạng hệ thống, Nhật ký email và Audit vẫn dùng được nhưng nằm trong tab cũ. Cần chuyển vào đường dẫn mới, gom thành ba nhóm AI, Hệ thống, Giám sát (plan 26 §7.10–§7.12). Màn Báo cáo AI đang vẽ token, ảnh, ký tự dịch chung một trục, sai luật Hallmark. Tình trạng hệ thống cần hiện các tín hiệu mới từ ADM-06. Thành phần OperationsInsights còn ghi cứng chuỗi vi/en.
+Các màn AI (API, Tuyến, Báo cáo), Email, Lưu trữ R2, Tình trạng hệ thống, Nhật ký email và Audit vẫn dùng được nhưng nằm trong tab cũ. Cần chuyển vào đường dẫn mới, gom thành ba nhóm AI, Hệ thống, Giám sát (plan 26 §7.10–§7.12). Màn Báo cáo AI đang vẽ token, ảnh, ký tự dịch chung một trục, sai luật Hallmark. Tình trạng hệ thống cần hiện các tín hiệu mới từ ADM-06.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
@@ -34,5 +35,5 @@ Các màn AI (API, Tuyến, Báo cáo), Email, Lưu trữ R2, Tình trạng hệ
 - [ ] #3 Màn Tuyến có băng cảnh báo khi một chức năng AI chưa có tuyến
 - [ ] #4 Tình trạng hệ thống hiện các tín hiệu mới, không còn tín hiệu gói chờ đối soát
 - [ ] #5 Chính sách mặc định gom hạn mức mặc định, giới hạn upload và phiên mặc định; xoá file mồ côi R2 phải gõ chữ xác nhận
-- [ ] #6 Không còn chuỗi ghi cứng trong OperationsInsights; typecheck, i18n:check và test view xanh
+- [ ] #6 Chữ song ngữ; typecheck, i18n:check và test view xanh
 <!-- AC:END -->

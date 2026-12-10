@@ -60,7 +60,6 @@ Hallmark `data-viz.md` áp dụng như sau; chỗ khác `DESIGN_RULES` thì `DES
 | Số dạng bảng (`tabular-nums`) mọi chỗ có số | Ô số, trục, bảng |
 | Số thật, hoặc ô chữ khi thiếu; không bịa chuỗi | Thiếu dữ liệu → `—` và câu "Chưa có dữ liệu", không vẽ đường 0 giả |
 | Dashboard: một số chính, một biểu đồ hỗ trợ, một bảng; không tường KPI | Dashboard §6 |
-| Sparkline: không trục, không lưới, một màu, được tô mờ dần | Primitive `Sparkline` mới (ADM-08) |
 | Có `prefers-reduced-motion` | Mọi chuyển động Lucian có nhánh giảm chuyển động |
 
 Ghi đè giữ nguyên: header cột bảng chữ hoa và eyebrow của `PageHeader` (DESIGN_RULES §10 Q4), Lucide icon (Q2), `recharts` trong `StatLineChart` (primitive đã có, AGENTS §8, không viết lại bằng SVG tay).
@@ -69,11 +68,10 @@ Ghi đè giữ nguyên: header cột bảng chữ hoa và eyebrow của `PageHea
 
 | Dữ liệu | Dạng | Primitive |
 |---|---|---|
-| Một con số tháng này (tiền nạp, bán gói, token, dung lượng) | Ô số + sparkline 8 tuần | `KpiCard` (`visual` = `Sparkline`) |
+| Một con số tháng này (tiền nạp, bán gói, token, dung lượng) | Ô số, không kèm đường xu hướng | `KpiCard` |
 | Số việc / sự cố (2–6 số) | Hàng số, số 0 để màu mờ | `KpiRow` |
 | Dùng / hạn mức của một Studio | Thanh thực tế + vạch mục tiêu | `BulletBar` (Lucian #163, có sẵn) |
 | Kho của chủ Studio: đã dùng / đã chia / còn trống | Thanh ngang xếp chồng | `StorageMeter` mới (Lucian #472) |
-| Người dùng mới, Studio mới theo tuần | Đường, hai chuỗi cùng đơn vị | `StatLineChart` (+ chuỗi thứ hai, OCP) |
 | Tiền theo ngày trong kỳ | Đường một chuỗi | `StatLineChart` |
 | Cơ cấu tiền trong kỳ (nạp Ví / gói / mở khoá) | Thanh ngang xếp chồng | `StackedBarChart` |
 | Lượt mua theo gói (2–6 gói) | Thanh ngang | `HBarList` |
@@ -82,11 +80,10 @@ Ghi đè giữ nguyên: header cột bảng chữ hoa và eyebrow của `PageHea
 
 ## 5. Lucian UX/UI
 
-`src/shared/ui/dashboard` đã có phần tử Lucian: #163 `BulletBar`, #426 `Odometer`, #439 khung xương, #090 `DashboardErrorState`, #440 `DashboardEmptyState`, #047/#416 `SegTabs`. Dùng lại. Port mới (ADM-08), giữ dòng license đầu file:
+`src/shared/ui/dashboard` đã có phần tử Lucian: #163 `BulletBar`, #426 `Odometer`, #439 khung xương, #090 `DashboardErrorState`, #440 `DashboardEmptyState`, #047/#416 `SegTabs`. Dùng lại. Port mới (ADM-08), giữ dòng license đầu file. Không dùng #098 (đường xu hướng) vì dashboard bỏ phần 8 tuần (§11):
 
 | ID | Phần tử | Dùng làm | Đổi gì |
 |---|---|---|---|
-| #098 | Live metric with rolling digits (phần đường xu hướng) | `Sparkline` trong `KpiCard` | Chỉ lấy đường xu hướng; số đã có `Odometer`. Màu `admin-accent`, tô mờ dần |
 | #472 | Storage meter | `StorageMeter` cho kho chủ Studio và R2 | Đoạn: đã dùng / đã chia chưa dùng / còn trống; nhãn theo §4 |
 | #269 | Type-the-name delete confirmation | Tuỳ chọn `confirmText` của `ConfirmDialog` (OCP) | Dùng cho xoá file mồ côi R2, thu quyền tạo Studio |
 
@@ -97,12 +94,11 @@ Không dùng: #097 donut, #099 vòng (Hallmark cấm), các phần tử động 
 Thứ tự trên xuống, khung 1600px, lưới 12 cột:
 
 1. **Việc chờ bạn** (8 cột) — danh sách, mỗi dòng: nhãn, số, nút mở màn xử lý. Chỉ hiện dòng > 0; trống hết thì một dòng "Không có việc chờ". Dòng: Tiền vào không cộng được Ví*, Báo lỗi giao dịch*, Yêu cầu tăng hạn mức, Chức năng AI chưa có tuyến*, API AI lỗi xác thực*.
-   **Tháng này** (4 cột) — 4 `KpiCard` xếp dọc: Tiền nạp Ví*, Doanh thu bán gói, Token AI chữ (+ chi phí USD), Dung lượng R2. Mỗi thẻ có sparkline 8 tuần.
+   **Tháng này** (4 cột) — 4 `KpiCard` xếp dọc: Tiền nạp Ví*, Doanh thu bán gói, Token AI chữ (+ chi phí USD), Dung lượng R2. Chỉ số của tháng hiện tại, không so kỳ trước.
 2. **Sự cố 24 giờ** (12 cột) — `KpiRow` 6 ô: lỗi gọi AI, run AI kẹt, dùng API dự phòng*, export lỗi/kẹt, email lỗi, Studio hết hạn mức. Ô 0 mờ, ô > 0 viền trạng thái và link.
-3. **Xu hướng 8 tuần** (8 cột) — một `StatLineChart`: người dùng mới (cam đậm), Studio mới (cam nhạt).
-   **Sắp hết hạn mức** (4 cột) — bảng ngắn: Studio, `BulletBar`, số ngày còn lại.
+3. **Sắp hết hạn mức** (12 cột) — bảng: Studio, `BulletBar`, số ngày còn lại (dự báo theo 28 ngày gần nhất, đã có trong API).
 
-(*) cần API (§8). Bỏ: khối lối tắt, biểu đồ top Studio theo %, thẻ số admin/thành viên.
+(*) cần API (§8). Bỏ: khối lối tắt, biểu đồ top Studio theo %, thẻ số admin/thành viên, khối xu hướng 8 tuần (`OperationsInsights`).
 
 ## 7. Màn và cấu trúc
 
@@ -148,7 +144,7 @@ Bỏ: tab `session-policy` riêng (thành khối trong chi tiết Studio + chín
 | `GET /api/admin/payment-exceptions` | Danh sách tiền vào không cộng được Ví + báo lỗi giao dịch, trạng thái mở/đã xử lý | ADM-05 |
 | `POST /api/admin/users/{id}/wallet-refund` | Hoàn Ví (số tiền, lý do, liên kết ngoại lệ), audit | ADM-05 |
 | `GET /api/admin/system-health` | Tín hiệu mới: `paymentExceptions`, `paymentDisputes`, `aiRoutesMissing`, `aiAuthFailing`, `aiFallback24h`; bỏ `pendingPackages` | ADM-06 |
-| `GET /api/admin/system-stats` | `weeks[]` thêm `topupsVnd`, `packagesVnd`, `storageBytes` để vẽ sparkline | ADM-06 |
+| `GET /api/admin/system-stats` | Gỡ `weeks[]`, `planSales` và tham số `start`/`end` (không màn nào còn dùng); giữ `forecasts`. Lượt mua theo gói 30 ngày ở màn Gói lấy từ sổ giao dịch (ADM-04) | ADM-13 |
 | `GET /api/admin/users/{id}` | Thêm ví: số dư, 10 giao dịch gần nhất | ADM-06 |
 | `GET /api/admin/studio-revenue?month=` | Doanh thu mở khoá theo Studio trong tháng; tổng khớp sổ giao dịch | ADM-15 |
 
@@ -163,15 +159,15 @@ Backlog: ADM-01..14 = TASK-76.1..76.14 · ADM-15 = TASK-76.16 · ADM-16 = TASK-7
 | ADM-03 | BE | Gỡ từ cấm ảnh AI | ADM-01 |
 | ADM-04 | BE | Sổ giao dịch nền tảng mọi loại + tóm tắt kỳ | ADM-02 |
 | ADM-05 | BE | Lưu ngoại lệ tiền vào + API hoàn Ví | ADM-02 |
-| ADM-06 | BE | Tín hiệu mới, tuần có tiền, Ví trong chi tiết người dùng | ADM-05 |
+| ADM-06 | BE | Tín hiệu mới, Ví trong chi tiết người dùng | ADM-05 |
 | ADM-07 | FE | Route `/admin/*`, menu 6 nhóm, chuyển hướng `?tab=` | — |
-| ADM-08 | FE | Primitive `Sparkline` (#098), `StorageMeter` (#472), `ConfirmDialog.confirmText` (#269); chỉnh biểu đồ có sẵn theo §4 | — |
+| ADM-08 | FE | Primitive `StorageMeter` (#472), `ConfirmDialog.confirmText` (#269); chỉnh biểu đồ có sẵn theo §4 | — |
 | ADM-09 | FE | Người dùng: danh sách + chi tiết | ADM-06, ADM-07, ADM-08 |
 | ADM-10 | FE | Studio: danh sách + chi tiết, một form hạn mức; yêu cầu tăng hạn mức | ADM-07, ADM-08 |
 | ADM-11 | FE | Giao dịch + Cần xử lý + hoàn Ví | ADM-04, ADM-05, ADM-07 |
 | ADM-12 | FE | Gói Studio; gỡ đơn giá lẻ ở Admin và mua lẻ ở Producer | ADM-02, ADM-07 |
-| ADM-13 | FE | Dashboard §6 | ADM-04, ADM-06, ADM-08 |
-| ADM-14 | FE | AI, Hệ thống, Giám sát vào route mới; tín hiệu mới; sửa i18n `OperationsInsights` | ADM-06, ADM-07 |
+| ADM-13 | FE+BE | Dashboard §6; gỡ `OperationsInsights` và `weeks[]` của system-stats | ADM-04, ADM-06, ADM-08 |
+| ADM-14 | FE | AI, Hệ thống, Giám sát vào route mới; tín hiệu mới | ADM-06, ADM-07 |
 | ADM-15 | BE+FE | Doanh thu theo Studio, chỉ đọc, xuất CSV | ADM-04, ADM-07, ADM-08 |
 | ADM-16 | QA | Kiểm tra cuối: test module payments/admin, i18n, `ui:check`, ảnh 1440/390 sáng/tối | ADM-09..15 |
 
@@ -189,3 +185,4 @@ Thứ tự: ADM-01 → (BE ADM-02..06) song song với (FE ADM-07, 08) → FE AD
 |---|---|
 | 2026-12-10 | Lập plan từ khảo sát Admin; Kiên chốt Q1–Q5, Q7 |
 | 2026-12-10 | Kiên chốt Q6 = B; ADM-15 thành TASK-76.16 |
+| 2026-12-10 | Kiên bỏ phần 8 tuần: dashboard không còn đường xu hướng và sparkline; bỏ primitive `Sparkline` (#098); gỡ `weeks[]` khỏi system-stats ở ADM-13. Không thêm biểu đồ cho duyệt tăng hạn mức |
