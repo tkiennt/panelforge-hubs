@@ -6,7 +6,7 @@
 >
 > **Lập ngày:** 2026-12-10.
 > **Đo trên:** BE `PanelForge_FA26SE251` `trungkien` `4948662b` · FE `panelforge-fe` `trungkien` `97889265`.
-> **Trạng thái:** Kiên chốt Q1–Q5, Q7 (§2) ngày 2026-12-10. **Q6 (Q57(4)) chờ chốt.** Chưa code. Backlog: TASK-76 (xem §9).
+> **Trạng thái:** Kiên chốt Q1–Q7 (§2) ngày 2026-12-10. Chưa code. Backlog: TASK-76 (xem §9).
 
 ---
 
@@ -30,7 +30,7 @@ Mục tiêu: **Admin chỉ làm cấu hình, quyết định theo ca và xử l�
 | Q3 | D12 bán lẻ theo đơn giá | Chỉ bán gói mua thêm | Gỡ `studio-resources/price`, `POST /wallet/studio-resources`, `StudioResourcePriceCard`, khối mua lẻ ở `StudioResourcesView` |
 | Q4 | L16 từ cấm ảnh AI | Bỏ | Gỡ code đọc/ghi `ImageBlockedTerms`; cột DB giữ, xoá ở task dọn DB |
 | Q5 | Đơn nạp Ví SePay không khớp | SePay khoá cứng nội dung chuyển khoản | Không có nút duyệt tay nạp Ví. Thay bằng: lưu ca "tiền vào không cộng được Ví" + hoàn Ví |
-| Q6 | Q57(4) tiền mở khoá thuộc Studio nằm ở tài khoản nền tảng | **Chờ chốt.** A bỏ qua · B màn doanh thu theo Studio chỉ đọc (đề xuất) · C sổ chi trả | ADM-15 để Draft |
+| Q6 | Q57(4) tiền mở khoá thuộc Studio nằm ở tài khoản nền tảng | B: màn doanh thu theo Studio chỉ đọc, xuất CSV; không làm sổ chi trả | ADM-15 |
 | Q7 | Dùng skill | Hallmark cho biểu đồ, Lucian cho phần tử | §4, §5 |
 
 ## 3. Tự động và thủ công
@@ -116,7 +116,7 @@ Thứ tự trên xuống, khung 1600px, lưới 12 cột:
 | | Yêu cầu tăng hạn mức | `/admin/quota-requests` |
 | Kinh doanh | Gói Studio | `/admin/plans` |
 | | Giao dịch | `/admin/transactions` |
-| | Doanh thu Studio (Q6 = B) | `/admin/studio-revenue` |
+| | Doanh thu Studio | `/admin/studio-revenue` |
 | | Tài khoản ngân hàng | `/admin/bank-account` |
 | AI | API · Tuyến và dự phòng · Báo cáo | `/admin/ai/providers`, `/admin/ai/routes`, `/admin/ai/usage` |
 | Hệ thống | Email · Chính sách mặc định · Lưu trữ R2 | `/admin/email`, `/admin/policies`, `/admin/storage` |
@@ -131,7 +131,7 @@ Mọi màn: `PageHeader` (tiêu đề + 1 câu + hành động chính) → thanh
 **7.5 Yêu cầu tăng hạn mức.** Tab Chờ / Đã xử lý; duyệt (mức cấp + ghi chú), từ chối (ghi chú).
 **7.6 Gói Studio.** Hai bảng: Gói mở Studio, Gói mua thêm (giá, số Studio, GB, token, đã bán, hiện/ẩn); `HBarList` lượt mua theo gói 30 ngày. Tạo/sửa trong `Modal`; loại không đổi sau khi tạo.
 **7.7 Giao dịch.** Ô số kỳ: Nạp Ví, Bán gói, Mở khoá chương; `StackedBarChart` cơ cấu; `StatLineChart` tiền theo ngày. Lọc: loại, trạng thái, kỳ, mã đơn/email. Bảng: mã đơn, người, loại, số tiền, trạng thái, thời điểm. Tab **Cần xử lý**: tiền vào không cộng được Ví (trả hai lần, sai tài khoản, thiếu tiền) + báo lỗi giao dịch; hành động Hoàn vào Ví (ghi lý do, audit) / Đánh dấu đã xử lý.
-**7.8 Doanh thu Studio (Q6 = B).** Chọn tháng; `DataTable`: Studio, lượt mở khoá, doanh thu, theo ngôn ngữ ấn bản, thanh trong ô; xuất CSV.
+**7.8 Doanh thu Studio.** Chọn tháng; `DataTable`: Studio, lượt mở khoá, doanh thu, theo ngôn ngữ ấn bản, thanh trong ô; xuất CSV.
 **7.9 Tài khoản ngân hàng.** Giữ `PaymentSettings`.
 **7.10 AI.** Giữ 3 view (plan 24). Tuyến: băng cảnh báo khi một chức năng chưa có tuyến. Báo cáo: 3 đường nhỏ theo §4.1, ô chi phí USD.
 **7.11 Hệ thống.** Email = cài đặt + mẫu; Chính sách mặc định = hạn mức mặc định + giới hạn upload + phiên mặc định; Lưu trữ = đối soát R2, xoá mồ côi (xác nhận gõ chữ).
@@ -150,11 +150,11 @@ Bỏ: tab `session-policy` riêng (thành khối trong chi tiết Studio + chín
 | `GET /api/admin/system-health` | Tín hiệu mới: `paymentExceptions`, `paymentDisputes`, `aiRoutesMissing`, `aiAuthFailing`, `aiFallback24h`; bỏ `pendingPackages` | ADM-06 |
 | `GET /api/admin/system-stats` | `weeks[]` thêm `topupsVnd`, `packagesVnd`, `storageBytes` để vẽ sparkline | ADM-06 |
 | `GET /api/admin/users/{id}` | Thêm ví: số dư, 10 giao dịch gần nhất | ADM-06 |
-| `GET /api/admin/studio-revenue?month=` | Q6 = B | ADM-15 |
+| `GET /api/admin/studio-revenue?month=` | Doanh thu mở khoá theo Studio trong tháng; tổng khớp sổ giao dịch | ADM-15 |
 
 ## 9. Task (`ADM-xx` ↔ backlog TASK-76)
 
-Backlog: ADM-01..14 = TASK-76.1..76.14 · ADM-15 = DRAFT-9 (chờ Q6) · ADM-16 = TASK-76.15.
+Backlog: ADM-01..14 = TASK-76.1..76.14 · ADM-15 = TASK-76.16 · ADM-16 = TASK-76.15.
 
 | Mã | Vai | Việc | Phụ thuộc |
 |---|---|---|---|
@@ -172,8 +172,8 @@ Backlog: ADM-01..14 = TASK-76.1..76.14 · ADM-15 = DRAFT-9 (chờ Q6) · ADM-16 
 | ADM-12 | FE | Gói Studio; gỡ đơn giá lẻ ở Admin và mua lẻ ở Producer | ADM-02, ADM-07 |
 | ADM-13 | FE | Dashboard §6 | ADM-04, ADM-06, ADM-08 |
 | ADM-14 | FE | AI, Hệ thống, Giám sát vào route mới; tín hiệu mới; sửa i18n `OperationsInsights` | ADM-06, ADM-07 |
-| ADM-15 | BE+FE | Doanh thu theo Studio (Draft, chờ Q6) | ADM-07 |
-| ADM-16 | QA | Kiểm tra cuối: test module payments/admin, i18n, `ui:check`, ảnh 1440/390 sáng/tối | ADM-09..14 |
+| ADM-15 | BE+FE | Doanh thu theo Studio, chỉ đọc, xuất CSV | ADM-04, ADM-07, ADM-08 |
+| ADM-16 | QA | Kiểm tra cuối: test module payments/admin, i18n, `ui:check`, ảnh 1440/390 sáng/tối | ADM-09..15 |
 
 Thứ tự: ADM-01 → (BE ADM-02..06) song song với (FE ADM-07, 08) → FE ADM-09..14 → ADM-16. Có thể chạy 2 phiên (BE / FE) sau khi §8 ghi đủ hợp đồng. Commit cục bộ từng bước, không push.
 
@@ -188,3 +188,4 @@ Thứ tự: ADM-01 → (BE ADM-02..06) song song với (FE ADM-07, 08) → FE AD
 | Ngày | Việc |
 |---|---|
 | 2026-12-10 | Lập plan từ khảo sát Admin; Kiên chốt Q1–Q5, Q7 |
+| 2026-12-10 | Kiên chốt Q6 = B; ADM-15 thành TASK-76.16 |
