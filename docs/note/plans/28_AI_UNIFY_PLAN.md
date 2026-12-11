@@ -3,7 +3,7 @@
 > **Nguồn:** Kiên yêu cầu 2026-12-11: người dùng và Admin chỉ thấy một khái niệm "AI". Khác biệt giữa viết lời, rút gọn thoại, dịch, gợi ý SFX là khác biệt về **tác vụ** (prompt, đầu vào, đầu ra), không phải về **loại AI**.
 > **Liên quan:** [24](24_AI_PROVIDER_CONFIG_PLAN.md) (`AIP`, tuyến chính + dự phòng), [11](11_TRANSLATION_PLAN.md) (`TRN`, dịch và sổ giữ chỗ), [10](10_PLATFORM_OPS_PLAN.md) (`OPS`, hạn mức token, lượt gọi, kho token D12).
 > **Đo trên:** BE `PanelForge_FA26SE251` `trungkien` `80a78f1c` · FE `panelforge-fe` `trungkien` `4bfb26e6`. Chỉ đọc mã, chưa đo DB (MCP postgres không kết nối được).
-> **Trạng thái:** Kiên chốt 2026-12-11 (§6). Đang làm trong worktree `panelforge-agent-aiu`.
+> **Trạng thái:** Kiên chốt 2026-12-11 (§6). AIU-01..10 đã merge `trungkien` 2026-12-11; AIU-05b, 11–13 chưa làm.
 > **Plan song song:** [28_AI_UNIFIED_PLAN.md](28_AI_UNIFIED_PLAN.md) (phiên ai-merge-audit) đo cùng hiện trạng và thêm lỗi E1–E7. Kiên chốt ở plan này; E1–E3, E5, E7 được giải quyết bởi các đợt dưới, E4 hết ý nghĩa khi dịch dùng kho token chung, E6 nằm trong AIU-05.
 
 ---
@@ -114,6 +114,7 @@ Thứ tự: AIU-01 → 02 → 03 (BE một nhánh) song song với AIU-05/06/07 
 
 | Ngày | Việc |
 |---|---|
+| 2026-12-11 | Merge vào `trungkien` (không push). BE merge `feature/aiu-be` (17b3cafa, c1ba706b), build xanh. FE merge `feature/aiu-fe` (agy 91cc28a9 + 3904144f sửa prettier, test nhãn token), merge 5c690580: typecheck, i18n:check xanh, vitest admin/letterer/StudioSettings/StudioOverview/TopUp 154/154. Lỗi có sẵn không do đợt này: `ResourcesView.test.tsx` (6 test hỏng cả trên trungkien), BE `UnpublishedTranslationEdition_...`. Còn lại: AIU-05b, 11, 12, 13, sửa spec Q51(5) + plan 24 §7, TASK-81 |
 | 2026-12-11 | Kiên chốt thêm (qua phiên ai-merge-audit): Q4 một công tắc AI chung; Q5 cho phép bỏ dữ liệu dịch cũ bằng migration (AIU-12, báo trước khi chạy); Q6 gỡ `letterer.translate` (đã làm trong `17b3cafa`); Q7 hạn mức chỉ còn "AI"; Q8 Producer bật/tắt AI cho từng Series (AIU-11, thay việc chỉ xoá cài đặt dịch ở AIU-10); Q9 kỳ tháng theo giờ VN (AIU-13). Mức 3: token gói dùng cho cả dịch, bỏ Q51(5) — cần sửa spec Q51(5) và plan 24 §7. Main giao AIU-05b |
 | 2026-12-11 | BE xong AIU-01..03, 09, 10 trên `feature/aiu-be` (`17b3cafa`, `c1ba706b`): dịch/SFX là tác vụ `translation.batch`/`translation.sfx` của `PanelForge.AI`, đi qua `CopilotGate` (E1–E3 hết). Test lọc AI/quota/dịch 613/614; lỗi còn lại `UnpublishedTranslationEdition_...` hỏng ở `CreateTopup`, nghi có sẵn. FE AIU-05..07 đang giao agy. Chưa merge |
 | 2026-12-11 | Kiên chốt Q1–Q6 (§6): logic mới không giữ dữ liệu cũ, kho token chung, dịch vào AI service ngay, ảnh ngoài phạm vi, xoá cài đặt dịch theo Series. Thêm đợt AIU-10 |
