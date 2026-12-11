@@ -1,0 +1,113 @@
+# 28 · GỘP "AI CHỮ" VÀ "AI DỊCH" THÀNH MỘT "AI" (`AIU`)
+
+> **Nguồn:** Kiên yêu cầu 2026-12-11: người dùng và Admin chỉ thấy một khái niệm "AI". Khác biệt giữa viết lời, rút gọn thoại, dịch, gợi ý SFX là khác biệt về **tác vụ** (prompt, đầu vào, đầu ra), không phải về **loại AI**.
+> **Liên quan:** [24](24_AI_PROVIDER_CONFIG_PLAN.md) (`AIP`, tuyến chính + dự phòng), [11](11_TRANSLATION_PLAN.md) (`TRN`, dịch và sổ giữ chỗ), [10](10_PLATFORM_OPS_PLAN.md) (`OPS`, hạn mức token, lượt gọi, kho token D12).
+> **Đo trên:** BE `PanelForge_FA26SE251` `trungkien` `80a78f1c` · FE `panelforge-fe` `trungkien` `4bfb26e6`. Chỉ đọc mã, chưa đo DB (MCP postgres không kết nối được).
+> **Trạng thái:** Đề xuất, chờ Kiên chốt §6. Chưa code.
+
+---
+
+## 1. Hiện trạng: hai loại AI tách nhau ở 6 tầng
+
+"AI chữ" trong mã là `AiCapability.Text`: mọi agent chữ (Writer, Continuity, Storyboard, Editor, Letterer rút gọn thoại, Producer, Publisher, Copilot, kiểm tra nhất quán). "AI dịch" là `AiCapability.Translation`: dịch lô thoại ở ấn bản ngôn ngữ và gợi ý SFX. Ảnh (`AiCapability.Image`) là loại thứ ba, giao diện đang ẩn (`AI_IMAGE_UI_ENABLED`, nhánh `feature/ai-image`), ngoài phạm vi plan này.
+
+| Tầng | AI chữ (`Text`) | AI dịch (`Translation`) | Dùng chung? |
+|---|---|---|---|
+| **Tên / enum** | `AiCapability.Text = 1` | `AiCapability.Translation = 3` (`Domain/Enums/AiCapability.cs`) | Khác giá trị, cùng enum |
+| **Tuyến API** | Dòng `ai_routes` capability `Text` | Dòng `ai_routes` capability `Translation` | Cùng bảng, cùng bảng API `ai_provider_credentials`, cùng điều kiện (Gemini/OpenAI, có `TextModel`). Hai dòng có thể trỏ hai API khác nhau |
+| **Công tắc Admin** | `ai_routes.is_enabled` dòng Text → "Admin đã tắt AI chữ." | Dòng Translation → "Admin đã tắt dịch AI." (`AiRoutes.DisabledMessage`) | Hai công tắc riêng |
+| **Đường gọi model** | BE → service `PanelForge.AI` (Gateway, Agents, Prompts) qua `RunWorkflowCommand`, `CopilotGate`; AI service tự chuyển dự phòng | BE gọi thẳng HTTP Gemini/OpenAI trong `Infrastructure/ExternalServices/Translation/StructuredTranslationProviders.cs` (253 dòng), chuyển dự phòng ở `TranslationOrchestrator` | Khác hẳn. Hai bộ prompt, hai bộ retry/timeout |
+| **Hạn mức** | Kho token của chủ Studio (`StudioResourcePool`, D12) + `monthly_request_quota`, `requests_per_minute_limit` ở `workspace_ai_configs`; giữ chỗ `TryStartRequest` | `workspace_ai_configs.monthly_translation_token_quota` / `monthly_translation_character_quota` (null/0 = không giới hạn); giữ chỗ theo `requestId + attempt` ở `TranslationUsageLedger` | Khác hẳn. Gói token bán cho người dùng ghi rõ "AI dịch không tính vào gói" (`admin.json` 1071) |
+| **Sổ dùng / báo cáo** | `ai_usage_records` (Feature, token, `capability`, `is_fallback`) → `GetAiUsageReport`, tab Báo cáo | `translation_usage_entries` (provider, meter, ký tự, token, `is_fallback`) → `GetSystemStats`, `OperationsInsights` ("Ký tự dịch tính phí", "Token dịch tính phí") | Khác bảng. Tab Báo cáo AI không có số dịch |
+| **Cảnh báo key** | `AiAlerts.PrimaryRejectedAsync(Text)` | `AiAlerts.PrimaryRejectedAsync(Translation)` | Cùng hàm, khác tuyến → có thể báo 2 lần cho cùng 1 API |
+| **Bật theo Series** | Không có (AI chữ luôn dùng được nếu tuyến bật) | `TranslationSettings.Strategy` Manual/Ai + `UseBibleContext` ở Cài đặt Series | Chỉ dịch có |
+| **Nhãn UI** | Admin: hàng "Chữ" / "Text" ở tab Tuyến; Studio: "Chữ" (`workspace.json` 2156); gói: "token AI kịch bản" | Admin: hàng "Dịch"; Producer: "tuyến Dịch", "AI dịch", hạn mức "ký tự dịch", "token dịch"; Letterer: "Gợi ý dịch AI", "Dịch AI chưa sẵn sàng" | Hai bộ nhãn |
+
+Số chỗ chạm (đọc mã): BE 20 file nguồn + 9 file test nhắc `AiCapability.Translation` / `TranslationTokens` / `TranslationCharacters` / `TranslationUsageEntry`. FE 15 file nguồn + 4 file test nhắc capability `'Translation'` hoặc đồng hồ dịch. Locale: `admin.json` (`aiConfig.routes.capability.*`, `resources.characterQuota|tokenQuota`, gói), `production.json` (`producerTranslation.*`, lỗi dịch ở bàn chữ), `workspace.json` (Studio AI, chip dùng), `shared.json`.
+
+### 1.1. Đã chung sẵn
+
+- Một bảng API, một màn API, một quy tắc chọn API (`AiRoutes.Supports`): Text và Translation đều chỉ cần Gemini/OpenAI có model chữ.
+- Một mã lỗi: `AI_NOT_CONFIGURED`, `AI_DISABLED`, `AI_PROVIDERS_UNAVAILABLE`.
+- Một quy tắc dự phòng (plan 24 §4): API chính có dự phòng thì không retry, sang dự phòng ngay.
+
+---
+
+## 2. Thiết kế đích
+
+**Một "AI" = một tuyến chữ, một công tắc, một hạn mức, một sổ báo cáo.** Tác vụ (viết, rút gọn thoại, dịch, gợi ý SFX, metadata...) chỉ là nhãn `Feature` trên sổ và là prompt riêng.
+
+| Tầng | Đích |
+|---|---|
+| Tuyến | Một dòng `Text` (đổi nhãn hiển thị thành "AI"). `TranslationOrchestrator` đọc tuyến `Text`. Dòng `Translation` thôi đọc. Ảnh giữ tuyến riêng vì cần model ảnh, chỉ hiện khi bật giao diện ảnh, gọi là "AI · ảnh" (xem Q4) |
+| Công tắc | Một công tắc "AI" của Admin. Tắt là mọi tác vụ chữ và dịch trả `AI_DISABLED` cùng câu "Admin đã tắt AI." |
+| Hạn mức | Dịch tiêu token từ cùng kho token và cùng giới hạn lượt/tháng, lượt/phút như mọi tác vụ AI. Bỏ hạn mức token dịch và ký tự dịch riêng |
+| Sổ | Mỗi lượt dịch/SFX ghi thêm một dòng `ai_usage_records` (`Feature = "translation"` / `"sfx-hint"`, `capability = Text`). `translation_usage_entries` giữ vai trò sổ giữ chỗ chống trùng `requestId + attempt` (không phải sổ báo cáo) |
+| Báo cáo | Tab Báo cáo AI có thêm dòng tác vụ Dịch, SFX. Bỏ hai thẻ "Ký tự / Token dịch tính phí" riêng ở `OperationsInsights` (gộp vào token AI) |
+| Bật theo Series | Giữ lựa chọn Thủ công / AI ở Cài đặt Series nhưng là **tác vụ**: "Dùng AI gợi ý bản dịch". Khoá khi AI tắt hoặc chưa đặt tuyến |
+| Đường gọi | Giữ nguyên ở đợt này: dịch vẫn gọi thẳng HTTP, chỉ đổi nguồn tuyến, hạn mức, sổ. Chuyển dịch vào `PanelForge.AI` là đợt tuỳ chọn (Q3) |
+| Nhãn UI | Không còn chữ "AI chữ", "AI dịch", "tuyến Chữ", "tuyến Dịch", "token dịch", "token AI kịch bản". Dùng "AI", "token AI"; tác vụ ghi rõ ở nút: "Gợi ý bản dịch", "Rút gọn thoại" |
+
+---
+
+## 3. Ảnh hưởng
+
+| Mục | Ảnh hưởng |
+|---|---|
+| **Dữ liệu DB** | Không đổi schema bắt buộc. `ai_routes` dòng `Translation` thôi đọc; `workspace_ai_configs.monthly_translation_*_quota` thôi đọc (giữ cột, như cách plan 24 giữ cột cũ). `translation_usage_entries` giữ. Enum giữ số cũ (`AiCapability.Translation = 3`, `QuotaResourceType.TranslationCharacters = 5`, `TranslationTokens = 6`) để đọc lịch sử và yêu cầu tăng hạn mức cũ |
+| **Migration** | Một migration dữ liệu nhỏ, chỉ khi Kiên chọn (Q1): nếu dòng `Translation` trỏ API khác `Text` thì ghi audit và để Admin xem; nếu tuyến `Text` trống mà `Translation` có thì chép sang `Text`. Không xoá dòng. Yêu cầu tăng hạn mức dịch đang chờ (`QuotaIncreaseRequestStatus.Pending`, loại 5/6) chuyển `Rejected` kèm lý do hay để nguyên (Q2) |
+| **API contract** | `GET/PUT admin/ai-routes`: trả 1 dòng `Text` (+ `Image` khi bật). `PUT` capability `Translation` → 400. DTO hạn mức (`QuotaDtos.TranslationCharacters/TranslationTokens`, `MonthlyTranslation*Quota`, `AdminDetailDtos.*TranslationCharacters`) bỏ khỏi phản hồi (FE và BE cùng merge, không có client ngoài) |
+| **Màn Admin** | Tab Tuyến còn 1 hàng "AI" (+ "Ảnh" khi bật). Tóm tắt "Đã đặt tuyến: x / 2" thành 1 trạng thái. Màn Tài nguyên bỏ 2 ô hạn mức dịch. Tab Báo cáo có dòng Dịch/SFX. Mô tả gói bỏ câu "AI dịch không tính vào gói" |
+| **Màn Producer / Studio** | `ProducerTranslationQuota`, chip "Dịch" ở `StudioUsageChips` bỏ; lượt dịch hiện trong chip token AI chung. Cài đặt Series: chữ "tuyến Dịch" → "AI" |
+| **Bàn chữ / chế độ dịch** | Chỉ đổi câu lỗi: "Admin chưa đặt API cho AI", "Studio đã hết token AI tháng này" (dịch giờ có thể hết token chung, trước đây không) |
+| **Hành vi người dùng** | Dịch tiêu token của kho chung → Studio dịch nhiều có thể làm cạn token cho Writer. Đây là đổi ý nghĩa sản phẩm, cần Kiên chốt (Q2) |
+
+---
+
+## 4. Các đợt
+
+| ID | Repo | Việc | Phụ thuộc |
+|---|---|---|---|
+| AIU-01 | BE | `TranslationOrchestrator` và `AiAlerts` dùng tuyến `Text`. `AiRoutes.DisabledMessage` một câu "Admin đã tắt AI." `Describe` bỏ "Dịch". `GetAiRoutes` chỉ trả `Text` (+ `Image`), thống kê dự phòng gộp cả `translation_usage_entries`. `UpdateAiRoute`/`SetAiRouteEnabled` từ chối `Translation` | — |
+| AIU-02 | BE | Hạn mức: `TranslationUsageLedger.ReserveAsync` giữ chỗ token qua cùng kho token và cùng giới hạn lượt (`TryStartRequest` / kho `StudioResourcePool`), bỏ đọc `MonthlyTranslation*Quota`. Hết token → mã hạn mức chung của AI. Quyết toán trả lại phần giữ thừa như `SettleReservedTokens` | AIU-01 |
+| AIU-03 | BE | Sổ: lượt dịch/SFX đã quyết toán ghi `AiUsageRecord` (`Feature` "translation"/"sfx-hint", `Capability.Text`, `CredentialId`, `IsFallback`). `GetAiUsageReport` tự có dòng dịch. `GetSystemStats`, `GetAdminResources`, `GetAdminUserDetail`, `UpdateWorkspaceResources`, `ApproveQuotaIncreaseRequest`, `QuotaLabels` bỏ hai đơn vị dịch | AIU-02 |
+| AIU-04 | DB | (Nếu Q1 chọn) migration dữ liệu: chép `Translation` → `Text` khi `Text` trống, ghi audit khi hai tuyến khác API; xử lý yêu cầu tăng hạn mức dịch đang chờ theo Q2. Không xoá cột, không xoá dòng. **Hỏi Kiên trước khi chạy** | AIU-01 |
+| AIU-05 | FE | Admin: `AiRoutesPanel`, `AIConfigurationView` bỏ `'Translation'` khỏi danh sách tuyến; type `AiCapability` còn `'Text' | 'Image'`. Màn Tài nguyên, `OperationsInsights`, mô tả gói bỏ phần dịch riêng | AIU-01, AIU-03 |
+| AIU-06 | FE | Producer/Studio: bỏ `ProducerTranslationQuota`, chip dịch ở `StudioUsageChips`, đồng hồ dịch trong `quota.service.ts`/`workspace.service.ts`. Cài đặt Series và chế độ dịch (`LettererTranslationMode`, `TranslationDeskView`, `LetteringScriptPanel`) đổi câu lỗi/nhãn | AIU-02 |
+| AIU-07 | FE | Locale vi/en: thay mọi "AI chữ", "AI dịch", "tuyến Chữ/Dịch", "token dịch", "ký tự dịch", "token AI kịch bản" bằng "AI", "token AI"; nhãn tác vụ ở nút. `npm run i18n:check` | AIU-05, AIU-06 |
+| AIU-08 | QA | BE: `run_module_tests.ps1 -Module ai` (gồm translation, AiConfig). FE: test của `ai-config/`, `studio-overview/`, `producer/components/`, `language-edition/`, `letterer/`. Typecheck | AIU-01..07 |
+| AIU-09 | BE (tuỳ chọn, Q3) | Chuyển dịch và SFX vào `PanelForge.AI` thành tác vụ `Translate`, `SfxHint` (prompt ở `Prompts/`), bỏ `StructuredTranslationProviders`. Một đường gọi model, một cơ chế dự phòng | AIU-08 |
+
+Thứ tự: AIU-01 → 02 → 03 (BE một nhánh) song song với AIU-05/06/07 sau khi chốt DTO; AIU-04 chỉ chạy khi được duyệt; AIU-08 trước merge. AIU-05..07 đơn giản, giao agy theo `scripts/agy/Start-AgyTask.ps1`; AIU-01..03 Claude làm.
+
+---
+
+## 5. Rủi ro
+
+| Rủi ro | Giảm |
+|---|---|
+| Deploy đang đặt tuyến Dịch khác API tuyến Chữ → sau gộp dịch đổi API | AIU-04 ghi audit; kiểm DB deploy trước merge |
+| Dịch ăn token kho chung, Writer hết token giữa tháng | Q2: có thể giữ giới hạn token riêng cho tác vụ dịch như "trần tác vụ" (không phải loại AI riêng) |
+| Ước token giữ chỗ dịch hiện tính theo provider (`ReserveUnits`), khác ước của AI service | Dùng chung một hàm ước; trả thừa khi quyết toán |
+| Báo cáo tháng hiện tại lẫn số cũ (dịch tháng này trước gộp nằm ở `translation_usage_entries`) | Báo cáo tháng gộp đọc thêm sổ dịch cho các dòng trước ngày gộp, hoặc chấp nhận lệch 1 tháng (Q5) |
+
+---
+
+## 6. Câu hỏi chờ Kiên chốt
+
+| # | Câu hỏi | Đề xuất |
+|---|---|---|
+| Q1 | Tuyến hiện có của Dịch xử lý thế nào khi gộp? | **Bỏ đọc, không xoá.** Migration nhỏ chép sang `Text` chỉ khi `Text` trống; khác API thì ghi audit để Admin xem lại |
+| Q2 | Dịch tiêu token của kho chung (mất hạn mức dịch riêng)? Yêu cầu tăng hạn mức dịch đang chờ? | **Có, tiêu kho chung.** Không giữ trần riêng. Yêu cầu đang chờ chuyển `Rejected` với lý do "Hạn mức dịch đã gộp vào token AI" |
+| Q3 | Có chuyển đường gọi dịch vào service `PanelForge.AI` (AIU-09) không? | **Có, nhưng đợt sau.** Đợt này chỉ gộp cấu hình, hạn mức, sổ, nhãn |
+| Q4 | Ảnh có gộp vào "AI" không? | **Giữ tuyến Ảnh riêng** (cần model ảnh), chỉ hiện khi bật giao diện ảnh, gọi "AI · ảnh". Công tắc AI chung tắt cả ảnh |
+| Q5 | Báo cáo tháng chuyển tiếp | Đọc thêm `translation_usage_entries` cho tháng gộp, sau đó chỉ đọc `ai_usage_records` |
+| Q6 | Cài đặt Series "Thủ công / AI" cho dịch còn giữ? | **Giữ**, đổi nhãn thành tác vụ "Dùng AI gợi ý bản dịch" |
+
+---
+
+## 7. Changelog
+
+| Ngày | Việc |
+|---|---|
+| 2026-12-11 | Lập plan sau khi đọc mã BE/FE: AI chữ và AI dịch tách ở tuyến, công tắc, đường gọi model, hạn mức, sổ, nhãn. Đề xuất 9 đợt AIU-01..09, Q1–Q6 chờ chốt |
