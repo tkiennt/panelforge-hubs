@@ -6,7 +6,7 @@
 | Nguyên tắc | **Ít, nhanh, đủ**: một chương chạy xuyên CF1 → CF5, chỉ 2 tấm ảnh. Mỗi cổng (Gate) cho hội đồng thấy một lần bị chặn và một lần qua. Mọi phần phải chờ đều dựng sẵn |
 | Đối chiếu code | BE `PanelForge_FA26SE251` `trungkien` `4a48a9c2`, FE `panelforge-fe` `trungkien` `7c5bf999`, ngày 2026-12-12. Chỉ đọc code, chưa chạy thử trên môi trường thật |
 | Spec gốc | [Master Spec V2.6](../V2.6/PANELFORGE_MASTER_SPECIFICATION_V2_6.md) Module 1–5, bảng BR §IV |
-| Thay cho | Phần "chạy demo" của [CORE_FLOWS_DEMO_SCRIPT.md](CORE_FLOWS_DEMO_SCRIPT.md). File cũ vẫn dùng được cho mục "Không nói" và bảng giới hạn §8 |
+| Kịch bản sân khấu | [CORE_FLOWS_DEMO_SCRIPT.md](CORE_FLOWS_DEMO_SCRIPT.md) (viết lại 2026-12-12): lời nói, nút bấm, cách đi tiếp khi lỗi cho từng bước của §3 |
 | Dữ liệu | Khớp với [plan 29 – seed dashboard](../note/plans/29_DEMO_DASHBOARD_SEED_PLAN.md) (`DSD`). Xem §2.4 |
 
 Mật khẩu không ghi trong tài liệu này. Email `*@panelforge.com` là tài khoản do `DevUserSeeder` tạo. Email dạng `demo.*@<hộp thư nhóm>` là tài khoản nhóm tự đăng ký trước buổi; thay `<hộp thư nhóm>` bằng hộp thư nhận được mail xác minh.
@@ -46,7 +46,7 @@ Mục tiêu **25 phút** cho bản đầy đủ, cộng 5 phút dự phòng sự
 ### 2.1. Môi trường
 
 - Demo trên **bản test `:8443`** (Kiên chốt 2026-12-12, §6 Q1). Lý do:
-  - bản test bật `Seed__Demo: "true"` (`deploy/staging/docker-compose.yml:123`), nên đã có tài khoản theo vai, KomaForge Studio và các truyện mẫu;
+  - bản test đã có sẵn tài khoản theo vai, KomaForge Studio và 6 truyện mẫu. Kiểm tra DB ngày 2026-12-12: 9 tài khoản `*@panelforge.com` (kể cả `admin@`), 1 Studio, 6 Series, 27 chương. File compose trên VM hiện đặt `Seed__Demo: "false"`, nên seeder demo không chạy lại; phần còn thiếu phải dựng theo §2.4;
   - bản main `:443` không seed demo, không có tài khoản theo vai;
   - DB của bản test (`postgres-dev`) tách khỏi DB production, nên thao tác demo không làm bẩn catalog thật. Plan 29 Q1 cũng đề xuất như vậy.
 - Một máy dự phòng chạy **local** (BE Development + FE `npm run dev`) với cùng seeder, dùng khi VM hoặc mạng có sự cố.
@@ -90,7 +90,7 @@ Vì sao Ông Ba chỉ được có một revision: manifest lúc gửi duyệt g
 | Ch.2 (dự phòng CF2/CF3) | `InProduction`, Pencil trang 1–2 đã duyệt; Ink và Letter đang mở | Nhảy vào nếu Gate 1 hoặc bước tải ảnh của Ch.1 hỏng |
 | Ch.3 (dự phòng CF5) | `InProduction`, mọi ô đã duyệt và đã xác nhận duyệt chương; lock-gate xanh | Nhảy vào nếu CF2/CF3 của Ch.1 kẹt |
 | Ch.4 (dự phòng Reader) | Đã phát hành: bản `vi` trả phí 5.000đ, 1 trang xem trước; bản `en` miễn phí | Nhảy vào nếu bước phát hành hỏng |
-| "Hải Đăng Cuối Bãi" ch.1 | Có sẵn từ `DemoProductionSeeder`: `InProduction`, còn CR mở ở Pencil trang 2 và Letter trang 1 | Cho thấy **Gate 3 bị chặn** mà không phải tạo CR trên sân khấu |
+| ~~"Hải Đăng Cuối Bãi" ch.1~~ | Không có trên `:8443` (kiểm tra DB 2026-12-12) | Ca **Gate 3 bị chặn** ở bước 5.1 dùng **Ch.2** thay vào: Ch.2 còn ô Ink/Letter chưa duyệt nên bảng kiểm đỏ |
 
 ### 2.4. Phần nào seed, phần nào làm tay
 
@@ -197,7 +197,7 @@ Test: `AppendOnlyHistoryGuardTests` (10), `ArtworkUploadTests` (48). Không nói
 
 | # | Vai | Màn | Thao tác | Hội đồng thấy | BR | Phút |
 |---|---|---|---|---|---|---|
-| 5.1 | PS | "Hải Đăng Cuối Bãi" ch.1 → `tab=postproduction` | Mở | Bảng kiểm Gate 3 đỏ: còn ô chưa duyệt, còn CR mở. Nút *Chốt chương* khoá sẵn | Gate 3, BR-12, BR-36(5) | 0,3 |
+| 5.1 | PS | Ch.2 → `tab=postproduction` | Mở | Bảng kiểm Gate 3 đỏ: còn ô chưa duyệt. Nút *Chốt chương* khoá sẵn | Gate 3, BR-12, BR-36(5) | 0,3 |
 | 5.2 | PS | Ch.1 → `tab=postproduction` | *Chốt chương* | Chương `ChapterApproved`, tranh khoá. `ChapterSnapshot` có `ManifestHash` (SHA-256 của manifest). Ấn bản `vi` tự `Approved` | **Gate 3**, BR-12, D5 | 0,5 |
 | 5.3 (rút) | PS | Cùng tab → *Link xem thử* | Tạo link cho email của PB, mở link trong cửa sổ ẩn danh | Trang `/review/invite/:token` phủ watermark chéo mang email người nhận | BR-09/16/17 | 0,7 |
 | 5.4 | PS | Cùng tab → *Bàn giao Publisher* | Bấm, rồi bấm lại | Lần 1: PB nhận thông báo. Lần 2: `409` "đã được bàn giao" | D1 | 0,3 |
@@ -222,7 +222,7 @@ Không nói:
 | 1.9–1.11 Gate 1 | Không chặn, hoặc không qua sau khi khoá Canon | Mở Ch.2 (đã `InProduction`), đi tiếp CF2 từ bước 2.5 | 1 phút |
 | 2.3 Tải ảnh, khung | Lỗi tải ảnh, khung vỡ | Mở Ch.2 (Pencil đã duyệt), làm Ink/Letter trên đó | 1 phút |
 | Thông báo realtime | Chuông không nhảy | F5 trang người nhận; thông báo đã nằm trong DB | 0,2 phút |
-| 3.4–3.5 Balloon Fit, khôi phục | Nút Duyệt chỉ báo lỗi dạng toast (§5, L-01), hoặc khôi phục lỗi | Bỏ qua, nói theo test `Approve_PageWithPendingBalloonCheck_IsConflict` | 0 |
+| 3.4–3.5 Balloon Fit, khôi phục | Nút Duyệt không khoá sẵn (L-01 đã sửa, cần `:8443` chạy bản mới), hoặc khôi phục lỗi | Bỏ qua, nói theo test `Approve_PageWithPendingBalloonCheck_IsConflict` | 0 |
 | 5.2 Chốt chương | Lock-gate không xanh | Mở Ch.3 (lock-gate xanh) | 1 phút |
 | 5.5 Ấn bản EN | Kẹt ở dịch hoặc duyệt | Bỏ ấn bản `en`, chỉ phát hành `vi` | 0 |
 | 5.6–5.7 Phát hành, mở khoá | Lỗi | Dùng Ch.4 đã phát hành | 0,5 phút |
