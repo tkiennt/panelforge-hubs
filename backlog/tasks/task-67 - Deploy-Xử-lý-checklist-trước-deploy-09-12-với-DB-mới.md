@@ -4,7 +4,7 @@ title: '[Deploy] Xử lý checklist trước deploy 09/12 với DB mới'
 status: To Do
 assignee: []
 created_date: '2026-12-09T03:31:08Z'
-updated_date: '2026-12-11T07:42:47Z'
+updated_date: '2026-12-11T08:14:45Z'
 labels:
   - deploy
   - be
@@ -133,4 +133,36 @@ Orchestrator ghi lúc tạm dừng 2026-12-11. Cux-seed bị ngắt giữa lư�
 - Danh sách migration ở §6 cần cập nhật. Thêm `AddSeriesAiEnabled`, `RemoveTranslationRouteAndQuota` (xoá dữ liệu dịch, xem TASK-81) và `AddChapterViewsViewedAtIndex` từ origin/dev.
 - Cổng FE do aih chạy, xem mục "Cổng FE 2026-12-11": typecheck và build production đạt; test module dừng giữa chừng ở auth. Worktree `panelforge-agent-fe-release-gate` vẫn giữ.
 - Lưu ý: worktree `panelforge-agent-sepay` (BE) còn file sửa chưa commit từ một làn cũ. Orchestrator không đụng tới.
+
+Ghi của Orchestrator ngày 2026-12-11, khi làm lại theo thứ tự chặn deploy:
+
+1. Audit phần gộp AI ở BE (`08a9c99c`): ĐẠT.
+   - Đã đọc 42 file thay đổi.
+   - Migration `AddSeriesAiEnabled`: thêm cột bool, mặc định true.
+   - Migration `RemoveTranslationRouteAndQuota`:
+     - DELETE và UPDATE trên cột varchar `capability` / `resource_type`. Kiểu cột khớp chuỗi trong SQL.
+     - `ai_usage_records` không có khoá unique theo capability, nên UPDATE không đụng ràng buộc.
+     - Có Down dựng lại bảng và cột. Dữ liệu đã xoá thì không lấy lại được.
+   - Build từ archive sạch: 0 lỗi.
+2. Kéo remote về `trungkien`: ĐÃ MERGE (fast-forward, không push).
+   - Kéo `trungkien` vào 2 nhánh sync, rồi fast-forward `trungkien` lên chúng.
+   - BE `8b94e4c3`: catalog ranking, migration `AddChapterViewsViewedAtIndex`. Snapshot gộp có cả index lẫn `ai_enabled`.
+   - FE `7b582c13`: 2 commit Bible của MinhTHB.
+   - Kiểm tra:
+     - BE build: 0 lỗi.
+     - Test BE lọc theo ai, quota, series, translation, catalog ranking, ratchet: 336/337. Ca đỏ `UnpublishedTranslationEdition_…` có sẵn từ trước.
+     - FE typecheck: sạch. Test Bible: 83/83.
+   - Hiện không còn commit nào trên origin/trungkien hay origin/dev mà `trungkien` chưa có.
+   - `Program.cs` (lệnh `seed-admin-demo` tạm) vẫn để ngoài commit.
+3. Test FE theo module auth, assignment, review, release, reader: đang chạy.
+
+Kết quả bước 3, chạy test FE trên `trungkien` `7b582c13` (đã gồm phần gộp AI và code kéo từ remote):
+- assignment: 364/364.
+- review: 307/307.
+- release: 55/55.
+- reader: 91/91.
+- auth: 166/174. Có 8 ca đỏ, đều là lỗi đã biết, không chặn deploy:
+  - `ResourcesView`: 6 ca, chờ Kiên quyết luồng duyệt tăng hạn mức.
+  - `PaymentSettings`: 1 ca, test cũ thiếu `MemoryRouter`.
+  - `EmailSettingsView`: 1 ca. Câu "1 thư lỗi trong 24 giờ" hiện 2 lần, ở dòng phụ đầu trang và ở badge, nên `getByText` tìm ra 2 chỗ. Lỗi do test cũ cộng một chỗ UI bị lặp, để sau deploy.
 <!-- SECTION:NOTES:END -->
