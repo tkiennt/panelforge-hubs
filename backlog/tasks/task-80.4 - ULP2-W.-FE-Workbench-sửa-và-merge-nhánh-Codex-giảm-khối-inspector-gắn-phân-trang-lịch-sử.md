@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-10T18:53:55Z'
+updated_date: '2026-12-11T04:22:58Z'
 labels:
   - ui-loop
   - workbench
@@ -37,3 +38,13 @@ Chưa làm:
 
 Worktree còn giữ: `panelforge-agent-ui-workbench` và `panelforge-agent-ui-workbench-cx`.
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Đã sửa 3 lỗi trong `LettererDeskShell`:
+- chip trạng thái chọn theo tone bad/warn thay vì so nhãn đã dịch;
+- bỏ regex cắt chuỗi `detail`;
+- trả lại nhãn "Của bạn" khi không có chip.
+Đã bỏ bảng mã số danh mục Bible mà Codex tự đoán, vì API trả enum dạng chuỗi. Merge vào FE trungkien ở `4bfb26e6`. tsc sạch, test letterer và writer/script 231/231 pass. Các mục "Chưa làm" vẫn còn nguyên.
+<!-- SECTION:NOTES:END -->
