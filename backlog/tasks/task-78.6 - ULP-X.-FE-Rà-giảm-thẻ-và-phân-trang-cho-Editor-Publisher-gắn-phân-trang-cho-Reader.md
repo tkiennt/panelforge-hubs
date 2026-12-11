@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-10T18:21:43Z'
-updated_date: '2026-12-11T06:59:42Z'
+updated_date: '2026-12-11T07:05:29Z'
 labels:
   - ui-loop
   - reader
@@ -43,4 +43,6 @@ Ngoài làn, giao cho Main:
 - Publisher: xem TASK-79.
 - Bảng giảm thẻ và bảng phân trang ở ui-loop-editor-publisher.md, mục Vòng 4.
 - Còn lại ngoài làn: `ChecksTab` và `ChapterAiMarksModal` vẫn ghi cứng locale; `ReviewView` chờ AIH.
+
+2026-12-11 phần Reader đã merge vào trungkien tại `2e96d9c3` (Codex `1cfd2181` cho chương series + catalog). Còn lại: Editor/Publisher, và API phân trang lịch sử Ví ở BE (đợt 2).
 <!-- SECTION:NOTES:END -->

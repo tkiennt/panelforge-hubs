@@ -3,9 +3,10 @@ id: TASK-80.3
 title: >-
   ULP2-C. [FE] Contributor: phân trang mục lục chương (client, nhảy tới trang
   chứa chương)
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-10T18:53:53Z'
+updated_date: '2026-12-11T07:05:04Z'
 labels:
   - ui-loop
   - contributor
@@ -29,3 +30,9 @@ Còn lại:
 - Mục lục chương ở màn Đọc bộ truyện đang lọc chương đã duyệt ở client và có link sâu `?chapterId=`. Phân trang phía server sẽ làm hỏng link tới chương nằm ở trang khác. Đề xuất (chờ Kiên chốt): dùng `useClientPagination`, và khi có `chapterId` thì tự nhảy tới trang chứa chương đó. Chi tiết ở báo cáo của làn, mục 3b.
 - BE `GET /api/me/work` chưa có phân trang. Chỉ cần làm khi một người có trên khoảng 200 việc.
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-11 (ui-workbench, chưa merge): mục lục trang đọc chia 20 chương/trang, tự nhảy tới trang chứa chương đang mở. Theo yêu cầu Kiên trong phiên: trang đọc chỉ hiện một chương mỗi lần, có nút Chương trước/sau ở cuối. Seed local [seed-ui] Mục lục dài (25 chương). Còn lại: ở 375 mục lục mở sẵn chiếm gần hết màn, nên thu mặc định dưới md.
+<!-- SECTION:NOTES:END -->

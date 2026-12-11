@@ -4,7 +4,7 @@ title: '[Deploy] Xử lý checklist trước deploy 09/12 với DB mới'
 status: To Do
 assignee: []
 created_date: '2026-12-09T03:31:08Z'
-updated_date: '2026-12-11T07:28:00Z'
+updated_date: '2026-12-11T07:32:36Z'
 labels:
   - deploy
   - be
@@ -56,4 +56,11 @@ Kiên (09/12) muốn deploy bản trungkien gồm tuyến AI chính/dự phòng 
 - Migration có xoá hoặc đổi dữ liệu: #52–#62 (xoá scenes, assignments/submissions/stage_progress, studio_bank_accounts, bảng cấu hình theo series…), `SplitAiImageAndShareTokenPool` đặt AI ảnh mọi Series về Off, `FixSeriesReleaseLanguages` ghi đè. Với DB mới thì vô hại.
 - Sắp có: TASK-81 (AIU-12) thêm migration xoá bảng và cột dịch, chưa merge. `origin/dev` có `AddChapterViewsViewedAtIndex` (chỉ index) và catalog ranking mà `trungkien` chưa có.
 - Build BE `trungkien` a2645973 từ archive sạch: 0 lỗi, 35 cảnh báo.
+
+Kiên chốt ngày 2026-12-11:
+- AC #2: không cho chạy thử migration trên DB tạm local.
+- TASK-81 (AIU) merge TRƯỚC deploy, nên bản deploy có thêm migration xoá bảng và cột dịch.
+- Kéo origin/dev (catalog ranking của MinhTHB, có index `AddChapterViewsViewedAtIndex`) và origin/trungkien về trước deploy.
+- TASK-85 làm sau deploy.
+- C8 (tài khoản nhận tiền nền tảng): Orchestrator đề xuất Admin khai ở trang Tài khoản ngân hàng ngay sau deploy, trước khi mở nạp tiền. Giá trị trong DB được ưu tiên hơn `SePay:DefaultBank`. Phải kiểm trang `PaymentSettings` chạy được, vì test của trang này đang đỏ sẵn.
 <!-- SECTION:NOTES:END -->

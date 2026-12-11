@@ -3,10 +3,10 @@ id: TASK-80.4
 title: >-
   ULP2-W. [FE] Workbench: sửa và merge nhánh Codex, giảm khối inspector, gắn
   phân trang lịch sử
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-10T18:53:55Z'
-updated_date: '2026-12-11T04:58:26Z'
+updated_date: '2026-12-11T07:16:38Z'
 labels:
   - ui-loop
   - workbench
@@ -49,4 +49,12 @@ Worktree còn giữ: `panelforge-agent-ui-workbench` và `panelforge-agent-ui-wo
 Đã bỏ bảng mã số danh mục Bible mà Codex tự đoán, vì API trả enum dạng chuỗi. Merge vào FE trungkien ở `4bfb26e6`. tsc sạch, test letterer và writer/script 231/231 pass. Các mục "Chưa làm" vẫn còn nguyên.
 
 Ngày 2026-12-11 đã dọn worktree `panelforge-agent-ui-workbench-cx` và xoá nhánh `feature/ui-workbench-cx`. Worktree `panelforge-agent-ui-workbench` (`32e7d096`, đã nằm trong trungkien) vẫn còn, dùng tiếp cho các mục "Chưa làm".
+
+2026-12-11 (ui-workbench, nhánh feature/ui-workbench-fe, chưa merge): inspector bàn vẽ còn 2 khối (lưới khung; hàng khung đang chọn + dòng phiên bản + nút AI). SplitPanelStrip bỏ ảnh xem trước lớn, tiến độ/lọc chỉ hiện khi còn khung thiếu. ArtworkVersionStrip ẩn chip khi chỉ 1 bản. VisualConsistency bỏ thẻ con. Lịch sử trang có nút Xem thêm theo trang API; ChapterHistoryDrawer 30/lần, ScriptVersionsDrawer 20/lần. Ảnh r3-inspector-* trong workbench-shots. Chờ Orchestrator OK merge.
+
+### Sau deploy
+- `badge:check` lỗi cứng ở `src/roles/writer/components/script/PanelStageModal.tsx`: chip Era tự dựng có glyph "·", `aria-label` "Gỡ …" viết cứng. Brief sẵn: `SEP490/.agy-briefs/ui-wb-1.md` (giao agy).
+- `badge:check` lỗi cứng ở `src/shared/features/my-todos/RoleCountChips.tsx`: chuỗi "( series)" viết cứng, cần i18n vi/en và ẩn chip có số đếm 0. Brief sẵn: `SEP490/.agy-briefs/ui-wb-2.md` (giao Codex, `-Model gpt-5.6-sol`).
+- Hai brief chưa chạy vì đã chuyển ưu tiên sang deploy (Orchestrator, 2026-12-11).
+- Trang đọc ở 375 px: mục lục mở sẵn chiếm gần hết chiều ngang, nên thu mặc định dưới `md`.
 <!-- SECTION:NOTES:END -->

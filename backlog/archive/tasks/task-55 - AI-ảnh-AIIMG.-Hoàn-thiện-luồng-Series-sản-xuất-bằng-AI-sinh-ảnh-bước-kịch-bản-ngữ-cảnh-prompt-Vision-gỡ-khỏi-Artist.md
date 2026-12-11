@@ -6,12 +6,13 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-07T04:33:55Z'
-updated_date: '2026-12-07T05:27:08Z'
+updated_date: '2026-12-11T05:46:00Z'
 labels:
   - ai-image
   - be
   - fe
   - qa
+  - out-of-scope
 dependencies: []
 references:
   - TASK-53.2
@@ -48,4 +49,6 @@ Chi tiết quyết định: Plan 19 §6.8. Không đụng phần ẩn mẫu quy 
 
 <!-- SECTION:NOTES:BEGIN -->
 2026-12-07: 55.1–55.6 Done và đã merge vào `trungkien` (BE `5eb3b164`, `2f110a68`; FE `ca59b3cd`, `3c1ae8cb`, `ad0e44bb`), chưa push. Còn 55.7: chạy đầu-cuối trên Postgres và app local. Test tích hợp Postgres trên máy này đang lỗi xác thực mật khẩu, và API/AI local đang do phiên khác chạy, nên chưa làm.
+
+2026-12-11: Kiên chốt TASK-55 nằm ngoài phạm vi. Không làm tiếp 55.7. Code và API giữ nguyên, toàn bộ lối vào UI sinh ảnh bị ẩn sau cờ `AI_IMAGE_UI_ENABLED = false` (FE `5ac9ea39`, `b6cb47b4`). Phần UI còn sót được gom vào task ẩn UI sinh ảnh mới. Task được lưu trữ, khôi phục bằng task_restore nếu mở lại.
 <!-- SECTION:NOTES:END -->
