@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-10T18:53:52Z'
+updated_date: '2026-12-11T04:58:22Z'
 labels:
   - ui-loop
   - producer
@@ -32,3 +33,14 @@ Còn lại:
 3. Route `/series/{id}/settings` đang hiện màn tổng quan, cần sửa.
 4. Dọn worktree.
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Sau khi dừng, làn Producer làm thêm ở `b05b4c4c` (đã merge vào trungkien, chưa push):
+- Bảng điều khiển chi tiết có ô lọc Series áp dụng cho cả 3 tab.
+- Doanh thu có phân trang.
+- Thanh dưới bỏ các chip mức dùng bị lặp.
+47/47 test pass, đã kiểm tra ở 1440 và 375 px.
+Khi làm tiếp, đối chiếu lại mục 1 (phân trang) trước khi chạy lại brief `ui-producer-2`.
+<!-- SECTION:NOTES:END -->

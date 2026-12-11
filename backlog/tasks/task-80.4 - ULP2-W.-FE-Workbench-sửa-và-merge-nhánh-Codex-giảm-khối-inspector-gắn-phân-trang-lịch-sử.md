@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-10T18:53:55Z'
-updated_date: '2026-12-11T04:22:58Z'
+updated_date: '2026-12-11T04:58:26Z'
 labels:
   - ui-loop
   - workbench
@@ -47,4 +47,6 @@ Worktree còn giữ: `panelforge-agent-ui-workbench` và `panelforge-agent-ui-wo
 - bỏ regex cắt chuỗi `detail`;
 - trả lại nhãn "Của bạn" khi không có chip.
 Đã bỏ bảng mã số danh mục Bible mà Codex tự đoán, vì API trả enum dạng chuỗi. Merge vào FE trungkien ở `4bfb26e6`. tsc sạch, test letterer và writer/script 231/231 pass. Các mục "Chưa làm" vẫn còn nguyên.
+
+Ngày 2026-12-11 đã dọn worktree `panelforge-agent-ui-workbench-cx` và xoá nhánh `feature/ui-workbench-cx`. Worktree `panelforge-agent-ui-workbench` (`32e7d096`, đã nằm trong trungkien) vẫn còn, dùng tiếp cho các mục "Chưa làm".
 <!-- SECTION:NOTES:END -->
