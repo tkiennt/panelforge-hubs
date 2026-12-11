@@ -4,7 +4,7 @@ title: '[Publisher] Giảm thẻ và gắn phân trang trên các màn Publisher
 status: In Progress
 assignee: []
 created_date: '2026-12-10T18:29:15Z'
-updated_date: '2026-12-11T06:59:37Z'
+updated_date: '2026-12-11T07:38:10Z'
 labels:
   - ui-loop
   - publisher
@@ -51,7 +51,7 @@ Quy tắc: UI_LOOP_PROTOCOL.md, gồm các mục "Màn hình quá nhiều thẻ"
 - [x] #3 Tab Ấn bản ngôn ngữ không còn thẻ lồng thẻ; số liệu mỗi ngôn ngữ nằm trên một dòng hoặc một SummaryBand
 - [x] #4 Danh sách vượt 20 dòng dùng Pagination dùng chung; API đã có page/pageSize thì phân trang phía server; danh sách lớn mà API chưa phân trang được ghi vào mục Cần API phân trang
 - [x] #5 Không còn chuỗi viết cứng theo lang ở các màn Publisher; i18n:check xanh
-- [ ] #6 Chụp ảnh trước và sau ở 1440 px và 375 px; typecheck và test các file Publisher liên quan đều xanh
+- [x] #6 Chụp ảnh trước và sau ở 1440 px và 375 px; typecheck và test các file Publisher liên quan đều xanh
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -63,4 +63,6 @@ Quy tắc: UI_LOOP_PROTOCOL.md, gồm các mục "Màn hình quá nhiều thẻ"
 - Cần API: tham số `language` cho `/api/publisher/chapters`; page/pageSize cho `/api/publisher/series` và `/revenue`.
 - typecheck, i18n:check và 63/63 test đều xanh. badge:check đỏ 7 lỗi ngoài làn, đã có sẵn trên trungkien.
 - AC6: ảnh sau có đủ ở 1440/375. Ảnh trước chỉ có catalog, series và editions. Báo cáo ở ui-loop-editor-publisher.md, mục Vòng 4.
+
+2026-12-11 Đã merge vào trungkien ở `8b4fd9ca` (chưa push). Đã bổ sung ảnh trước ở 1440/375 cho mọi màn (`ep-r4-shots/*-before.png`); ảnh chụp trên bản trungkien `2e96d9c3` chạy tạm ở cổng 5175. Server :3000 không dùng được vì HMR cũ làm hỏng trang /login (useLandingGate). Trước khi merge: tsc sạch, i18n:check sạch, 86/86 test xanh.
 <!-- SECTION:NOTES:END -->

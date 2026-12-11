@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-10T18:21:43Z'
-updated_date: '2026-12-11T07:05:29Z'
+updated_date: '2026-12-11T07:37:55Z'
 labels:
   - ui-loop
   - reader
@@ -45,4 +45,13 @@ Ngoài làn, giao cho Main:
 - Còn lại ngoài làn: `ChecksTab` và `ChapterAiMarksModal` vẫn ghi cứng locale; `ReviewView` chờ AIH.
 
 2026-12-11 phần Reader đã merge vào trungkien tại `2e96d9c3` (Codex `1cfd2181` cho chương series + catalog). Còn lại: Editor/Publisher, và API phân trang lịch sử Ví ở BE (đợt 2).
+
+2026-12-11 Merge: phần Editor/Publisher đã vào trungkien ở `8b4fd9ca` (chưa push). Ảnh trước và sau ở 1440/375 nằm trong `ep-r4-shots/`.
+
+### Sau deploy
+- Đã làm xong, đang chờ Orchestrator audit, CHƯA merge. Nằm trên nhánh `feature/ui-editor-publisher-fe` tại `fa117001` (= trungkien `8b4fd9ca` + 2 merge):
+  - `38c2786c`: merge agy `f66596ce` fix(ui). `ReviewInsights` chuyển 15 chuỗi `vi ? … : …` sang `production.reviewInsights.*` (vi/en) và có test mới.
+  - `fa117001`: merge Codex `e86fca19` fix(editor). `ReviewView`, `ChecksTab` và `ChapterAiMarksModal` định dạng ngày bằng `Intl.DateTimeFormat(lang)`.
+  - Test: 4 file, 32/32 xanh.
+- `ChapterAiMarksModal` KHÔNG gate qua `AI_IMAGE_UI_ENABLED`. Modal này chỉ mở từ banner 409, tức khi BE chặn duyệt vì còn dấu AI chưa xác nhận. Nếu gate thì Editor không còn đường xác nhận để qua cổng duyệt, mà xác nhận đầu ra AI là bước con người bắt buộc.
 <!-- SECTION:NOTES:END -->
