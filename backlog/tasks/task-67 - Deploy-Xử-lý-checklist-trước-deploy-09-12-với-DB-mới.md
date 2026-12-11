@@ -4,7 +4,7 @@ title: '[Deploy] Xử lý checklist trước deploy 09/12 với DB mới'
 status: To Do
 assignee: []
 created_date: '2026-12-09T03:31:08Z'
-updated_date: '2026-12-11T08:14:45Z'
+updated_date: '2026-12-11T08:35:03Z'
 labels:
   - deploy
   - be
@@ -165,4 +165,10 @@ Kết quả bước 3, chạy test FE trên `trungkien` `7b582c13` (đã gồm p
   - `ResourcesView`: 6 ca, chờ Kiên quyết luồng duyệt tăng hạn mức.
   - `PaymentSettings`: 1 ca, test cũ thiếu `MemoryRouter`.
   - `EmailSettingsView`: 1 ca. Câu "1 thư lỗi trong 24 giờ" hiện 2 lần, ở dòng phụ đầu trang và ở badge, nên `getByText` tìm ra 2 chỗ. Lỗi do test cũ cộng một chỗ UI bị lặp, để sau deploy.
+
+Deploy bản test ngày 2026-12-11 (Orchestrator, Kiên yêu cầu "chỉ add migration, seed để kế hoạch sau"):
+- Trước deploy đã backup pg_dev: `/opt/panelforge/backups/pg_dev_before_aiu_20261211T0818Z.dump`, `pg_restore` đọc được 87 bảng. Đã tắt `Seed__Demo` ("false") trong `docker-compose.yml` trên VM; bản compose cũ lưu trong `backups/`.
+- Đã push `trungkien` → `deploy`: BE `8b94e4c3`, FE `7b582c13`.
+- Kết quả: pg_dev lên từ 133 tới 200 migration, cái cuối là `20261211060340_RemoveTranslationRouteAndQuota`. Bảng `series` có cột `ai_enabled`, bảng `translation_usage_ledger` đã bị xoá. `StudioPlanCatalogSeeder` thêm 6 gói. API đã lên. `/api/catalog/series` và `/api/catalog/studio-plans` đều trả 200.
+- Còn phải làm sau deploy: `ai_routes` đang trống, nên AI trả chưa cấu hình cho tới khi Admin đặt tuyến. `SePay:DefaultBank` vẫn là tài khoản giả 0123456789 (C8). Chưa chạy smoke T1–T7 trên bản deploy. FE trên Cloudflare Pages chưa kiểm.
 <!-- SECTION:NOTES:END -->
