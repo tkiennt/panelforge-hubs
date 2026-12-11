@@ -368,6 +368,7 @@ BIB-04..BIB-08 (tách và làm lại giao diện màn Series Bible) vẫn mở v
 
 | Ngày | Task | Trạng thái | Nhánh / Commit | Ghi chú |
 |---|---|---|---|---|
+| 2026-12-11 | Mô tả thời kỳ | ✅ Sửa lỗi | BE `4a48a9c2`, FE `35a3b1de` (trungkien) | Thời kỳ mới có ghi chú mà không có mô tả thì lấy ghi chú làm mô tả, không chép mô tả của thời kỳ đang hiển thị. Sửa ghi chú khi mô tả đang trùng ghi chú thì mô tả đổi theo. Thời kỳ tạo chỉ có tên vẫn bắt đầu từ mô tả của thời kỳ đang hiển thị (mô tả bắt buộc). Lỗi thấy trên main: HARUTO "Trưởng thành" hiện "15 tuổi" cạnh "23 tuổi" |
 | 2026-12-11 | BIB-18 (D2) | Đổi nghiệp vụ | BE `b997d916` (trungkien) | Gate 1 không chặn mục chưa có bản thiết kế lúc gửi duyệt (gửi duyệt không chặn theo Bible nên manifest rỗng với nhân vật mới). Lỗi thấy trên main: chương "Một giây trước khi kết thúc" báo 4 mục "Mới thêm (v1)" |
 | 2026-12-09 | Q53; TASK-73 | Đổi nghiệp vụ | BE + FE + DB | Gỡ bản thay thế; xoá bản chưa dùng (kể cả đã khoá); chọn thời kỳ Mặc định |
 | 2026-11-29 | BIB-18 (D2 manifest) | ✅ Hoàn thành | BE `52f1768`, FE `d34f5f4e` (`feature/assign-automation`, PR BE #35 / FE #41) | Bảng `submitted_script_manifests` (append-only), ghi khi gửi duyệt; Gate 1 lệch chuỗi kế thừa Bible → 409 `SCRIPT_MANIFEST_OUTDATED`; FE hiện mục đổi ở modal Bắt đầu sản xuất. Issue DontPassAway/PanelForge_FA26SE251#29 |
