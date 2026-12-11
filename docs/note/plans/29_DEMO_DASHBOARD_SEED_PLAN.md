@@ -5,7 +5,7 @@
 >
 > **Lập ngày:** 2026-12-12.
 > **Đo trên:** BE `PanelForge_FA26SE251` `trungkien` `4a48a9c2` (còn `Program.cs` sửa tạm chưa commit của phiên khác) · FE `panelforge-fe` `trungkien` `7c5bf999` · công cụ nhập truyện ở nhánh `trungkien-seed-import` `a056d996` (chưa merge).
-> **Trạng thái:** Đang làm (2026-12-12). Kiên chốt Q1, Q2 và cho làm thật: code rồi chạy luôn trên DB main; dữ liệu dựa trên cả bộ truyện đang có trong DB đích và bộ seed cũ (§9). Q3–Q11 theo đề xuất trừ khi Kiên đổi.
+> **Trạng thái:** Đã chạy trên main (2026-12-12) bằng công cụ `tools/PanelForge.DemoSeed` (BE `bf261b5d`, nhánh `trungkien-demo-seed`, chưa merge). Giai đoạn 1 (độc giả, lượt đọc, đánh giá, Ví) và Studio demo đã có; chưa làm: AI usage (DSD-08 phần AI), purge (DSD-10), test (DSD-12), kiểm từng dashboard khi đăng nhập (DSD-13).
 
 ---
 
@@ -458,6 +458,7 @@ Main có người dùng thật và tiền thật trong cùng DB, nên profile `m
 
 | Ngày | Việc |
 |---|---|
+| 2026-12-12 | Chạy trên main sau khi diễn tập trên bản sao DB (`panelforge_dsd`, đã xoá). Sao lưu trước: `/opt/panelforge/backups/pg_main_before_dsd_20261212_apply.dump`. Kiên chốt thêm: lùi ngày phát hành 3 bộ vừa nhập (CÚ NÉM CUỐI MÙA HÈ 29/10→10/12, Đội Robot 11B 06/11→04/12, Bản đồ dưới sân trường 09/11→07/12); tạo "Gió Ngược Studio" riêng; tài khoản theo vai mới có mật khẩu Kiên chọn, lưu ở `/opt/panelforge/secrets/demo_login_password` (chỉ root đọc), không ghi vào mã. Kết quả: 30 độc giả demo + 5 tài khoản theo vai (producer, writer, editor, reader, publisher; artist và letterer đã có nên giữ nguyên), 2.485 lượt đọc, 1.731 phiên đọc, 46 đánh giá bộ, 78 đánh giá chương, 33 theo dõi, 23 lần nạp 1.400.000đ và 70 chương mua 520.000đ (sổ Ví khớp 20/20). Studio demo: chương 1 đã duyệt và bàn giao chờ Publisher, chương 2 có ô chờ Editor duyệt và ô bị trả sửa, chương 3 trễ hạn, chương 4 chờ chốt kịch bản, chương 5 nháp; thêm nhân vật Minh, Chú Sáu vào Bible để qua cổng SPEAKER_UNKNOWN. Kiểm qua API công khai: xếp hạng tuần/tháng đủ 3 bộ, Thịnh hành 2 bộ. Còn khoảng 750 dòng Nhật ký do seed tạo (ghi đúng người thao tác) |
 | 2026-12-12 | Lập plan: dò nguồn dữ liệu 6 nhóm dashboard, đối chiếu 8 seeder và FolderImport, ràng buộc §4, task DSD-01..13, Q1–Q9 |
 | 2026-12-12 | Kiên chốt Q2 (tính chung, không ẩn; bỏ DSD-11), cho code và chạy luôn trên main, dùng cả bộ truyện đang có trong DB đích lẫn bộ seed cũ làm dữ liệu |
 | 2026-12-12 | Kiên chốt Q1: được seed lên DB main. Thêm §7.1 (profile `main`), Q10 (mật khẩu tài khoản demo trên main), Q11 (không seed dữ liệu cấp nền tảng lên main); Q2 thành câu hỏi gấp |
