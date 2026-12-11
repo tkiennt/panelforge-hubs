@@ -4,7 +4,7 @@ title: '[Màn 4 cấp] CUX. Sửa màn Writer, Artist, Letterer theo audit 10/12
 status: In Progress
 assignee: []
 created_date: '2026-12-10T09:07:50Z'
-updated_date: '2026-12-10T09:20:59Z'
+updated_date: '2026-12-11T08:42:31Z'
 labels:
   - writer
   - artist
@@ -47,3 +47,9 @@ Báo cáo đầy đủ và 11 ảnh chụp nằm ở thư mục ghi chú dùng c
 - [ ] #2 Với ba vai seed, số việc và nút chính của cùng một việc khớp nhau ở /my-work, Tổng quan studio, Tổng quan series và Khung chương
 - [ ] #3 Ảnh trước/sau ở 1440 px cho cả 5 màn của ba vai được đính vào task
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-11 (gom nhánh): `trungkien-cux-p1` đã nằm hết trong trungkien (rev-list = 0). Đã gỡ junction node_modules, xoá worktree `.worktrees/panelforge-fe-cux-p1` và nhánh.
+<!-- SECTION:NOTES:END -->

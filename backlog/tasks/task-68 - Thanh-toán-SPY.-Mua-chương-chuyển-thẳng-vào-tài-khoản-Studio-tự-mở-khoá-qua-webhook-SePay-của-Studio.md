@@ -6,7 +6,7 @@ title: >-
 status: Done
 assignee: []
 created_date: '2026-12-09T04:26:32Z'
-updated_date: '2026-12-10T08:51:09Z'
+updated_date: '2026-12-11T08:44:46Z'
 labels:
   - be
   - fe
@@ -47,4 +47,8 @@ Kiên chốt 09/12: có 2 dòng tiền tách biệt. Tiền mua gói Studio vào
 
 <!-- SECTION:NOTES:BEGIN -->
 Replaced by Q57 and Q58 (2026-12-10): platform bank account only, chapter unlock deducts Wallet only.
+
+2026-12-11 (gom nhánh, chỉ đọc): worktree `panelforge-agent-sepay` còn BE `feature/sepay-be` với 12 file sửa CHƯA commit, gồm entity `StudioSePayWebhookKey`, lệnh `RotateStudioSePayWebhookKey` (2FA, khoá chỉ hiện một lần, chỉ lưu bản băm), route `POST /api/payments/sepay/studios/{workspaceId}/webhook` và mã lỗi `PAY_BY_TRANSFER`/`STUDIO_BANK_NOT_CONFIGURED`. Chưa có migration. Đây chính là Cách 1 của TASK-68 nhưng làm dở. Hướng này đã bị Q57/Q58 thay thế: trungkien `3eac3db3` đã gỡ tài khoản ngân hàng Studio. Không merge. Kiên quyết định bỏ hẳn hay giữ worktree. Nhánh không có commit nào ngoài trungkien.
+
+2026-12-11 Kiên chốt bỏ phần SePay BE dở. Đã xoá worktree `panelforge-agent-sepay` và nhánh `feature/sepay-be`. Bản patch dự phòng nằm trong scratchpad của phiên gom nhánh (`sepay-be-wip.patch`), không commit.
 <!-- SECTION:NOTES:END -->

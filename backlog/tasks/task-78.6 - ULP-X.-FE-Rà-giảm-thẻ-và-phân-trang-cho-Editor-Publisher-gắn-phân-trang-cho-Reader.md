@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-10T18:21:43Z'
-updated_date: '2026-12-11T07:37:55Z'
+updated_date: '2026-12-11T08:42:27Z'
 labels:
   - ui-loop
   - reader
@@ -54,4 +54,6 @@ Ngoài làn, giao cho Main:
   - `fa117001`: merge Codex `e86fca19` fix(editor). `ReviewView`, `ChecksTab` và `ChapterAiMarksModal` định dạng ngày bằng `Intl.DateTimeFormat(lang)`.
   - Test: 4 file, 32/32 xanh.
 - `ChapterAiMarksModal` KHÔNG gate qua `AI_IMAGE_UI_ENABLED`. Modal này chỉ mở từ banner 409, tức khi BE chặn duyệt vì còn dấu AI chưa xác nhận. Nếu gate thì Editor không còn đường xác nhận để qua cổng duyệt, mà xác nhận đầu ra AI là bước con người bắt buộc.
+
+2026-12-11 (gom nhánh): `feature/ui-workbench-fe` (f1662b3a thu gọn inspector Artist + phân trang lịch sử trang/chương/kịch bản; eb131b61 Reader đọc từng chương, mục lục phân trang 20) đã merge trungkien vào nhánh (859e4c49). typecheck, i18n:check xanh; 95/96 test liên quan xanh, 1 lỗi ArtistCanvaSidebar 'Script tab' cũng hỏng trên trungkien (có sẵn, không do nhánh). Đã vào trungkien FE ở `3f506d54` (chưa push). Nhánh và worktree đã xoá.
 <!-- SECTION:NOTES:END -->

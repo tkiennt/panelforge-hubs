@@ -4,7 +4,7 @@ title: '[Publisher] Giảm thẻ và gắn phân trang trên các màn Publisher
 status: In Progress
 assignee: []
 created_date: '2026-12-10T18:29:15Z'
-updated_date: '2026-12-11T07:38:10Z'
+updated_date: '2026-12-11T08:42:26Z'
 labels:
   - ui-loop
   - publisher
@@ -65,4 +65,6 @@ Quy tắc: UI_LOOP_PROTOCOL.md, gồm các mục "Màn hình quá nhiều thẻ"
 - AC6: ảnh sau có đủ ở 1440/375. Ảnh trước chỉ có catalog, series và editions. Báo cáo ở ui-loop-editor-publisher.md, mục Vòng 4.
 
 2026-12-11 Đã merge vào trungkien ở `8b4fd9ca` (chưa push). Đã bổ sung ảnh trước ở 1440/375 cho mọi màn (`ep-r4-shots/*-before.png`); ảnh chụp trên bản trungkien `2e96d9c3` chạy tạm ở cổng 5175. Server :3000 không dùng được vì HMR cũ làm hỏng trang /login (useLandingGate). Trước khi merge: tsc sạch, i18n:check sạch, 86/86 test xanh.
+
+2026-12-11 (gom nhánh): `feature/ui-editor-publisher-fe` (Intl ngày ở Editor, i18n ReviewInsights) đã merge trungkien vào nhánh (e9915acf). typecheck, i18n:check, 237/237 test editor + ReviewInsights xanh. Đã vào trungkien FE ở `fafa555d` (chưa push). Nhánh và worktree đã xoá.
 <!-- SECTION:NOTES:END -->

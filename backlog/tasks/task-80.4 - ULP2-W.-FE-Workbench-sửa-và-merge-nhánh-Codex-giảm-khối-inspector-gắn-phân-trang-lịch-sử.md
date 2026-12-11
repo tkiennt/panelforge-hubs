@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-10T18:53:55Z'
-updated_date: '2026-12-11T07:35:23Z'
+updated_date: '2026-12-11T08:42:30Z'
 labels:
   - ui-loop
   - workbench
@@ -65,4 +65,6 @@ Ngày 2026-12-11 đã dọn worktree `panelforge-agent-ui-workbench-cx` và xoá
 - **Chưa merge vào trungkien.** Việc còn lại: `git merge --no-ff feature/ui-workbench-fe` trong checkout chính `panelforge-fe` (khi sạch), rồi dọn worktree. Không push.
 - Nút "Tự kiểm thiết kế" đã ẩn ở bàn vẽ (Kiên), API giữ nguyên.
 - Còn sau deploy: mục "Sau deploy" ở trên (brief `ui-wb-1.md`, `ui-wb-2.md`).
+
+2026-12-11 (gom nhánh): phần Artist (inspector gọn, phân trang lịch sử trang, ẩn nút Tự kiểm thiết kế) từ f1662b3a đã vào trungkien FE ở `3f506d54` (chưa push). Lỗi có sẵn trên trungkien, chưa sửa: ArtistCanvaSidebar.test 'switches to Script tab…' và ArtistChapterSelectionView.test 'renders one compact row per chapter…'.
 <!-- SECTION:NOTES:END -->

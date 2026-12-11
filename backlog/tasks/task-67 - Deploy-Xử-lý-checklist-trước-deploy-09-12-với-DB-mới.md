@@ -1,10 +1,10 @@
 ---
 id: TASK-67
 title: '[Deploy] Xử lý checklist trước deploy 09/12 với DB mới'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-09T03:31:08Z'
-updated_date: '2026-12-11T08:35:03Z'
+updated_date: '2026-12-11T08:58:10Z'
 labels:
   - deploy
   - be
@@ -171,4 +171,34 @@ Deploy bản test ngày 2026-12-11 (Orchestrator, Kiên yêu cầu "chỉ add mi
 - Đã push `trungkien` → `deploy`: BE `8b94e4c3`, FE `7b582c13`.
 - Kết quả: pg_dev lên từ 133 tới 200 migration, cái cuối là `20261211060340_RemoveTranslationRouteAndQuota`. Bảng `series` có cột `ai_enabled`, bảng `translation_usage_ledger` đã bị xoá. `StudioPlanCatalogSeeder` thêm 6 gói. API đã lên. `/api/catalog/series` và `/api/catalog/studio-plans` đều trả 200.
 - Còn phải làm sau deploy: `ai_routes` đang trống, nên AI trả chưa cấu hình cho tới khi Admin đặt tuyến. `SePay:DefaultBank` vẫn là tài khoản giả 0123456789 (C8). Chưa chạy smoke T1–T7 trên bản deploy. FE trên Cloudflare Pages chưa kiểm.
+
+## Deploy ngày 2026-12-11 (Orchestrator)
+
+**Bản test (:8443, `pg_dev`)**
+- Push `trungkien` lên `deploy`. VM chạy migration từ 133 lên 200.
+- `Seed__Demo` trên VM đã tắt theo lệnh Kiên. Bản compose cũ lưu ở `backups/`.
+- Sự cố:
+  - `deploy.sh` kiểm sức khoẻ qua `/swagger/v1/swagger.json`. Swagger đã tắt ngoài Development nên URL này trả 404.
+  - Script rollback về image cũ, image cũ chạy trên DB mới nên báo lỗi `scene_id does not exist`.
+- Sửa:
+  - BE commit `2d8415ca` đổi probe sang `/api/catalog/studio-plans`.
+  - Vá cùng thay đổi vào `/opt/panelforge/deploy.sh` trên VM. Bản cũ lưu ở `backups/deploy.sh.before-health-fix`.
+  - Deploy lại: OK `deploy@2d8415c`, không còn exception.
+- Backup DB: `backups/pg_dev_before_aiu_20261211T0818Z.dump` và các bản `dev-*.dump` do script tự tạo.
+
+**Bản chính (:443, `pg_main`)** — Kiên cho phép promote và chấp nhận mất dữ liệu cũ.
+- Đẩy `trungkien` lên `dev` (fast-forward): BE `2d8415ca`, FE `3f506d54`.
+- Merge `dev` vào `main` trong worktree tạm:
+  - BE `7aee4a5d`: giải conflict README standby, giữ bản của dev.
+  - FE `56a28c2b`.
+  - Code giống hệt `dev`.
+- BE push lên `main` bằng `PANELFORGE_ALLOW_PROTECTED_PUSH`, theo lệnh Kiên.
+- VM: OK `main@7aee4a5`. Migration từ 98 lên 200. Seeder tự thêm các gói Studio. Backup tại `backups/main-20261211T085711Z.dump`.
+- `/api/catalog/series` và `/api/catalog/studio-plans` trả 200.
+- Còn cảnh báo `SePay:DefaultBank` vẫn là tài khoản giả (C8).
+
+**Còn lại**
+- Seed dữ liệu: Kiên đang lên kế hoạch riêng.
+- Cả hai môi trường: tạo Admin, khai tài khoản nhận tiền nền tảng thật, đặt tuyến AI, cấu hình SMTP.
+- Smoke test T1 đến T7 trên bản đã deploy.
 <!-- SECTION:NOTES:END -->

@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-10T18:53:52Z'
-updated_date: '2026-12-11T07:32:56Z'
+updated_date: '2026-12-11T08:42:28Z'
 labels:
   - ui-loop
   - producer
@@ -55,4 +55,6 @@ Việc nhỏ còn lại cho phiên sau (Kiên chuyển ưu tiên sang chuẩn b�
 - Sau vòng audit có 3 commit mới: 52a08adc (bỏ đầu trang Tổng quan Series theo yêu cầu Kiên), 8e13e0a2 (`NeedsYouPanel` thêm prop tuỳ chọn `headerClassName`), 0d6035ef (lint ink-faint, VHC-08). Đã gửi Orchestrator audit trước khi merge. Đã đồng bộ trungkien 2e96d9c3 vào làn ở 3c993e7a.
 
 Đã merge 2026-12-11: `9ab51997` trên trungkien (merge --no-ff từ feature/producer-ui-fe `34a4d97a`, chưa push). Orchestrator đã duyệt cả 52a08adc, 8e13e0a2 (NeedsYouPanel.headerClassName, có ghi vào UI_LOOP_PROTOCOL › Thay đổi primitive dùng chung) và 0d6035ef. Kiểm trên 3c993e7a: tsc 0 lỗi, i18n:check đạt, 11 file test 108/108. Lần đồng bộ cuối (34a4d97a) chỉ kéo thêm commit admin, không trùng file nào với làn này, nên chỉ chạy lại i18n:check. Đã xoá worktree panelforge-agent-producer-ui: gỡ junction trước, rồi `git worktree remove`, rồi xoá nhánh. Lỗi prettier ở PreProductionTab để lại tới sau deploy.
+
+2026-12-11 (gom nhánh): phần Reader đọc từng chương + mục lục phân trang (eb131b61, nhánh ui-workbench-fe) đã vào trungkien FE ở `3f506d54` (chưa push). Test SeriesReaderView xanh.
 <!-- SECTION:NOTES:END -->
