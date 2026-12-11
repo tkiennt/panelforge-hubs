@@ -5,7 +5,7 @@
 >
 > **Lập ngày:** 2026-12-12.
 > **Đo trên:** BE `PanelForge_FA26SE251` `trungkien` `4a48a9c2` (còn `Program.cs` sửa tạm chưa commit của phiên khác) · FE `panelforge-fe` `trungkien` `7c5bf999` · công cụ nhập truyện ở nhánh `trungkien-seed-import` `a056d996` (chưa merge).
-> **Trạng thái:** Kế hoạch. Chưa code. Q1–Q9 chờ Kiên chốt (§9).
+> **Trạng thái:** Kế hoạch. Chưa code. Q1 chốt 2026-12-12 (được seed lên DB main, §7.1). Q2–Q11 chờ Kiên chốt (§9).
 
 ---
 
@@ -232,13 +232,13 @@ Quyền: `[Authorize(Roles="Publisher")]`, claim cấp khi có `WorkspaceMember`
 
 - **Không có cờ demo trong schema.** Thêm cột cần migration, mà chạy migration phải có Kiên (Q2).
 - **Cách tách theo kế hoạch này:**
-  - **Theo môi trường:** dữ liệu demo chỉ ở local và bản test `:8443` (DB `postgres-dev` riêng). Bản main `:443` không seed (Q1).
+  - **Theo môi trường:** local và bản test `:8443` (DB `postgres-dev` riêng) là môi trường demo hoàn toàn. Bản main `:443` cũng được seed (Q1, chốt 2026-12-12) nhưng chỉ phần ở §7.1, và dữ liệu thật nằm cùng DB.
   - **Theo định danh:** Studio, Series, tài khoản và mã đơn demo có tiền tố cố định, đủ để lọc hoặc gỡ:
     - Studio/Series: `b1…`, `b2…`, `b3…`, `ad…`, và `d5d…` mới;
     - tài khoản: email `*@demo.panelforge.local`;
     - mã đơn: `PFDEMO`, `PFREV`, `PFDSD`.
   - Tài khoản demo mới không có mật khẩu, nên không đăng nhập được. Chỉ tài khoản theo vai của `DevUserSeeder` đăng nhập để xem màn.
-- **Hệ quả:** trong cùng một môi trường, catalog công khai và thống kê toàn hệ thống **có tính** dữ liệu demo. Muốn có demo trên main mà tài khoản thật không thấy, phải có cờ và bộ lọc (DSD-11, chờ Q1 và Q2).
+- **Hệ quả:** trong cùng một môi trường, catalog công khai và thống kê toàn hệ thống **có tính** dữ liệu demo. Trên main, nghĩa là độc giả thật thấy truyện demo, và doanh thu nền tảng của Admin cộng tiền giả vào tiền thật. Muốn tránh thì phải có cờ và bộ lọc (DSD-11, chờ Q2).
 
 ## 5. Seeder mới và mở rộng
 
@@ -365,6 +365,7 @@ Series mới có 5 chương, đều có `TargetReleaseDate`:
 ### DSD-09 — Bật seeder theo môi trường — BE ❌
 - [ ] [BE] Đọc `Seed:DemoDashboard` (mặc định `false`). Gọi `DemoDashboardSeeder.RunAsync` sau `DemoComicSeeder` trong khối `IsDevelopment() || Seed:Demo` của `Program.cs`, chỉ khi cờ bật.
 - [ ] [BE] Thêm lệnh `dotnet run --project src/PanelForge.API -- seed-dashboard-demo [--dry-run]` cho local.
+- [ ] [BE] Tuỳ chọn `--profile main` theo §7.1: bỏ bước dữ liệu cấp nền tảng của DSD-08, chỉ tạo tài khoản đăng nhập khi có mật khẩu từ biến môi trường, chạy được trong container `api-main` mà không bật `Seed__Demo`.
 - [ ] [BE] Ghi `Seed__DemoDashboard` vào `deploy/staging/docker-compose.yml` cho `api-dev`, mặc định tắt. Kiên bật khi đồng ý (§7).
 - **Phụ thuộc:** DSD-01..08; sửa tạm `seed-admin-demo` trong `Program.cs` đã được chủ của nó xử lý.
 
@@ -372,10 +373,10 @@ Series mới có 5 chương, đều có `TargetReleaseDate`:
 - [ ] [BE] Phương án A: không có lệnh gỡ. Muốn sạch thì làm lại DB của môi trường đó (local; `postgres-dev` của bản test).
 - [ ] [BE] Phương án B: lệnh `purge-dashboard-demo` xoá mềm Studio demo, Series, thành viên và Ví theo tiền tố Id. Bảng append-only, audit và lượt đọc giữ nguyên. Lượt đọc vẫn được tính trong catalog nếu chương còn phát hành, nên trước đó phải lưu trữ chương.
 
-### DSD-11 — Cờ demo và bộ lọc — DB + BE ⏸️ (chờ Q1, Q2)
+### DSD-11 — Cờ demo và bộ lọc — DB + BE ⏸️ (chờ Q2)
 - [ ] [DB] Cột `is_demo` trên `studio_workspaces` (và `users` nếu Q2 chọn).
 - [ ] [BE] Catalog công khai, xếp hạng, system-stats, doanh thu nền tảng bỏ Studio `is_demo` khi người xem không phải tài khoản demo.
-- Chỉ cần nếu Kiên muốn demo trên bản main.
+- Q1 đã cho seed lên main. Nếu Q2 chọn ẩn khỏi tài khoản thật thì task này phải xong (kể cả migration trên main, Kiên chạy) **trước** lần seed main đầu tiên. Tối thiểu, doanh thu và sổ giao dịch nền tảng của Admin phải tách được tiền demo.
 
 ### DSD-12 — Test seeder — QA ❌
 - [ ] [QA] Chạy seeder hai lần trên DB test, số dòng theo từng bảng không đổi lần hai. Theo khuôn `DemoProductionSeederTests`.
@@ -403,9 +404,21 @@ Thứ tự làm: DSD-01 → DSD-02 → DSD-03 → DSD-04 → (DSD-05 → DSD-06,
 |---|---|---|---|
 | Local | `panelforge_dev` | `IsDevelopment()` đã chạy seeder cũ. Seeder mới chạy khi `Seed:DemoDashboard=true` trong `appsettings.Development.json` của từng máy, hoặc lệnh `seed-dashboard-demo` | Người chạy máy đó. Theo luật Orchestrator: ghi DB phải có Kiên, nên lần chạy đầu chờ Kiên cho phép |
 | Test `:8443` (`api-dev`) | `postgres-dev` riêng | `Seed__Demo=true` (đã có), thêm `Seed__DemoDashboard=true` rồi deploy lại | Kiên |
-| Main `:443` (`api-main`) | DB production | **Không bật** theo kế hoạch này. Nếu Q1 = có thì cần DSD-11 trước, và chạy một lần bằng lệnh có `--dry-run` để Kiên xem | Kiên |
+| Main `:443` (`api-main`) | DB production | Q1 = được seed. **Không** bật `Seed__Demo` (nó kéo theo `DevUserSeeder`, `PaymentDemoSeeder`, `DemoComicSeeder` với các lỗi ở §2). Chỉ chạy lệnh `seed-dashboard-demo --profile main` trong container `api-main`, từng lần, theo §7.1 | Kiên, có mặt mỗi lần chạy |
 
 Lần đầu ở mỗi môi trường: chạy `--dry-run`, Kiên xem kế hoạch in ra, rồi mới chạy thật.
+
+### 7.1. Seed lên DB main (Q1, chốt 2026-12-12)
+
+Main có người dùng thật và tiền thật trong cùng DB, nên profile `main` hẹp hơn local và test:
+
+1. **Trước khi chạy:** sao lưu DB main; xong DSD-11 nếu Q2 chọn ẩn; chạy `--dry-run` và Kiên duyệt bản in ra. Mỗi lần chạy thật cần Kiên có mặt, đúng luật ghi DB production.
+2. **Tài khoản đăng nhập:** không dùng mật khẩu mặc định ghi trong `DevUserSeeder` (nằm trong mã nguồn, ai đọc repo cũng biết). Profile `main` chỉ tạo tài khoản demo theo vai khi có mật khẩu lấy từ biến môi trường, như `Seed:AdminPassword` (Q10). Không seed tài khoản cá nhân của Kiên; tài khoản `admin@` đã có thì giữ.
+3. **Không seed dữ liệu cấp nền tảng của `AdminDemoSeeder`:** đối soát SePay, ngoại lệ thanh toán, ảnh chụp dung lượng, log email, 3 Studio "gần hết hạn mức" không có file. Các dòng đó làm Admin thấy việc giả trong "Cần xử lý", lẫn vào đối soát tiền thật, và bị bản đo R2 thật thay ngay (Q11).
+4. **Giữ:** Studio, Series, đội ngũ, Bible, sản xuất, phát hành, lượt đọc, đánh giá, Ví và lượt mua của tài khoản demo (DSD-02..07). Lượt gọi AI chỉ ghi bản ghi, không gọi provider thật.
+5. **Tiền:** chỉ giao dịch nội bộ Ví của tài khoản demo, mã `PFDSD`, không có tiền ngân hàng thật đi kèm. Nếu chưa có DSD-11, doanh thu nền tảng trên dashboard Admin main sẽ cộng cả số này (Q2).
+6. **Gỡ:** main không làm lại DB được, nên chỉ còn phương án B của DSD-10 (xoá mềm theo tiền tố Id, lưu trữ chương demo trước). Audit và các bảng append-only của dữ liệu demo ở lại vĩnh viễn.
+7. **Ảnh:** ảnh demo ghi vào R2 của main và tính vào dung lượng Studio demo.
 
 ## 8. Kiểm tra sau khi seed
 
@@ -429,14 +442,16 @@ Lần đầu ở mỗi môi trường: chạy `--dry-run`, Kiên xem kế hoạc
 
 | # | Câu hỏi | Đề xuất |
 |---|---|---|
-| Q1 | Có seed dữ liệu demo lên bản main `:443` không? | **Không.** Demo trên bản test `:8443` (DB riêng, đã bật `Seed__Demo`). Muốn demo trên main thì làm DSD-11 trước |
-| Q2 | Dữ liệu demo có hiện ở catalog công khai và thống kê toàn hệ thống không? | Ở local và test: **có**, vì cả môi trường là demo. Nếu cần ẩn thì thêm cờ `is_demo` (DSD-11, có migration) |
+| Q1 | Có seed dữ liệu demo lên bản main `:443` không? | **Chốt 2026-12-12: có**, được seed lên DB main. Cách làm và giới hạn ở §7.1 |
+| Q2 | Trên main, độc giả thật có thấy truyện demo ở catalog và xếp hạng không, và doanh thu Admin có cộng tiền demo không? | **Gấp, vì Q1 = có.** Đề xuất: làm DSD-11 trước lần seed main (cột `is_demo`, migration do Kiên chạy). Catalog công khai vẫn hiện truyện demo để trang chủ có nội dung, nhưng doanh thu và sổ giao dịch nền tảng của Admin bỏ tiền demo |
 | Q3 | Số liệu trải bao lâu? | Lượt đọc và vận hành **60 ngày**. Doanh thu **12 tháng lăn** thay cho "từ 1/1 năm nay" |
 | Q4 | Có nạp tiếp lượt đọc, AI, tín hiệu 24 giờ mỗi lần khởi động để số liệu không cũ đi không? | **Có**, chỉ thêm ngày còn thiếu tới hôm qua. Ngày giờ vẫn khớp lịch thật |
 | Q5 | "Gỡ được" nghĩa là gì? | **A:** làm lại DB của môi trường demo. Bảng append-only không xoá được qua EF, xoá mềm vẫn để lại audit và lượt đọc |
 | Q6 | DB test `:8443` đã có dữ liệu seeder cũ lệch sổ (Ví `reader@`, đơn mở khoá VietQR, đơn `PFREV` không có chương): giữ và bù, hay làm lại DB test? | **Làm lại DB test** trước khi bật seeder mới, nếu không có dữ liệu nhập tay cần giữ. Không làm lại thì DSD-07 thêm đơn bù cho Ví `reader@` |
 | Q7 | `AdminDemoSeeder` thành một bước chính thức (chạy khi bật `Seed:DemoDashboard`) thay cho lệnh tạm `seed-admin-demo`? | **Có.** Lệnh tạm do phiên khác giữ; chủ của nó commit hoặc bỏ trước DSD-09 |
 | Q8 | Có thêm tài khoản demo không mật khẩu (Artist 2, Letterer 2, Writer 2, Editor 2, ~40 người đọc giả lập) không? | **Có.** Không đăng nhập được, chỉ để màn có nhiều người |
+| Q10 | Mật khẩu cho tài khoản demo đăng nhập trên main (`producer@`, `editor@`…)? | Lấy từ biến môi trường của `api-main`, không dùng mật khẩu mặc định trong mã. Không đặt thì profile `main` không tạo tài khoản đăng nhập |
+| Q11 | Trên main có seed dữ liệu cấp nền tảng của `AdminDemoSeeder` (đối soát SePay, ngoại lệ thanh toán, ảnh chụp dung lượng, log email) không? | **Không** (§7.1 bước 3) |
 | Q9 | Nạp ảnh từ folder có tranh thật (FolderImport) cho bộ hoàn thành của Studio thứ hai, hay dùng ảnh nền trơn như `DemoComicSeeder`? | **Ảnh thật nếu Kiên có folder** và FolderImport đã merge, vì catalog trông thật hơn. Không thì dùng ảnh nền trơn |
 
 ## 10. Changelog
@@ -444,3 +459,4 @@ Lần đầu ở mỗi môi trường: chạy `--dry-run`, Kiên xem kế hoạc
 | Ngày | Việc |
 |---|---|
 | 2026-12-12 | Lập plan: dò nguồn dữ liệu 6 nhóm dashboard, đối chiếu 8 seeder và FolderImport, ràng buộc §4, task DSD-01..13, Q1–Q9 |
+| 2026-12-12 | Kiên chốt Q1: được seed lên DB main. Thêm §7.1 (profile `main`), Q10 (mật khẩu tài khoản demo trên main), Q11 (không seed dữ liệu cấp nền tảng lên main); Q2 thành câu hỏi gấp |
