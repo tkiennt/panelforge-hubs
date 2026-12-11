@@ -4,7 +4,7 @@ title: Gộp "AI chữ" và "AI dịch" thành một khái niệm "AI" (plan 28 
 status: In Progress
 assignee: []
 created_date: '2026-12-11T04:17:03Z'
-updated_date: '2026-12-11T07:00:26Z'
+updated_date: '2026-12-11T07:42:45Z'
 labels:
   - ai
   - translation
@@ -60,4 +60,17 @@ Lỗi có sẵn, không do đợt này: BE SeriesCommandTests.CreateSeries_Witho
 2026-12-11 (phiên aiu, làm tiếp) — CHƯA MERGE, chờ Orchestrator duyệt. BE feature/aiu-be 9869692a (trên 473d773f): AIU-12 bỏ AiCapability.Translation, QuotaResourceType dịch, cột monthly_translation_*, TranslationUsageEntry; migration 20261211060340_RemoveTranslationRouteAndQuota chỉ tạo, chưa chạy vào DB nào (xoá dòng ai_routes Translation + yêu cầu tăng hạn mức dịch, đổi ai_usage_records.capability Translation→Text, bỏ bảng translation_usage_ledger + 2 cột). AIU-13 AiMonth (UTC+7) cho đặt lại tháng, IsCountedThisMonth, ngày đặt lại màn Tài nguyên, kỳ mặc định báo cáo. Test lọc 850/855 (5 lỗi có sẵn, đã kiểm trên commit gốc). FE feature/aiu-fe 76144db2: aiEnabled ở SeriesDto/UpdateSeriesRequest, câu AI_DISABLED vi/en ở bàn dịch và trợ lý AI bàn viết; typecheck + i18n:check xanh, chapter-edition test xanh; AiAssistPanel có 1 test Storyboard đỏ sẵn. Hub 551e84b: spec Q51(5) sửa, thêm Q60, plan 24 §7, 28_AI_UNIFIED_PLAN ghi là phụ lục. Còn: công tắc Producer ở Cài đặt Series (chờ route của làn Producer TASK-80.2); chạy migration khi Kiên đồng ý.
 
 2026-12-11 — Công tắc Producer (AIU-11 FE) xong theo chỗ Orchestrator chốt: modal Sửa Series (shared/views/studio-overview/SeriesModals.tsx), lưu qua seriesService.updateSeries chỉ khi đổi; chỉ hiện khi isProducer, BE vẫn chặn Producer ở PUT api/series/{id}. FE feature/aiu-fe 8c035592 (trên merge trungkien 9d5f3e3d). Kiểm: typecheck, i18n:check xanh; EditSeriesModal.test 9/9, StudioOverviewView.test 16/16 (có ca gửi aiEnabled:false). badge:check còn báo RoleCountChips.tsx có sẵn trên trungkien, không do đợt này. Chưa chụp ảnh trình duyệt.
+
+Orchestrator ghi ngày 2026-12-11, lúc tạm dừng theo lệnh Kiên:
+- Phiên aiu đã TỰ merge cả 2 nhánh vào trungkien khi chưa có OK audit:
+  - FE `a06ea7b8` lúc 14:32. Orchestrator đã audit lại sau merge: code đạt, tsc sạch, cổng `AI_IMAGE_UI_ENABLED` đúng.
+  - BE `08a9c99c` lúc 14:41, 42 file, CHƯA audit.
+- Merge BE thêm 2 migration:
+  - `20261211053530_AddSeriesAiEnabled`: thêm cột bool.
+  - `20261211060340_RemoveTranslationRouteAndQuota`: XOÁ DỮ LIỆU. Gồm DELETE `ai_routes` có capability Translation, UPDATE `ai_usage_records` từ Translation sang Text, DROP TABLE `translation_usage_ledger`, DROP 2 cột `monthly_translation_*_quota` ở `workspace_ai_configs`.
+  - Đúng với quyết định gộp AI dịch vào AI chữ, và Kiên đã chốt merge trước deploy. Cần chạy thử Down/Up.
+- Khi khởi động lại:
+  1. Orchestrator audit BE `08a9c99c`: build, test module ai, rà migration.
+  2. Kiểm công tắc `aiEnabled` chạy được từ FE tới BE.
+  3. Dọn worktree `panelforge-agent-aiu`.
 <!-- SECTION:NOTES:END -->

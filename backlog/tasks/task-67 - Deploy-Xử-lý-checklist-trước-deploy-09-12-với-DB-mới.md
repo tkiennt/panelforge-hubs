@@ -4,7 +4,7 @@ title: '[Deploy] Xử lý checklist trước deploy 09/12 với DB mới'
 status: To Do
 assignee: []
 created_date: '2026-12-09T03:31:08Z'
-updated_date: '2026-12-11T07:32:36Z'
+updated_date: '2026-12-11T07:42:47Z'
 labels:
   - deploy
   - be
@@ -63,4 +63,74 @@ Kiên chốt ngày 2026-12-11:
 - Kéo origin/dev (catalog ranking của MinhTHB, có index `AddChapterViewsViewedAtIndex`) và origin/trungkien về trước deploy.
 - TASK-85 làm sau deploy.
 - C8 (tài khoản nhận tiền nền tảng): Orchestrator đề xuất Admin khai ở trang Tài khoản ngân hàng ngay sau deploy, trước khi mở nạp tiền. Giá trị trong DB được ưu tiên hơn `SePay:DefaultBank`. Phải kiểm trang `PaymentSettings` chạy được, vì test của trang này đang đỏ sẵn.
+
+## Cổng FE 2026-12-11
+
+Worktree `panelforge-agent-fe-release-gate` (nhánh `feature/fe-release-gate-fe`, từ `trungkien` @ `2e96d9c3`). Dừng theo yêu cầu Kiên. Không sửa gì, không có commit. Worktree giữ nguyên.
+
+Đã chạy:
+- `typecheck`: 0 lỗi.
+- `lint`: 811 lỗi, 55 cảnh báo, chủ yếu prettier và luật VHC-08 (`bg-studio-paper-warm`, `text-studio-ink-faint`). `vite build` không chạy lint nên các lỗi này không chặn build. Để sau deploy.
+- `i18n:check`: parity 100%, không có vi phạm cứng mới.
+- `build` (vite production): XANH, 1m18s. Chunk lớn nhất: `index` 2,893 kB (gzip 836 kB), `ScriptEditorView` 672 kB (gzip 203 kB), `CartesianChart` 363 kB. Chỉ có cảnh báo chunk >500 kB.
+- Test module `auth` (đang chạy dở thì dừng): đỏ ở `ResourcesView.test` (6/10), `PaymentSettings.test` (1/3), `EmailSettingsView.test` (1/6, chưa xem).
+
+Chưa chạy: hết module `auth`; các module `assignment`, `review`, `release`, `reader`. Ghi chú: `run_module_tests.ps1` luôn chạy trong checkout chính, nên ở worktree phải lấy danh sách test bằng `-DryRun` rồi gọi `npx vitest run` trực tiếp.
+
+Phân loại đỏ:
+- `PaymentSettings.test` ca "filters packages, validates dates and pages through all orders": test cũ, không chặn deploy. Ca này render `AdminSalesView`, mà view đó giờ dùng `useSearchParams` nên cần `MemoryRouter`. Hai ca của trang tài khoản nhận tiền (hiện tài khoản, bắt số TK hợp lệ + mã 2FA trước khi lưu) đều xanh.
+- `ResourcesView.test` 6 ca: test cũ theo UI, nhưng lộ ra một lỗ chức năng. Commit `5f07422e` (2026-12-10, "rebuild Admin routes") đã bỏ tab Yêu cầu và nút Cấu hình khỏi Tài nguyên. Từ đó không màn Admin nào gọi `quotaService.updateResources`, `approveRequest` hay `rejectRequest`. `ConfigureStudioModal` và `ResourceRequestsPanel` vẫn còn trong code nhưng không được gắn ở đâu. Producer vẫn gửi được yêu cầu tăng hạn mức (`QuotaIncreaseRequestModal`), nhưng Admin không duyệt được và không chỉnh được hạn mức Studio. Cần Kiên quyết: gắn lại 2 panel đó, hay bỏ luồng yêu cầu tăng hạn mức (thay bằng gói tài nguyên trả phí).
+
+### Smoke local 2026-12-11 (lane-reader, DỪNG giữa chừng theo lệnh Kiên)
+App local: FE :3000 (checkout `trungkien`), API :5044, tài khoản seed `@panelforge.com`. Không dùng Admin, không sửa code.
+
+**Đạt**
+- T2 (gói Studio):
+  - `/catalog/studio-plans` trả 6 gói: 3 gói mở Studio, 3 gói mua thêm.
+  - Gói Miễn phí: lần 1 trả 200, lần 2 trả 409 `ALREADY_OWNED`. Producer seed nhận lại cũng 409.
+  - Studio thứ 2 trên gói Miễn phí trả 409 `STUDIO_LIMIT_REACHED`.
+  - Gói mua thêm khi chưa có quyền trả 403. Khi có quyền nhưng Ví 0đ thì trả 400 kèm số tiền thiếu.
+  - Bảng giá khi chưa đăng nhập chỉ hiện 3 gói mở Studio.
+  - Tài khoản dùng thử là `moderator@`, có tạo 'Smoke Studio 1' trên DB local.
+- T4 (IDOR):
+  - Thành viên Pending không lộ email, số điện thoại cho người không phải Producer.
+  - Phiên của thành viên Pending không nằm trong danh sách phiên studio. Producer thu hồi phiên của họ thì nhận 403.
+  - Writer, Editor, Publisher gọi `/sessions` đều nhận 403.
+  - `Referrer-Policy: strict-origin-when-cross-origin` có ở index.html và nginx.conf.
+  - Đã gỡ thành viên thử khỏi Smoke Studio.
+- T5 (image bomb): avatar PNG khai 12000×12000 trả 400 'tối đa 100 megapixel', API vẫn chạy.
+- T7 (đường dẫn công khai) đạt cả (a) đến (e):
+  - (a) Khách mở được `/catalog`, bảng giá, trang series và chương miễn phí.
+  - (b) `catalog/series` và `studio-plans` trả 200 khi cookie `pf_access` hỏng.
+  - (c) `wallet/me` và `users/me/library` trả 401 với khách.
+  - (d) Reader đăng nhập từ `/login?redirect=<chương>` quay lại đúng chương.
+  - (e) Đăng xuất ở `/catalog/profile` về `/`, không bật hộp đăng nhập.
+
+**Lỗi (đều mức Sau deploy, không có lỗi Chặn deploy)**
+- T6-1: thông báo Producer và Artist hiện 'Hạn 2026-12-09 16:59 UTC · lô <GUID>', tức mã nội bộ, GUID và giờ UTC thô.
+- T6-2: thông báo mời Studio ghi '(Member)', mã vai trò tiếng Anh.
+- T6-3: tổng quan series phần 'Tiến độ công đoạn' hiện tên công đoạn thô tiếng Anh (Pencil, Ink, Letter, Review, Approved), trong khi màn Sản xuất chương đã dịch (Phác thảo, Đi nét, Đặt chữ).
+- T6-4: màn Sản xuất chương có '2 trang · Hạn' với nhãn Hạn trống khi chương chưa đặt hạn.
+- T6-5: menu Producer có nhãn 'Nhân sự: trạng thái'.
+- Đăng ký tài khoản mới ở local trả 503 `EMAIL_DELIVERY_FAILED` vì chưa có SMTP. Đây là cấu hình môi trường, cần SMTP trên bản deploy (bước 7 của checklist).
+- Dev server :3000 rất chậm: mỗi lần tải lại 30–40 giây vì HMR liên tục. Lỗi môi trường local, không phải lỗi app.
+
+**T6 đã quét, không thấy lỗi**: tổng quan Producer, Bảng việc, Bible (series trống), tổng quan Editor, Hàng chờ duyệt, tổng quan Publisher. Các chuỗi ' / ' thấy được đều là phân số hoặc tên thể loại trong seed.
+
+**Chưa chạy**
+- T1 (AI dự phòng): cần Admin làm hỏng key. Local đã có tuyến Text, primary OpenAI `gpt-4.1-mini`.
+- T2: mua gói 50k/100k qua VietQR rồi webhook SePay chưa thử.
+- T3: không còn áp dụng. Commit `3eac3db3` đã bỏ tài khoản ngân hàng Studio, chỉ giữ tài khoản nhận tiền nền tảng.
+- T4: lỗi cast revision với entryId của series khác chưa thử tay (đã có test BE). `?assignee=me` đang kiểm dở: với Producer không có việc, URL giữ `assignee=me` nhưng bộ lọc hiện 'Tất cả mọi người'. Chưa kết luận, mới dừng ở Artist.
+- T5: Firebase chỉ bật Google, phải kiểm trên console Firebase.
+- T6: màn duyệt của Editor có dữ liệu (local không có mục chờ duyệt).
+
+Orchestrator ghi lúc tạm dừng 2026-12-11. Cux-seed bị ngắt giữa lượt nên chưa tự ghi được việc sync-remote.
+- Worktree `panelforge-agent-sync-remote` có 2 nhánh. Cả hai CHƯA audit và CHƯA merge vào trungkien:
+  - BE `feature/sync-remote-be` ở `94cb0fab`, đã gộp origin/trungkien và origin/dev.
+  - FE `feature/sync-remote-fe` ở `7b582c13`: `ce675c4e` là sync origin/trungkien, gồm 2 commit MinhTHB; `7b582c13` là sync origin/dev catalog ranking.
+- Nhánh BE sync tách từ `a2645973`, TRƯỚC khi aiu merge BE `08a9c99c`. Khi khởi động lại phải kéo trungkien vào nhánh sync rồi chạy lại build, `migrations list` và tsc.
+- Danh sách migration ở §6 cần cập nhật. Thêm `AddSeriesAiEnabled`, `RemoveTranslationRouteAndQuota` (xoá dữ liệu dịch, xem TASK-81) và `AddChapterViewsViewedAtIndex` từ origin/dev.
+- Cổng FE do aih chạy, xem mục "Cổng FE 2026-12-11": typecheck và build production đạt; test module dừng giữa chừng ở auth. Worktree `panelforge-agent-fe-release-gate` vẫn giữ.
+- Lưu ý: worktree `panelforge-agent-sepay` (BE) còn file sửa chưa commit từ một làn cũ. Orchestrator không đụng tới.
 <!-- SECTION:NOTES:END -->

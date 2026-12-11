@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-10T18:53:53Z'
-updated_date: '2026-12-11T07:05:04Z'
+updated_date: '2026-12-11T07:35:28Z'
 labels:
   - ui-loop
   - contributor
@@ -35,4 +35,9 @@ Còn lại:
 
 <!-- SECTION:NOTES:BEGIN -->
 2026-12-11 (ui-workbench, chưa merge): mục lục trang đọc chia 20 chương/trang, tự nhảy tới trang chứa chương đang mở. Theo yêu cầu Kiên trong phiên: trang đọc chỉ hiện một chương mỗi lần, có nút Chương trước/sau ở cuối. Seed local [seed-ui] Mục lục dài (25 chương). Còn lại: ở 375 mục lục mở sẵn chiếm gần hết màn, nên thu mặc định dưới md.
+
+### Dừng 2026-12-11
+- Code nằm trong commit `eb131b61` trên nhánh `feature/ui-workbench-fe` (worktree `panelforge-agent-ui-workbench`), commit cuối của nhánh `87bebe52` (đã gộp trungkien). Orchestrator audit OK, **chưa merge vào trungkien**. Không push.
+- Đã xong: mục lục 20 chương/trang, tự nhảy tới trang chứa chương đang mở; đọc mỗi lần một chương với nút chương trước/sau (Kiên yêu cầu). Test SeriesReaderView 20/20.
+- Còn thiếu: ở 375 px mục lục mở sẵn chiếm gần hết màn, nên thu mặc định dưới `md`. BE `GET /api/me/work` chưa phân trang (chỉ cần khi >200 việc).
 <!-- SECTION:NOTES:END -->

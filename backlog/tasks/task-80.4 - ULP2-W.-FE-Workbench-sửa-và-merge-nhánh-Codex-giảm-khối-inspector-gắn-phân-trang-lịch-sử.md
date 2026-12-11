@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-10T18:53:55Z'
-updated_date: '2026-12-11T07:16:38Z'
+updated_date: '2026-12-11T07:35:23Z'
 labels:
   - ui-loop
   - workbench
@@ -57,4 +57,12 @@ Ngày 2026-12-11 đã dọn worktree `panelforge-agent-ui-workbench-cx` và xoá
 - `badge:check` lỗi cứng ở `src/shared/features/my-todos/RoleCountChips.tsx`: chuỗi "( series)" viết cứng, cần i18n vi/en và ẩn chip có số đếm 0. Brief sẵn: `SEP490/.agy-briefs/ui-wb-2.md` (giao Codex, `-Model gpt-5.6-sol`).
 - Hai brief chưa chạy vì đã chuyển ưu tiên sang deploy (Orchestrator, 2026-12-11).
 - Trang đọc ở 375 px: mục lục mở sẵn chiếm gần hết chiều ngang, nên thu mặc định dưới `md`.
+
+### Dừng 2026-12-11 (Kiên: dừng task, lưu backlog)
+- Nhánh `feature/ui-workbench-fe`, worktree `D:\FPT-STUDY\10_FALL-2026\SEP490\panelforge-agent-ui-workbench\panelforge-fe` (giữ nguyên, có junction `node_modules`: `cmd /c rmdir` trước khi `git worktree remove`).
+- Commit: `f1662b3a` (artist), `eb131b61` (reader, TASK-80.3), `87bebe52` (merge trungkien `33be2a40` vào nhánh làn, đã có AIH `7dfd62ab` và Reader `2e96d9c3`). Commit cuối: `87bebe52`.
+- Orchestrator đã audit OK dải `5c690580..eb131b61`. Sau khi gộp trungkien: tsc 0 lỗi, test các file đã sửa 98/99 (ca đỏ có sẵn: ArtistCanvaSidebar "switches to Script tab… slugline"), i18n vi/en khớp, badge:check không thêm lỗi, bàn vẽ không có lối vào sinh ảnh AI.
+- **Chưa merge vào trungkien.** Việc còn lại: `git merge --no-ff feature/ui-workbench-fe` trong checkout chính `panelforge-fe` (khi sạch), rồi dọn worktree. Không push.
+- Nút "Tự kiểm thiết kế" đã ẩn ở bàn vẽ (Kiên), API giữ nguyên.
+- Còn sau deploy: mục "Sau deploy" ở trên (brief `ui-wb-1.md`, `ui-wb-2.md`).
 <!-- SECTION:NOTES:END -->
