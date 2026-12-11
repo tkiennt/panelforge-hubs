@@ -79,6 +79,10 @@ Số chỗ chạm (đọc mã): BE 20 file nguồn + 9 file test nhắc `AiCapab
 | AIU-08 | QA | BE: `run_module_tests.ps1 -Module ai` (gồm translation, AiConfig). FE: test của `ai-config/`, `studio-overview/`, `producer/components/`, `language-edition/`, `letterer/`. Typecheck | AIU-01..07 |
 | AIU-10 | BE + FE | Xoá cài đặt dịch theo Series (Q6): `TranslationSettings.Strategy`/`UseBibleContext` thôi đọc (luôn AI, luôn dùng Bible), bỏ endpoint/DTO cài đặt dịch Series, FE bỏ mục "AI và dịch" ở Cài đặt Series và các khoá `strategyAiLocked`, `routeLockedCurrentAi` | AIU-01 |
 | AIU-09 | BE (bắt buộc theo Q3) | Chuyển dịch và SFX vào `PanelForge.AI` thành tác vụ `Translate`, `SfxHint` (prompt ở `Prompts/`), bỏ `StructuredTranslationProviders`. Một đường gọi model, một cơ chế dự phòng | AIU-08 |
+| AIU-05b | FE | Modal "Thêm API AI" (`AiProvidersPanel.tsx`): bọc "Model ảnh dự phòng" (`aip-image-fallback-model`) trong `AI_IMAGE_UI_ENABLED` như ô `imageModel` (giữ state/payload/API); nhãn "Model văn bản" thành "Model" khi cờ ảnh tắt; nhãn + gợi ý của "Loại gói dữ liệu (NDA)", "Số ngày lưu log" chuyển sang i18n vi/en, gợi ý NDA ghi "ở Cài đặt Studio". `StudioAiRoutesDisclosure` bỏ `'Translation'` khỏi `ORDER`, nhãn `Text` = "AI". Kiểm: `AIConfigurationView.test.tsx`, test StudioSettings, typecheck, i18n:check (Main giao 2026-12-11) | AIU-05 |
+| AIU-11 | BE + FE + DB | Q8: công tắc AI theo từng Series do Producer bật/tắt. Cột mới trên `series` (migration), command Producer, `CopilotGate` từ chối `AI_DISABLED` khi Series tắt (áp cho cả viết lẫn dịch). FE: công tắc ở Cài đặt Series | AIU-09 |
+| AIU-12 | DB | Q5: migration xoá dòng `ai_routes` capability `Translation`, cột `workspace_ai_configs.monthly_translation_*`, bảng `translation_usage_entries`; bỏ giá trị enum `AiCapability.Translation` và các `QuotaResourceType` dịch sau khi xoá. **Báo Kiên một câu trước khi chạy vào DB dùng chung** | AIU-09 |
+| AIU-13 | BE | Q9: kỳ tháng của mọi đồng hồ AI tính theo giờ VN (UTC+7) | AIU-09 |
 
 Thứ tự: AIU-01 → 02 → 03 (BE một nhánh) song song với AIU-05/06/07 sau khi chốt DTO; AIU-04 chỉ chạy khi được duyệt; AIU-08 trước merge. AIU-05..07 đơn giản, giao agy theo `scripts/agy/Start-AgyTask.ps1`; AIU-01..03 Claude làm.
 
@@ -110,5 +114,7 @@ Thứ tự: AIU-01 → 02 → 03 (BE một nhánh) song song với AIU-05/06/07 
 
 | Ngày | Việc |
 |---|---|
+| 2026-12-11 | Kiên chốt thêm (qua phiên ai-merge-audit): Q4 một công tắc AI chung; Q5 cho phép bỏ dữ liệu dịch cũ bằng migration (AIU-12, báo trước khi chạy); Q6 gỡ `letterer.translate` (đã làm trong `17b3cafa`); Q7 hạn mức chỉ còn "AI"; Q8 Producer bật/tắt AI cho từng Series (AIU-11, thay việc chỉ xoá cài đặt dịch ở AIU-10); Q9 kỳ tháng theo giờ VN (AIU-13). Mức 3: token gói dùng cho cả dịch, bỏ Q51(5) — cần sửa spec Q51(5) và plan 24 §7. Main giao AIU-05b |
+| 2026-12-11 | BE xong AIU-01..03, 09, 10 trên `feature/aiu-be` (`17b3cafa`, `c1ba706b`): dịch/SFX là tác vụ `translation.batch`/`translation.sfx` của `PanelForge.AI`, đi qua `CopilotGate` (E1–E3 hết). Test lọc AI/quota/dịch 613/614; lỗi còn lại `UnpublishedTranslationEdition_...` hỏng ở `CreateTopup`, nghi có sẵn. FE AIU-05..07 đang giao agy. Chưa merge |
 | 2026-12-11 | Kiên chốt Q1–Q6 (§6): logic mới không giữ dữ liệu cũ, kho token chung, dịch vào AI service ngay, ảnh ngoài phạm vi, xoá cài đặt dịch theo Series. Thêm đợt AIU-10 |
 | 2026-12-11 | Lập plan sau khi đọc mã BE/FE: AI chữ và AI dịch tách ở tuyến, công tắc, đường gọi model, hạn mức, sổ, nhãn. Đề xuất 9 đợt AIU-01..09, Q1–Q6 chờ chốt |
