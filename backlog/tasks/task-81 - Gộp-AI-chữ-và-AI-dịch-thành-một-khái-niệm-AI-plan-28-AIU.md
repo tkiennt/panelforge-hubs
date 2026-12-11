@@ -4,7 +4,7 @@ title: Gộp "AI chữ" và "AI dịch" thành một khái niệm "AI" (plan 28 
 status: In Progress
 assignee: []
 created_date: '2026-12-11T04:17:03Z'
-updated_date: '2026-12-11T06:44:03Z'
+updated_date: '2026-12-11T07:00:26Z'
 labels:
   - ai
   - translation
@@ -58,4 +58,6 @@ CÒN LẠI:
 Lỗi có sẵn, không do đợt này: BE SeriesCommandTests.CreateSeries_WithoutTemplate_FallbackPipelineAssignsReviewAndApprovedToEditor (bước review đang bật), BE UnpublishedTranslationEdition_... (CreateTopup trả VALIDATION_FAILED), FE ResourcesView.test.tsx 6 test.
 
 2026-12-11 (phiên aiu, làm tiếp) — CHƯA MERGE, chờ Orchestrator duyệt. BE feature/aiu-be 9869692a (trên 473d773f): AIU-12 bỏ AiCapability.Translation, QuotaResourceType dịch, cột monthly_translation_*, TranslationUsageEntry; migration 20261211060340_RemoveTranslationRouteAndQuota chỉ tạo, chưa chạy vào DB nào (xoá dòng ai_routes Translation + yêu cầu tăng hạn mức dịch, đổi ai_usage_records.capability Translation→Text, bỏ bảng translation_usage_ledger + 2 cột). AIU-13 AiMonth (UTC+7) cho đặt lại tháng, IsCountedThisMonth, ngày đặt lại màn Tài nguyên, kỳ mặc định báo cáo. Test lọc 850/855 (5 lỗi có sẵn, đã kiểm trên commit gốc). FE feature/aiu-fe 76144db2: aiEnabled ở SeriesDto/UpdateSeriesRequest, câu AI_DISABLED vi/en ở bàn dịch và trợ lý AI bàn viết; typecheck + i18n:check xanh, chapter-edition test xanh; AiAssistPanel có 1 test Storyboard đỏ sẵn. Hub 551e84b: spec Q51(5) sửa, thêm Q60, plan 24 §7, 28_AI_UNIFIED_PLAN ghi là phụ lục. Còn: công tắc Producer ở Cài đặt Series (chờ route của làn Producer TASK-80.2); chạy migration khi Kiên đồng ý.
+
+2026-12-11 — Công tắc Producer (AIU-11 FE) xong theo chỗ Orchestrator chốt: modal Sửa Series (shared/views/studio-overview/SeriesModals.tsx), lưu qua seriesService.updateSeries chỉ khi đổi; chỉ hiện khi isProducer, BE vẫn chặn Producer ở PUT api/series/{id}. FE feature/aiu-fe 8c035592 (trên merge trungkien 9d5f3e3d). Kiểm: typecheck, i18n:check xanh; EditSeriesModal.test 9/9, StudioOverviewView.test 16/16 (có ca gửi aiEnabled:false). badge:check còn báo RoleCountChips.tsx có sẵn trên trungkien, không do đợt này. Chưa chụp ảnh trình duyệt.
 <!-- SECTION:NOTES:END -->
