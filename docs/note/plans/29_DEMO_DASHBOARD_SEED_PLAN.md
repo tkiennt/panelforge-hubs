@@ -5,7 +5,7 @@
 >
 > **Lập ngày:** 2026-12-12.
 > **Đo trên:** BE `PanelForge_FA26SE251` `trungkien` `4a48a9c2` (còn `Program.cs` sửa tạm chưa commit của phiên khác) · FE `panelforge-fe` `trungkien` `7c5bf999` · công cụ nhập truyện ở nhánh `trungkien-seed-import` `a056d996` (chưa merge).
-> **Trạng thái:** Kế hoạch. Chưa code. Q1 chốt 2026-12-12 (được seed lên DB main, §7.1). Q2–Q11 chờ Kiên chốt (§9).
+> **Trạng thái:** Đang làm (2026-12-12). Kiên chốt Q1, Q2 và cho làm thật: code rồi chạy luôn trên DB main; dữ liệu dựa trên cả bộ truyện đang có trong DB đích và bộ seed cũ (§9). Q3–Q11 theo đề xuất trừ khi Kiên đổi.
 
 ---
 
@@ -373,7 +373,7 @@ Series mới có 5 chương, đều có `TargetReleaseDate`:
 - [ ] [BE] Phương án A: không có lệnh gỡ. Muốn sạch thì làm lại DB của môi trường đó (local; `postgres-dev` của bản test).
 - [ ] [BE] Phương án B: lệnh `purge-dashboard-demo` xoá mềm Studio demo, Series, thành viên và Ví theo tiền tố Id. Bảng append-only, audit và lượt đọc giữ nguyên. Lượt đọc vẫn được tính trong catalog nếu chương còn phát hành, nên trước đó phải lưu trữ chương.
 
-### DSD-11 — Cờ demo và bộ lọc — DB + BE ⏸️ (chờ Q2)
+### DSD-11 — Cờ demo và bộ lọc — DB + BE ⏸️ (bỏ theo Q2 2026-12-12)
 - [ ] [DB] Cột `is_demo` trên `studio_workspaces` (và `users` nếu Q2 chọn).
 - [ ] [BE] Catalog công khai, xếp hạng, system-stats, doanh thu nền tảng bỏ Studio `is_demo` khi người xem không phải tài khoản demo.
 - Q1 đã cho seed lên main. Nếu Q2 chọn ẩn khỏi tài khoản thật thì task này phải xong (kể cả migration trên main, Kiên chạy) **trước** lần seed main đầu tiên. Tối thiểu, doanh thu và sổ giao dịch nền tảng của Admin phải tách được tiền demo.
@@ -443,7 +443,7 @@ Main có người dùng thật và tiền thật trong cùng DB, nên profile `m
 | # | Câu hỏi | Đề xuất |
 |---|---|---|
 | Q1 | Có seed dữ liệu demo lên bản main `:443` không? | **Chốt 2026-12-12: có**, được seed lên DB main. Cách làm và giới hạn ở §7.1 |
-| Q2 | Trên main, độc giả thật có thấy truyện demo ở catalog và xếp hạng không, và doanh thu Admin có cộng tiền demo không? | **Gấp, vì Q1 = có.** Đề xuất: làm DSD-11 trước lần seed main (cột `is_demo`, migration do Kiên chạy). Catalog công khai vẫn hiện truyện demo để trang chủ có nội dung, nhưng doanh thu và sổ giao dịch nền tảng của Admin bỏ tiền demo |
+| Q2 | Trên main, độc giả thật có thấy truyện demo ở catalog và xếp hạng không, và doanh thu Admin có cộng tiền demo không? | **Chốt 2026-12-12: tính chung, không ẩn.** Không làm DSD-11, không migration |
 | Q3 | Số liệu trải bao lâu? | Lượt đọc và vận hành **60 ngày**. Doanh thu **12 tháng lăn** thay cho "từ 1/1 năm nay" |
 | Q4 | Có nạp tiếp lượt đọc, AI, tín hiệu 24 giờ mỗi lần khởi động để số liệu không cũ đi không? | **Có**, chỉ thêm ngày còn thiếu tới hôm qua. Ngày giờ vẫn khớp lịch thật |
 | Q5 | "Gỡ được" nghĩa là gì? | **A:** làm lại DB của môi trường demo. Bảng append-only không xoá được qua EF, xoá mềm vẫn để lại audit và lượt đọc |
@@ -459,4 +459,5 @@ Main có người dùng thật và tiền thật trong cùng DB, nên profile `m
 | Ngày | Việc |
 |---|---|
 | 2026-12-12 | Lập plan: dò nguồn dữ liệu 6 nhóm dashboard, đối chiếu 8 seeder và FolderImport, ràng buộc §4, task DSD-01..13, Q1–Q9 |
+| 2026-12-12 | Kiên chốt Q2 (tính chung, không ẩn; bỏ DSD-11), cho code và chạy luôn trên main, dùng cả bộ truyện đang có trong DB đích lẫn bộ seed cũ làm dữ liệu |
 | 2026-12-12 | Kiên chốt Q1: được seed lên DB main. Thêm §7.1 (profile `main`), Q10 (mật khẩu tài khoản demo trên main), Q11 (không seed dữ liệu cấp nền tảng lên main); Q2 thành câu hỏi gấp |
