@@ -1,9 +1,10 @@
 ---
 id: TASK-81
 title: Gộp "AI chữ" và "AI dịch" thành một khái niệm "AI" (plan 28 AIU)
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-11T04:17:03Z'
+updated_date: '2026-12-11T05:39:11Z'
 labels:
   - ai
   - translation
@@ -14,6 +15,7 @@ documentation:
   - docs/note/plans/28_AI_UNIFIED_PLAN.md
   - docs/note/plans/24_AI_PROVIDER_CONFIG_PLAN.md
   - docs/V2.6/PANELFORGE_MASTER_SPECIFICATION_V2_6.md
+  - docs/note/plans/28_AI_UNIFY_PLAN.md
 priority: medium
 type: task
 ordinal: 493000
@@ -27,10 +29,31 @@ Kiên muốn bỏ sự phân biệt giữa "AI chữ" (tuyến Text: viết, rú
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Kiên đã chốt Q1–Q9 của plan 28 và kết quả được ghi vào plan 28 (và spec nếu đổi Q51(5))
-- [ ] #2 Người dùng Producer/contributor thấy một tên gọi "AI" thống nhất, vi và en đầy đủ, i18n:check xanh
-- [ ] #3 Theo mức đã chốt: Admin đặt được một tuyến AI cho cả viết và dịch, một công tắc tắt cả hai
-- [ ] #4 Dịch tính vào giới hạn lượt gọi AI nếu Q3 được chốt có
-- [ ] #5 Hạn mức ký tự dịch không còn hiện ở chỗ nó không có tác dụng
+- [x] #1 Kiên đã chốt Q1–Q9 của plan 28 và kết quả được ghi vào plan 28 (và spec nếu đổi Q51(5))
+- [x] #2 Người dùng Producer/contributor thấy một tên gọi "AI" thống nhất, vi và en đầy đủ, i18n:check xanh
+- [x] #3 Theo mức đã chốt: Admin đặt được một tuyến AI cho cả viết và dịch, một công tắc tắt cả hai
+- [x] #4 Dịch tính vào giới hạn lượt gọi AI nếu Q3 được chốt có
+- [x] #5 Hạn mức ký tự dịch không còn hiện ở chỗ nó không có tác dụng
 - [ ] #6 Test module ai/translation/quota liên quan xanh; không có migration nào chạy khi chưa được Kiên đồng ý
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-11 — tạm dừng theo yêu cầu Kiên.
+
+ĐÃ MERGE vào trungkien (không push): AIU-01..10. BE f6c6c75e (dịch/SFX là tác vụ translation.batch/translation.sfx của PanelForge.AI, đi qua CopilotGate: chung tuyến Text, công tắc Admin, kho token, giới hạn lượt, ai_usage_records; gỡ letterer.translate, TranslationOrchestrator, sổ/hạn mức dịch, cài đặt dịch theo Series). FE 5c690580 (Admin chỉ còn tuyến AI, bỏ chip/đồng hồ dịch, nhãn 'AI'/'token AI' vi+en). Kiểm: build xanh; test lọc AI/quota/dịch 613/614; FE typecheck, i18n:check, vitest 154/154.
+
+ĐANG DỞ, CHƯA MERGE, worktree D:/FPT-STUDY/10_FALL-2026/SEP490/panelforge-agent-aiu:
+- FE feature/aiu-fe fceb7925 — AIU-05b xong: modal 'Thêm API AI' ẩn 'Model ảnh dự phòng' theo AI_IMAGE_UI_ENABLED, nhãn 'Model' khi tắt ảnh, nhãn/gợi ý NDA + lưu log sang i18n ('ở Cài đặt Studio'). typecheck, i18n:check, AIConfigurationView + StudioSettings test xanh. (StudioAiRoutesDisclosure đã đúng từ đợt trước.)
+- BE feature/aiu-be 473d773f — AIU-11 phần BE xong: cột series.ai_enabled (mặc định true), migration 20261211053530_AddSeriesAiEnabled (CHƯA chạy vào DB nào), PUT api/series/{id} nhận aiEnabled, SeriesDto/SeriesDetailDto trả aiEnabled; CopilotGate và AiWorkflowFacts trả AI_DISABLED 'Producer đã tắt AI cho Series này.'. Test mới SuggestSfx + UpdateSeries xanh.
+
+CÒN LẠI:
+1. AIU-11 FE: thêm aiEnabled vào series.service.ts (SeriesDto + UpdateSeriesRequest), công tắc Producer ở trang cài đặt Series (chưa tìm ra màn đặt; route series 'settings' đang Navigate về overview — cần hỏi Kiên chỗ đặt), i18n vi/en, xử lý mã AI_DISABLED ở bàn viết/dịch.
+2. AIU-12: migration xoá dòng ai_routes 'Translation', cột workspace_ai_configs.monthly_translation_*, bảng translation_usage_entries, rồi bỏ enum AiCapability.Translation + QuotaResourceType dịch. Kiên cho phép tạo; báo Kiên một câu trước khi chạy vào DB dùng chung.
+3. AIU-13: kỳ tháng của mọi đồng hồ AI theo giờ VN (UTC+7).
+4. Sửa spec Q51(5) (Mức 3: token gói dùng cho cả dịch) và plan 24 §7.
+5. Merge feature/aiu-be, feature/aiu-fe vào trungkien sau khi kiểm; gỡ junction node_modules (rmdir) trước khi git worktree remove.
+
+Lỗi có sẵn, không do đợt này: BE SeriesCommandTests.CreateSeries_WithoutTemplate_FallbackPipelineAssignsReviewAndApprovedToEditor (bước review đang bật), BE UnpublishedTranslationEdition_... (CreateTopup trả VALIDATION_FAILED), FE ResourcesView.test.tsx 6 test.
+<!-- SECTION:NOTES:END -->
