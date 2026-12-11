@@ -1,9 +1,10 @@
 ---
 id: TASK-79
 title: '[Publisher] Giảm thẻ và gắn phân trang trên các màn Publisher'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-10T18:29:15Z'
+updated_date: '2026-12-11T06:59:37Z'
 labels:
   - ui-loop
   - publisher
@@ -45,10 +46,21 @@ Quy tắc: UI_LOOP_PROTOCOL.md, gồm các mục "Màn hình quá nhiều thẻ"
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Báo cáo ui-loop-editor-publisher.md có bảng Đề xuất giảm thẻ cho mọi màn Publisher (màn, số thẻ trước, hướng, số thẻ sau, mẫu dùng lại)
-- [ ] #2 Mỗi màn Publisher có tối đa 1 badge mỗi dòng hoặc thẻ, và chỉ dùng cho trạng thái người dùng phải xử lý
-- [ ] #3 Tab Ấn bản ngôn ngữ không còn thẻ lồng thẻ; số liệu mỗi ngôn ngữ nằm trên một dòng hoặc một SummaryBand
-- [ ] #4 Danh sách vượt 20 dòng dùng Pagination dùng chung; API đã có page/pageSize thì phân trang phía server; danh sách lớn mà API chưa phân trang được ghi vào mục Cần API phân trang
-- [ ] #5 Không còn chuỗi viết cứng theo lang ở các màn Publisher; i18n:check xanh
+- [x] #1 Báo cáo ui-loop-editor-publisher.md có bảng Đề xuất giảm thẻ cho mọi màn Publisher (màn, số thẻ trước, hướng, số thẻ sau, mẫu dùng lại)
+- [x] #2 Mỗi màn Publisher có tối đa 1 badge mỗi dòng hoặc thẻ, và chỉ dùng cho trạng thái người dùng phải xử lý
+- [x] #3 Tab Ấn bản ngôn ngữ không còn thẻ lồng thẻ; số liệu mỗi ngôn ngữ nằm trên một dòng hoặc một SummaryBand
+- [x] #4 Danh sách vượt 20 dòng dùng Pagination dùng chung; API đã có page/pageSize thì phân trang phía server; danh sách lớn mà API chưa phân trang được ghi vào mục Cần API phân trang
+- [x] #5 Không còn chuỗi viết cứng theo lang ở các màn Publisher; i18n:check xanh
 - [ ] #6 Chụp ảnh trước và sau ở 1440 px và 375 px; typecheck và test các file Publisher liên quan đều xanh
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-11 lane ui-editor-publisher vòng 4: FE `feature/ui-editor-publisher-fe` `5c690580..befcd82c` (3a54dc54 publisher, 89244104 editor, e6e90ac9 merge agy 52759fb3 i18n, befcd82c test). CHƯA merge vào trungkien, chờ Main báo OK merge.
+- Danh mục, chương series, ấn bản và desk chuyển sang dòng, mỗi dòng tối đa 1 badge. Ma trận chỉ đặt badge ở ô chờ phát hành. KPI dùng SummaryBand.
+- Phân trang: desk (Chờ phát hành/Lịch) phân trang server với cỡ 20. Ma trận, chương series, danh mục và bảng doanh thu phân trang client với cỡ 20.
+- Cần API: tham số `language` cho `/api/publisher/chapters`; page/pageSize cho `/api/publisher/series` và `/revenue`.
+- typecheck, i18n:check và 63/63 test đều xanh. badge:check đỏ 7 lỗi ngoài làn, đã có sẵn trên trungkien.
+- AC6: ảnh sau có đủ ở 1440/375. Ảnh trước chỉ có catalog, series và editions. Báo cáo ở ui-loop-editor-publisher.md, mục Vòng 4.
+<!-- SECTION:NOTES:END -->

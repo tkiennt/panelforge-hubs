@@ -3,9 +3,10 @@ id: TASK-78.6
 title: >-
   ULP-X. [FE] Rà giảm thẻ và phân trang cho Editor/Publisher, gắn phân trang cho
   Reader
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-10T18:21:43Z'
+updated_date: '2026-12-11T06:59:42Z'
 labels:
   - ui-loop
   - reader
@@ -30,3 +31,16 @@ Ngoài làn, giao cho Main:
 - P2 `ChapterFrame` dùng chung: tab và chip ở 375 px.
 - Route guard báo "Vai trò USER" ngay sau khi đăng nhập.
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-11 lane-reader (phần Reader): đã gắn Pagination/useClientPagination cho lịch sử Ví (20), chương trang series (20, Codex `1cfd2181`), Thư viện (24); catalog duyệt đổi sang Pagination dùng chung (server 24). Trên `feature/ui-reader-fe`, CHƯA merge. Cần API phân trang cho lịch sử Ví (BE cắt 50). Thông báo Reader dùng NotificationCenterView chung, ngoài làn.
+
+2026-12-11 lane ui-editor-publisher (phần Editor/Publisher): đã làm trên `feature/ui-editor-publisher-fe` `5c690580..befcd82c`, CHƯA merge.
+- Hàng đợi duyệt Editor: 1 dòng chữ tổng thay 2 chip; mỗi thẻ còn 1 chip; chip thời gian chờ chỉ hiện khi quá hạn; mỗi cột có "Xem thêm" 12 thẻ.
+- Bible Editor: "Xem thêm" 24 mục.
+- Publisher: xem TASK-79.
+- Bảng giảm thẻ và bảng phân trang ở ui-loop-editor-publisher.md, mục Vòng 4.
+- Còn lại ngoài làn: `ChecksTab` và `ChapterAiMarksModal` vẫn ghi cứng locale; `ReviewView` chờ AIH.
+<!-- SECTION:NOTES:END -->
