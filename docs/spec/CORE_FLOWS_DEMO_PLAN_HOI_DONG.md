@@ -45,7 +45,7 @@ Mục tiêu **25 phút** cho bản đầy đủ, cộng 5 phút dự phòng sự
 
 ### 2.1. Môi trường
 
-- Đề xuất demo trên **bản test `:8443`**. Đây là câu hỏi cho Kiên (§6, Q1). Lý do:
+- Demo trên **bản test `:8443`** (Kiên chốt 2026-12-12, §6 Q1). Lý do:
   - bản test bật `Seed__Demo: "true"` (`deploy/staging/docker-compose.yml:123`), nên đã có tài khoản theo vai, KomaForge Studio và các truyện mẫu;
   - bản main `:443` không seed demo, không có tài khoản theo vai;
   - DB của bản test (`postgres-dev`) tách khỏi DB production, nên thao tác demo không làm bẩn catalog thật. Plan 29 Q1 cũng đề xuất như vậy.
@@ -106,7 +106,7 @@ Vì sao Ông Ba chỉ được có một revision: manifest lúc gửi duyệt g
 
 ### 2.5. Ví
 
-- **PN:** 100.000đ, đủ mua gói "Cơ bản" 50.000đ trên sân khấu. Dự phòng: nhận gói "Miễn phí" 0đ (mỗi tài khoản nhận được một lần).
+- **PN:** 100.000đ, đủ mua gói "Cơ bản" 50.000đ trên sân khấu (Kiên chốt 2026-12-12, §6 Q2). Dự phòng: nhận gói "Miễn phí" 0đ (mỗi tài khoản nhận được một lần).
 - **R:** 50.000đ, đủ mở khoá bản `vi` 5.000đ. Sau khi mở khoá còn 45.000đ.
 - Ví của độc giả trả tiền phải bắt đầu từ 0đ rồi mới được cộng, để sổ Ví khớp theo plan 29 §4.4.
 
@@ -237,7 +237,7 @@ Mức độ:
 
 | Mã | Mức | Bước demo | Vấn đề | File | Đề xuất |
 |---|---|---|---|---|---|
-| L-01 | P0 | 3.4 | FE không khoá sẵn nút *Duyệt* khi còn cờ Balloon Fit; BE trả `409` và FE chỉ hiện toast. Lệch BR-36(5), BR-39(5) | `panelforge-fe/src/roles/editor/views/production/pageReviewRules.ts:302-406` | Thêm lý do chặn Balloon Fit vào luật FE |
+| L-01 | P0 | 3.4 | FE không khoá sẵn nút *Duyệt* khi còn cờ Balloon Fit; BE trả `409` và FE chỉ hiện toast. Lệch BR-36(5), BR-39(5) | `panelforge-fe/src/roles/editor/views/production/pageReviewRules.ts:302-406` | **Đã sửa** (FE `feature/demo-fix-fe` `e25142bd`, chờ merge): nút *Duyệt* khoá sẵn, ghi "Còn N khung chờ kiểm tra lại bóng thoại" |
 | L-02 | P0 | 2.3, 2.4 | Ảnh của từng panel được **cắt ở trình duyệt** (`cropNormalizedBoxes`); OpenCV chỉ trả toạ độ khung. Phiên đang ẩn nút cắt bằng trình duyệt có thể làm hỏng việc tải ảnh theo panel | `panelforge-fe/src/roles/artist/views/ArtistDeskView.tsx:3099,3210,3322-3348`; BE `PagesController.cs:244`, `OpenCvPanelSplitter.cs` | Sau khi phiên đó merge, chạy lại 2.3 trên `:8443`. Gọi thử `split-artwork` trên VM một lần, vì Dockerfile không cài thêm thư viện hệ thống cho OpenCvSharp |
 | L-03 | P0 | 1.1, 1.4, 5.7 | Tài khoản mới phải xác minh email mới đăng nhập được, nên `:8443` phải gửi được mail. Đăng nhập Google đang lỗi 500 khi email đã tồn tại | `LoginCommand.cs:66`; lỗi Google do phiên sửa riêng xử lý | Đăng ký thử một tài khoản trên `:8443` trước buổi |
 | L-04 | P0 | 2.2, 4.3 | `admin@` chỉ được tạo khi môi trường có `Seed:AdminPassword`. Thiếu Admin thì không cộng được Ví và không mở được Audit log | `DevUserSeeder` | Kiểm tra trên `:8443` |
@@ -245,7 +245,7 @@ Mức độ:
 | L-06 | P1 | 1.7 | *Gửi duyệt* kịch bản không còn trả `409` khi còn mục nháp chưa định nghĩa; chỉ cảnh báo, chặn cứng nằm ở Gate 1. Spec BR-35(5) và Module 1 mục 4 vẫn ghi `409` | `SubmitChapterScriptCommand.cs:58-63` (từ `e1cb8373`); spec dòng 289, 450 | Kiên chọn: sửa spec theo code ("cảnh báo khi gửi, chặn ở Gate 1") hay sửa code |
 | L-07 | P1 | 3.9 | Artist không có nút *Phản đối* phiếu sửa; chỉ Letterer có. `ChangeRequestPanel.tsx` có nút nhưng không màn nào dùng | `panelforge-fe/src/shared/features/collaboration/ChangeRequestPanel.tsx`, `ArtistDeskView.tsx` | Gắn hành động *Phản đối* vào bàn vẽ Artist |
 | L-08 | P1 | 1.5, 5.5 | Không có API hay màn đặt `release_languages`; mọi Series đều là vi + en + ja | `Series.cs:64`; `SetLanguages` chỉ test gọi | Demo nói "Series phát hành 3 ngôn ngữ". Thêm ô chọn ngôn ngữ ở modal Sửa Series |
-| L-09 | P1 | 5.3 | Link xem thử: hạn tối đa 720 giờ (spec 72 giờ); không chọn ấn bản ngôn ngữ; không kiểm email người nhận khi mở; watermark là lớp CSS | `PreviewLinkRules.cs:12-13`, `PreviewLinksModal` (max 720), `CreatePreviewLinkCommand.cs:18`, `OpenPreviewCommand.cs:30` | Tối thiểu đưa hạn tối đa về 72 giờ. Phần còn lại ghi vào bảng giới hạn |
+| L-09 | P1 | 5.3 | Link xem thử: hạn tối đa 720 giờ (spec 72 giờ); không chọn ấn bản ngôn ngữ; không kiểm email người nhận khi mở; watermark là lớp CSS | `PreviewLinkRules.cs:12-13`, `PreviewLinksModal` (max 720), `CreatePreviewLinkCommand.cs:18`, `OpenPreviewCommand.cs:30` | **Đã sửa hạn 72 giờ** (BE `feature/demo-fix-be` `6aef8259`, FE `4d87d48c`, chờ merge). Phần còn lại ghi vào bảng giới hạn |
 | L-10 | P1 | 1.7 | Cờ Quần chúng chỉ gắn được ở màn Bible, không gắn trong ngăn thực thể của Script editor | `SeriesBibleView.tsx:562-568` | Demo đi vòng qua tab Bible (đã tính trong 1.7) |
 | L-11 | P2 | — | Spec BR-27(1) còn ghi Artist tự quay Ink → Pencil; code đã đổi thành rút bản Pencil còn `Submitted` (TASK-74.1). Service FE `rollbackToPencil` không còn nơi gọi | `RollbackToPencilCommand.cs:63`, `WithdrawStageTask` | Sửa spec |
 | L-12 | P2 | — | Bàn vẽ không có thanh đếm độ phủ dòng kịch bản và không gán dòng ↔ panel (spec Module 2 mục 1). Dòng đã gắn panel từ kịch bản | `ArtistDeskView.tsx`; `assignPanelScriptLines` không ai gọi | Sửa spec hoặc để sau |
@@ -257,6 +257,8 @@ Mức độ:
 | L-18 | P2 | 2.4 | Spec BR-33(3) còn câu "Ấn bản chưa cấu hình là Free", trái với D4 và với code (code chặn phát hành khi chưa đặt giá) | Spec dòng 448 | Xoá câu trong spec |
 
 ## 6. Câu hỏi cho Kiên
+
+Đã chốt ngày 2026-12-12: **Q1** demo trên `:8443`; **Q2** mua gói "Cơ bản" bằng Ví; **Q7** sửa L-01 và L-09 (L-07, L-08 để sau). Các câu còn lại chờ Kiên.
 
 | # | Câu hỏi | Đề xuất |
 |---|---|---|
