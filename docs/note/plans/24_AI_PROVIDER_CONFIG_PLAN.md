@@ -167,7 +167,7 @@ AIP-03, AIP-04, AIP-05 chạm ba luồng khác nhau, làm song song được. AI
 Đã làm ở plan 10 **OPS-43** (TASK-64, spec Q51, 2026-12-08), không lập đợt trong plan này.
 
 - Admin cấu hình hai loại gói: gói mở Studio (Miễn phí 0đ / 50.000đ / 100.000đ, kèm số Studio 1 / 3 / 5) và gói mua thêm (token AI + dung lượng). Mọi con số do Admin đặt; seed chỉ chèn danh mục mặc định còn thiếu.
-- Token trong gói dành cho **AI kịch bản** (tuyến Chữ). AI dịch và AI ảnh không định giá, không gộp vào gói, không đổi hạn mức của chúng.
+- **Sửa 2026-12-11 (plan 28, spec Q60):** token trong gói dùng cho mọi tác vụ của tuyến AI (`Text`), kể cả dịch và gợi ý SFX; tuyến Dịch và hạn mức dịch riêng đã bỏ. AI ảnh ngoài phạm vi, không định giá, không gộp vào gói. ~~Token trong gói dành cho AI kịch bản (tuyến Chữ); AI dịch không định giá.~~
 - **Liên quan plan này:** gói tính theo token, không theo lượt gọi AI. Token tính theo API đã trả lời (quy tắc 5, Q5) nên dùng dự phòng Gemini ↔ OpenAI không làm sai hạn mức. Lượt gọi AI/tháng (OPS-24) vẫn là giới hạn chống lạm dụng chung.
 - D12, D13 và quyết định mới đã ghi vào Nhật ký quyết định của spec (D12, D13, Q51).
 
@@ -191,6 +191,7 @@ Kiên chốt 2026-12-08: Q7 **bỏ Azure**, Q1–Q6, Q8, Q9 theo đề xuất. G
 
 | Ngày | Thay đổi |
 |---|---|
+| 2026-12-11 | §7 sửa theo plan 28 Mức 3 (spec Q60, sửa Q51(5)): token gói dùng cho cả dịch; tuyến Dịch và hạn mức dịch riêng đã bỏ |
 | 2026-12-08 | Lập plan. Bản nháp đầu là Bảng giá gói Studio; Kiên đổi hướng cùng ngày: tinh gọn provider/AI, đủ dự phòng, Bảng giá ghi chung ở §7 vì ngoài phạm vi. Đo 2 hệ provider, 3 kiểu dự phòng, 19 endpoint; đề xuất tuyến chính + dự phòng cho Chữ, Ảnh, Dịch; 10 đợt AIP-00..09; Q1–Q9 chờ chốt |
 | 2026-12-08 | Kiên chốt Q1–Q9: Q7 bỏ Azure (dịch chỉ qua Gemini/OpenAI, `Machine` gộp vào `Ai`, ngưng đơn vị ký tự), còn lại theo đề xuất. Ghi spec Q50. AIP-00 phần ghi quyết định xong, còn đo DB và cập nhật plan 11 |
 | 2026-12-08 | AIP-00 xong: đo DB dev (3 Studio, 2 chọn cùng một API OpenAI, 1 thiếu API mặc định; 1 Series dịch `Machine`/OpenAI; 0 dòng Azure). Thêm quy tắc điền tuyến cho AIP-01. Plan 11 thêm mục Q50 |

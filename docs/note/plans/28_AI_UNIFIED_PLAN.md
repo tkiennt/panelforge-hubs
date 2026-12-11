@@ -1,6 +1,7 @@
 # 28 · GỘP "AI CHỮ" VÀ "AI DỊCH" THÀNH MỘT KHÁI NIỆM "AI" (`AIU`)
 
-> **Trạng thái:** Đề xuất, chờ Kiên chốt §5. Chưa sửa code.
+> **Bản phụ, không cập nhật nữa (2026-12-11).** Bản chính là [28_AI_UNIFY_PLAN.md](28_AI_UNIFY_PLAN.md): quyết định Q1–Q9, các đợt AIU-01..13 và changelog ghi ở đó. File này giữ làm phụ lục đo hiện trạng (bảng tách đôi §2, lỗi E1–E7 §3, ba mức gộp §4). Kiên đã chọn **Mức 3** (spec Q60); câu hỏi §5 ở đây đã được trả lời ở bản chính §6.
+> **Trạng thái gốc:** Đề xuất, chờ Kiên chốt §5. Chưa sửa code.
 > **Liên quan:** spec Q50 (tuyến AI), Q51(5) (token gói chỉ cho AI chữ), plan 11 (`TRN`), plan 24 (`AIP`).
 > **Lập:** 2026-12-11, đọc mã BE/FE trên nhánh `trungkien`.
 
