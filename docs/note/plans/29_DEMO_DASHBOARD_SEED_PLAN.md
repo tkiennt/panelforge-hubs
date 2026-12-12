@@ -5,7 +5,7 @@
 >
 > **Lập ngày:** 2026-12-12.
 > **Đo trên:** BE `PanelForge_FA26SE251` `trungkien` `4a48a9c2` (còn `Program.cs` sửa tạm chưa commit của phiên khác) · FE `panelforge-fe` `trungkien` `7c5bf999` · công cụ nhập truyện ở nhánh `trungkien-seed-import` `a056d996` (chưa merge).
-> **Trạng thái:** Đã chạy trên main (2026-12-12) bằng công cụ `tools/PanelForge.DemoSeed` (BE `bf261b5d`..`8eadfbd2`, nhánh `trungkien-demo-seed`, chưa merge). Giai đoạn 1 (độc giả, lượt đọc, đánh giá, Ví) và Studio demo đã có; chưa làm: AI usage (DSD-08 phần AI), purge (DSD-10), test (DSD-12), kiểm từng dashboard khi đăng nhập (DSD-13).
+> **Trạng thái:** Đã chạy trên main (2026-12-12) bằng công cụ `tools/PanelForge.DemoSeed` (BE `bf261b5d`..`5ade26cd`, nhánh `trungkien-demo-seed`, chưa merge). Giai đoạn 1 (độc giả, lượt đọc, đánh giá, Ví) và Studio demo đã có; chưa làm: AI usage (DSD-08 phần AI), purge (DSD-10), test (DSD-12), kiểm từng dashboard khi đăng nhập (DSD-13).
 
 ---
 
@@ -458,6 +458,7 @@ Main có người dùng thật và tiền thật trong cùng DB, nên profile `m
 
 | Ngày | Việc |
 |---|---|
+| 2026-12-12 | Seed thêm "Kẻ săn bóng tối" (8 chương, lùi 2026-08-29 → 12-05; 58 lượt mua 290.000đ). Thêm `StudioPlanSales` (`5ade26cd`) theo yêu cầu Kiên cho Admin Doanh thu → Gói Studio: 14 người sáng tác demo `creatorNN@demo.panelforge.local` mở Studio rồi mua gói mua thêm qua `PurchaseStudioPlanCommand`, rải T1–T12/2026, 1.400.000đ; chạy thử trên bản sao main trước, sổ Ví khớp 36/36. "Mùa hoa năm ấy" chưa nhập vì 18 ảnh hỏng, 2 ảnh thiếu |
 | 2026-12-12 | Chạy thêm 6 lần trên main, mỗi lần sau một bộ do phiên Manage nhập (Câu lạc bộ Thiên văn, Bếp ăn số 7, Mùa hoa gạo, Tiệm sách lúc nửa đêm, Thám tử lớp 10A, Cú đập cuối cùng), có sao lưu `pg_main_before_dsd_20261212_*.dump` trước mỗi lần. Sửa công cụ: chạy lại có thêm lượt mua cho bộ mới (`0b0d3010`), lệch ngày phát hành theo từng bộ (`c6325384`), sàn 25% cho xác suất đánh giá (`8eadfbd2`). Doanh thu mở chương (gộp, trước phần nền tảng): Astra 6 525.000đ, Mây Trắng Comics 220.000đ, Hải Đăng Studio 150.000đ, Gió Ngược Studio 125.000đ; sổ Ví khớp 22/22 |
 | 2026-12-12 | Chạy trên main sau khi diễn tập trên bản sao DB (`panelforge_dsd`, đã xoá). Sao lưu trước: `/opt/panelforge/backups/pg_main_before_dsd_20261212_apply.dump`. Kiên chốt thêm: lùi ngày phát hành 3 bộ vừa nhập (CÚ NÉM CUỐI MÙA HÈ 29/10→10/12, Đội Robot 11B 06/11→04/12, Bản đồ dưới sân trường 09/11→07/12); tạo "Gió Ngược Studio" riêng; tài khoản theo vai mới có mật khẩu Kiên chọn, lưu ở `/opt/panelforge/secrets/demo_login_password` (chỉ root đọc), không ghi vào mã. Kết quả: 30 độc giả demo + 5 tài khoản theo vai (producer, writer, editor, reader, publisher; artist và letterer đã có nên giữ nguyên), 2.485 lượt đọc, 1.731 phiên đọc, 46 đánh giá bộ, 78 đánh giá chương, 33 theo dõi, 23 lần nạp 1.400.000đ và 70 chương mua 520.000đ (sổ Ví khớp 20/20). Studio demo: chương 1 đã duyệt và bàn giao chờ Publisher, chương 2 có ô chờ Editor duyệt và ô bị trả sửa, chương 3 trễ hạn, chương 4 chờ chốt kịch bản, chương 5 nháp; thêm nhân vật Minh, Chú Sáu vào Bible để qua cổng SPEAKER_UNKNOWN. Kiểm qua API công khai: xếp hạng tuần/tháng đủ 3 bộ, Thịnh hành 2 bộ. Còn khoảng 750 dòng Nhật ký do seed tạo (ghi đúng người thao tác) |
 | 2026-12-12 | Lập plan: dò nguồn dữ liệu 6 nhóm dashboard, đối chiếu 8 seeder và FolderImport, ràng buộc §4, task DSD-01..13, Q1–Q9 |
