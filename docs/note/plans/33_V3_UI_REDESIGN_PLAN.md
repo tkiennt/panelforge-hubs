@@ -4,7 +4,7 @@
 > **Thay thế:** phần còn mở của [08](08_UI_QUALITY_PLAN.md) (UIQ-02/03/06/08/09d/10), [20](20_VISUAL_HIERARCHY_CONTRAST_PLAN.md) (phần token và giá trị màu), [23](23_UI_BADGE_DIET_PLAN.md) (phần đổi viên tự viết sang primitive), [27](27_UI_HIERARCHY_PLAN.md) (toàn bộ). Giữ làm yêu cầu: UIQ-01 (trung thực dữ liệu, nhãn AI), UIQ-04 (i18n theo vai), quy tắc badge của DESIGN_RULES §4.11, phần copy của [21](21_UI_COPY_SKILL_REFACTOR_PLAN.md) UXC-04..06, ràng buộc kỹ thuật của [09](09_MODERN_WEB_PLAN.md) (`<dialog>`, Popover, IME).
 > **Lập ngày:** 2026-12-14.
 > **Đo trên:** FE `panelforge-fe` `trungkien` `b2a0fc5b`. Có 466 file `.tsx` không phải test, tổng 169.455 dòng.
-> **Trạng thái:** Kế hoạch, chưa code. Chưa chọn bản sắc (Q66).
+> **Trạng thái:** Kế hoạch, chưa code. Chưa chọn bản sắc (Q66). Kiến trúc đổi bộ UI (§2A) chốt 2026-12-14.
 
 ---
 
@@ -76,6 +76,55 @@ Chưa có primitive Menu, Popover, Tooltip.
 4. **Vẫn theo quy tắc chống slop.** Bỏ bảng ghi đè cũ của DESIGN_RULES §10 vì gắn với bản sắc cũ; viết lại cho bản sắc mới.
 5. **Song ngữ, chữ studio** như hiện nay. Đồng thời dọn ~2.000 dòng chữ tiếng Việt ghi cứng ở 125 file.
 
+## 2A. Kiến trúc để đổi bộ UI nhanh và đồng bộ
+
+Mục tiêu của v3 không chỉ là có giao diện mới. Mục tiêu là **lần đổi sau (v4, theme riêng cho một Studio) chỉ cần thay hai lớp dưới cùng**, còn màn hình giữ nguyên. Chốt 2026-12-14.
+
+```
+Màn hình (Producer, Artist, Reader…)   → chỉ dùng primitive + layout; không có màu, cỡ, bo góc
+        ↓
+Primitive (shared/ui)                   → API (props) cố định; ruột thay được
+        ↓
+Token ngữ nghĩa                         → surface, ink, accent, status-*, stage-*, ai…
+        ↓
+Token gốc                               → bảng màu, font, thang cỡ của từng bộ UI
+```
+
+### 2A.1. Token ba tầng, một nguồn
+
+| Tầng | Ví dụ | Ai được dùng |
+|---|---|---|
+| Gốc (`--ref-*`) | `--ref-orange-500`, `--ref-paper-50`, `--ref-font-ui`, `--ref-radius-2` | Chỉ file token |
+| Ngữ nghĩa (`--sys-*`, xuất ra Tailwind qua `@theme`) | `surface`, `surface-raised`, `surface-sunken`, `ink`, `ink-muted`, `line`, `accent`, `accent-ink`, `focus`, `status-{ok,warn,danger,info}`, `stage-{script,pencil,ink,letter,review}`, `ai` | Primitive và màn |
+| Component (`--cmp-*`, chỉ khi cần) | `--cmp-button-radius`, `--cmp-card-shadow`, `--cmp-sidebar-bg` | Chỉ primitive tương ứng |
+
+- Mỗi bộ UI là một file token gốc, cộng bảng trỏ từ ngữ nghĩa xuống gốc: `styles/themes/<tên>.css`. Tầng ngữ nghĩa giữ nguyên tên qua mọi bộ.
+- Dark mode là một bộ trỏ khác của cùng tầng ngữ nghĩa, không phải lớp vá riêng. Bỏ ~166 dòng vá palette Tailwind hiện có.
+- Font giao diện (`--ref-font-ui`, `--ref-font-display`) tách hẳn khỏi font lettering. Font lettering là dữ liệu đồng bộ với BE và không thuộc bộ UI nào.
+
+### 2A.2. Đổi bộ bằng `data-theme`
+
+- Gắn bộ đang dùng ở `<html data-theme="v3-light">`. Muốn đổi bộ chỉ cần đổi thuộc tính này, không build lại.
+- Trong lúc chuyển: giữ song song `v2` (token cũ ánh xạ vào tầng ngữ nghĩa) và `v3`. Có công tắc dev để so hai bộ trên cùng màn.
+- Theme theo Studio (sau v3) dùng đúng cơ chế này.
+
+### 2A.3. Primitive kiểu adapter
+
+- Màn **chỉ** gọi primitive bằng props ngữ nghĩa, ví dụ `<Button variant="primary" size="md">`, `<Badge tone="warn">`. Màn không truyền class màu.
+- Ruột primitive được phép đổi: tự viết, hoặc bọc một thư viện headless (Radix, React Aria) cho Menu, Popover, Tooltip, Select. Đổi ruột không đổi props, nên màn không biết.
+- Mỗi primitive có: kiểu props cố định, trang gallery, test hành vi, ảnh chụp trong test so ảnh.
+- `className` chỉ dùng cho layout (khoảng cách, lưới). Lint cấm truyền class màu vào primitive.
+
+### 2A.4. Chuyển code cũ bằng codemod có bảng ánh xạ
+
+- Bảng ánh xạ `docs/spec/RDS_TOKEN_MAP.md` có người duyệt. Ví dụ: `bg-stone-50 → bg-surface-sunken`, `text-stone-500 → text-ink-muted`, `bg-orange-600 → bg-accent`, `text-emerald-700 → text-status-ok`, `<button className=…> → <Button variant=…>`.
+- Script (jscodeshift hoặc ts-morph) đọc bảng, chạy theo thư mục. Chỗ không ánh xạ chắc được thì gắn chú thích `RDS-REVIEW` để người xem; script không đoán.
+- Mỗi đợt một commit, kèm test của thư mục đó và ảnh so trước/sau.
+
+### 2A.5. Đồng bộ với thiết kế (tuỳ chọn, RDS-Q5)
+
+Nếu bản sắc vẽ trên Figma: dùng Tokens Studio xuất token ra JSON, rồi Style Dictionary sinh `styles/themes/<tên>.css`. Designer đổi token thì code nhận qua một lệnh build, không ai chép tay giá trị.
+
 ## 3. Giai đoạn
 
 ### Giai đoạn A — Bản sắc (không đụng code app)
@@ -91,11 +140,12 @@ Chưa có primitive Menu, Popover, Tooltip.
 | ID | Việc |
 |---|---|
 | RDS-00 | Dọn trước: bỏ deps `konva`/`react-konva` và chunk `vendor-konva`; bỏ CSS chết (`.badge-status-*`, họ token cũ không dùng). Làm được ngay ở v2.x |
-| RDS-04 | Lớp token mới: một file token, `@theme` mới, dark mode. Tạm giữ alias từ tên cũ sang token mới để app vẫn chạy trong lúc chuyển. Viết lại `contrast.test.ts` |
-| RDS-05 | Primitive mới hoặc viết lại: Button, Field, Input, Select, Textarea, Badge, Tabs, Modal, Drawer, Toast, DataTable, EmptyState, Skeleton, Avatar, Menu, Popover, Tooltip, Card/Surface, PageHeader. Mỗi primitive có trang mẫu (gallery) và test |
+| RDS-04 | Lớp token ba tầng theo §2A.1: `styles/themes/v2.css` (ánh xạ token cũ), `styles/themes/v3-light.css`, `v3-dark.css`; `@theme` chỉ xuất tầng ngữ nghĩa; chuyển bộ qua `data-theme` (§2A.2) cùng công tắc dev. Tạm giữ alias từ tên cũ để app vẫn chạy trong lúc chuyển. Viết lại `contrast.test.ts` để kiểm mọi cặp chữ/nền ngữ nghĩa trên **mọi** bộ |
+| RDS-05 | Primitive kiểu adapter theo §2A.3: Button, Field, Input, Select, Textarea, Badge, Tabs, Modal, Drawer, Toast, DataTable, EmptyState, Skeleton, Avatar, Menu, Popover, Tooltip, Card/Surface, PageHeader. Chốt props trước, ruột sau. Mỗi primitive có trang gallery, test hành vi và ảnh chụp trên cả bộ `v2` và `v3` |
 | RDS-06 | Gộp `AdminUi`, `DetailUi`, `ResourceUi` vào `shared/ui`. Gộp hai hệ biểu đồ (Recharts và SVG) thành một |
 | RDS-07 | Viết lại chốt chặn: `ui:check`, ESLint (cấm palette thô, cấm arbitrary value, cấm phần tử thô khi đã có primitive), `badge:check`. Baseline đặt theo số lần hiện có và chỉ được giảm |
-| RDS-08 | Codemod: đổi palette thô và arbitrary value sang token; đổi `<button>`/`<input>`/`<select>` thô sang primitive. Chạy theo từng thư mục, mỗi đợt một commit, kèm test của thư mục đó |
+| RDS-07a | Bảng ánh xạ `docs/spec/RDS_TOKEN_MAP.md` (§2A.4): mọi lớp palette thô, arbitrary value và phần tử thô đang dùng → token ngữ nghĩa hoặc primitive. Kiên hoặc người phụ trách UI duyệt trước khi chạy codemod |
+| RDS-08 | Codemod đọc bảng RDS-07a: đổi palette thô và arbitrary value sang token; đổi `<button>`/`<input>`/`<select>` thô sang primitive; chỗ không chắc gắn `RDS-REVIEW`. Chạy theo từng thư mục, mỗi đợt một commit, kèm test của thư mục đó |
 
 ### Giai đoạn C — Khung và điều hướng
 
@@ -128,8 +178,9 @@ Khi đụng các file trên 1.500 dòng, tách thành component nhỏ trong cùn
 
 | ID | Việc |
 |---|---|
-| RDS-21 | Gỡ alias token cũ, 36 module CSS Lucian, CSS riêng theo màn đã thay. Baseline chốt chặn về 0 |
-| RDS-22 | Thêm test so ảnh (Playwright `toHaveScreenshot`) cho 10 màn đại diện, sáng và tối, 390px và 1440px |
+| RDS-21 | Gỡ alias token cũ, bộ `v2`, 36 module CSS Lucian, CSS riêng theo màn đã thay. Baseline chốt chặn về 0, không còn `RDS-REVIEW` |
+| RDS-22 | Thêm test so ảnh (Playwright `toHaveScreenshot`) cho 10 màn đại diện, sáng và tối, 390px và 1440px. Ảnh gốc chụp ở bộ `v2` trước RDS-08 để so từng đợt codemod; sau RDS-21 chụp lại ở `v3` |
+| RDS-22a | Diễn tập đổi bộ: dựng một bộ token thử (ví dụ tương phản cao), chỉ thêm file `styles/themes/*.css`. Đạt khi không phải sửa file màn nào và test so ảnh chỉ đổi màu, không đổi bố cục |
 | RDS-23 | Viết lại `UI_CURRENT_SCREENS_REPORT.md`, cập nhật `CODEBASE_MAP`, đóng plan 08/20/23/27 |
 
 ## 4. Rủi ro
@@ -151,3 +202,5 @@ Khi đụng các file trên 1.500 dòng, tách thành component nhỏ trong cùn
 | RDS-Q2 | Giữ 4 theme sidebar và nền tranh sidebar không | Bỏ, chỉ giữ sáng/tối theo bản sắc mới |
 | RDS-Q3 | App mobile (Flutter) có theo bản sắc mới trong v3 không | Có, sau khi web xong giai đoạn C |
 | RDS-Q4 | Có giữ cấu trúc điều hướng 4 cấp hiện tại không, hay xem lại cùng đợt | Giữ 4 cấp, chỉ đổi hình |
+| RDS-Q5 | Bản sắc có vẽ trên Figma để nối Tokens Studio và Style Dictionary (§2A.5) không | Có nếu nhóm có người dùng Figma; nếu không, file token viết tay là đủ |
+| RDS-Q6 | Ruột của Menu, Popover, Tooltip, Select: tự viết hay bọc thư viện headless (Radix hoặc React Aria) | Bọc thư viện headless, vì bàn phím, focus và ARIA khó tự làm đúng |
