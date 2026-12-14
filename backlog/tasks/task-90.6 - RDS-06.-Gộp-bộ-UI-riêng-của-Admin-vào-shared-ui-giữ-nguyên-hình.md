@@ -1,10 +1,10 @@
 ---
 id: TASK-90.6
 title: RDS-06. Gộp bộ UI riêng của Admin vào shared/ui, giữ nguyên hình
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-14T07:12:36Z'
-updated_date: '2026-12-14T07:34:53Z'
+updated_date: '2026-12-14T07:56:16Z'
 labels:
   - v3
   - RDS

@@ -1,10 +1,10 @@
 ---
 id: TASK-90.27
 title: RDS-S3. Chốt chặn nợ UI theo file, baseline chỉ được giảm, chạy trong CI
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-14T07:22:25Z'
-updated_date: '2026-12-14T07:34:48Z'
+updated_date: '2026-12-14T07:56:18Z'
 labels:
   - v3
   - RDS

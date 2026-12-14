@@ -3,10 +3,10 @@ id: TASK-90.25
 title: >-
   RDS-S1. Tách bộ màu hiện tại thành file bộ UI v2, có test hợp đồng và công tắc
   data-kit
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-14T07:22:22Z'
-updated_date: '2026-12-14T07:34:44Z'
+updated_date: '2026-12-14T07:56:14Z'
 labels:
   - v3
   - RDS

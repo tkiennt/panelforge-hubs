@@ -1,10 +1,10 @@
 ---
 id: TASK-90.28
 title: RDS-S4. Kiểm kê class thô theo tần suất làm đầu vào cho bảng ánh xạ
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-14T07:22:27Z'
-updated_date: '2026-12-14T07:34:49Z'
+updated_date: '2026-12-14T07:56:21Z'
 labels:
   - v3
   - RDS

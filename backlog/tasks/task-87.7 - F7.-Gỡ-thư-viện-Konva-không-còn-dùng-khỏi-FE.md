@@ -1,10 +1,10 @@
 ---
 id: TASK-87.7
 title: F7. Gỡ thư viện Konva không còn dùng khỏi FE
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-14T07:08:29Z'
-updated_date: '2026-12-14T07:34:55Z'
+updated_date: '2026-12-14T07:56:23Z'
 labels:
   - v3
   - v3-fix
