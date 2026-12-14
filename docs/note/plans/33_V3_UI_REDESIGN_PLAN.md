@@ -4,7 +4,7 @@
 > **Thay thế:** phần còn mở của [08](08_UI_QUALITY_PLAN.md) (UIQ-02/03/06/08/09d/10), [20](20_VISUAL_HIERARCHY_CONTRAST_PLAN.md) (phần token và giá trị màu), [23](23_UI_BADGE_DIET_PLAN.md) (phần đổi viên tự viết sang primitive), [27](27_UI_HIERARCHY_PLAN.md) (toàn bộ). Giữ làm yêu cầu: UIQ-01 (trung thực dữ liệu, nhãn AI), UIQ-04 (i18n theo vai), quy tắc badge của DESIGN_RULES §4.11, phần copy của [21](21_UI_COPY_SKILL_REFACTOR_PLAN.md) UXC-04..06, ràng buộc kỹ thuật của [09](09_MODERN_WEB_PLAN.md) (`<dialog>`, Popover, IME).
 > **Lập ngày:** 2026-12-14.
 > **Đo trên:** FE `panelforge-fe` `trungkien` `b2a0fc5b`. Có 466 file `.tsx` không phải test, tổng 169.455 dòng.
-> **Trạng thái:** Kế hoạch, chưa code. Chưa chọn bản sắc (Q66). Kiến trúc đổi bộ UI (§2A) chốt 2026-12-14.
+> **Trạng thái:** Kế hoạch, chưa code. Kiến trúc đổi bộ UI (§2A) chốt 2026-12-14. Kiên đang vẽ bản sắc trên Figma (RDS-01, RDS-Q5). Backlog: TASK-90 và 90.1–90.24; RDS-00 là TASK-87.7.
 
 ---
 
@@ -121,9 +121,9 @@ Token gốc                               → bảng màu, font, thang cỡ củ
 - Script (jscodeshift hoặc ts-morph) đọc bảng, chạy theo thư mục. Chỗ không ánh xạ chắc được thì gắn chú thích `RDS-REVIEW` để người xem; script không đoán.
 - Mỗi đợt một commit, kèm test của thư mục đó và ảnh so trước/sau.
 
-### 2A.5. Đồng bộ với thiết kế (tuỳ chọn, RDS-Q5)
+### 2A.5. Đồng bộ với thiết kế (RDS-Q5, chốt 2026-12-14)
 
-Nếu bản sắc vẽ trên Figma: dùng Tokens Studio xuất token ra JSON, rồi Style Dictionary sinh `styles/themes/<tên>.css`. Designer đổi token thì code nhận qua một lệnh build, không ai chép tay giá trị.
+Bản sắc được vẽ trên Figma, nên token đi thẳng từ Figma vào code: Tokens Studio xuất token ra JSON lưu trong repo FE, rồi Style Dictionary sinh `styles/themes/<tên>.css` theo tầng gốc và tầng ngữ nghĩa của §2A.1. Designer đổi token thì code nhận qua một lệnh build, không ai chép tay giá trị (RDS-01a).
 
 ## 3. Giai đoạn
 
@@ -131,9 +131,10 @@ Nếu bản sắc vẽ trên Figma: dùng Tokens Studio xuất token ra JSON, r�
 
 | ID | Việc | Kết quả |
 |---|---|---|
-| RDS-01 | Đề xuất 3 hướng bản sắc (màu, font, chất liệu, mật độ, biểu tượng), mỗi hướng một mockup HTML gồm 3 màn: bàn vẽ Artist, tổng quan Producer, trang đọc truyện | `33_RDS_DIRECTIONS.html`. Kiên chọn một hướng |
-| RDS-02 | Viết `DESIGN_RULES` v3 cho hướng đã chọn: token ngữ nghĩa, thang chữ, khoảng cách, bo góc, bóng đổ, chuyển động, màu trạng thái và màu giai đoạn, dark mode, tương phản AA | `docs/spec/DESIGN_RULES_V3.md`. Bản cũ chuyển archive khi xong |
-| RDS-03 | Mockup chuẩn cho các khung (AppShell, Focus, Reader, Admin) và 10 màn đại diện | Kiên duyệt trước khi code |
+| RDS-01 | Kiên vẽ bản sắc trên Figma (màu, font giao diện, chất liệu, mật độ, biểu tượng), kèm bảng token sáng và tối. Thay cho phương án nhóm làm 3 hướng mockup (Q66) | File Figma, link ghi vào plan này. Đang làm |
+| RDS-01a | Nối Figma vào code theo §2A.5: Tokens Studio xuất JSON, Style Dictionary sinh file theme, một lệnh npm | Đổi một màu trong Figma, chạy lệnh thì CSS đổi đúng một chỗ |
+| RDS-02 | Viết `DESIGN_RULES` v3 cho bản sắc trên Figma: token ngữ nghĩa, thang chữ, khoảng cách, bo góc, bóng đổ, chuyển động, màu trạng thái và màu giai đoạn, dark mode, tương phản AA | `docs/spec/DESIGN_RULES_V3.md`. Bản cũ chuyển archive khi xong |
+| RDS-03 | Thiết kế các khung (AppShell, Focus, Reader, Admin) và 10 màn đại diện. Làm trên Figma cùng RDS-01, trong Backlog gộp vào TASK-90.1 | Kiên duyệt trước khi code |
 
 ### Giai đoạn B — Nền
 
@@ -141,7 +142,7 @@ Nếu bản sắc vẽ trên Figma: dùng Tokens Studio xuất token ra JSON, r�
 |---|---|
 | RDS-00 | Dọn trước: bỏ deps `konva`/`react-konva` và chunk `vendor-konva`; bỏ CSS chết (`.badge-status-*`, họ token cũ không dùng). Làm được ngay ở v2.x |
 | RDS-04 | Lớp token ba tầng theo §2A.1: `styles/themes/v2.css` (ánh xạ token cũ), `styles/themes/v3-light.css`, `v3-dark.css`; `@theme` chỉ xuất tầng ngữ nghĩa; chuyển bộ qua `data-theme` (§2A.2) cùng công tắc dev. Tạm giữ alias từ tên cũ để app vẫn chạy trong lúc chuyển. Viết lại `contrast.test.ts` để kiểm mọi cặp chữ/nền ngữ nghĩa trên **mọi** bộ |
-| RDS-05 | Primitive kiểu adapter theo §2A.3: Button, Field, Input, Select, Textarea, Badge, Tabs, Modal, Drawer, Toast, DataTable, EmptyState, Skeleton, Avatar, Menu, Popover, Tooltip, Card/Surface, PageHeader. Chốt props trước, ruột sau. Mỗi primitive có trang gallery, test hành vi và ảnh chụp trên cả bộ `v2` và `v3` |
+| RDS-05 | Primitive kiểu adapter theo §2A.3: Button, Field, Input, Select, Textarea, Badge, Tabs, Modal, Drawer, Toast, DataTable, EmptyState, Skeleton, Avatar, Menu, Popover, Tooltip, Card/Surface, PageHeader. Chốt props trước, ruột sau. Ruột của Menu, Popover, Tooltip, Select bọc thư viện headless (Radix hoặc React Aria, RDS-Q6). Mỗi primitive có trang gallery, test hành vi và ảnh chụp trên cả bộ `v2` và `v3` |
 | RDS-06 | Gộp `AdminUi`, `DetailUi`, `ResourceUi` vào `shared/ui`. Gộp hai hệ biểu đồ (Recharts và SVG) thành một |
 | RDS-07 | Viết lại chốt chặn: `ui:check`, ESLint (cấm palette thô, cấm arbitrary value, cấm phần tử thô khi đã có primitive), `badge:check`. Baseline đặt theo số lần hiện có và chỉ được giảm |
 | RDS-07a | Bảng ánh xạ `docs/spec/RDS_TOKEN_MAP.md` (§2A.4): mọi lớp palette thô, arbitrary value và phần tử thô đang dùng → token ngữ nghĩa hoặc primitive. Kiên hoặc người phụ trách UI duyệt trước khi chạy codemod |
@@ -195,12 +196,19 @@ Khi đụng các file trên 1.500 dòng, tách thành component nhỏ trong cùn
 
 ## 5. Câu hỏi chờ Kiên
 
+Đã chốt 2026-12-14:
+
+| # | Câu hỏi | Quyết định |
+|---|---|---|
+| Q66 | Ai đề xuất bản sắc | Kiên vẽ bản sắc trên Figma (RDS-01) |
+| RDS-Q5 | Bản sắc có vẽ trên Figma để nối Tokens Studio và Style Dictionary không | Có. Kiên đang vẽ; nối theo §2A.5 (RDS-01a) |
+| RDS-Q6 | Ruột của Menu, Popover, Tooltip, Select | Bọc thư viện headless (Radix hoặc React Aria) |
+
+Còn chờ:
+
 | # | Câu hỏi | Gợi ý |
 |---|---|---|
-| Q66 | Ai đề xuất bản sắc | Nhóm làm 3 hướng mockup (RDS-01), Kiên chọn |
 | RDS-Q1 | Giữ dark mode ở v3 không | Giữ, làm cùng token |
 | RDS-Q2 | Giữ 4 theme sidebar và nền tranh sidebar không | Bỏ, chỉ giữ sáng/tối theo bản sắc mới |
 | RDS-Q3 | App mobile (Flutter) có theo bản sắc mới trong v3 không | Có, sau khi web xong giai đoạn C |
 | RDS-Q4 | Có giữ cấu trúc điều hướng 4 cấp hiện tại không, hay xem lại cùng đợt | Giữ 4 cấp, chỉ đổi hình |
-| RDS-Q5 | Bản sắc có vẽ trên Figma để nối Tokens Studio và Style Dictionary (§2A.5) không | Có nếu nhóm có người dùng Figma; nếu không, file token viết tay là đủ |
-| RDS-Q6 | Ruột của Menu, Popover, Tooltip, Select: tự viết hay bọc thư viện headless (Radix hoặc React Aria) | Bọc thư viện headless, vì bàn phím, focus và ARIA khó tự làm đúng |

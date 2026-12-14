@@ -75,10 +75,10 @@ Lý do đặt UI code sau cùng: màn mới của 31 và 32 (bảng việc treo,
 | Q63 | Giữ ba hành động tự động có sẵn (§3) | Giữ |
 | Q64 | Thứ tự và mốc thời gian v3 (§5) | Theo §5 |
 | Q65 | Sửa F1–F7 ngay ở v2.x hay gộp vào v3 | Sửa ngay |
-| Q66 | Ai làm bản sắc mới: nhóm tự đề xuất 3 hướng bằng mockup để Kiên chọn, hay Kiên đưa moodboard | 3 hướng mockup (33 RDS-01) |
+| Q66 | Ai làm bản sắc mới | **Chốt 2026-12-14:** Kiên vẽ bản sắc trên Figma (33 RDS-01). Kèm RDS-Q5 (nối Figma vào code) và RDS-Q6 (bọc thư viện headless) |
 
 ## 7. Theo dõi
 
 - Mỗi plan con có bảng task riêng, trạng thái ❌ / 🟡 / ✅.
-- Khi Kiên chốt Q61–Q66: ghi vào spec "Nhật ký quyết định", cập nhật §2 của plan này và plan con liên quan.
-- Tạo task Backlog (qua MCP, cwd `panelforge-hub`) khi một nhóm task được duyệt để làm. Chưa tạo ở bước lập kế hoạch.
+- Khi Kiên chốt Q61–Q65: ghi vào spec "Nhật ký quyết định", cập nhật §2 của plan này và plan con liên quan.
+- Backlog (tạo 2026-12-14, milestone "Version 3"): TASK-87 sửa F1–F7 (87.1–87.7), TASK-88 UHC (88.1–88.6), TASK-89 STY (89.1–89.8), TASK-90 RDS (90.1–90.24), TASK-91 chốt câu hỏi mở. Task phụ thuộc câu hỏi chưa chốt đều chặn bởi TASK-91.

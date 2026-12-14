@@ -1,0 +1,33 @@
+---
+id: TASK-90
+title: >-
+  [V3] RDS. Thiết kế lại toàn bộ giao diện với bản sắc mới, đổi bộ UI được bằng
+  token
+status: To Do
+assignee: []
+created_date: '2026-12-14T07:07:33Z'
+labels:
+  - v3
+  - RDS
+milestone: m-0
+dependencies: []
+documentation:
+  - docs/note/plans/33_V3_UI_REDESIGN_PLAN.md
+  - docs/note/plans/30_V3_MASTER_PLAN.md
+priority: medium
+type: feature
+ordinal: 502000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Kiên chốt (V3-D5) làm lại toàn bộ UI với bản sắc mới hoàn toàn. Giao diện hiện có khoảng 7.000 chỗ ghi cứng màu, class tuỳ ý và phần tử thô, ba lớp token chồng nhau, bộ component riêng của Admin, nên đổi bản sắc phải sửa từng màn. Mục tiêu kèm theo (plan 33 §2A): sau v3, đổi bộ UI chỉ cần thay file token và ruột component, không sửa màn. Kiên đang vẽ bản sắc trên Figma.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Mọi subtask RDS ở trạng thái Done
+- [ ] #2 Diễn tập đổi bộ UI (RDS-22a) đạt: thêm một bộ token mới không phải sửa file màn nào
+- [ ] #3 Plan 08, 20, 23, 27 được đóng hoặc ghi rõ phần thay bởi plan 33
+<!-- AC:END -->

@@ -4,7 +4,7 @@
 > **Liên quan:** [01](01_SCRIPT_PLAN.md) (kịch bản), [02](02_BIBLE_PLAN.md) (Bible), [28](28_AI_UNIFY_PLAN.md) (AI), [15](15_CHARACTER_ERA_PLAN.md) (thời kỳ nhân vật), [18](18_BIBLE_WORK_CELLS_PLAN.md).
 > **Lập ngày:** 2026-12-14.
 > **Đo trên:** BE `trungkien` `e733808c` · FE `trungkien` `b2a0fc5b`.
-> **Trạng thái:** Kế hoạch, chưa code. Phụ thuộc Q61, Q62.
+> **Trạng thái:** Kế hoạch, chưa code. Phụ thuộc Q61, Q62. Backlog: TASK-89 và 89.1–89.8.
 
 ---
 
@@ -109,6 +109,9 @@ Lý do tách `StoryFact` khỏi `ChapterBibleBinding`: binding nằm trong manif
 | STY-07 | Workflow `StoryContinuity` và `ChapterEvidence`. Mở rộng bộ đánh giá offline `ContinuityEval` | BE + AI | Q62, STY-02 | ❌ |
 | STY-08 | Cho Writer triage finding cốt truyện ("cố ý") | BE + FE | Q62 | ❌ |
 | STY-09 | Test module script, bible và AI | QA | Từng task | ❌ |
+| STY-10 | Màn §5: tab Cốt truyện của Series và cột bối cảnh trong màn soạn kịch bản | FE | STY-02, STY-03, STY-04 | ❌ |
+
+Backlog (TASK-89): STY-01..07 là 89.1–89.7, STY-08 gộp vào 89.7, STY-10 là 89.8. STY-00 là TASK-87.4 (F4). STY-09 nằm trong tiêu chí nghiệm thu của từng task.
 
 ## 7. Câu hỏi chờ Kiên
 

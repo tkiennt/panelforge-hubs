@@ -4,7 +4,7 @@
 > **Liên quan:** [03](03_ASSIGNMENT_PLAN.md) (giao việc), [06](06_RELEASE_PLAN.md), [10](10_PLATFORM_OPS_PLAN.md), [26](26_ADMIN_CONSOLE_PLAN.md) (`ADM`, ngoại lệ tiền vào).
 > **Lập ngày:** 2026-12-14.
 > **Đo trên:** BE `trungkien` `e733808c` · FE `trungkien` `b2a0fc5b`.
-> **Trạng thái:** Kế hoạch, chưa code.
+> **Trạng thái:** Kế hoạch, chưa code. Backlog: TASK-88 và 88.1–88.6.
 
 ---
 
