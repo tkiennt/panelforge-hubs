@@ -4,13 +4,14 @@ title: RDS-S5. Trang gallery primitive và ảnh mốc của bộ v2
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:22:29Z'
+updated_date: '2026-12-14T07:34:51Z'
 labels:
   - v3
   - RDS
   - fe
   - qa
   - sync
-milestone: m-0
+milestone: m-1
 dependencies:
   - TASK-90.25
   - TASK-90.26

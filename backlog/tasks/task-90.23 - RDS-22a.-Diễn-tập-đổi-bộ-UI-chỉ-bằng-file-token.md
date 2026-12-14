@@ -4,11 +4,13 @@ title: RDS-22a. Diễn tập đổi bộ UI chỉ bằng file token
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:14:26Z'
+updated_date: '2026-12-14T07:35:50Z'
 labels:
   - v3
   - RDS
   - fe
   - qa
+  - hold
 milestone: m-0
 dependencies:
   - TASK-90.21

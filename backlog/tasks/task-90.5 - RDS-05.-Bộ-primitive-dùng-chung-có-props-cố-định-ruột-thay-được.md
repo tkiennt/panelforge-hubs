@@ -4,11 +4,12 @@ title: RDS-05. Bộ primitive dùng chung có props cố định, ruột thay đ
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:12:01Z'
-updated_date: '2026-12-14T07:22:44Z'
+updated_date: '2026-12-14T07:35:18Z'
 labels:
   - v3
   - RDS
   - fe
+  - hold
 milestone: m-0
 dependencies:
   - TASK-90.4

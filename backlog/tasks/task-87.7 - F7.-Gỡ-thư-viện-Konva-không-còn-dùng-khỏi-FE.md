@@ -4,11 +4,12 @@ title: F7. Gỡ thư viện Konva không còn dùng khỏi FE
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:08:29Z'
+updated_date: '2026-12-14T07:34:55Z'
 labels:
   - v3
   - v3-fix
   - fe
-milestone: m-0
+milestone: m-1
 dependencies: []
 documentation:
   - docs/note/plans/33_V3_UI_REDESIGN_PLAN.md

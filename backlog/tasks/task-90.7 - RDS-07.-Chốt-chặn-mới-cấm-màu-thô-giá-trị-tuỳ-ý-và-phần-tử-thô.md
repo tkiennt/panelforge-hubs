@@ -4,11 +4,12 @@ title: RDS-07. Chốt chặn mới cấm màu thô, giá trị tuỳ ý và ph�
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:12:38Z'
-updated_date: '2026-12-14T07:22:46Z'
+updated_date: '2026-12-14T07:35:20Z'
 labels:
   - v3
   - RDS
   - fe
+  - hold
 milestone: m-0
 dependencies:
   - TASK-90.4

@@ -4,10 +4,12 @@ title: RDS-23. Cập nhật tài liệu UI và đóng các plan UI cũ
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:14:27Z'
+updated_date: '2026-12-14T07:35:51Z'
 labels:
   - v3
   - RDS
   - docs
+  - hold
 milestone: m-0
 dependencies:
   - TASK-90.21

@@ -6,13 +6,13 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:22:24Z'
-updated_date: '2026-12-14T07:22:40Z'
+updated_date: '2026-12-14T07:34:46Z'
 labels:
   - v3
   - RDS
   - fe
   - sync
-milestone: m-0
+milestone: m-1
 dependencies: []
 documentation:
   - docs/note/plans/33_V3_UI_REDESIGN_PLAN.md

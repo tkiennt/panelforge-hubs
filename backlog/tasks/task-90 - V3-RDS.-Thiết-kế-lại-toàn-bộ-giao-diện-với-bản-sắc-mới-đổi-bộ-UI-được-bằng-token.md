@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:07:33Z'
+updated_date: '2026-12-14T07:36:09Z'
 labels:
   - v3
   - RDS
@@ -31,3 +32,9 @@ Kiên chốt (V3-D5) làm lại toàn bộ UI với bản sắc mới hoàn toà
 - [ ] #2 Diễn tập đổi bộ UI (RDS-22a) đạt: thêm một bộ token mới không phải sửa file màn nào
 - [ ] #3 Plan 08, 20, 23, 27 được đóng hoặc ghi rõ phần thay bởi plan 33
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-14, Kiên chốt: chỉ làm task gom và đồng bộ, chưa chỉnh sửa giao diện. Đợt đang làm là milestone "V3 · Gom và đồng bộ" (m-1): TASK-90.25, 90.26, 90.27, 90.28, 90.29, 90.6 và TASK-87.7. Mọi task trong đợt phải giữ nguyên hình của app (so ảnh trước/sau). TASK-90.26 còn chờ Kiên chốt thư viện. Các task đổi giao diện (90.2–90.5, 90.7–90.24) mang nhãn hold, không nhận cho tới khi Kiên mở. TASK-90.1 (Kiên vẽ Figma) vẫn chạy song song.
+<!-- SECTION:NOTES:END -->

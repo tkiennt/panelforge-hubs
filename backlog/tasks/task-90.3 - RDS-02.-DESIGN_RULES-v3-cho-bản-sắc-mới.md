@@ -4,10 +4,12 @@ title: RDS-02. DESIGN_RULES v3 cho bản sắc mới
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:11:58Z'
+updated_date: '2026-12-14T07:35:14Z'
 labels:
   - v3
   - RDS
   - docs
+  - hold
 milestone: m-0
 dependencies:
   - TASK-90.1

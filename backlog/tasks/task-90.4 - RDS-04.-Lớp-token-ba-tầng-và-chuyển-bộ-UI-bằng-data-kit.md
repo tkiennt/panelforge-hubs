@@ -4,11 +4,12 @@ title: RDS-04. Lớp token ba tầng và chuyển bộ UI bằng data-kit
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:11:59Z'
-updated_date: '2026-12-14T07:23:01Z'
+updated_date: '2026-12-14T07:35:16Z'
 labels:
   - v3
   - RDS
   - fe
+  - hold
 milestone: m-0
 dependencies:
   - TASK-90.2

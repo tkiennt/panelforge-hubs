@@ -4,11 +4,13 @@ title: RDS-01a. Token đi từ Figma vào code qua một lệnh build
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:11:56Z'
+updated_date: '2026-12-14T07:35:13Z'
 labels:
   - v3
   - RDS
   - fe
   - design
+  - hold
 milestone: m-0
 dependencies:
   - TASK-90.1

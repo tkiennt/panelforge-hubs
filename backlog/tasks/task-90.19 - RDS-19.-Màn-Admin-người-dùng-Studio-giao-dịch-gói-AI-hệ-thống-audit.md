@@ -4,12 +4,13 @@ title: 'RDS-19. Màn Admin: người dùng, Studio, giao dịch, gói, AI, hệ 
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:14:20Z'
-updated_date: '2026-12-14T07:32:42Z'
+updated_date: '2026-12-14T07:35:42Z'
 labels:
   - v3
   - RDS
   - fe
   - admin
+  - hold
 milestone: m-0
 dependencies:
   - TASK-90.10

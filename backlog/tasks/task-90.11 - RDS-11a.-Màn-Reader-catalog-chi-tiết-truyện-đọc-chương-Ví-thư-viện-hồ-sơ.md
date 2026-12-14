@@ -4,11 +4,13 @@ title: 'RDS-11a. Màn Reader: catalog, chi tiết truyện, đọc chương, Ví
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:14:08Z'
+updated_date: '2026-12-14T07:35:27Z'
 labels:
   - v3
   - RDS
   - fe
   - reader
+  - hold
 milestone: m-0
 dependencies:
   - TASK-90.10

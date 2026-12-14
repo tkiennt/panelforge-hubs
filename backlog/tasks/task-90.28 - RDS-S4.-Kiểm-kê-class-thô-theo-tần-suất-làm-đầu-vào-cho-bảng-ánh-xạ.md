@@ -4,12 +4,13 @@ title: RDS-S4. Kiểm kê class thô theo tần suất làm đầu vào cho bả
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:22:27Z'
+updated_date: '2026-12-14T07:34:49Z'
 labels:
   - v3
   - RDS
   - fe
   - sync
-milestone: m-0
+milestone: m-1
 dependencies:
   - TASK-90.27
 documentation:

@@ -4,10 +4,12 @@ title: RDS-08. Codemod chuyển màn sang token và primitive theo từng thư m
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:12:41Z'
+updated_date: '2026-12-14T07:35:24Z'
 labels:
   - v3
   - RDS
   - fe
+  - hold
 milestone: m-0
 dependencies:
   - TASK-90.8

@@ -4,11 +4,13 @@ title: 'RDS-17. Màn Bible: danh sách, chi tiết mục, thời kỳ, concept'
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:14:17Z'
+updated_date: '2026-12-14T07:35:39Z'
 labels:
   - v3
   - RDS
   - fe
   - bible
+  - hold
 milestone: m-0
 dependencies:
   - TASK-90.10

@@ -4,11 +4,13 @@ title: 'RDS-14. Bàn vẽ Artist: làm lại phần giao diện quanh canvas'
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:14:12Z'
+updated_date: '2026-12-14T07:35:33Z'
 labels:
   - v3
   - RDS
   - fe
   - artist
+  - hold
 milestone: m-0
 dependencies:
   - TASK-90.10

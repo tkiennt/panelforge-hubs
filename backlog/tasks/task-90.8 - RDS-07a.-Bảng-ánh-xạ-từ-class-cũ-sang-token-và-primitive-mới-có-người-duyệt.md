@@ -4,11 +4,12 @@ title: RDS-07a. Bảng ánh xạ từ class cũ sang token và primitive mới, 
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:12:39Z'
-updated_date: '2026-12-14T07:22:49Z'
+updated_date: '2026-12-14T07:35:22Z'
 labels:
   - v3
   - RDS
   - docs
+  - hold
 milestone: m-0
 dependencies:
   - TASK-90.4

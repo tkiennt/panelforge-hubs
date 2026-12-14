@@ -4,11 +4,13 @@ title: 'RDS-13. Màn Writer: soạn kịch bản'
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:14:11Z'
+updated_date: '2026-12-14T07:35:31Z'
 labels:
   - v3
   - RDS
   - fe
   - writer
+  - hold
 milestone: m-0
 dependencies:
   - TASK-90.10

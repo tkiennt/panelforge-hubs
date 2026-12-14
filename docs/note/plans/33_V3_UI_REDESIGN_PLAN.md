@@ -142,6 +142,8 @@ Bản sắc được vẽ trên Figma, nên token đi thẳng từ Figma vào co
 
 Làm được ngay, không cần chờ bản sắc trên Figma. Mọi task ở đây giữ nguyên hình của app; đổi màu chỉ bắt đầu từ RDS-04.
 
+**Chốt 2026-12-14 (Kiên):** chỉ làm giai đoạn B0, chưa chỉnh sửa giao diện. Backlog gom B0 vào milestone "V3 · Gom và đồng bộ"; mọi task từ Giai đoạn B trở đi mang nhãn `hold` và không nhận cho tới khi Kiên mở. RDS-01 (Figma) vẫn chạy song song.
+
 | ID | Backlog | Việc |
 |---|---|---|
 | RDS-S1 | TASK-90.25 | Tách giá trị `--studio-*` sáng/tối ra `styles/themes/v2.css`, test hợp đồng cho mọi bộ, contrast.test chạy trên mọi bộ, công tắc dev `?kit=` (§2A.2). Bản thử: `SEP490/_handoff/rds-s1-kit-v2.patch` |

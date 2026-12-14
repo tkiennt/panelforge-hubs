@@ -4,11 +4,13 @@ title: 'RDS-16. Màn Editor: hàng duyệt, duyệt chương, duyệt trang'
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:14:15Z'
+updated_date: '2026-12-14T07:35:37Z'
 labels:
   - v3
   - RDS
   - fe
   - editor
+  - hold
 milestone: m-0
 dependencies:
   - TASK-90.10
