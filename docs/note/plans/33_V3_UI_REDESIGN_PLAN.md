@@ -1,0 +1,153 @@
+# 33 · V3 — THIẾT KẾ LẠI TOÀN BỘ GIAO DIỆN (`RDS`)
+
+> **Nguồn:** Plan tổng [30](30_V3_MASTER_PLAN.md) V3-D5 (bản sắc mới hoàn toàn), Q66. AGENTS §3.8, §7.2, §8.
+> **Thay thế:** phần còn mở của [08](08_UI_QUALITY_PLAN.md) (UIQ-02/03/06/08/09d/10), [20](20_VISUAL_HIERARCHY_CONTRAST_PLAN.md) (phần token và giá trị màu), [23](23_UI_BADGE_DIET_PLAN.md) (phần đổi viên tự viết sang primitive), [27](27_UI_HIERARCHY_PLAN.md) (toàn bộ). Giữ làm yêu cầu: UIQ-01 (trung thực dữ liệu, nhãn AI), UIQ-04 (i18n theo vai), quy tắc badge của DESIGN_RULES §4.11, phần copy của [21](21_UI_COPY_SKILL_REFACTOR_PLAN.md) UXC-04..06, ràng buộc kỹ thuật của [09](09_MODERN_WEB_PLAN.md) (`<dialog>`, Popover, IME).
+> **Lập ngày:** 2026-12-14.
+> **Đo trên:** FE `panelforge-fe` `trungkien` `b2a0fc5b`. Có 466 file `.tsx` không phải test, tổng 169.455 dòng.
+> **Trạng thái:** Kế hoạch, chưa code. Chưa chọn bản sắc (Q66).
+
+---
+
+## 1. Hiện trạng cần biết
+
+**Token**
+- Tailwind v4, cấu hình bằng `@theme` trong `styles/index.css`, không có `tailwind.config`.
+- Có ba lớp token chồng nhau:
+  - `--color-*` trong `@theme`, gồm 130 khai báo và nhiều họ cũ gần như không dùng;
+  - `--studio-*` trong `styles/tokens/studio-tokens.css`, kèm ~166 dòng vá palette Tailwind cho dark mode;
+  - `--ux-*` alias sang `--studio-*`.
+- Admin có token riêng `--color-admin-*` và bộ primitive riêng (`AdminUi.tsx`, 406 dòng).
+- Sidebar có 4 theme `--sb-*`.
+- 36 file CSS module Lucian (~5.400 dòng), class kiểu `u###-*`.
+
+**Mã ghi cứng (đếm thô, file không phải test)**
+
+| Loại | Số lần |
+|---|---|
+| Palette thô: `stone` 1.815, `orange` 842, màu khác 3.754 | ~6.400 |
+| `bg-[`, `text-[`, `border-[` | ~690 |
+| Hex trong TS/TSX | 720 |
+| Hex trong CSS | 570 |
+| Token chuẩn `studio-*` | 8.123 |
+
+**Phần tử thô so với primitive**
+
+| Phần tử | Thô | Primitive |
+|---|---|---|
+| Nút | `<button>` 1.080 | `<Button>` 453 |
+| Ô nhập | `<input>` 235 | `<Input>` 9 |
+| Ô chọn | `<select>` 98 | `<Select>` 7 |
+| Bảng | `<table>` 47 | — |
+
+Chưa có primitive Menu, Popover, Tooltip.
+
+**Font**
+- `index.html` nạp 11 họ Google Fonts.
+- **Font lettering** (Mali, Bangers, Patrick Hand, Be Vietnam Pro, M PLUS Rounded) là dữ liệu đồng bộ với `TextStyle.cs` ở BE. Phải giữ, tách khỏi font giao diện.
+
+**Canvas**
+- **Không dùng Konva.** Canvas là DOM, CSS absolute, SVG, cộng `<canvas>` để xuất ảnh.
+- Redesign đổi chrome quanh canvas và màu handle/overlay.
+- Không đổi: nền trang truyện (`.pf-paper-light`, phải trắng) và code render (`balloonRender.ts`, `compositePageRenderer.ts`, `panelDetection.ts`).
+
+**Điều hướng**
+- `app/nav/buildNav.ts` dựng 3 cấp sidebar: tài khoản → Studio → Series. Chương nằm trong query và `ChapterFrame`.
+- Admin dựng nav riêng trong `AppShell.tsx`.
+- Có ba bộ breadcrumb riêng theo vai.
+
+**Test**
+- 355 file test, 1.664 `data-testid`.
+- 12 file bám class Tailwind; `contrast.test.ts` đọc giá trị token.
+- Không có test so ảnh.
+- 10 spec E2E, trong đó `10-ctr07-four-levels.spec.ts` kiểm 4 cấp điều hướng.
+
+**Chốt chặn** gắn với bảng màu cũ, phải viết lại theo bản sắc mới: `ui:check` (luật `offPaletteNeutral` bắt `stone-*`), ESLint, `badge:check`, `copy:check`.
+
+**Tài liệu lệch code**
+- DESIGN_RULES §2.1 (font body) và §1.6 (token Admin).
+- `UI_CURRENT_SCREENS_REPORT.md` còn nhắc Konva và `ExportView`.
+- Plan 20 và 27 đánh dấu cũ.
+
+## 2. Nguyên tắc
+
+1. **Token trước, màn sau.** Không màn nào dùng giá trị màu, font, cỡ, bo góc, bóng đổ ghi cứng. Mọi giá trị đi qua một lớp token ngữ nghĩa duy nhất (ví dụ `surface`, `ink`, `accent`, `status-*`, `stage-*`, `ai`).
+2. **Một bộ primitive.** Gộp `AdminUi`, các badge, tab, menu, avatar, biểu đồ tự viết vào `shared/ui`. Thêm Menu, Popover, Tooltip, DataTable đầy đủ.
+3. **Giữ `data-testid` và hành vi.** Redesign đổi hình, không đổi luồng. Test theo `data-testid` phải còn chạy. Test bám class được viết lại.
+4. **Vẫn theo quy tắc chống slop.** Bỏ bảng ghi đè cũ của DESIGN_RULES §10 vì gắn với bản sắc cũ; viết lại cho bản sắc mới.
+5. **Song ngữ, chữ studio** như hiện nay. Đồng thời dọn ~2.000 dòng chữ tiếng Việt ghi cứng ở 125 file.
+
+## 3. Giai đoạn
+
+### Giai đoạn A — Bản sắc (không đụng code app)
+
+| ID | Việc | Kết quả |
+|---|---|---|
+| RDS-01 | Đề xuất 3 hướng bản sắc (màu, font, chất liệu, mật độ, biểu tượng), mỗi hướng một mockup HTML gồm 3 màn: bàn vẽ Artist, tổng quan Producer, trang đọc truyện | `33_RDS_DIRECTIONS.html`. Kiên chọn một hướng |
+| RDS-02 | Viết `DESIGN_RULES` v3 cho hướng đã chọn: token ngữ nghĩa, thang chữ, khoảng cách, bo góc, bóng đổ, chuyển động, màu trạng thái và màu giai đoạn, dark mode, tương phản AA | `docs/spec/DESIGN_RULES_V3.md`. Bản cũ chuyển archive khi xong |
+| RDS-03 | Mockup chuẩn cho các khung (AppShell, Focus, Reader, Admin) và 10 màn đại diện | Kiên duyệt trước khi code |
+
+### Giai đoạn B — Nền
+
+| ID | Việc |
+|---|---|
+| RDS-00 | Dọn trước: bỏ deps `konva`/`react-konva` và chunk `vendor-konva`; bỏ CSS chết (`.badge-status-*`, họ token cũ không dùng). Làm được ngay ở v2.x |
+| RDS-04 | Lớp token mới: một file token, `@theme` mới, dark mode. Tạm giữ alias từ tên cũ sang token mới để app vẫn chạy trong lúc chuyển. Viết lại `contrast.test.ts` |
+| RDS-05 | Primitive mới hoặc viết lại: Button, Field, Input, Select, Textarea, Badge, Tabs, Modal, Drawer, Toast, DataTable, EmptyState, Skeleton, Avatar, Menu, Popover, Tooltip, Card/Surface, PageHeader. Mỗi primitive có trang mẫu (gallery) và test |
+| RDS-06 | Gộp `AdminUi`, `DetailUi`, `ResourceUi` vào `shared/ui`. Gộp hai hệ biểu đồ (Recharts và SVG) thành một |
+| RDS-07 | Viết lại chốt chặn: `ui:check`, ESLint (cấm palette thô, cấm arbitrary value, cấm phần tử thô khi đã có primitive), `badge:check`. Baseline đặt theo số lần hiện có và chỉ được giảm |
+| RDS-08 | Codemod: đổi palette thô và arbitrary value sang token; đổi `<button>`/`<input>`/`<select>` thô sang primitive. Chạy theo từng thư mục, mỗi đợt một commit, kèm test của thư mục đó |
+
+### Giai đoạn C — Khung và điều hướng
+
+| ID | Việc |
+|---|---|
+| RDS-09 | AppShell, sidebar, header, breadcrumb mới. Gộp ba bộ breadcrumb, đưa nav Admin vào `buildNav`. Quyết định có giữ 4 theme sidebar không (RDS-Q2) |
+| RDS-10 | Khung Focus cho bàn làm việc (Artist, Letterer, Dịch, Kịch bản). Khung chương (`ChapterFrame`, `ChapterRail`) |
+| RDS-11 | Khung Reader và Auth |
+
+### Giai đoạn D — Màn theo nhóm
+
+Thứ tự gợi ý theo mức hiện diện khi demo. Mỗi nhóm là một đợt: code → test của nhóm → Kiên duyệt bằng ảnh chụp.
+
+| ID | Nhóm | File lớn nhất |
+|---|---|---|
+| RDS-11a | Reader, catalog, Ví, hồ sơ | `PublicCatalogView` 822, `UserProfileView` 908 + CSS 1517 |
+| RDS-12 | Producer: tổng quan Studio, Series, sản xuất chương, thành viên, doanh thu | `ProducerStudioOverview` 1461, `SeriesOverviewView` 1119 |
+| RDS-13 | Writer: soạn kịch bản | `ScriptEditorView` 3626, `ScreenplayFlowEditor` 1412 |
+| RDS-14 | Artist: bàn vẽ (chỉ chrome) | `ArtistDeskView` 4092, `ArtistCanvaSidebar` 1994 |
+| RDS-15 | Letterer và Dịch: bàn chữ (chỉ chrome) | `LettererTranslationMode` 1304, `TranslationCellList` 1148 |
+| RDS-16 | Editor: hàng duyệt, duyệt chương, duyệt trang | `ChapterReviewView` 3290, `ChapterReviewTab` 1835, `PageReviewPanel` 1546 |
+| RDS-17 | Bible | `BibleEntityDetailModal` 3302, `SeriesBibleView` 2760 |
+| RDS-18 | Publisher | `PublisherChapterManageView` 847 |
+| RDS-19 | Admin | `AdminSalesView` 751, `AdminAuditLogView` 614 |
+| RDS-20 | Dùng chung: Việc của tôi, thông báo, bảng việc, modal toàn cục | `MyWorkView` 1755, `NotificationCenterView` 877 |
+
+Khi đụng các file trên 1.500 dòng, tách thành component nhỏ trong cùng đợt. Không làm thay đổi hành vi.
+
+### Giai đoạn E — Dọn và khoá
+
+| ID | Việc |
+|---|---|
+| RDS-21 | Gỡ alias token cũ, 36 module CSS Lucian, CSS riêng theo màn đã thay. Baseline chốt chặn về 0 |
+| RDS-22 | Thêm test so ảnh (Playwright `toHaveScreenshot`) cho 10 màn đại diện, sáng và tối, 390px và 1440px |
+| RDS-23 | Viết lại `UI_CURRENT_SCREENS_REPORT.md`, cập nhật `CODEBASE_MAP`, đóng plan 08/20/23/27 |
+
+## 4. Rủi ro
+
+| Rủi ro | Giảm thiểu |
+|---|---|
+| Đổi ~7.000 chỗ, dễ vỡ luồng | Codemod theo thư mục, giữ `data-testid`, chạy test của thư mục sau mỗi đợt |
+| Kéo dài, app nửa cũ nửa mới | Alias token ở RDS-04 giúp màn chưa chuyển vẫn nhận màu mới ở mức cơ bản. Ưu tiên màn demo |
+| Bàn vẽ và bàn chữ lệch overlay so với canvas | Chỉ đổi chrome và màu overlay, không đổi toạ độ. Test hiện có của bàn vẽ (37 test) phải xanh |
+| Font lettering bị đổi theo | Tách hẳn biến font giao diện và font lettering ở RDS-04 |
+| Dark mode | Làm trong RDS-04 cùng token, không vá sau |
+
+## 5. Câu hỏi chờ Kiên
+
+| # | Câu hỏi | Gợi ý |
+|---|---|---|
+| Q66 | Ai đề xuất bản sắc | Nhóm làm 3 hướng mockup (RDS-01), Kiên chọn |
+| RDS-Q1 | Giữ dark mode ở v3 không | Giữ, làm cùng token |
+| RDS-Q2 | Giữ 4 theme sidebar và nền tranh sidebar không | Bỏ, chỉ giữ sáng/tối theo bản sắc mới |
+| RDS-Q3 | App mobile (Flutter) có theo bản sắc mới trong v3 không | Có, sau khi web xong giai đoạn C |
+| RDS-Q4 | Có giữ cấu trúc điều hướng 4 cấp hiện tại không, hay xem lại cùng đợt | Giữ 4 cấp, chỉ đổi hình |
