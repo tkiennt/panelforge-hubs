@@ -149,6 +149,7 @@ Làm được ngay, không cần chờ bản sắc trên Figma. Mọi task ở �
 | RDS-S3 | TASK-90.27 | `ui:debt`: đếm nợ UI theo file và loại, baseline chỉ được giảm, chạy trong CI |
 | RDS-S4 | TASK-90.28 | Kiểm kê class thô theo tần suất, bản nháp `RDS_TOKEN_MAP.md` với cột token đích để trống |
 | RDS-S5 | TASK-90.29 | Trang gallery chỉ có ở dev và ảnh mốc Playwright của bộ v2 |
+| RDS-06 | TASK-90.6 | Gộp `AdminUi`, `DetailUi`, `ResourceUi` vào `shared/ui`, giữ nguyên hình. Màu Admin thành vùng token trong `themes/v2.css` thay cho `--color-admin-*`; primitive chỉ thêm prop tuỳ chọn. Kéo lên B0 theo Kiên 2026-12-14. Gộp biểu đồ chuyển sang RDS-19 |
 | RDS-00 | TASK-87.7 | Gỡ Konva (FE không còn import, chỉ còn trong `package.json` và chunk `vendor-konva`) |
 
 ### Giai đoạn B — Nền
@@ -158,7 +159,7 @@ Làm được ngay, không cần chờ bản sắc trên Figma. Mọi task ở �
 | RDS-00 | Dọn trước: bỏ deps `konva`/`react-konva` và chunk `vendor-konva`; bỏ CSS chết (`.badge-status-*`, họ token cũ không dùng). Làm được ngay ở v2.x |
 | RDS-04 | Lớp token ba tầng theo §2A.1: `styles/themes/v2.css` (ánh xạ token cũ), `styles/themes/v3-light.css`, `v3-dark.css`; `@theme` chỉ xuất tầng ngữ nghĩa; chuyển bộ qua `data-kit` (§2A.2) cùng công tắc dev. Tạm giữ alias từ tên cũ để app vẫn chạy trong lúc chuyển. Viết lại `contrast.test.ts` để kiểm mọi cặp chữ/nền ngữ nghĩa trên **mọi** bộ |
 | RDS-05 | Primitive kiểu adapter theo §2A.3: Button, Field, Input, Select, Textarea, Badge, Tabs, Modal, Drawer, Toast, DataTable, EmptyState, Skeleton, Avatar, Menu, Popover, Tooltip, Card/Surface, PageHeader. Chốt props trước, ruột sau. Ruột của Menu, Popover, Tooltip, Select bọc thư viện headless (Radix hoặc React Aria, RDS-Q6). Mỗi primitive có trang gallery, test hành vi và ảnh chụp trên cả bộ `v2` và `v3` |
-| RDS-06 | Gộp `AdminUi`, `DetailUi`, `ResourceUi` vào `shared/ui`. Gộp hai hệ biểu đồ (Recharts và SVG) thành một |
+| RDS-06 | Đã kéo lên giai đoạn B0 (giữ nguyên hình) |
 | RDS-07 | Viết lại chốt chặn: `ui:check`, ESLint (cấm palette thô, cấm arbitrary value, cấm phần tử thô khi đã có primitive), `badge:check`. Baseline đặt theo số lần hiện có và chỉ được giảm |
 | RDS-07a | Bảng ánh xạ `docs/spec/RDS_TOKEN_MAP.md` (§2A.4): mọi lớp palette thô, arbitrary value và phần tử thô đang dùng → token ngữ nghĩa hoặc primitive. Kiên hoặc người phụ trách UI duyệt trước khi chạy codemod |
 | RDS-08 | Codemod đọc bảng RDS-07a: đổi palette thô và arbitrary value sang token; đổi `<button>`/`<input>`/`<select>` thô sang primitive; chỗ không chắc gắn `RDS-REVIEW`. Chạy theo từng thư mục, mỗi đợt một commit, kèm test của thư mục đó |
@@ -185,7 +186,7 @@ Thứ tự gợi ý theo mức hiện diện khi demo. Mỗi nhóm là một đ�
 | RDS-16 | Editor: hàng duyệt, duyệt chương, duyệt trang | `ChapterReviewView` 3290, `ChapterReviewTab` 1835, `PageReviewPanel` 1546 |
 | RDS-17 | Bible | `BibleEntityDetailModal` 3302, `SeriesBibleView` 2760 |
 | RDS-18 | Publisher | `PublisherChapterManageView` 847 |
-| RDS-19 | Admin | `AdminSalesView` 751, `AdminAuditLogView` 614 |
+| RDS-19 | Admin, kèm gộp hai hệ biểu đồ (Recharts và SVG) | `AdminSalesView` 751, `AdminAuditLogView` 614 |
 | RDS-20 | Dùng chung: Việc của tôi, thông báo, bảng việc, modal toàn cục | `MyWorkView` 1755, `NotificationCenterView` 877 |
 
 Khi đụng các file trên 1.500 dòng, tách thành component nhỏ trong cùng đợt. Không làm thay đổi hành vi.
