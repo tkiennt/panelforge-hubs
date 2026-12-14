@@ -1,0 +1,43 @@
+---
+id: TASK-90.25
+title: >-
+  RDS-S1. Tách bộ màu hiện tại thành file bộ UI v2, có test hợp đồng và công tắc
+  data-kit
+status: To Do
+assignee: []
+created_date: '2026-12-14T07:22:22Z'
+labels:
+  - v3
+  - RDS
+  - fe
+  - sync
+milestone: m-0
+dependencies: []
+documentation:
+  - docs/note/plans/33_V3_UI_REDESIGN_PLAN.md
+parent_task_id: TASK-90
+priority: high
+type: task
+ordinal: 549000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Nền đồng bộ, không đổi giao diện. Giá trị của token ngữ nghĩa --studio-* (sáng và tối) đang nằm lẫn trong studio-tokens.css cùng cầu nối Tailwind, lớp vá palette tối và tiện ích focus. Tách riêng thành src/styles/themes/v2.css thì một bộ UI mới chỉ là thêm một file cùng tên token.
+
+Ghi chú khi làm:
+- data-theme đã dùng cho sáng/tối (app/colorMode.ts), nên chọn bộ UI bằng thuộc tính khác: data-kit. v2 là mặc định trên :root; bộ khác đặt dưới :root[data-kit='<tên>'] và :root[data-kit='<tên>'][data-theme='dark'].
+- Giữ tên --studio-* làm tầng ngữ nghĩa (đã dùng khoảng 8.100 chỗ), không đổi tên. Tầng gốc là giá trị nằm trong file bộ.
+- Đã thử ngày 2026-12-14 rồi trả lại theo lệnh Kiên; bản vá ở SEP490/_handoff/rds-s1-kit-v2.patch (contrast.test và test hợp đồng xanh, 22 test).
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Giá trị --studio-* sáng và tối nằm trong src/styles/themes/v2.css, chuyển nguyên văn, không đổi giá trị nào
+- [ ] #2 Không file CSS nào ngoài styles/themes gán giá trị trực tiếp cho --studio-*; có test chặn
+- [ ] #3 Test hợp đồng: mọi file bộ khai báo đủ tên --studio-* của v2 ở sáng và tối, mọi var() trỏ tới token có thật
+- [ ] #4 contrast.test chạy trên mọi file bộ trong styles/themes
+- [ ] #5 Công tắc dev ?kit=<tên> đặt data-kit trên html, lưu localStorage; tắt ở bản build trừ khi bật biến môi trường
+- [ ] #6 Ảnh chụp vài màn trước và sau giống nhau ở sáng và tối; typecheck xanh
+<!-- AC:END -->

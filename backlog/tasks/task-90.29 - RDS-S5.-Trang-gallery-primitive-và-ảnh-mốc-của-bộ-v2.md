@@ -1,0 +1,39 @@
+---
+id: TASK-90.29
+title: RDS-S5. Trang gallery primitive và ảnh mốc của bộ v2
+status: To Do
+assignee: []
+created_date: '2026-12-14T07:22:29Z'
+labels:
+  - v3
+  - RDS
+  - fe
+  - qa
+  - sync
+milestone: m-0
+dependencies:
+  - TASK-90.25
+  - TASK-90.26
+documentation:
+  - docs/note/plans/33_V3_UI_REDESIGN_PLAN.md
+parent_task_id: TASK-90
+priority: medium
+type: task
+ordinal: 553000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Nền đồng bộ, không đổi giao diện. Đổi token thì phải thấy ngay chỗ lệch bằng ảnh, không bằng mắt. Gallery không cần backend nên chụp ổn định; các màn thật dùng dữ liệu giả có sẵn trong e2e/fixtures. Ảnh chụp ở bộ v2 bây giờ là mốc để so mọi đợt sau (codemod, bộ v3).
+
+Gallery chỉ mở ở dev (cùng điều kiện với công tắc data-kit), người dùng không thấy.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Route gallery chỉ có ở dev, liệt kê mọi primitive của shared/ui với các biến thể và trạng thái
+- [ ] #2 Playwright toHaveScreenshot cho gallery và các màn đại diện dùng mock sẵn có, sáng và tối, 390px và 1440px
+- [ ] #3 Ảnh mốc bộ v2 được commit; ngày giờ và số liệu động được cố định
+- [ ] #4 Có lệnh npm chạy riêng bộ so ảnh
+<!-- AC:END -->

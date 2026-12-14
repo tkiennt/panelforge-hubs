@@ -4,6 +4,7 @@ title: RDS-22. Test so ảnh cho 10 màn đại diện
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:14:24Z'
+updated_date: '2026-12-14T07:22:50Z'
 labels:
   - v3
   - RDS
@@ -12,6 +13,7 @@ labels:
 milestone: m-0
 dependencies:
   - TASK-90.4
+  - TASK-90.29
 documentation:
   - docs/note/plans/33_V3_UI_REDESIGN_PLAN.md
 parent_task_id: TASK-90

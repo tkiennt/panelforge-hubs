@@ -102,9 +102,11 @@ Token gốc                               → bảng màu, font, thang cỡ củ
 - Dark mode là một bộ trỏ khác của cùng tầng ngữ nghĩa, không phải lớp vá riêng. Bỏ ~166 dòng vá palette Tailwind hiện có.
 - Font giao diện (`--ref-font-ui`, `--ref-font-display`) tách hẳn khỏi font lettering. Font lettering là dữ liệu đồng bộ với BE và không thuộc bộ UI nào.
 
-### 2A.2. Đổi bộ bằng `data-theme`
+- **Áp vào code hiện tại (2026-12-14):** tên `--studio-*` đã dùng khoảng 8.100 chỗ và đã là tầng ngữ nghĩa trên thực tế, nên giữ tên này thay vì đổi sang `--sys-*`. Tầng gốc là giá trị nằm trong file bộ. Tên `--sys-*`/`--ref-*` ở bảng trên chỉ dùng nếu bản sắc v3 cần thêm token ngữ nghĩa mới.
 
-- Gắn bộ đang dùng ở `<html data-theme="v3-light">`. Muốn đổi bộ chỉ cần đổi thuộc tính này, không build lại.
+### 2A.2. Đổi bộ bằng `data-kit`
+
+- `data-theme` đã dùng cho sáng/tối (`app/colorMode.ts`), nên bộ UI chọn bằng thuộc tính riêng `data-kit`. Bộ v2 là mặc định trên `:root`; bộ khác đặt dưới `:root[data-kit='<tên>']` và `:root[data-kit='<tên>'][data-theme='dark']`. Muốn đổi bộ chỉ cần đổi thuộc tính, không build lại.
 - Trong lúc chuyển: giữ song song `v2` (token cũ ánh xạ vào tầng ngữ nghĩa) và `v3`. Có công tắc dev để so hai bộ trên cùng màn.
 - Theme theo Studio (sau v3) dùng đúng cơ chế này.
 
@@ -136,12 +138,25 @@ Bản sắc được vẽ trên Figma, nên token đi thẳng từ Figma vào co
 | RDS-02 | Viết `DESIGN_RULES` v3 cho bản sắc trên Figma: token ngữ nghĩa, thang chữ, khoảng cách, bo góc, bóng đổ, chuyển động, màu trạng thái và màu giai đoạn, dark mode, tương phản AA | `docs/spec/DESIGN_RULES_V3.md`. Bản cũ chuyển archive khi xong |
 | RDS-03 | Thiết kế các khung (AppShell, Focus, Reader, Admin) và 10 màn đại diện. Làm trên Figma cùng RDS-01, trong Backlog gộp vào TASK-90.1 | Kiên duyệt trước khi code |
 
+### Giai đoạn B0 — Nền đồng bộ, chưa đổi giao diện
+
+Làm được ngay, không cần chờ bản sắc trên Figma. Mọi task ở đây giữ nguyên hình của app; đổi màu chỉ bắt đầu từ RDS-04.
+
+| ID | Backlog | Việc |
+|---|---|---|
+| RDS-S1 | TASK-90.25 | Tách giá trị `--studio-*` sáng/tối ra `styles/themes/v2.css`, test hợp đồng cho mọi bộ, contrast.test chạy trên mọi bộ, công tắc dev `?kit=` (§2A.2). Bản thử: `SEP490/_handoff/rds-s1-kit-v2.patch` |
+| RDS-S2 | TASK-90.26 | Menu, Popover, Tooltip trong `shared/ui`, chưa thay vào màn. Chờ Kiên chốt thư viện: `@floating-ui/react` có sẵn trong FE (chưa dùng) hay thêm Radix |
+| RDS-S3 | TASK-90.27 | `ui:debt`: đếm nợ UI theo file và loại, baseline chỉ được giảm, chạy trong CI |
+| RDS-S4 | TASK-90.28 | Kiểm kê class thô theo tần suất, bản nháp `RDS_TOKEN_MAP.md` với cột token đích để trống |
+| RDS-S5 | TASK-90.29 | Trang gallery chỉ có ở dev và ảnh mốc Playwright của bộ v2 |
+| RDS-00 | TASK-87.7 | Gỡ Konva (FE không còn import, chỉ còn trong `package.json` và chunk `vendor-konva`) |
+
 ### Giai đoạn B — Nền
 
 | ID | Việc |
 |---|---|
 | RDS-00 | Dọn trước: bỏ deps `konva`/`react-konva` và chunk `vendor-konva`; bỏ CSS chết (`.badge-status-*`, họ token cũ không dùng). Làm được ngay ở v2.x |
-| RDS-04 | Lớp token ba tầng theo §2A.1: `styles/themes/v2.css` (ánh xạ token cũ), `styles/themes/v3-light.css`, `v3-dark.css`; `@theme` chỉ xuất tầng ngữ nghĩa; chuyển bộ qua `data-theme` (§2A.2) cùng công tắc dev. Tạm giữ alias từ tên cũ để app vẫn chạy trong lúc chuyển. Viết lại `contrast.test.ts` để kiểm mọi cặp chữ/nền ngữ nghĩa trên **mọi** bộ |
+| RDS-04 | Lớp token ba tầng theo §2A.1: `styles/themes/v2.css` (ánh xạ token cũ), `styles/themes/v3-light.css`, `v3-dark.css`; `@theme` chỉ xuất tầng ngữ nghĩa; chuyển bộ qua `data-kit` (§2A.2) cùng công tắc dev. Tạm giữ alias từ tên cũ để app vẫn chạy trong lúc chuyển. Viết lại `contrast.test.ts` để kiểm mọi cặp chữ/nền ngữ nghĩa trên **mọi** bộ |
 | RDS-05 | Primitive kiểu adapter theo §2A.3: Button, Field, Input, Select, Textarea, Badge, Tabs, Modal, Drawer, Toast, DataTable, EmptyState, Skeleton, Avatar, Menu, Popover, Tooltip, Card/Surface, PageHeader. Chốt props trước, ruột sau. Ruột của Menu, Popover, Tooltip, Select bọc thư viện headless (Radix hoặc React Aria, RDS-Q6). Mỗi primitive có trang gallery, test hành vi và ảnh chụp trên cả bộ `v2` và `v3` |
 | RDS-06 | Gộp `AdminUi`, `DetailUi`, `ResourceUi` vào `shared/ui`. Gộp hai hệ biểu đồ (Recharts và SVG) thành một |
 | RDS-07 | Viết lại chốt chặn: `ui:check`, ESLint (cấm palette thô, cấm arbitrary value, cấm phần tử thô khi đã có primitive), `badge:check`. Baseline đặt theo số lần hiện có và chỉ được giảm |
