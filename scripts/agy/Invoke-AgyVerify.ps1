@@ -175,7 +175,7 @@ elseif ($isFrontend) {
             # Failures already present on the base branch are listed in known-fe-failures.txt (one test file per line).
             $clean = $vt.Output -replace "\x1b\[[0-9;]*m", ''
             $failedFiles = @($clean -split "`n" | Where-Object { $_ -match '^\s*FAIL\s+(\S+\.test\.tsx?)' } | ForEach-Object { $Matches[1] } | Sort-Object -Unique)
-            $knownPath = Join-Path $PSScriptRoot '..\..\..\.agy-runs\known-fe-failures.txt'
+            $knownPath = Join-Path $PSScriptRoot '..\..\..\_scratch\.agy-runs\known-fe-failures.txt'
             $known = if (Test-Path $knownPath) { @(Get-Content $knownPath | ForEach-Object { $_.Trim() } | Where-Object { $_ }) } else { @() }
             $newFails = @($failedFiles | Where-Object { $known -notcontains $_ })
             # Re-run each new failure alone: parallel agents overload the machine and cause timeouts.

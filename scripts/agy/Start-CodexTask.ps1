@@ -6,7 +6,7 @@
   Output folder: <RunsRoot>\<Id>\  task.md, codex.log, last.md, report.md, done.json
 
 .EXAMPLE
-  .\Start-CodexTask.ps1 -Id bib-01 -Worktree D:\...\panelforge-agent-bib-1a\PanelForge_FA26SE251 -TaskFile D:\...\.agy-runs\tasks\bib-01.md
+  .\Start-CodexTask.ps1 -Id bib-01 -Worktree D:\...\panelforge-agent-bib-1a\PanelForge_FA26SE251 -TaskFile D:\...\_scratch\.agy-runs\tasks\bib-01.md
 #>
 [CmdletBinding()]
 param(
@@ -19,7 +19,7 @@ param(
     [string]$Base = 'trungkien',
     [string[]]$Deny = @(),
     [string[]]$AddDir = @('D:\FPT-STUDY\10_FALL-2026\SEP490\panelforge-hub'),
-    [string]$RunsRoot = 'D:\FPT-STUDY\10_FALL-2026\SEP490\.agy-runs',
+    [string]$RunsRoot = 'D:\FPT-STUDY\10_FALL-2026\SEP490\_scratch\.agy-runs',
     [switch]$FullTests,
     [switch]$SkipVerify
 )

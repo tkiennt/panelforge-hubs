@@ -3,7 +3,7 @@
 Run an Antigravity CLI (agy) task headless in a worktree, then auto-verify and write a short report.
 
 ```powershell
-.\Start-AgyTask.ps1 -Id bib-17 -Worktree D:\...\panelforge-agent-bib-1a\PanelForge_FA26SE251 -TaskFile D:\...\.agy-runs\tasks\bib-17.md
+.\Start-AgyTask.ps1 -Id bib-17 -Worktree D:\...\panelforge-agent-bib-1a\PanelForge_FA26SE251 -TaskFile D:\...\_scratch\.agy-runs\tasks\bib-17.md
 ```
 
 | File | Purpose |
@@ -19,7 +19,7 @@ Waiting for a run (other agent / script): poll for `<RunsRoot>\<Id>\done.json`; 
 ## Codex (OpenAI) as a second engine
 
 ```powershell
-.\Start-CodexTask.ps1 -Id bib-01 -Worktree D:\...\PanelForge_FA26SE251 -TaskFile D:\...\.agy-runs\tasks\bib-01.md [-Model gpt-5.6-sol] [-Effort low|medium|high]
+.\Start-CodexTask.ps1 -Id bib-01 -Worktree D:\...\PanelForge_FA26SE251 -TaskFile D:\...\_scratch\.agy-runs\tasks\bib-01.md [-Model gpt-5.6-sol] [-Effort low|medium|high]
 ```
 Same rules (`agy-rules.md`), same `Invoke-AgyVerify.ps1`, same `report.md` / `done.json` (`engine: codex`, verdict `OK | VERIFY_FAILED | AGENT_FAILED`).
 Runs `codex exec -s workspace-write` (network on) with the task piped on stdin; tokens in the log are redacted.

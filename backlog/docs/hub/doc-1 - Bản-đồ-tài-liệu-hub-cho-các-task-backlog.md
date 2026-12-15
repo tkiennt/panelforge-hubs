@@ -3,6 +3,7 @@ id: doc-1
 title: Bản đồ tài liệu hub cho các task backlog
 type: guide
 created_date: '2026-11-29T14:42:37Z'
+updated_date: '2026-12-15T06:13:55Z'
 tags:
   - hub
   - index
@@ -37,4 +38,6 @@ tags:
 - Lưu trữ ảnh: `architecture/storage-strategy.md`
 - Triển khai: `architecture/deployment-architecture.md`
 
-Phần màn Producer và Editor (TASK-7, TASK-8) còn có đặc tả riêng ngoài hub: `.agy-runs/editor-ref/` và quy tắc chung `.agy-briefs/studio-ui-common.md`.
+Phần màn Producer và Editor (TASK-7, TASK-8) còn có đặc tả riêng ngoài hub: `SEP490/_scratch/.agy-runs/editor-ref/` và quy tắc chung `SEP490/_scratch/.agy-briefs/studio-ui-common.md`.
+
+Từ 2026-12-15, các thư mục `.agy-runs/`, `.agy-briefs/`, `.agy-out/`, `_handoff/` ở gốc `SEP490` đã chuyển vào `SEP490/_scratch/`, còn `layout-html/` chuyển vào `SEP490/_local_references/notes/`. Đường dẫn cũ ghi trong ghi chú các task là lịch sử; tìm file ở vị trí mới.
