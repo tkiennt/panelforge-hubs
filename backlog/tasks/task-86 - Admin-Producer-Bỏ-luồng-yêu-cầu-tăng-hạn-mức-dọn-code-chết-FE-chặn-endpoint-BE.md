@@ -6,7 +6,7 @@ title: >-
 status: Done
 assignee: []
 created_date: '2026-12-11T08:20:55Z'
-updated_date: '2026-12-16T07:26:38Z'
+updated_date: '2026-12-16T07:43:23Z'
 labels:
   - after-deploy
   - frontend
@@ -59,4 +59,6 @@ Cần làm:
 2026-12-16 Orchestrator: merged BE d08f5655 (56fb69f0), FE c1ab9957 (7e9214f0). ConfigureStudioModal still pending Kien's decision.
 
 2026-12-16: Kien chose delete. FE 1b1b9115 removes ConfigureStudioModal, quotaService.updateResources, resources.configure.* and 3 unused validation keys, errors.services.quota.saveResourcesFailed. BE PUT /Admin/workspaces/{id}/resources kept. Also FE dc8af70c adds order code field to Admin user refund form (follow-up of TASK-85).
+
+2026-12-16: BE 8fcd2064 removes UpdateWorkspaceResources command, request DTO and 6 tests. The PUT route was already unmapped in AdminController. Quota/StudioResourcePool/PageTranslationReview tests 76/77 (red OnlyPlatformLedger is pre-existing).
 <!-- SECTION:NOTES:END -->
