@@ -106,13 +106,27 @@
       "description": "Chapter script lines (no Scene since 2026-12-09), dialogue parsing, script freezing and approvals",
       "endpoints": ["/api/chapters/{chapterId}/script", "/api/chapters/{chapterId}/script-lines", "/api/chapters/{chapterId}/script-versions"],
       "backend": {
-        "controller": "PanelForge_FA26SE251/src/PanelForge.API/Controllers/ChaptersController.cs",
+        "controller": "PanelForge_FA26SE251/src/PanelForge.API/Controllers/ChapterScriptController.cs",
         "cqrs_folder": "PanelForge_FA26SE251/src/PanelForge.Application/Features/ScriptLines",
         "entities": ["PanelForge_FA26SE251/src/PanelForge.Domain/Entities/Content/ScriptLine.cs"]
       },
       "frontend": {
         "services": ["panelforge-fe/src/services/scriptLine.service.ts"],
-        "views": ["panelforge-fe/src/roles/writer/views/ScriptEditorView.tsx"]
+        "views": ["panelforge-fe/src/roles/writer/views/script-editor/ScriptEditorView.tsx"]
+      },
+      "mobile": null
+    },
+    "story": {
+      "description": "Story layer (V3 §7): story arcs, in-story chapter order, plot threads and beats",
+      "endpoints": ["/api/series/{seriesId}/story"],
+      "backend": {
+        "controller": "PanelForge_FA26SE251/src/PanelForge.API/Controllers/StoryController.cs",
+        "cqrs_folder": "PanelForge_FA26SE251/src/PanelForge.Application/Features/Story",
+        "entities": ["PanelForge_FA26SE251/src/PanelForge.Domain/Entities/Story/StoryArc.cs"]
+      },
+      "frontend": {
+        "services": ["panelforge-fe/src/services/story.service.ts"],
+        "views": ["panelforge-fe/src/shared/features/story/"]
       },
       "mobile": null
     },
