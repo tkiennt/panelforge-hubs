@@ -3,10 +3,10 @@ id: TASK-90.32
 title: >-
   RDS-S8. Đưa bốn theme sidebar và màu trong các file CSS riêng về token, giữ
   nguyên hình
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-16T05:52:17Z'
-updated_date: '2026-12-16T08:30:24Z'
+updated_date: '2026-12-16T08:33:22Z'
 labels:
   - v3
   - RDS
@@ -33,7 +33,7 @@ Bốn theme sidebar (paper, ink, ocean, plum) có bộ biến --sb-* riêng tron
 - [x] #2 Trong 51 file CSS, màu hex/rgb trùng đúng một token v2 ở cả sáng và tối được thay bằng var()
 - [x] #3 Màu không trùng token được liệt kê theo file trong RDS_TOKEN_MAP.md để xử lý khi có bộ v3
 - [x] #4 ui:debt đếm thêm màu ghi cứng trong .css và baseline giảm
-- [ ] #5 Ảnh chụp sidebar 4 theme và các màn có CSS riêng trước/sau giống nhau
+- [x] #5 Ảnh chụp sidebar 4 theme và các màn có CSS riêng trước/sau giống nhau
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -46,4 +46,12 @@ Bốn theme sidebar (paper, ink, ocean, plum) có bộ biến --sb-* riêng tron
 2026-12-16: danh sách 293 màu CSS chưa trùng token (23 file) đã dán vào RDS_TOKEN_MAP.md (hub ffbe08b). Còn mở AC#5 (ảnh chụp).
 
 2026-12-16: AC#5 (ảnh sidebar 4 theme và màn có CSS riêng) chờ ảnh mốc RDS-S5 (TASK-90.29, Codex đang làm). Đợt này đã merge trước khi có ảnh mốc; cần Kiên chốt chấp nhận featureCssTokens.test.ts, sidebarTokens.test.ts làm bằng chứng hay chụp lại từ commit trước đợt.
+
+2026-12-16 Kiên chốt nghiệm thu giữ hình bằng test giá trị; AC#5 đạt theo featureCssTokens.test.ts và sidebarTokens.test.ts (so với snapshot 5635f6f1).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+32 màu --sb-* của 4 theme sidebar thành token --studio-sb-<theme>-* trong v2.css, SIDEBAR_THEMES/onChangeTheme giữ nguyên. 86 literal trùng đúng trong 22 file CSS đổi sang var(); 293 màu chưa trùng (23 file) ghi vào RDS_TOKEN_MAP.md. ui:debt đếm thêm .css. Giữ hình nghiệm thu bằng featureCssTokens.test.ts, sidebarTokens.test.ts (Kiên chốt 2026-12-16).
+<!-- SECTION:FINAL_SUMMARY:END -->

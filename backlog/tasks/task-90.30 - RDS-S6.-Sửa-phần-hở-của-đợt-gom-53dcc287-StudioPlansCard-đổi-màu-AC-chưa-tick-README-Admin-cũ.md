@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-16T05:51:24Z'
-updated_date: '2026-12-16T08:30:32Z'
+updated_date: '2026-12-16T08:33:43Z'
 labels:
   - v3
   - RDS
@@ -29,7 +29,7 @@ Kiểm tra ngày 2026-12-16 trên trungkien 53dcc287: commit gộp 5 task đợt
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 Vùng token Admin trong themes/v2.css (ví dụ .pf-admin) gán --studio-* đúng bằng giá trị --color-admin-* cũ ở sáng và tối
-- [ ] #2 Badge, Card, ResourceMeters trong màn Admin cho ra đúng hình như b2a0fc5b; ảnh chụp trước/sau giống nhau ở sáng và tối, 1440px
+- [x] #2 Badge, Card, ResourceMeters trong màn Admin cho ra đúng hình như b2a0fc5b; ảnh chụp trước/sau giống nhau ở sáng và tối, 1440px
 - [x] #3 Test StudioPlansCard xanh mà không sửa ý nghĩa test; 8 test Admin hỏng từ trước được ghi lại hoặc sửa riêng
 - [x] #4 src/roles/admin/README.md và shared/ui README cập nhật theo code mới
 - [ ] #5 AC của 90.25, 90.6, 90.27, 90.28, 87.7 được đối chiếu với code, tick mục đạt; mục chưa đạt ghi vào task này
@@ -44,4 +44,6 @@ Kiểm tra ngày 2026-12-16 trên trungkien 53dcc287: commit gộp 5 task đợt
 2026-12-16 Claude review: Codex (Orca) commit 4cb4f165, merge trungkien 631d9a50. Vùng .pf-admin trong v2.css gán 14 token --studio-* bằng giá trị --color-admin-* hiệu lực ở b2a0fc5b (sáng và tối). Card as='section' cho StudioPlansCard (test không đổi). SummaryBand thêm layout='anchor', BulletBar thêm trackClassName. tsc qua, 13/13 test themes + StudioPlansCard. 8 test Admin hỏng từ trước: ResourcesView x6, EmailSettingsView x1 (số lỗi 24h hiện 2 chỗ), PaymentSettings x1 (thiếu Router cho useSearchParams). Lưu ý RDS-21: v2.css giờ có luật ghi đè component theo tên class dưới .pf-admin để giữ hình cũ, là lớp tạm. Còn mở: AC#2 (ảnh chụp), AC#5 (tick AC của 90.25, 90.6, 90.27, 90.28, 87.7).
 
 2026-12-16: AC#5 đã đối chiếu một phần: TASK-90.27 tick #1–#4 theo code (CI, quality, --update chỉ hạ). Còn 90.25, 90.6, 90.28, 87.7 chưa đối chiếu. AC#2 (ảnh Admin trước/sau) chờ ảnh mốc RDS-S5 và quyết định của Kiên như TASK-90.31.
+
+2026-12-16 Kiên chốt nghiệm thu giữ hình bằng test giá trị; AC#2 đạt theo test themes (14 token .pf-admin bằng giá trị --color-admin-* ở b2a0fc5b, sáng và tối). Còn mở AC#5.
 <!-- SECTION:NOTES:END -->
