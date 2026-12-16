@@ -3,9 +3,10 @@ id: TASK-90.34
 title: >-
   RDS-S10. Gom mã màu trong TS/TSX (biểu đồ, canvas, overlay) về một module đọc
   token
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-16T05:52:20Z'
+updated_date: '2026-12-16T08:30:29Z'
 labels:
   - v3
   - RDS
@@ -28,8 +29,24 @@ Khoảng 703 mã hex nằm trong 101 file .ts/.tsx, nhiều nhất ở biểu đ
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Có module đọc token màu cho JS, đổi theo data-theme và data-kit, có test
-- [ ] #2 Mã hex UI trong biểu đồ, overlay, handle được thay bằng module này; giá trị tính ra như cũ
-- [ ] #3 Màu thuộc dữ liệu truyện và ảnh xuất được đánh dấu là ngoại lệ, có danh sách
+- [x] #1 Có module đọc token màu cho JS, đổi theo data-theme và data-kit, có test
+- [x] #2 Mã hex UI trong biểu đồ, overlay, handle được thay bằng module này; giá trị tính ra như cũ
+- [x] #3 Màu thuộc dữ liệu truyện và ảnh xuất được đánh dấu là ngoại lệ, có danh sách
 - [ ] #4 Ảnh chụp biểu đồ Admin, Producer và bàn vẽ trước/sau giống nhau
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Compare v2 light and dark token values, add a shared root attribute observer with focused tests, migrate exact UI matches by area, and report unmatched colours and story data exceptions.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-16: giao Codex (Orca, dispatch ctx_d30fcdac2777), worktree panelforge-agent-rds-s10, nhánh feature/rds-s10-fe từ trungkien 5635f6f1, brief _scratch/.agy-runs/tasks/rds-s10.md. Chỉ thay literal trùng đúng token ở cả sáng và tối; literal cần token mới được liệt kê để thêm sau (không sửa v2.css song song với S8).
+
+2026-12-16 Claude review: Codex (Orca) commits e909a050..98dcd3ba, merge trungkien. Module src/shared/lib/themeColors.ts (readToken, getThemeColor/getThemeColors cho canvas, useThemeColors dùng useSyncExternalStore + một MutationObserver theo data-theme/data-kit), có test. 83 mã hex UI trùng đúng token được thay (biểu đồ 16, bàn vẽ 19, bàn chữ 2, khác 46); hex 700 -> 617 trước khi gộp, sau gộp với S8 còn 910 (đã cộng CSS). 11 file màu dữ liệu truyện chỉ thêm chú thích (balloonRender, textStyle, compositePageRenderer, lettering panels, panelDetection...). Khoảng 90 literal cần token mới đã liệt kê kèm tên đề xuất trong _scratch/.agy-runs/rds-s10-report.md (biểu đồ xanh/hồng, menu radial, ScreenplayFlowEditor, PanelFrameOverlay, chapterReviewStatus...). tsc qua, themeColors + themes 15/15, ui:debt không vượt baseline. 3 test đỏ (ArtistCanvaSidebar x1, StudioOverviewView x2) đã đỏ sẵn trên trungkien trước S10. Lưu ý: mọi màu trong module trỏ vào --studio-legacy-* (tangerine, status-mint, ai-violet, landing-*), nên RDS-21 không được gỡ các họ này trước khi đổi sang token ngữ nghĩa. Còn mở AC#4 (ảnh chụp).
+
+2026-12-16: AC#4 (ảnh biểu đồ Admin, Producer, bàn vẽ) chờ ảnh mốc RDS-S5 (TASK-90.29, Codex đang làm). Đợt này đã merge trước khi có ảnh mốc; cần Kiên chốt cách nghiệm thu như TASK-90.31.
+<!-- SECTION:NOTES:END -->

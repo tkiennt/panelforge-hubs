@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:07:33Z'
-updated_date: '2026-12-14T07:36:09Z'
+updated_date: '2026-12-16T08:30:36Z'
 labels:
   - v3
   - RDS
@@ -37,4 +37,6 @@ Kiên chốt (V3-D5) làm lại toàn bộ UI với bản sắc mới hoàn toà
 
 <!-- SECTION:NOTES:BEGIN -->
 2026-12-14, Kiên chốt: chỉ làm task gom và đồng bộ, chưa chỉnh sửa giao diện. Đợt đang làm là milestone "V3 · Gom và đồng bộ" (m-1): TASK-90.25, 90.26, 90.27, 90.28, 90.29, 90.6 và TASK-87.7. Mọi task trong đợt phải giữ nguyên hình của app (so ảnh trước/sau). TASK-90.26 còn chờ Kiên chốt thư viện. Các task đổi giao diện (90.2–90.5, 90.7–90.24) mang nhãn hold, không nhận cho tới khi Kiên mở. TASK-90.1 (Kiên vẽ Figma) vẫn chạy song song.
+
+2026-12-16 trạng thái B0 (FE trungkien 8ccb0db7): độ sẵn sàng đổi bộ UI 52,7% (ui:debt --readiness). Codemod trùng đúng đã hết chỗ thay. ui:debt xanh lại (agy 5a0ac5e3, merge b1679378). RDS-S5 đang làm (Codex). Còn chặn: Kiên chọn thư viện Menu/Popover/Tooltip (90.26); cách nghiệm thu AC ảnh chụp của 90.30–90.35 vì các đợt đã merge trước khi có ảnh mốc; bản sắc v3 trên Figma, DESIGN_RULES_V3, duyệt RDS_TOKEN_MAP (giai đoạn B, đang hold). Plan 33 thêm §6 RDS-V (refactor luồng V3, hub b8a7406), chưa tạo task backlog.
 <!-- SECTION:NOTES:END -->

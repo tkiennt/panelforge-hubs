@@ -1,10 +1,11 @@
 ---
 id: TASK-90.29
 title: RDS-S5. Trang gallery primitive và ảnh mốc của bộ v2
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - codex
 created_date: '2026-12-14T07:22:29Z'
-updated_date: '2026-12-16T05:52:33Z'
+updated_date: '2026-12-16T08:29:31Z'
 labels:
   - v3
   - RDS
@@ -42,4 +43,6 @@ Gallery chỉ mở ở dev (cùng điều kiện với công tắc data-kit), ng
 
 <!-- SECTION:NOTES:BEGIN -->
 2026-12-16: bỏ phụ thuộc vào TASK-90.26 để gallery và ảnh mốc làm được ngay với các primitive đang có; Menu, Popover, Tooltip thêm vào gallery khi 90.26 xong. RDS-S9 và RDS-S11 cần ảnh mốc này.
+
+2026-12-16: giao Codex (Start-CodexTask.ps1, run id rds-s5, effort medium), worktree .worktrees/panelforge-fe-rds-s5, nhánh trungkien-rds-s5 từ trungkien 6d1a26a7, brief _scratch/.agy-runs/tasks/rds-s5.md. Phạm vi: route /dev/ui-gallery chỉ khi IS_UI_KIT_SWITCH_ENABLED; playwright.visual.config.ts với dev server riêng cổng 3107; npm test:visual, test:visual:update; ảnh mốc gallery, /, /login, /catalog ở sáng/tối × 390/1440. Menu, Popover, Tooltip ngoài phạm vi (TASK-90.26). Claude nghiệm thu diff rồi merge vào trungkien.
 <!-- SECTION:NOTES:END -->
