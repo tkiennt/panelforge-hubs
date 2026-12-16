@@ -4,7 +4,7 @@ title: RDS-21. Gỡ token cũ, bộ v2, CSS Lucian và CSS riêng theo màn
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:14:22Z'
-updated_date: '2026-12-14T07:35:46Z'
+updated_date: '2026-12-16T05:52:54Z'
 labels:
   - v3
   - RDS
@@ -12,6 +12,7 @@ labels:
   - hold
 milestone: m-0
 dependencies:
+  - TASK-90.9
   - TASK-90.11
   - TASK-90.12
   - TASK-90.13
@@ -22,7 +23,8 @@ dependencies:
   - TASK-90.18
   - TASK-90.19
   - TASK-90.20
-  - TASK-90.9
+  - TASK-90.32
+  - TASK-90.34
 documentation:
   - docs/note/plans/33_V3_UI_REDESIGN_PLAN.md
 parent_task_id: TASK-90

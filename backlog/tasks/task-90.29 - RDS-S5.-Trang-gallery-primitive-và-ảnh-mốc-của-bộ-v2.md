@@ -4,7 +4,7 @@ title: RDS-S5. Trang gallery primitive và ảnh mốc của bộ v2
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:22:29Z'
-updated_date: '2026-12-14T07:34:51Z'
+updated_date: '2026-12-16T05:52:33Z'
 labels:
   - v3
   - RDS
@@ -14,7 +14,6 @@ labels:
 milestone: m-1
 dependencies:
   - TASK-90.25
-  - TASK-90.26
 documentation:
   - docs/note/plans/33_V3_UI_REDESIGN_PLAN.md
 parent_task_id: TASK-90
@@ -38,3 +37,9 @@ Gallery chỉ mở ở dev (cùng điều kiện với công tắc data-kit), ng
 - [ ] #3 Ảnh mốc bộ v2 được commit; ngày giờ và số liệu động được cố định
 - [ ] #4 Có lệnh npm chạy riêng bộ so ảnh
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-16: bỏ phụ thuộc vào TASK-90.26 để gallery và ảnh mốc làm được ngay với các primitive đang có; Menu, Popover, Tooltip thêm vào gallery khi 90.26 xong. RDS-S9 và RDS-S11 cần ảnh mốc này.
+<!-- SECTION:NOTES:END -->

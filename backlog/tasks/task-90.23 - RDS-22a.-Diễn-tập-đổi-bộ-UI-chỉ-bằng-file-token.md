@@ -4,7 +4,7 @@ title: RDS-22a. Diễn tập đổi bộ UI chỉ bằng file token
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:14:26Z'
-updated_date: '2026-12-14T07:35:50Z'
+updated_date: '2026-12-16T05:52:56Z'
 labels:
   - v3
   - RDS
@@ -15,6 +15,7 @@ milestone: m-0
 dependencies:
   - TASK-90.21
   - TASK-90.22
+  - TASK-90.35
 documentation:
   - docs/note/plans/33_V3_UI_REDESIGN_PLAN.md
 parent_task_id: TASK-90

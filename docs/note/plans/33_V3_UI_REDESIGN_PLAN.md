@@ -142,6 +142,8 @@ Bản sắc được vẽ trên Figma, nên token đi thẳng từ Figma vào co
 
 Làm được ngay, không cần chờ bản sắc trên Figma. Mọi task ở đây giữ nguyên hình của app; đổi màu chỉ bắt đầu từ RDS-04.
 
+**Kiểm tra 2026-12-16 trên `trungkien` `53dcc287`:** chưa sẵn sàng đổi bộ UI. 8.544 chỗ dùng token `studio-*` sẽ đổi theo bộ; còn 6.782 class palette thô, 730 giá trị tuỳ ý, 703 mã hex và 1.479 phần tử thô (398 file) không đổi theo. Lớp vá tối, họ token cũ trong `@theme`, `--ux-*`, `--sb-*` và 51 file CSS riêng cũng chưa đi qua file bộ. RDS-S6..S11 xử lý phần làm được mà không đổi hình; phần còn lại (ánh xạ không trùng giá trị, phần tử thô sang primitive) chờ bộ v3 ở RDS-07a, RDS-08.
+
 **Chốt 2026-12-14 (Kiên):** chỉ làm giai đoạn B0, chưa chỉnh sửa giao diện. Backlog gom B0 vào milestone "V3 · Gom và đồng bộ"; mọi task từ Giai đoạn B trở đi mang nhãn `hold` và không nhận cho tới khi Kiên mở. RDS-01 (Figma) vẫn chạy song song.
 
 | ID | Backlog | Việc |
@@ -153,6 +155,12 @@ Làm được ngay, không cần chờ bản sắc trên Figma. Mọi task ở �
 | RDS-S5 | TASK-90.29 | Trang gallery chỉ có ở dev và ảnh mốc Playwright của bộ v2 |
 | RDS-06 | TASK-90.6 | Gộp `AdminUi`, `DetailUi`, `ResourceUi` vào `shared/ui`, giữ nguyên hình. Màu Admin thành vùng token trong `themes/v2.css` thay cho `--color-admin-*`; primitive chỉ thêm prop tuỳ chọn. Kéo lên B0 theo Kiên 2026-12-14. Gộp biểu đồ chuyển sang RDS-19 |
 | RDS-00 | TASK-87.7 | Gỡ Konva (FE không còn import, chỉ còn trong `package.json` và chunk `vendor-konva`) |
+| RDS-S6 | TASK-90.30 | Sửa phần hở của `53dcc287`: màu Admin lệch (`#ffffff` thành `#fcfbf8`), test StudioPlansCard, AC chưa tick, README Admin cũ |
+| RDS-S7 | TASK-90.31 | Đưa lớp vá màu tối (~50 luật), các họ token cũ trong `@theme` và `--ux-*` vào `themes/v2.css`; nơi cũ chỉ còn `var()` |
+| RDS-S8 | TASK-90.32 | Đưa `--sb-*` của 4 theme sidebar và màu trong 51 file CSS riêng về token khi trùng đúng giá trị |
+| RDS-S9 | TASK-90.33 | Codemod an toàn: thay class màu thô có giá trị trùng đúng token v2 ở cả sáng và tối |
+| RDS-S10 | TASK-90.34 | Gom mã hex trong TS/TSX (biểu đồ, overlay, handle) về module đọc token |
+| RDS-S11 | TASK-90.35 | Bộ dò lỗi `data-kit='probe'` và `ui:debt --readiness` để đo phần chưa đổi theo bộ UI |
 
 ### Giai đoạn B — Nền
 
