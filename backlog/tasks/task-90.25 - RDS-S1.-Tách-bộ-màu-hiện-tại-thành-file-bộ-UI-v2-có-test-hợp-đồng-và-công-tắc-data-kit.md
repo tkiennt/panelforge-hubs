@@ -6,7 +6,7 @@ title: >-
 status: Done
 assignee: []
 created_date: '2026-12-14T07:22:22Z'
-updated_date: '2026-12-16T08:43:42Z'
+updated_date: '2026-12-16T09:08:20Z'
 labels:
   - v3
   - RDS
@@ -47,4 +47,6 @@ Ghi chú khi làm:
 
 <!-- SECTION:NOTES:BEGIN -->
 2026-12-16 đối chiếu với code trungkien 8ccb0db7 (RDS-S6 AC#5): #1 src/styles/themes/v2.css; #2 không file CSS nào ngoài styles/themes gán --studio-*, chặn bởi kitContract.test.ts; #3 kitContract + legacyTokens.test.ts (đủ tên, var() trỏ token có thật); #4 tokens/contrast.test.ts chạy readKits() trên mọi bộ; #5 app/uiKit.ts (?kit=, localStorage pf.ui-kit, VITE_ENABLE_UI_KIT_SWITCH); #6 đạt theo quyết định nghiệm thu bằng test giá trị (Kiên 2026-12-16). Phát hiện: contrast.test đỏ 18 test ở bộ probe (RDS-S11 thêm probe.css cố ý khó đọc), cần loại probe khỏi contrast.test.
+
+2026-12-16: contrast.test đỏ ở bộ probe đã sửa (FE eb3338f7): loại probe khỏi contrast.test, src/styles 31/31.
 <!-- SECTION:NOTES:END -->
