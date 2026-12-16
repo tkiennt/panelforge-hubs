@@ -162,6 +162,31 @@ Làm được ngay, không cần chờ bản sắc trên Figma. Mọi task ở �
 | RDS-S10 | TASK-90.34 | Gom mã hex trong TS/TSX (biểu đồ, overlay, handle) về module đọc token |
 | RDS-S11 | TASK-90.35 | Bộ dò lỗi `data-kit='probe'` và `ui:debt --readiness` để đo phần chưa đổi theo bộ UI |
 
+**Mốc đo sẵn sàng đầu tiên (RDS-S11, 2026-12-16, FE `trungkien` `0150f54f`):** `npm run ui:debt -- --readiness` đếm chỗ tô màu qua token (`studio-*`, `var(--studio-*)`) so với chỗ ghi cứng (class palette thô, giá trị tuỳ ý, mã hex) trong `.ts`/`.tsx`. Chưa đếm file `.css` (RDS-S8 bổ sung). Các task gom sau so với bảng này.
+
+| Thư mục | Token | Ghi cứng | % token |
+|---|---:|---:|---:|
+| `src/app` | 211 | 125 | 62.8% |
+| `src/roles/admin` | 419 | 139 | 75.1% |
+| `src/roles/artist` | 577 | 778 | 42.6% |
+| `src/roles/editor` | 759 | 1183 | 39.1% |
+| `src/roles/guest` | 465 | 157 | 74.8% |
+| `src/roles/letterer` | 226 | 133 | 63.0% |
+| `src/roles/producer` | 692 | 795 | 46.5% |
+| `src/roles/publisher` | 306 | 78 | 79.7% |
+| `src/roles/reader` | 225 | 238 | 48.6% |
+| `src/roles/writer` | 421 | 290 | 59.2% |
+| `src/shared/components` | 97 | 138 | 41.3% |
+| `src/shared/features` | 2904 | 2647 | 52.3% |
+| `src/shared/lib` | 16 | 65 | 19.8% |
+| `src/shared/modals` | 217 | 325 | 40.0% |
+| `src/shared/ui` | 285 | 792 | 26.5% |
+| `src/shared/utils` | 12 | 26 | 31.6% |
+| `src/shared/views` | 680 | 302 | 69.2% |
+| **Tổng** (kể cả `src`, `src/lib`, `src/services`) | **8531** | **8215** | **50.9%** |
+
+Ảnh dò lỗi: chạy dev server rồi `npm run ui:probe` (mặc định `/`, `/catalog`, `/login`; màn cần đăng nhập truyền `--storage <storageState.json> --routes ...`), mở `_scratch/kit-probe/<ngày>/index.html`. Chỗ còn màu thật trong ảnh probe là chỗ chưa đi qua token.
+
 ### Giai đoạn B — Nền
 
 | ID | Việc |
