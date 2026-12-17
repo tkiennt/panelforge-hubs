@@ -1,6 +1,6 @@
 # 31 · V3 — QUẢN LÝ TÌNH HUỐNG HỎNG (`UHC`)
 
-> **Nguồn:** Master Spec V2.6 BR-06 (luật 4 mắt), BR-11 (optimistic concurrency), BR-18 (audit), BR-36 (duyệt đúng bản, thông báo cùng transaction), Q57/Q58 (Ví). Plan tổng [30](30_V3_MASTER_PLAN.md) V3-D1, V3-D2, Q63.
+> **Nguồn:** Master Spec V2.6 BR-06 (luật 4 mắt), BR-11 (optimistic concurrency), BR-18 (audit), BR-36 (duyệt đúng bản, thông báo cùng transaction), Q57/Q58 (Ví). Plan tổng [30](30_V3_MASTER_PLAN.md) V3-D1, V3-D2, Q63. Quyết định đổi người giữa chừng: [Master Spec V3](../../V3/PANELFORGE_MASTER_SPECIFICATION_V3.md) §12.
 > **Liên quan:** [03](03_ASSIGNMENT_PLAN.md) (giao việc), [06](06_RELEASE_PLAN.md), [10](10_PLATFORM_OPS_PLAN.md), [26](26_ADMIN_CONSOLE_PLAN.md) (`ADM`, ngoại lệ tiền vào).
 > **Lập ngày:** 2026-12-14.
 > **Đo trên:** BE `trungkien` `e733808c` · FE `trungkien` `b2a0fc5b`.
@@ -64,8 +64,8 @@
 | ID | Tình huống | Hiện trạng | Việc cần làm | Rủi ro |
 |---|---|---|---|---|
 | UHC-P1 | Editor bị gỡ khỏi Series, hoặc đổi vai Series, khi đang giữ khoá duyệt | `RemoveSeriesMember` chỉ kiểm lô (`:65-73`). `UpdateSeriesMemberRole` không gọi `ReleaseReviewerAsync` | Gọi `ReleaseReviewerAsync` trong cả hai lệnh (do người gỡ kích hoạt nên hợp Q63). Báo Producer | Cao |
-| UHC-P2 | Người làm rời khi ô Submitted/UnderReview, sau đó bị trả sửa | Phiếu sửa giao cho `HolderOf(target)` là người đã rời (`RequestStageTaskChangesCommand.cs:183-191`) | Khi trả sửa ô có người giữ không còn là thành viên: chặn và đưa nút "Giao lại rồi trả sửa" | Cao |
-| UHC-P3 | Người rời chỉ có ô đã nộp, phiếu sửa, ấn bản, Bible | `if (cells.Count == 0) return;` (`TaskGridRules.cs:208`) | Báo cáo "việc người rời để lại" quét mọi loại: ô, phiếu sửa, ấn bản, trang dịch, concept Bible. Gửi Producer, kèm nút giao lại từng dòng | Cao |
+| UHC-P2 | Người làm rời khi ô Submitted/UnderReview, sau đó bị trả sửa | Phiếu sửa giao cho `HolderOf(target)` là người đã rời (`RequestStageTaskChangesCommand.cs:183-191`) | Khi trả sửa ô có người giữ không còn là thành viên: chặn và đưa nút "Giao lại rồi trả sửa". **Chốt 2026-12-16, thay hướng chặn:** không chặn; hộp thoại giữ nhận xét, gợi ý người nhận (giữ bước trước, trang kế bên), cho chọn "Để Producer giao". Chữ giao diện theo spec V3 §12.2, §12.3 | Cao |
+| UHC-P3 | Người rời chỉ có ô đã nộp, phiếu sửa, ấn bản, Bible | `if (cells.Count == 0) return;` (`TaskGridRules.cs:208`) | Báo cáo "việc người rời để lại" quét mọi loại: ô, phiếu sửa, ấn bản, trang dịch, concept Bible. Gửi Producer, kèm nút giao lại từng dòng. **Chốt 2026-12-16:** gỡ thành viên không bị chặn; hộp thoại xem trước 4 nhóm việc, giao tại chỗ hoặc gỡ ngay; thẻ *Việc chưa giao* trên dashboard Producer. Chữ giao diện theo spec V3 §12.1, §12.3 | Cao |
 | UHC-P4 | Admin vô hiệu hoá tài khoản | Chỉ `user.Deactivate()` (`DeactivateUserCommand.cs:31`) | Dùng chung báo cáo P3 cho mọi Studio của người đó | Cao |
 | UHC-P5 | Phiếu sửa Open của người đã rời | Reminder vẫn gửi cho người đã rời (`:53-57`) | Bộ quét `OrphanWork` phát hiện. Nút "Chuyển phiếu" | Trung bình |
 | UHC-P6 | Người dịch rời, ấn bản và trang dịch kẹt | `RemoveWorkspaceMember` không chạm Edition (`EditionWorkGuard.cs:93-104`). Trang đã nộp không đổi người được (`PageTranslationReview.cs:68-74`) | Thêm lệnh giao lại ấn bản và trang dịch cho trường hợp người cũ không còn là thành viên | Trung bình–Cao |
@@ -107,6 +107,8 @@
 | UHC-03 | Nhóm 3 (C1–C5) | BE + FE | UHC-Q1, UHC-Q2 | ❌ |
 | UHC-04 | Nhóm 4 (M1–M10) | BE + FE + Mobile (M8) | UHC-00 | ❌ |
 | UHC-05 | Màn "Cần xử lý" cho Producer, Admin, người liên quan | FE | UHC-00, plan 33 primitive | ❌ |
+| UHC-07 | Hộp thoại gỡ thành viên có xem trước và giao tại chỗ; API trả danh sách việc dở 4 nhóm; giao và gỡ trong một transaction; thẻ "Việc chưa giao" trên dashboard Producer (spec V3 §12.1). Chuỗi vi/en theo bảng §12.1, §12.3 | BE + FE | UHC-P5, UHC-P6, UHC-P7 | ❌ |
+| UHC-08 | Trả sửa khi người nộp đã rời: gợi ý người nhận, giao và trả sửa trong một lệnh, lựa chọn "Để Producer giao"; sửa `HolderOf`; hàng đợi Chưa giao hiện badge Cần sửa và số phiếu sửa (spec V3 §12.2) | BE + FE | — | ❌ |
 | UHC-06 | Test theo module: assignment, review, release, reader | QA | Từng nhóm | ❌ |
 
 M1, M2, M5 và S1 (phần FE chết) có thể làm ngay ở v2.x (plan 30 §4, F1–F3, F6).

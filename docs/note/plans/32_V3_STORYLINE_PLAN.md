@@ -1,10 +1,10 @@
 # 32 · V3 — QUẢN LÝ CỐT TRUYỆN (`STY`)
 
-> **Nguồn:** Master Spec V2.6 BR-01 (Canon bất biến), BR-02/BR-10 (AI chỉ đề xuất), BR-07/BR-37 (Writer sở hữu kịch bản), BR-11, BR-12 (Gate 3 chặn finding Blocking), BR-15, BR-18; Q16–Q24, Q32, Q33, Q40, Q53, Q56(6). Plan tổng [30](30_V3_MASTER_PLAN.md) V3-D3, V3-D4, Q61, Q62.
+> **Nguồn:** Master Spec V2.6 BR-01 (Canon bất biến), BR-02/BR-10 (AI chỉ đề xuất), BR-07/BR-37 (Writer sở hữu kịch bản), BR-11, BR-12 (Gate 3 chặn finding Blocking), BR-15, BR-18; Q16–Q24, Q32, Q33, Q40, Q53, Q56(6). Plan tổng [30](30_V3_MASTER_PLAN.md) V3-D3, V3-D4, Q61, Q62. Writer viết trước và Kho kịch bản: [Master Spec V3](../../V3/PANELFORGE_MASTER_SPECIFICATION_V3.md) §5, §6 (§8 ở đây).
 > **Liên quan:** [01](01_SCRIPT_PLAN.md) (kịch bản), [02](02_BIBLE_PLAN.md) (Bible), [28](28_AI_UNIFY_PLAN.md) (AI), [15](15_CHARACTER_ERA_PLAN.md) (thời kỳ nhân vật), [18](18_BIBLE_WORK_CELLS_PLAN.md).
 > **Lập ngày:** 2026-12-14.
 > **Đo trên:** BE `trungkien` `e733808c` · FE `trungkien` `b2a0fc5b`.
-> **Trạng thái:** Kế hoạch, chưa code. Phụ thuộc Q61, Q62. Backlog: TASK-89 và 89.1–89.8.
+> **Trạng thái:** Kế hoạch, chưa code. Q61 đã chốt, Q62 còn chờ. Backlog: TASK-89 và 89.1–89.8; STY-11..17 nằm trong task con của TASK-93 (plan 34 §11).
 
 ---
 
@@ -69,7 +69,7 @@ Lý do tách `StoryFact` khỏi `ChapterBibleBinding`: binding nằm trong manif
 | Dùng đạo cụ trước khi có, biết bí mật trước khi lộ | Như trên |
 | Nhân vật ở hai địa điểm trong cùng một chương, không có dòng di chuyển | Warning |
 | Payoff của tuyến truyện đứng trước Setup | Warning |
-| Tuyến truyện Open quá `PlannedPayoffChapter` | Warning. Đồng thời tạo mục `attention_items` của plan 31 |
+| Tuyến truyện Open quá `PlannedPayoffChapter`, so với chương hiện tại theo §8 (N4) | Warning. Đồng thời tạo mục `attention_items` của plan 31 |
 
 **Tầng 2, AI đọc chương trước:**
 - Workflow mới `StoryContinuity`, chạy độc lập với workflow viết. Vai được chạy: Writer, Editor, Producer.
@@ -109,7 +109,14 @@ Lý do tách `StoryFact` khỏi `ChapterBibleBinding`: binding nằm trong manif
 | STY-07 | Workflow `StoryContinuity` và `ChapterEvidence`. Mở rộng bộ đánh giá offline `ContinuityEval` | BE + AI | Q62, STY-02 | ❌ |
 | STY-08 | Cho Writer triage finding cốt truyện ("cố ý") | BE + FE | Q62 | ❌ |
 | STY-09 | Test module script, bible và AI | QA | Từng task | ❌ |
-| STY-10 | Màn §5: tab Cốt truyện của Series và cột bối cảnh trong màn soạn kịch bản | FE | STY-02, STY-03, STY-04 | ❌ |
+| STY-10 | Màn §5: tab Cốt truyện của Series (cấp 3, cạnh Tổng quan Series, spec V3 §13) và cột bối cảnh trong màn soạn kịch bản | FE | STY-02, STY-03, STY-04 | ❌ |
+| STY-11 | Writer tạo chương (X1, spec V3 §5.1): mở `POST api/series/{id}/chapters` cho Writer là thành viên Series; Writer đặt, sửa số chương khi `PreProduction`; Writer xoá cứng chương trống do mình tạo. Nút Thêm chương ở màn Writer | BE + FE | X1 | ❌ |
+| STY-12 | Truy vấn sẵn sàng: thêm `MANIFEST_IN_SYNC` dùng lại `SubmittedScriptManifestBuilder`; thêm truy vấn theo lô cho cả Series để dựng Kho kịch bản (O1–O3, X5, spec V3 §5.3); cho Producer, Writer, Editor của Series gọi (V-Q1) | BE | O1–O3, X5 | ❌ |
+| STY-13 | Gate 1: bắt lý do khi chọn lệch thứ tự (so `ChapterNumber` thập phân, chương nhỏ hơn chưa `Frozen`, MK-8), ghi Audit Log; cảnh báo Ê-kíp thiếu Artist, Letterer (MK-9); lưu `RemindedAtThreshold` để không nhắc lặp (MK-4); `AddScriptComment` trả `409` khi kịch bản `Frozen` (MK-6), gộp báo góp ý cho Writer 5 phút (MK-7); nội dung báo "đã cập nhật bản gửi duyệt" khi gửi lại (MK-5); báo Producer khi `InReview` (gộp 5 phút); job nhắc N ngày và cài đặt N của Series (WQ3, X9, spec V3 §5.4, §5.5) | BE + DB | WQ3, X9, STY-12 | ❌ |
+| STY-14 | Tab Kho kịch bản ba tầng trong Series cho Producer, Writer, Editor, nút theo vai (V-Q1, spec V3 §5.3: Producer *Bắt đầu sản xuất*, Editor *Góp ý kịch bản*, Writer *Viết kịch bản* và *Rút về bản thảo*), hộp thoại Gate 1 có cảnh báo lệch thứ tự và góp ý mở (X11, WQ3, WQ4, spec V3 §5.3, §5.4). Nhãn nút *Bắt đầu sản xuất*, *Đã khoá Canon* + `Lock`, *Kịch bản đã khoá* + `Snowflake` (spec V3 §13) | FE | STY-12, STY-13 | ❌ |
+| STY-15 | Ẩn `DraftPerStep` (X12, X12a, spec V3 §6.3): bỏ lựa chọn này ở hộp tạo Series và ở `StartProductionModal` (màn Cài đặt Series đã bỏ từ Q56); xoá giá trị khỏi kiểu `AiImageLevel` của FE (`series.service.ts`) và chuỗi `levelDraftPerStep` ở `features.json`; `CreateSeriesCommand`, `UpdateSeriesCommand` trả `400`; đánh dấu deprecated `AiPageReviewRules`, `AiChapterSubmissionRules`, nhánh `DraftPerStep` trong `ChapterLockGate`, `StartChapterProductionCommand`; sửa `SeriesCommandTests` dòng 100–103 sang `SuggestOnly` và thêm ca `400` | BE + FE | X12, X12a | ❌ |
+| STY-16 | Số trang chương (spec V3 §14): trường `Chapter.TargetPageCount` (mặc định 20, 1–100) + migration; chặn trang thứ 101 (`409`); cảnh báo PG-4 trong truy vấn sẵn sàng và `ChapterLockGate`; ô mục tiêu ở hộp tạo chương, "x trên y trang" ở Kho kịch bản và màn soạn | BE + DB + FE | STY-12 | ❌ |
+| STY-17 | Góp ý kịch bản (spec V3 §5.7, GY-1..7): `ScriptComment.ScriptVersionId`, `ResolvedInVersionId`, trạng thái `UnresolvedAtFreeze` + migration (GY-2, GY-6); truy vấn đọc của Producer, Editor chỉ trả bản `LastSubmittedVersionId`, rỗng thì `409` (GY-1); một luật quyền góp ý dùng chung cho mọi endpoint (GY-5); `AddScriptComment` nhận bản gửi gần nhất, chặn khi chương chưa gửi lần nào và khi `Frozen` (GY-1, MK-6); `CloseScriptComment` báo người góp ý và người đã trả lời trong thẻ (GY-3); lệnh `ReopenScriptComment` một lần, bắt lý do, báo Writer (GY-4); Gate 1 chuyển góp ý còn mở sang `UnresolvedAtFreeze` trong cùng transaction với `Frozen`, đóng, rút, mở lại trả `409` khi `Frozen` (GY-6). Test module script | BE + DB | — (STY-13 làm sau, plan 34 P0-6, P0-7) | ❌ |
 
 Backlog (TASK-89): STY-01..07 là 89.1–89.7, STY-08 gộp vào 89.7, STY-10 là 89.8. STY-00 là TASK-87.4 (F4). STY-09 nằm trong tiêu chí nghiệm thu của từng task.
 
@@ -122,3 +129,20 @@ Backlog (TASK-89): STY-01..07 là 89.1–89.7, STY-08 gộp vào 89.7, STY-10 l�
 | STY-Q3 | `StoryFact` được sửa sau Gate 1 không (khác kịch bản Frozen) | Được, vì không thuộc manifest Gate 1 |
 | STY-Q4 | Finding cốt truyện mức Blocking có chặn Gate 3 như BR-12 không | Chỉ luật code mức Blocking chặn; finding AI mặc định Warning |
 | STY-Q5 | AI đọc tối đa bao nhiêu chương trước | Tóm tắt toàn bộ; nguyên văn chỉ những dòng có chung thực thể, tối đa 5 chương gần nhất |
+
+## 8. Writer viết trước, Kho kịch bản, Producer chọn chương (chốt 2026-12-16)
+
+Nguồn: báo cáo `V3-Research/bao-cao/PanelForge_V3_Bao_Cao.html` mục 13, 14. Đặc tả đầy đủ ở [Master Spec V3](../../V3/PANELFORGE_MASTER_SPECIFICATION_V3.md); Master Spec V2.6 giữ nguyên làm bản đối chiếu. Mục này giữ các luật riêng của lớp cốt truyện.
+
+**Luồng:** Producer mở Series và lập ê-kíp. Từ đó Writer viết liên tục: tiền đề, arc, chương, tuyến truyện và kịch bản nhiều chương. Kịch bản gửi duyệt vào Kho kịch bản. Producer chọn chương ở tầng Sẵn sàng để qua Gate 1. Sau Gate 1, chế độ Thủ công chạy như V2.6 (Q41); chế độ AI làm sau.
+
+**Luật của lớp cốt truyện:**
+
+| Mã | Luật |
+|---|---|
+| A1 | Arc chuyển `Planned → Active` khi chương đầu tiên của arc qua Gate 1 (không phải khi lưu kịch bản đầu tiên, vì Writer viết trước nhiều arc) |
+| A2 | Arc chỉ đóng khi mọi chương gắn vào arc đã Frozen. Không đổi |
+| N4 | "Chương hiện tại" để tính tuyến quá hạn là **chương hiện tại liên tục**: số chương lớn nhất mà mọi chương có số nguyên đứng trước nó đã Frozen. Không tính chương `Archived`; số chương bị bỏ trống không chặn dãy; chương lẻ (như 5.5) không chặn dãy nhưng vẫn được xét khi đã Frozen. Nhờ vậy sản xuất lệch thứ tự không làm tuyến hẹn ở chương nhỏ hơn bị báo quá hạn sai |
+
+**Còn mở:** WF3 (dấu mốc tuyến trong chương chưa Frozen chỉ tính là dự kiến), WQ7 (trần số chương `InProduction` cùng lúc), các tối ưu P1, P2 ở mục 13.9 của báo cáo trừ O9 (đã bỏ).
+

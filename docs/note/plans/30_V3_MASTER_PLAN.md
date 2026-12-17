@@ -1,7 +1,8 @@
 # 30 · KẾ HOẠCH TỔNG PANELFORGE VERSION 3 (`V3`)
 
 > **Nguồn:** Master Spec V2.6 (BR-01, BR-02, BR-06, BR-07, BR-11, BR-18, BR-36, BR-37; Q16–Q20, Q33, Q56). Bản so sánh `_local_references/PRN232v1-analysis/PRN232v1-vs-PanelForge.md` (chỉ ở máy, ngoài repo).
-> **Plan con:** [31](31_V3_UNHAPPY_CASE_PLAN.md) (`UHC`, tình huống hỏng) · [32](32_V3_STORYLINE_PLAN.md) (`STY`, cốt truyện) · [33](33_V3_UI_REDESIGN_PLAN.md) (`RDS`, thiết kế lại UI).
+> **Đặc tả:** [Master Spec V3](../../V3/PANELFORGE_MASTER_SPECIFICATION_V3.md) (lập 2026-12-16), gom các quyết định đã chốt của plan 30–33.
+> **Plan con:** [31](31_V3_UNHAPPY_CASE_PLAN.md) (`UHC`, tình huống hỏng) · [32](32_V3_STORYLINE_PLAN.md) (`STY`, cốt truyện) · [33](33_V3_UI_REDESIGN_PLAN.md) (`RDS`, thiết kế lại UI) · [34](34_V3_MIGRATION_PLAN.md) (`MIG`, thứ tự chuyển sang V3 theo luồng, P0–P3; đề xuất cho Q64).
 > **Lập ngày:** 2026-12-14.
 > **Đo trên:** BE `PanelForge_FA26SE251` `trungkien` `e733808c` (= tag `v2.0.0` trên `main` `3887362f`) · FE `panelforge-fe` `trungkien` `b2a0fc5b` (= tag `v2.0.0` trên `main` `6b0a252b`).
 > **Trạng thái:** Kế hoạch. Chưa chốt thứ tự làm và mốc thời gian (Kiên chọn "chỉ lập kế hoạch", duyệt sau). Chưa có code.
@@ -72,8 +73,8 @@ Lý do đặt UI code sau cùng: màn mới của 31 và 32 (bảng việc treo,
 |---|---|---|
 | Q61 | Lớp cốt truyện tách khỏi kịch bản/Bible, vai khác sửa được lớp này (§3) | Đồng ý |
 | Q62 | Kiểm nhất quán đọc thêm chương trước (§3) | Đồng ý |
-| Q63 | Giữ ba hành động tự động có sẵn (§3) | Giữ |
-| Q64 | Thứ tự và mốc thời gian v3 (§5) | Theo §5 |
+| Q63 | Giữ ba hành động tự động có sẵn (§3). Chốt một phần 2026-12-16: gỡ thành viên tự trả ô dở (UHC-P3, spec V3 §12.1); hai ý còn lại chờ | Giữ |
+| Q64 | Thứ tự và mốc thời gian v3 (§5) | **Chốt thứ tự 2026-12-16:** theo [plan 34](34_V3_MIGRATION_PLAN.md) §2, P0 → P1 → P2 → P3; §5 ở trên chỉ còn là gợi ý ban đầu. Mốc thời gian chưa chốt |
 | Q65 | Sửa F1–F7 ngay ở v2.x hay gộp vào v3 | Sửa ngay |
 | Q66 | Ai làm bản sắc mới | **Chốt 2026-12-14:** Kiên vẽ bản sắc trên Figma (33 RDS-01). Kèm RDS-Q5 (nối Figma vào code) và RDS-Q6 (bọc thư viện headless) |
 
