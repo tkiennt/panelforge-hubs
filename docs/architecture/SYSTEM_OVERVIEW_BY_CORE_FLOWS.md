@@ -324,7 +324,7 @@ Hệ thống báo khi được giao việc, đổi người, có bài chờ duy�
 | # | Vấn đề | Ảnh hưởng | Đề xuất |
 |---|---|---|---|
 | 1 | Migration `EnableChapterReviewStage` (Q59) chưa chạy trên VM deploy | Series trên VM vẫn chưa có ô duyệt cả chương cho tới khi chạy migration | Chạy khi triển khai |
-| 2 | Gửi duyệt kịch bản chỉ cảnh báo Bible thiếu, chặn cứng ở Gate 1 | Spec Q21(1) ghi chặn lúc gửi | Sửa spec theo code |
+| 2 | ~~Gửi duyệt kịch bản chỉ cảnh báo Bible thiếu, chặn cứng ở Gate 1~~ | Đã chốt 2026-12-17: giữ cảnh báo, sửa spec (Q21-V3) | Xong |
 | 3 | `EditionStatus.EditorApproved` (spec ghi `Reviewed`) | Lệch tên | Chốt một tên |
 | 4 | Link xem thử 1–720 giờ (spec ghi tối đa 72 giờ) | Lệch BR-09 | Chốt một con số |
 | 5 | Mỗi mục trả sửa một phiếu, không gộp theo khung | Lệch Q2/BR-39 | Chấp nhận hoặc thêm gộp |

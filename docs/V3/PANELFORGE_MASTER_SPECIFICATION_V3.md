@@ -93,6 +93,7 @@ Phần sau Gate 1 (giao việc, vẽ, chèn chữ, Gate 2, Gate 3, ấn bản ng
 | COL-Q1 | 2026-12-17 | Mở lại MIG-Q5: Writer được tạo Series trong không gian cá nhân rồi đề nghị hợp tác với một Studio (§15). Producer vẫn tạo Series trong Studio như cũ | [Mới]. Mở rộng MIG-Q5, D10 |
 | COL-Q2 | 2026-12-17 | Một nguyên tác chỉ hợp tác với 1 Studio tại một thời điểm. Khi Studio chấp nhận, Series sản xuất thuộc Studio, không rút về; hình ảnh do Studio làm thuộc Studio | [Mới] |
 | COL-Q3 | 2026-12-17 | Writer sửa tên, mô tả, bìa của Series mình là tác giả gốc (cá nhân hoặc `CoProduced`), không sửa Series do Producer tạo (COL-16) | [Mới] |
+| Q21-V3 | 2026-12-17 | Gửi duyệt kịch bản không chặn khi còn mục Bible nháp chưa định nghĩa, chỉ cảnh báo kèm danh sách; Gate 1 chặn cứng như cũ. Sửa spec theo code, thay Q21(1) của V2.6 (§5.2) | [Đổi] |
 
 **Chưa chốt:** Q62, Q63 (trừ phần gỡ thành viên, đã chốt qua UHC-P3), WQ7, WF3 và các mục ở §10.
 
@@ -232,7 +233,7 @@ Thứ tự hệ thống chặn ở §7.6.
 Giữ nguyên V2.6 §Module 1 mục 4:
 - `ScriptStatus` là `Draft ↔ InReview → Frozen`, không đi qua Assignment (Q15).
 - Lưu tạo phiên bản bất biến có SHA-256.
-- Gửi duyệt chỉ thành công khi không còn mục Bible nháp chưa định nghĩa mà chưa gắn cờ Quần chúng (Q21).
+- Gửi duyệt luôn thành công. Mục Bible nháp chưa định nghĩa mà chưa gắn cờ Quần chúng hiện thành cảnh báo kèm danh sách; Gate 1 mới chặn cứng (Q21-V3, thay Q21(1)).
 - Gửi duyệt chụp `SubmittedScriptManifest`: phiên bản kịch bản và danh sách bản Bible đã phân giải (D2).
 - Editor, Producer chỉ góp ý theo dòng; Writer đóng góp ý bằng *Đã sửa* hoặc *Giữ nguyên* (BR-37, Q33).
 - Trong `InReview` Writer vẫn lưu tiếp; Editor chỉ thấy bản mới khi Writer gửi lại. Writer rút về `Draft` khi cần sửa lớn.
@@ -590,7 +591,7 @@ Dấu mốc đã rút bị loại khỏi mọi luật (§11-A1). Tuyến đến 
 |---|---|---|
 | Có định nghĩa mục Bible | Artist nộp concept | [V2.6] |
 | Có concept đang nộp | Editor khoá Canon, người khoá khác người vẽ | [V2.6] BR-06 |
-| Mọi mục nháp đã định nghĩa hoặc gắn Quần chúng | Gửi duyệt kịch bản | [V2.6] Q21 |
+| Mọi mục nháp đã định nghĩa hoặc gắn Quần chúng | Gate 1 (gửi duyệt chỉ cảnh báo) | [Đổi] Q21-V3 |
 | Chương ở tầng Sẵn sàng (§5.3) | Gate 1 | [Đổi] O3, X6 |
 | Gate 1 | Giao trang, vẽ | [V2.6] |
 | 100% trang Approved | Gate 3 | [V2.6] |
@@ -700,6 +701,7 @@ V2.6 Q56(6) chỉ đối chiếu Bible. Q62 đề xuất đối chiếu thêm ch
 | Gỡ thành viên Studio | Không nói; code tự trả ô dở về Unassigned | Giữ, thêm hộp thoại xem trước và thẻ "Việc chưa giao" (§12.1) |
 | Trả sửa khi người nộp đã rời | Không nói; code gắn phiếu cho người đã rời | Chọn người nhận hoặc để Producer phân công (§12.2) |
 | Số trang chương | Chỉ kiểm có ít nhất 1 trang (BR-28) | Thêm trần 100, mục tiêu, cảnh báo lệch (§14) |
+| Q21(1) | Gửi duyệt chặn khi còn mục Bible nháp chưa định nghĩa | Gửi duyệt chỉ cảnh báo, Gate 1 chặn (Q21-V3) |
 | Tạo Series | Chỉ Producer, trong Studio | Thêm không gian cá nhân: chủ không gian tạo Series dạng chữ rồi đề nghị hợp tác (§15, COL-Q1) |
 | Sở hữu Series | Series thuộc Studio | Thêm `OwnershipMode = CoProduced`: bản sao nhập từ nguyên tác, ghi "Nguyên tác: <Writer>" (COL-07) |
 | Sửa thông tin Series | Chỉ Producer | Thêm Writer là tác giả gốc (COL-16) |
