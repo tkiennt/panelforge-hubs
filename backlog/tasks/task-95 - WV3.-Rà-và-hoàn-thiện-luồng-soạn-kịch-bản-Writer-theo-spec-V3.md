@@ -1,0 +1,83 @@
+---
+id: TASK-95
+title: WV3. Rà và hoàn thiện luồng soạn kịch bản Writer theo spec V3
+status: In Progress
+assignee: []
+created_date: '2026-12-17T11:04:42Z'
+updated_date: '2026-12-17T11:04:55Z'
+labels:
+  - writer
+  - v3
+  - fe
+  - be
+dependencies: []
+references:
+  - panelforge-hub/docs/V3/PANELFORGE_MASTER_SPECIFICATION_V3.md §5.1–5.7
+  - >-
+    panelforge-hub/docs/note/plans/33_V3_UI_REDESIGN_PLAN.md §6.3
+    RDS-V20/V23/V42
+  - _scratch/writer-v3-audit/ (39 ảnh audit)
+priority: high
+type: bug
+ordinal: 590000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Kiên yêu cầu (2026-12-17) ưu tiên luồng sản xuất kịch bản của Writer theo V3 trước UI collab. Đã chạy audit trên trình duyệt thật (FE :5173, API :5045), kết quả: 0 lỗi chặn, 7 lỗi nặng, 5 lỗi nhẹ.
+
+Q21: Kiên chọn A — giữ cảnh báo, không chặn gửi duyệt (spec Q21-V3, hub 4892b3d). Gate 1 vẫn chặn cứng.
+
+Dữ liệu audit có thể bỏ qua: Series "Audit Writer V3 mxrda5t9" trong KomaForge Studio.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [x] #1 [BE] Đổi số chương PreProduction trả threadsPointingAtOldNumber (N2)
+- [x] #2 [BE] Gộp thông báo gửi duyệt/góp ý theo chương trong 5 phút, gửi lại có câu riêng (MK-5, MK-7)
+- [ ] #3 [FE] Tạo chương số thập phân (2.5)
+- [ ] #4 [FE] Hộp đổi số chương có cảnh báo tuyến trỏ số cũ
+- [ ] #5 [FE] ConfirmDialog trước Rút về bản thảo ở Kho và màn soạn (RDS-V42)
+- [ ] #6 [FE] Nút luôn là Gửi duyệt; nhãn Kịch bản đã khoá dùng icon Snowflake (RDS-V23)
+- [ ] #7 [FE] Chỉ hiện Xoá chương cho chương trống, PreProduction
+- [ ] #8 [FE] Sửa chữ: tiêu đề danh sách, hộp định nghĩa, bước mục nháp, Quần chúng không gắn Chưa có Canon
+- [ ] #9 [FE] Thẻ góp ý giữ cả chuỗi trả lời sau Mở lại; bỏ cờ Nội dung đã đổi sai
+- [ ] #10 [FE] Hộp gửi duyệt liệt kê mục nháp chưa định nghĩa với nút Định nghĩa / Quần chúng (Q21-V3)
+- [ ] #11 Merge FE vào trungkien, chạy E2E luồng Writer trên API mới
+<!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+## Trạng thái khi tạm dừng (2026-12-17)
+
+**BE — xong, đã merge vào trungkien 52a14f02 (chưa push).**
+- 1c19af72 N2: `PUT /api/chapters/{id}` trả các trường ChapterDto cộng `threadsPointingAtOldNumber: [{threadId,title}]`. Khớp theo `PlotThread.PlannedPayoffChapter == số cũ`. Không tự sửa tuyến.
+- 819a6b2c MK-5/MK-7: `Notification.Refresh`; `ScriptNotifications.GroupWindow` = 5 phút. Gửi lại có tiêu đề "Writer đã cập nhật bản gửi duyệt Chương N"; góp ý gộp thành "{n} góp ý mới trên Chương N".
+- Test: 168/168 lớp liên quan pass. Không có migration.
+
+**FE — worktree `panelforge-agent-wv3-fe/panelforge-fe`, nhánh `feature/wv3-fe-fe` (gốc 05a5266c). CHƯA merge.**
+- Đã commit 9 việc (AC #3–#9):
+  - 95341d3d số thập phân
+  - 78c53a3d hộp đổi số chương
+  - ae830049 xác nhận Rút về bản thảo
+  - d0df4b19 nút Gửi duyệt
+  - 22694a91 Snowflake
+  - 1cf2fe86 Xoá chương
+  - 61ade339 chữ
+  - 9b2125cd chuỗi góp ý
+  - 6bb2bc7b token
+- AC #10 đang làm dở, CHƯA commit. Các file: `SubmitDraftEntries.tsx` (mới), `useScriptWorkingCopy.ts`, `ConfirmContext.tsx`, `ScriptEditorView.test.tsx`, `locales/{vi,en}/production.json`.
+- Chưa chạy lại tsc, i18n:check hay vitest trên toàn nhánh sau khi bị dừng. Báo cáo cuối của worker không có.
+
+## Việc tiếp theo
+1. Xem và hoàn thiện AC #10. Riêng thay đổi ở `ConfirmContext.tsx` (shared) cần review kỹ vì là OCP.
+2. Chạy tsc, i18n:check, ui:debt và vitest các file đã chạm, rồi review diff 9 commit.
+3. Merge `feature/wv3-fe-fe` vào trungkien FE.
+4. Dựng API từ BE 52a14f02 cùng FE, rồi chạy E2E luồng Writer (thêm spec).
+5. Dọn worktree:
+   - wv3-be: đã merge, có thể remove.
+   - wv3-fe: rmdir junction node_modules trước, rồi mới remove.
+   - Thư mục `_col-api` (detached, dùng chạy API audit).
+<!-- SECTION:NOTES:END -->
