@@ -92,6 +92,7 @@ Phần sau Gate 1 (giao việc, vẽ, chèn chữ, Gate 2, Gate 3, ấn bản ng
 | MIG-Q1..Q3 | 2026-12-16 | Bảng Liên kết: tầng Toàn Series là chế độ xem trong tab Cốt truyện, tầng Storyboard chương mở từ màn soạn; không thêm tab Series. Cỡ cảnh của khung để sau (`Panel.ShotType` khi làm). Màn soạn chế độ Theo khung không sửa tại chỗ, *Sửa khung* chuyển sang trình soạn văn bản đúng dòng (plan 34) | [Mới]. Giữ §13 |
 | COL-Q1 | 2026-12-17 | Mở lại MIG-Q5: Writer được tạo Series trong không gian cá nhân rồi đề nghị hợp tác với một Studio (§15). Producer vẫn tạo Series trong Studio như cũ | [Mới]. Mở rộng MIG-Q5, D10 |
 | COL-Q2 | 2026-12-17 | Một nguyên tác chỉ hợp tác với 1 Studio tại một thời điểm. Khi Studio chấp nhận, Series sản xuất thuộc Studio, không rút về; hình ảnh do Studio làm thuộc Studio | [Mới] |
+| COL-Q3 | 2026-12-17 | Writer sửa tên, mô tả, bìa của Series mình là tác giả gốc (cá nhân hoặc `CoProduced`), không sửa Series do Producer tạo (COL-16) | [Mới] |
 
 **Chưa chốt:** Q62, Q63 (trừ phần gỡ thành viên, đã chốt qua UHC-P3), WQ7, WF3 và các mục ở §10.
 
@@ -118,6 +119,13 @@ Ma trận dưới đây chỉ ghi các hành động V3 thêm hoặc đổi. Hà
 | Góp ý theo dòng kịch bản, khi kịch bản `Draft` hoặc `InReview`; `Frozen` thì không (MK-6). Khi `Draft` góp ý trên bản gửi gần nhất (GY-1, §5.7) | ✅ | ❌ (đóng góp ý) | ✅ | ❌ | ❌ | ❌ |
 | Đọc lớp cốt truyện | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Triage finding cốt truyện (Writer đánh dấu "cố ý") | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
+| *Viết riêng*: tạo một không gian cá nhân và Series dạng chữ trong đó (COL-01, COL-Q1) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Đề nghị hợp tác; rút khi còn `Pending` (COL-15) | ❌ | ✅ (chủ nguyên tác) | ❌ | ❌ | ❌ | ❌ |
+| Đọc chương mẫu; Chấp nhận, Từ chối đề nghị (COL-02) | ✅ (Studio được đề nghị) | ❌ | ❌ | ❌ | ❌ | ❌ |
+| *Gửi sang Studio* chương viết sau (COL-12) | ❌ | ✅ (chủ nguyên tác, hợp tác `Active`) | ❌ | ❌ | ❌ | ❌ |
+| Sửa tên, mô tả Series (COL-16) | ✅ | ✅ (Series cá nhân, hoặc `CoProduced` mình là tác giả gốc) | ❌ | ❌ | ❌ | ❌ |
+| Tải bìa Series (COL-16) | ✅ | ✅ (chỉ `CoProduced` mình là tác giả gốc; không gian cá nhân không tải ảnh) | ❌ | ❌ | ❌ | ❌ |
+| Pipeline, ê-kíp, chế độ sản xuất của Series | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 
 Backend kiểm mọi quyền qua `RequireWorkspaceRole` và vai trong Series. Frontend chỉ phản chiếu (V2.6 §3 nguyên tắc 3).
 
@@ -692,6 +700,10 @@ V2.6 Q56(6) chỉ đối chiếu Bible. Q62 đề xuất đối chiếu thêm ch
 | Gỡ thành viên Studio | Không nói; code tự trả ô dở về Unassigned | Giữ, thêm hộp thoại xem trước và thẻ "Việc chưa giao" (§12.1) |
 | Trả sửa khi người nộp đã rời | Không nói; code gắn phiếu cho người đã rời | Chọn người nhận hoặc để Producer phân công (§12.2) |
 | Số trang chương | Chỉ kiểm có ít nhất 1 trang (BR-28) | Thêm trần 100, mục tiêu, cảnh báo lệch (§14) |
+| Tạo Series | Chỉ Producer, trong Studio | Thêm không gian cá nhân: chủ không gian tạo Series dạng chữ rồi đề nghị hợp tác (§15, COL-Q1) |
+| Sở hữu Series | Series thuộc Studio | Thêm `OwnershipMode = CoProduced`: bản sao nhập từ nguyên tác, ghi "Nguyên tác: <Writer>" (COL-07) |
+| Sửa thông tin Series | Chỉ Producer | Thêm Writer là tác giả gốc (COL-16) |
+| Lịch sử phiên bản kịch bản | Log, so sánh, khôi phục (SCR-23) | Thêm nguồn bản, số góp ý theo bản, Producer và Editor xem bản đã gửi (VER-1..4) |
 | Gate 2, Gate 3, ấn bản, phát hành, Ví | — | Không đổi |
 
 ---
@@ -709,6 +721,7 @@ V2.6 Q56(6) chỉ đối chiếu Bible. Q62 đề xuất đối chiếu thêm ch
 | — | ~~`PIPELINE_STAGE_READY` hiện thành cảnh báo chung thay vì một tầng~~ Đã chốt: MK-9, cảnh báo Ê-kíp ở Gate 1 (§5.4) | Spec này, plan 33 V-Q6 |
 | V-Q2..V-Q7 | Cách dựng UI V3: nhãn `hold`, tab là route con, chỗ nút Ê-kíp, vào thẳng Studio, thứ tự làm | Plan 33 §6.7 |
 | O4–O8 | Tối ưu nhóm P1, P2 của Kho kịch bản | Báo cáo 13.9 |
+| COL-11 | Sau khi kết thúc hợp tác, nguyên tác có được đề nghị Studio khác không. Kết thúc hợp tác chưa làm (§15.4) | Spec này §15 |
 | P4–P10 | Chi tiết chế độ AI | Báo cáo 12.6 |
 | — | Trụ tình huống hỏng (trừ §12) và thiết kế lại UI (trừ điều hướng Producer §13) chưa vào spec | Plan 31, 33 |
 
@@ -727,6 +740,8 @@ Task ở [plan 31](../note/plans/31_V3_UNHAPPY_CASE_PLAN.md) §7: UHC-07 hộp g
 Task ở [plan 33](../note/plans/33_V3_UI_REDESIGN_PLAN.md) §3: RDS-09 khung và điều hướng, RDS-12 màn Producer (§13). Plan 33 §6 (`RDS-V`) là kế hoạch refactor UI hiện có theo luồng V3, 6 đợt V0–V5 theo vai; câu hỏi V-Q2..V-Q7 ở §6.7.
 
 Đợt backend đầu đã chốt gồm X1 (STY-11), X5 (STY-12), X12 (STY-15).
+
+Task ở [plan 34](../note/plans/34_V3_MIGRATION_PLAN.md) §6 (TASK-94): hợp tác Writer–Studio COL-01..05, COL-16 và phiên bản kịch bản VER-1..4. **Đã code 2026-12-17**, BE `3435d2bd`, FE `05a5266c`, E2E hai luồng 17/17.
 
 ---
 
@@ -898,13 +913,13 @@ Chốt 2026-12-17 (COL-Q1, COL-Q2). Writer viết sẵn trong không gian cá nh
 | Bước | Ai | Việc | Hệ thống |
 |---|---|---|---|
 | 1 | Writer | *Viết riêng* ở màn danh sách workspace | Tạo `StudioWorkspace` `Kind = Personal`, Writer là chủ. Không cần `CanCreateStudio`. Mỗi người tối đa 1 |
-| 2 | Writer | Tạo Series, arc, tuyến, Bible dạng chữ, kịch bản | Màn P0 giữ nguyên. Ẩn Ê-kíp, Bảng việc, Kho, Doanh thu, Gate 1, tải ảnh |
+| 2 | Writer | Tạo Series, arc, tuyến, Bible dạng chữ, kịch bản; sửa tên, mô tả Series (COL-16) | Màn P0 giữ nguyên. Ẩn Ê-kíp, Bảng việc, Kho, Doanh thu, Gate 1, tải ảnh, cài đặt chỉ của Studio |
 | 3 | Writer | *Đề nghị hợp tác*: email Producer, chọn chương mẫu, lời nhắn, tick xác nhận điều khoản (COL-09) | `SeriesCollaboration` `Pending`, chụp phiên bản hiện tại của chương mẫu, lưu `TermsAcceptedAt`, báo Producer |
 | 4 | Producer | Đọc chương mẫu, chỉ đọc | Không thấy chương khác, không góp ý (COL-02) |
 | 5 | Producer | *Chấp nhận* / *Từ chối* (có lý do). Writer *Rút* khi còn `Pending` | `Active` / `Declined` / `Withdrawn` |
-| 6 | Hệ thống | Khi chấp nhận, trong một giao dịch | Tạo Series mới trong Studio: `OwnershipMode = CoProduced`, `SourceSeriesId`, `OriginAuthorUserId`. Sao chép arc, tuyến, mục Bible dạng chữ, mọi chương; mỗi chương có `ScriptVersion` v1 `Source = Import`, `InReview`, `LastSubmittedVersionId` = v1. Thêm Writer vào Studio và ê-kíp Series với vai Writer. Ghi audit (BR-18) |
-| 7 | Producer, Editor, Writer | Góp ý, sửa, gửi duyệt, Kho, Gate 1, sản xuất | Như §5.7 và V2.6. Writer chỉ thấy Series này trong Studio (BR-07) |
-| 8 | Writer | *Gửi sang Studio* cho chương viết sau | Chương mới vào Studio thành v1 `Import`, `InReview` |
+| 6 | Hệ thống | Khi chấp nhận, trong một giao dịch | Tạo Series mới trong Studio: `OwnershipMode = CoProduced`, `SourceSeriesId`, `OriginAuthorUserId`. Sao chép arc (về `Planned`), tuyến, mục Bible dạng chữ (về Nháp, COL-17), mọi chương kèm trang, khung, dòng; mỗi chương có `ScriptVersion` v1 `Source = Import`, `InReview`, `LastSubmittedVersionId` = v1. Thêm Writer vào Studio và ê-kíp Series với vai Writer. Ghi audit (BR-18) |
+| 7 | Producer, Editor, Writer | Góp ý, sửa, gửi duyệt, Kho, Gate 1, sản xuất | Như §5.7 và V2.6. Writer chỉ thấy Series này trong Studio (BR-07). Chương ở tầng *Chờ Bible* tới khi nhân vật có tên của chương được khoá Canon (COL-17) |
+| 8 | Writer | *Gửi sang Studio* cho chương viết sau | Chương mới vào Studio thành v1 `Import`, `InReview`. Gửi lại chương đã gửi trả `409` |
 
 ### 15.2. Luật
 
@@ -921,6 +936,8 @@ Chốt 2026-12-17 (COL-Q1, COL-Q2). Writer viết sẵn trong không gian cá nh
 | COL-12 | Chấp nhận thì nhập mọi chương đang có; chương viết sau sang Studio qua *Gửi sang Studio* |
 | COL-14 | Mọi ảnh tải lên trong Studio thuộc Studio |
 | COL-15 | `Pending` rút được; từ `Active` không rút |
+| COL-16 | Sửa tên, mô tả Series: Writer sửa được Series trong không gian cá nhân của mình và Series `CoProduced` có `OriginAuthorUserId` là mình. Bìa chỉ tải được ở Series `CoProduced`, vì không gian cá nhân không tải ảnh (COL-01). Series `OwnershipMode = Studio` do Producer tạo thì Writer không sửa, giữ luật cũ (trả `403`). Cài đặt chỉ của Studio (pipeline, ê-kíp, chế độ sản xuất) vẫn chỉ Producer. API trả cờ `canEditBasics` để FE ẩn, hiện |
+| COL-17 | Mục Bible nhập vào ở trạng thái Nháp. Canon chỉ khoá trong Studio theo BR-06: Artist nộp concept, Editor khác người khoá. Gate 1 chỉ đòi Canon cho mục gắn vào chương, bỏ qua vai quần chúng, nên chương mẫu nên giữ ít nhân vật có tên |
 
 ### 15.3. Phiên bản kịch bản
 
@@ -935,9 +952,12 @@ Bổ sung:
 | VER-3 | Producer, Editor xem lịch sử gồm các bản đã gửi duyệt, so sánh hai bản gửi liên tiếp |
 | VER-4 | Khôi phục không mở lại góp ý đã đóng; góp ý giữ `ScriptVersionId` cũ |
 
+Khôi phục ra bản trùng nội dung bản đã gửi thì không có gì mới để gửi: *Gửi duyệt lại* khoá, Gate 1 chạy trên bản đã gửi (Q25).
+
 ### 15.4. Chưa làm
 
 - Kết thúc hợp tác (`Ended`), gỡ Writer, chương chưa qua Gate 1 về chỉ đọc. COL-11 (bản gốc có đề nghị Studio khác sau khi kết thúc) chờ chốt.
 - *Đề xuất gộp*: sửa ở bản gốc đưa vào bản nháp chương phía Studio, Writer gửi duyệt như thường, chặn khi Frozen. Không demo.
 - Nhập lại chương đã nhập, chép ngược bản sản xuất về bản gốc, chuyển giao ảnh nhân vật, điều khoản doanh thu.
+- Chép biến thể nhân vật theo khung và lựa chọn cast của chương khi nhập.
 

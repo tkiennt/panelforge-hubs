@@ -130,6 +130,20 @@
       },
       "mobile": null
     },
+    "series_collaboration": {
+      "description": "Writer personal workspace and Writer-Studio collaboration (V3 §15): propose, accept with copy import, send to Studio",
+      "endpoints": ["/api/workspaces/personal", "/api/series/{seriesId}/collaborations", "/api/series-collaborations", "/api/series/{sourceSeriesId}/chapters/{chapterId}/send-to-studio"],
+      "backend": {
+        "controller": "PanelForge_FA26SE251/src/PanelForge.API/Controllers/SeriesCollaborationsController.cs",
+        "cqrs_folder": "PanelForge_FA26SE251/src/PanelForge.Application/Features/SeriesCollaborations",
+        "entities": ["PanelForge_FA26SE251/src/PanelForge.Domain/Entities/Collaboration/SeriesCollaboration.cs"]
+      },
+      "frontend": {
+        "services": ["panelforge-fe/src/services/seriesCollaboration.service.ts"],
+        "views": ["panelforge-fe/src/shared/features/series-collaboration/", "panelforge-fe/src/shared/views/studio-overview/PersonalWorkspaceOverview.tsx"]
+      },
+      "mobile": null
+    },
     "canvas_and_panels": {
       "description": "Manga pages, panel splits, canvas elements, bubbles, balloons and artwork layers",
       "endpoints": ["/api/pages", "/api/panels", "/api/elements"],

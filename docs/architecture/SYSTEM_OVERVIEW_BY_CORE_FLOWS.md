@@ -317,6 +317,8 @@ Hệ thống báo khi được giao việc, đổi người, có bài chờ duy�
 - Xây lại cổng Admin: đối soát, dung lượng R2, doanh thu Studio (plan 26).
 - Duyệt cả chương luôn bật; Producer giao cho Editor hoặc tự duyệt, có thông báo khi ô mở (Q59).
 
+**Đã code V3** (2026-12-17): hợp tác Writer–Studio COL-01..05, COL-16 và phiên bản kịch bản VER-1..4, xem [plan 34](../note/plans/34_V3_MIGRATION_PLAN.md) §6.
+
 **Còn mở.**
 
 | # | Vấn đề | Ảnh hưởng | Đề xuất |

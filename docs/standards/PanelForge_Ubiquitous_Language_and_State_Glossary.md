@@ -50,6 +50,9 @@ Theo hướng dẫn chuyên đề Workflow của Trường (*slide W03, W07, W13
 |---|---|---|
 | **StudioWorkspace** | Toàn cục | Không gian làm việc khép kín của một Studio, độc lập về dữ liệu, thành viên và quota. |
 | **Series** | Workspace | Một bộ truyện tranh, có cấu trúc pipeline công đoạn, hướng đọc (RTL/LTR), Bible riêng. |
+| **Không gian cá nhân** (`StudioWorkspace.Kind = Personal`) | Toàn cục | Workspace riêng của một người, tạo bằng *Viết riêng*, tối đa 1. Chỉ có chữ: không ê-kíp, không Gate 1, không tải ảnh (Spec V3 §15, COL-01). |
+| **SeriesCollaboration** | Series nguyên tác | Đề nghị hợp tác từ Series cá nhân tới một Studio: `Pending`, `Active`, `Declined`, `Withdrawn`; lưu chương mẫu và `TermsAcceptedAt` (COL-03, COL-09). |
+| **Series `CoProduced`** (Nguyên tác) | Workspace | Bản sao nhập vào Studio khi Chấp nhận hợp tác; giữ `SourceSeriesId`, `OriginAuthorUserId`; hiện "Nguyên tác: <Writer>". Thuộc Studio, không rút về (COL-07, COL-10). |
 | **SeriesBible** | Series | Hồ sơ kinh thánh bối cảnh của Series; lưu trữ thiết kế nhân vật, sự kiện, địa điểm, luật thế giới. |
 | **BibleEntry** | SeriesBible | Một nhân vật / địa điểm / đạo cụ (hoặc thuật ngữ, quy tắc, sự kiện); có tên bất biến, unique theo `normalized_name`, không có bí danh hay code rườm rà. Phụ đề gộp vào mô tả. Có cờ **Quần chúng** (`is_crowd`) và cờ nháp chờ định nghĩa (`IsStub`) (Q16). |
 | **BibleDetails** | BibleEntry | Đặc tả chi tiết tinh giản trong `DetailsJson`, chuẩn hóa gồm `Age` (độ tuổi/giai đoạn) và `ArtistNotes` (ghi chú vẽ có cấu trúc) qua `BibleDetailsParser`. |

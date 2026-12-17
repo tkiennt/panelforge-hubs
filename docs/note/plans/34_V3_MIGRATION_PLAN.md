@@ -179,6 +179,25 @@ Spec §15. Làm trước P1 cốt truyện. Không làm: kết thúc hợp tác,
 | COL-05 | FE: hộp Đề nghị hợp tác (tick điều khoản COL-09), hộp thư đề nghị ở Studio, màn đọc chương mẫu, nhãn "Nguyên tác: …" ở đầu Series và catalog | FE | COL-03, COL-04 |
 | VER-1..4 | `ScriptVersion.Source`; lịch sử hiện nhãn nguồn và số góp ý mở / đã sửa theo bản; Producer, Editor xem lịch sử bản đã gửi và so sánh hai bản gửi; khôi phục không mở lại góp ý | BE + DB + FE | — |
 | E2E-COL | Viết riêng → Đề nghị → Chấp nhận → Góp ý → Writer sửa thành v2 → Khôi phục v1 thành v3 → Gửi duyệt → Gate 1 | FE e2e | Tất cả trên |
+| COL-16 | Writer sửa tên, mô tả Series cá nhân hoặc `CoProduced` mình là tác giả gốc; cờ `canEditBasics` | BE + FE | COL-01, COL-04 |
+
+**Trạng thái 2026-12-17: xong** (TASK-94, 94.1–94.7). BE `9cfdf8be`, `84c6e93c`, `3435d2bd`; FE `c9e4d632`, `142264e3`, `05a5266c`. Migration `AddScriptVersionSource`, `AddPersonalWorkspaceAndSeriesCollaboration`, `AddCoProducedSeriesImport`. E2E hai luồng 17/17 trên Postgres thật, có kiểm hoàn tác khi nhập lỗi muộn; ảnh ở `_scratch/e2e-col/`.
+
+Hợp đồng API:
+
+| Method | Route | Ai |
+|---|---|---|
+| POST | `api/workspaces/personal` | Mọi tài khoản, tối đa 1 |
+| POST | `api/series/{seriesId}/collaborations` | Chủ nguyên tác |
+| GET | `api/series-collaborations/mine` | Writer |
+| GET | `api/workspaces/{workspaceId}/collaborations` | Producer Studio |
+| GET | `api/series-collaborations/{id}/samples/{chapterId}` | Producer Studio được đề nghị |
+| POST | `api/series-collaborations/{id}/withdraw` | Chủ nguyên tác, khi `Pending` |
+| POST | `api/series-collaborations/{id}/decline` | Producer, kèm lý do |
+| POST | `api/series-collaborations/{id}/accept` | Producer; nhập bản sao một giao dịch |
+| POST | `api/series/{sourceSeriesId}/chapters/{chapterId}/send-to-studio` | Chủ nguyên tác, hợp tác `Active`; gửi lại trả `409` |
+
+Việc còn lại (chưa có task): E2E cho *Gửi sang Studio* và nhãn Nguyên tác trên catalog; bảng xếp hạng chưa có `originAuthorName`; màn người duyệt chưa hiện số góp ý theo bản; nhập chưa chép biến thể nhân vật theo khung và cast.
 
 ## 6B. P1 · Hoàn thiện lớp cốt truyện
 
@@ -239,7 +258,7 @@ Task cha TASK-93. Task con theo đợt:
 | P0-6 | TASK-93.9 → 93.10 | R-BE1, R-BE3, STY-17; R-FE2, RDS-V43, V23 | ✅ 93.9 BE c30e12bb, 93.10 FE 7a812356 (2026-12-17) |
 | P0-7 | TASK-93.11 → 93.12 | STY-12, STY-13; STY-14, RDS-V10, V11 | ✅ 93.11 BE e2baf130, 93.12 FE c34c8f7e (2026-12-17) |
 | E2E | TASK-93.13 | E2E P0 | ✅ spec 8c6cf36c, 14/14; sửa 2c83435a, bbd0cdee (2026-12-17) |
-| P1-COL | — | §6 | ❌ |
+| P1-COL | TASK-94, 94.1–94.7 | §6 | ✅ BE 9cfdf8be, 84c6e93c, 3435d2bd; FE c9e4d632, 142264e3, E2E 05a5266c 17/17 (2026-12-17) |
 | P1 | TASK-89.2 (phần còn lại), 89.5, 89.8 | §6B | ❌ |
 | P2 | — | §7 | ❌ |
 | P3 | — | §8 | ❌ |

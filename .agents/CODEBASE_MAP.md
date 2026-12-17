@@ -27,6 +27,7 @@
 | **16. Notifications** | `NotificationsController.cs`<br/>`Features/Notifications/` | `Entities/Workflow/Notification.cs` | `services/notification.service.ts`<br/>`shared/features/collaboration/NotificationBell.tsx` | N/A |
 | **17. Admin & Audit Log** | `AdminController.cs`<br/>`Features/Admin/`<br/>`Features/Audit/` | `Entities/Audit/AuditLog.cs` | `services/admin.service.ts`<br/>`roles/admin/views/AdminDashboardView.tsx`<br/>`roles/admin/views/AdminAuditLogView.tsx` | N/A |
 | **18. Lớp cốt truyện (Story, V3 §7)** | `StoryController.cs` (`api/series/{seriesId}/story/...`)<br/>`Features/Story/` | `Entities/Story/StoryArc.cs`<br/>`StoryArcChapter.cs`<br/>`Chapter.InStoryOrder`, `StoryTimeLabel` | `services/story.service.ts`<br/>`shared/features/story/` | N/A |
+| **19. Hợp tác Writer–Studio (V3 §15)** | `SeriesCollaborationsController.cs`<br/>`WorkspacesController.cs` (`personal`)<br/>`Features/SeriesCollaborations/` (`SeriesImportCommands.cs` nhập bản sao)<br/>`Features/Workspaces/Commands/CreatePersonalWorkspace/` | `Entities/Collaboration/SeriesCollaboration.cs`<br/>`Enums/WorkspaceKind.cs`, `SeriesOwnershipMode.cs`<br/>`Series.SourceSeriesId`, `OriginAuthorUserId` | `services/seriesCollaboration.service.ts`<br/>`shared/features/series-collaboration/`<br/>`shared/views/studio-overview/PersonalWorkspaceOverview.tsx`<br/>`shared/features/series-header/EditSeriesBasicsDialog.tsx` | N/A |
 
 ---
 
