@@ -4,7 +4,7 @@ title: WV3. Rà và hoàn thiện luồng soạn kịch bản Writer theo spec V
 status: In Progress
 assignee: []
 created_date: '2026-12-17T11:04:42Z'
-updated_date: '2026-12-17T11:04:55Z'
+updated_date: '2026-12-18T05:18:40Z'
 labels:
   - writer
   - v3
@@ -36,14 +36,14 @@ Dữ liệu audit có thể bỏ qua: Series "Audit Writer V3 mxrda5t9" trong Ko
 <!-- AC:BEGIN -->
 - [x] #1 [BE] Đổi số chương PreProduction trả threadsPointingAtOldNumber (N2)
 - [x] #2 [BE] Gộp thông báo gửi duyệt/góp ý theo chương trong 5 phút, gửi lại có câu riêng (MK-5, MK-7)
-- [ ] #3 [FE] Tạo chương số thập phân (2.5)
-- [ ] #4 [FE] Hộp đổi số chương có cảnh báo tuyến trỏ số cũ
-- [ ] #5 [FE] ConfirmDialog trước Rút về bản thảo ở Kho và màn soạn (RDS-V42)
-- [ ] #6 [FE] Nút luôn là Gửi duyệt; nhãn Kịch bản đã khoá dùng icon Snowflake (RDS-V23)
-- [ ] #7 [FE] Chỉ hiện Xoá chương cho chương trống, PreProduction
-- [ ] #8 [FE] Sửa chữ: tiêu đề danh sách, hộp định nghĩa, bước mục nháp, Quần chúng không gắn Chưa có Canon
-- [ ] #9 [FE] Thẻ góp ý giữ cả chuỗi trả lời sau Mở lại; bỏ cờ Nội dung đã đổi sai
-- [ ] #10 [FE] Hộp gửi duyệt liệt kê mục nháp chưa định nghĩa với nút Định nghĩa / Quần chúng (Q21-V3)
+- [x] #3 [FE] Tạo chương số thập phân (2.5)
+- [x] #4 [FE] Hộp đổi số chương có cảnh báo tuyến trỏ số cũ
+- [x] #5 [FE] ConfirmDialog trước Rút về bản thảo ở Kho và màn soạn (RDS-V42)
+- [x] #6 [FE] Nút luôn là Gửi duyệt; nhãn Kịch bản đã khoá dùng icon Snowflake (RDS-V23)
+- [x] #7 [FE] Chỉ hiện Xoá chương cho chương trống, PreProduction
+- [x] #8 [FE] Sửa chữ: tiêu đề danh sách, hộp định nghĩa, bước mục nháp, Quần chúng không gắn Chưa có Canon
+- [x] #9 [FE] Thẻ góp ý giữ cả chuỗi trả lời sau Mở lại; bỏ cờ Nội dung đã đổi sai
+- [x] #10 [FE] Hộp gửi duyệt liệt kê mục nháp chưa định nghĩa với nút Định nghĩa / Quần chúng (Q21-V3)
 - [ ] #11 Merge FE vào trungkien, chạy E2E luồng Writer trên API mới
 <!-- AC:END -->
 
@@ -80,4 +80,10 @@ Dữ liệu audit có thể bỏ qua: Series "Audit Writer V3 mxrda5t9" trong Ko
    - wv3-be: đã merge, có thể remove.
    - wv3-fe: rmdir junction node_modules trước, rồi mới remove.
    - Thư mục `_col-api` (detached, dùng chạy API audit).
+
+## Kiểm tra 2026-12-18
+- FE đã merge vào trungkien qua **f1796895** (10 commit: 9 commit cũ cộng cce03b1f, hộp gửi duyệt liệt kê mục nháp Q21-V3). Worktree wv3-fe đã được dọn.
+- Review `ConfirmContext.tsx`: thêm `children?` tùy chọn, và hàm dự phòng `window.confirm` đưa lên hằng cấp module cho ổn định giữa các lần render. Không phá chỗ gọi cũ.
+- Trên trungkien: tsc sạch, i18n:check sạch, vitest 7 file đã chạm **138/138**.
+- **Còn AC #11 (phần E2E):** chưa có spec `e2e/specs/14-writer-v3-flow.spec.ts`. Brief cho Codex ở `_scratch/.agy-runs/tasks/wv3-e2e.md` gồm 9 ca. Cần dựng API từ BE ≥ 52a14f02 ở :5045 và FE ở :5173 trước khi chạy.
 <!-- SECTION:NOTES:END -->
