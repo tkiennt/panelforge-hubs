@@ -117,7 +117,9 @@ M1, M2, M5 và S1 (phần FE chết) có thể làm ngay ở v2.x (plan 30 §4, 
 
 | # | Câu hỏi | Gợi ý |
 |---|---|---|
-| UHC-Q1 | Trang đang chờ duyệt: chặn mọi vai, hay cho Producer sửa kèm lý do | Chặn mọi vai trừ Producer, Producer phải ghi lý do |
-| UHC-Q2 | Có mở luồng đề xuất sửa kịch bản sau Gate 1 không (đụng Q32) | Có, nhưng để sau cùng của plan này |
-| UHC-Q3 | Đơn nạp Pending quá hạn: cho job tự đánh dấu Expired không (đơn chưa có tiền) | Cho, vì không đụng tiền |
-| UHC-Q4 | Ngưỡng mặc định: khoá duyệt 24h, hàng đợi Gate 2 48h, nhắc lại 24h. Studio tự chỉnh được không | Giữ cố định ở v3, cấu hình theo Studio để sau |
+| UHC-Q1 | Trang đang chờ duyệt: chặn mọi vai, hay cho Producer sửa kèm lý do | **Chốt 2026-12-18: chặn mọi vai**, kể cả Producer |
+| UHC-Q2 | Có mở luồng đề xuất sửa kịch bản sau Gate 1 không (đụng Q32) | **Chốt 2026-12-18: có, làm sau cùng** của plan này |
+| UHC-Q3 | Đơn nạp Pending quá hạn: cho job tự đánh dấu Expired không (đơn chưa có tiền) | 2026-12-18: ghi lại, hỏi sau. M4 chưa làm |
+| UHC-Q4 | Ngưỡng mặc định: khoá duyệt 24h, hàng đợi Gate 2 48h, nhắc lại 24h. Studio tự chỉnh được không | Chưa hỏi. Tạm dùng ngưỡng gợi ý, cố định, cấu hình một chỗ |
+
+Q63 phần còn lại (tự giao bước sau, run AI `Interrupted`): 2026-12-18 ghi lại, hỏi sau; code hiện có giữ nguyên. Q62: hoãn, TASK-89.7 chưa làm.

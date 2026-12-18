@@ -28,6 +28,8 @@ Thay bảng cũ ngày 2026-12-16 theo MIG-Q5: P0 gộp luồng Kiên nêu với 
 | **P2** | Làm đủ V3 | `StoryFact`, nhắc kho, vai Artist, Letterer, Editor, Publisher, plan 31 |
 | **P3** | Ngoài spec hoặc pha mở rộng | Beat chương (V3-D8), cỡ cảnh của khung, AI kiểm cốt truyện (Q62), bản sắc mới trên Figma |
 
+**Cập nhật 2026-12-18 (SCP-1):** làm §6C trước. Plan 31 (S1–S10, P1–P8, C1–C4, UHC-07/08) làm sau §6C. Luồng tiền và Reader dừng: 87.2, M2, M4, M9 không làm ở V3; phần đã merge giữ nguyên.
+
 Thứ tự trong mỗi mức là thứ tự làm. Mỗi đợt:
 1. Refactor cấu trúc ở file đợt đó đụng tới, commit riêng, không đổi hành vi.
 2. BE làm trước và ghi Hợp đồng API vào task.
@@ -198,6 +200,21 @@ Hợp đồng API:
 | POST | `api/series/{sourceSeriesId}/chapters/{chapterId}/send-to-studio` | Chủ nguyên tác, hợp tác `Active`; gửi lại trả `409` |
 
 Việc còn lại (chưa có task): E2E cho *Gửi sang Studio* và nhãn Nguyên tác trên catalog; bảng xếp hạng chưa có `originAuthorName`; màn người duyệt chưa hiện số góp ý theo bản; nhập chưa chép biến thể nhân vật theo khung và cast.
+
+## 6C. Trọng tâm 2026-12-18 · Đưa truyện vào Studio và kịch bản Writer
+
+Spec SCP-1, COL-12, COL-18. Lỗi dưới đây đọc từ code `trungkien` ngày 2026-12-18.
+
+| ID | Việc | Repo | Phụ thuộc |
+|---|---|---|---|
+| WST-1 | Chấp nhận hợp tác chỉ nhập chương đã có `ScriptVersion`. Hiện chương trống cũng vào Studio thành `InReview`, và `SourceChapterId` làm *Gửi sang Studio* trả `409` mãi, nên viết xong không gửi được nữa | BE | — |
+| WST-2 | *Gửi sang Studio* chép mục Bible chữ chương dùng mà Studio chưa có. Hiện mục Writer thêm sau lúc hợp tác bị bỏ liên kết, nhân vật mới chỉ còn mục rỗng | BE | — |
+| WST-3 | API trả trạng thái từng chương của nguyên tác: chưa có kịch bản, gửi được, đã ở Studio. FE bỏ cách đoán theo `createdAt`, vì tải lại trang thì chương đã gửi hiện lại nút gửi | BE + FE | WST-1 |
+| WST-4 | Hộp xác nhận khi Producer Chấp nhận: số chương sẽ nhập, số mục Bible, Writer vào ê-kíp. Hiện bấm một lần là nhập, không rút được | FE | WST-3 |
+| WST-5 | Màn người duyệt hiện số góp ý theo bản (VER-2) | FE | — |
+| WST-6 | E2E: chấp nhận khi có chương trống; viết tiếp rồi gửi kèm nhân vật mới; tải lại trang vẫn đúng trạng thái; Studio góp ý rồi qua Gate 1 | FE e2e | WST-1..5 |
+
+Arc và tuyến của chương gửi sau do Writer gắn trong Studio, không tự chép.
 
 ## 6B. P1 · Hoàn thiện lớp cốt truyện
 

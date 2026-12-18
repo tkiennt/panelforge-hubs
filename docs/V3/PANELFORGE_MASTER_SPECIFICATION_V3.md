@@ -43,6 +43,8 @@ V3 có ba trụ (V3-D1..D5):
 | **Tình huống hỏng** | Việc treo, quá hạn, đổi người giữa chừng, sửa chồng, lỗi tiền. Hệ thống báo và gợi ý, người quyết (V3-D2) | Mới viết phần gỡ thành viên và trả sửa khi người làm đã rời (§12). Phần còn lại theo plan 31 |
 | **Thiết kế lại UI** | Bản sắc mới, làm lại mọi màn (V3-D5) | Mới viết điều hướng Producer (§13). Phần còn lại theo plan 33 |
 
+**Trọng tâm từ 2026-12-18 (SCP-1).** Làm trước: kịch bản của Writer (§5, §15.3) và đưa truyện vào Studio (§15). Luồng tiền (nạp, Ví, đối soát SePay, hoàn tiền) và Reader giữ nguyên phần đang chạy, không thêm tính năng hay job quét mới; chỉ sửa khi lỗi chặn demo hoặc làm sai tiền. Phần còn lại của plan 31 làm sau.
+
 Phần sau Gate 1 (giao việc, vẽ, chèn chữ, Gate 2, Gate 3, ấn bản ngôn ngữ, phát hành, Ví, xuất gói) giữ như V2.6, trừ: chế độ sản xuất AI (§6); đổi người giữa chừng (§12); trần 100 trang và cảnh báo số trang ở Gate 3 (§14).
 
 **Theo Core Flow** ([SYSTEM_OVERVIEW_BY_CORE_FLOWS](../architecture/SYSTEM_OVERVIEW_BY_CORE_FLOWS.md), giữ 5 CF, trọng tâm CF2–CF4): CF2 Tiền kỳ: §5–§8, §14; CF3 Sản xuất trang: §12, §14 (PG-2); CF4 Hậu kỳ & phát hành: §14 (PG-4); CF1: §13 và hộp tạo Series (X12); CF5: không đổi.
@@ -94,8 +96,12 @@ Phần sau Gate 1 (giao việc, vẽ, chèn chữ, Gate 2, Gate 3, ấn bản ng
 | COL-Q2 | 2026-12-17 | Một nguyên tác chỉ hợp tác với 1 Studio tại một thời điểm. Khi Studio chấp nhận, Series sản xuất thuộc Studio, không rút về; hình ảnh do Studio làm thuộc Studio | [Mới] |
 | COL-Q3 | 2026-12-17 | Writer sửa tên, mô tả, bìa của Series mình là tác giả gốc (cá nhân hoặc `CoProduced`), không sửa Series do Producer tạo (COL-16) | [Mới] |
 | Q21-V3 | 2026-12-17 | Gửi duyệt kịch bản không chặn khi còn mục Bible nháp chưa định nghĩa, chỉ cảnh báo kèm danh sách; Gate 1 chặn cứng như cũ. Sửa spec theo code, thay Q21(1) của V2.6 (§5.2) | [Đổi] |
+| SCP-1 | 2026-12-18 | Thu phạm vi luồng tiền và Reader, làm đơn giản: giữ phần đang chạy, không làm thêm. Trọng tâm là kịch bản của Writer và việc đưa truyện vào Studio (§1, §15) | [Đổi] |
+| UHC-Q1 | 2026-12-18 | Trang đang chờ duyệt (ô Submitted hoặc UnderReview) chặn ghi canvas và panel với mọi vai, kể cả Producer, Writer, Editor. Muốn sửa thì trả trang về trước (plan 31 UHC-C1) | [Mới]. Mở rộng `WorkScopeGuard` |
+| UHC-Q2 | 2026-12-18 | Mở luồng đề xuất sửa kịch bản sau Gate 1: Writer đề xuất, Producer duyệt, ô bị ảnh hưởng gắn đầu vào đã cũ (plan 31 UHC-C4). Làm sau cùng của TASK-88 | [Đổi] Q32 khi làm |
+| Q62-hoãn | 2026-12-18 | Chưa làm phần AI kiểm nhất quán đọc chương trước (TASK-89.7). Q62 vẫn chờ chốt, luật Q56(6) giữ nguyên | Không đổi |
 
-**Chưa chốt:** Q62, Q63 (trừ phần gỡ thành viên, đã chốt qua UHC-P3), WQ7, WF3 và các mục ở §10.
+**Chưa chốt:** Q62 (hoãn, chưa làm), Q63 (trừ phần gỡ thành viên, đã chốt qua UHC-P3) và UHC-Q3 (ghi lại, hỏi sau, chưa làm), UHC-Q4 (dùng ngưỡng gợi ý cố định của plan 31 tới khi chốt), WQ7, WF3 và các mục ở §10.
 
 ---
 
@@ -935,7 +941,8 @@ Chốt 2026-12-17 (COL-Q1, COL-Q2). Writer viết sẵn trong không gian cá nh
 | COL-07 | Catalog và đầu Series ghi "Nguyên tác: <Writer>" cho Series `CoProduced`. Không xoá dữ liệu |
 | COL-09 | Gửi đề nghị phải tick xác nhận: Series sản xuất thuộc Studio, không rút về; hình ảnh do Studio làm thuộc Studio |
 | COL-10 | Từ `Active`, Series phía Studio không rút về. Bản gốc trong không gian cá nhân vẫn của Writer |
-| COL-12 | Chấp nhận thì nhập mọi chương đang có; chương viết sau sang Studio qua *Gửi sang Studio* |
+| COL-12 | Chấp nhận thì nhập mọi chương đã có kịch bản lưu. Chương còn trống ở lại không gian cá nhân, khi viết xong thì sang Studio qua *Gửi sang Studio*, như chương viết sau |
+| COL-18 | *Gửi sang Studio* mang theo mục Bible dạng chữ mà chương dùng và Studio chưa có; mục Studio đã có thì giữ bản của Studio. Writer thấy từng chương đã ở Studio hay chưa |
 | COL-14 | Mọi ảnh tải lên trong Studio thuộc Studio |
 | COL-15 | `Pending` rút được; từ `Active` không rút |
 | COL-16 | Sửa tên, mô tả Series: Writer sửa được Series trong không gian cá nhân của mình và Series `CoProduced` có `OriginAuthorUserId` là mình. Bìa chỉ tải được ở Series `CoProduced`, vì không gian cá nhân không tải ảnh (COL-01). Series `OwnershipMode = Studio` do Producer tạo thì Writer không sửa, giữ luật cũ (trả `403`). Cài đặt chỉ của Studio (pipeline, ê-kíp, chế độ sản xuất) vẫn chỉ Producer. API trả cờ `canEditBasics` để FE ẩn, hiện |
