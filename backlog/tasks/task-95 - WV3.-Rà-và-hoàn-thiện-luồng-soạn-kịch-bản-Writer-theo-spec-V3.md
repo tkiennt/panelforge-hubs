@@ -1,10 +1,10 @@
 ---
 id: TASK-95
 title: WV3. Rà và hoàn thiện luồng soạn kịch bản Writer theo spec V3
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-17T11:04:42Z'
-updated_date: '2026-12-18T05:18:40Z'
+updated_date: '2026-12-18T06:21:39Z'
 labels:
   - writer
   - v3
@@ -44,7 +44,7 @@ Dữ liệu audit có thể bỏ qua: Series "Audit Writer V3 mxrda5t9" trong Ko
 - [x] #8 [FE] Sửa chữ: tiêu đề danh sách, hộp định nghĩa, bước mục nháp, Quần chúng không gắn Chưa có Canon
 - [x] #9 [FE] Thẻ góp ý giữ cả chuỗi trả lời sau Mở lại; bỏ cờ Nội dung đã đổi sai
 - [x] #10 [FE] Hộp gửi duyệt liệt kê mục nháp chưa định nghĩa với nút Định nghĩa / Quần chúng (Q21-V3)
-- [ ] #11 Merge FE vào trungkien, chạy E2E luồng Writer trên API mới
+- [x] #11 Merge FE vào trungkien, chạy E2E luồng Writer trên API mới
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -87,3 +87,26 @@ Dữ liệu audit có thể bỏ qua: Series "Audit Writer V3 mxrda5t9" trong Ko
 - Trên trungkien: tsc sạch, i18n:check sạch, vitest 7 file đã chạm **138/138**.
 - **Còn AC #11 (phần E2E):** chưa có spec `e2e/specs/14-writer-v3-flow.spec.ts`. Brief cho Codex ở `_scratch/.agy-runs/tasks/wv3-e2e.md` gồm 9 ca. Cần dựng API từ BE ≥ 52a14f02 ở :5045 và FE ở :5173 trước khi chạy.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Luồng soạn kịch bản Writer theo V3 đã đi hết trong trình duyệt và sửa đủ 11 tiêu chí. Chưa push.
+
+**BE trungkien:**
+- 52a14f02: cảnh báo tuyến khi đổi số chương (N2), gộp thông báo gửi duyệt và góp ý trong 5 phút (MK-5, MK-7).
+- efcb6905: tiêu đề thông báo hiện "Chương 1" thay vì "Chương 1.00" (BE-WV3-1, E2E tìm ra).
+
+**FE trungkien:**
+- f1796895: 9 lỗi giao diện từ audit, cộng hộp gửi duyệt liệt kê mục nháp kèm nút Định nghĩa / Quần chúng (Q21-V3: giữ cảnh báo, Gate 1 vẫn chặn).
+- df88750d: E2E `e2e/specs/14-writer-v3-flow.spec.ts`.
+
+**Kiểm tra:**
+- FE: tsc và i18n:check sạch, vitest 138/138 trên 7 file đã chạm.
+- BE: 168/168 và 38/38 trên các lớp liên quan.
+- E2E: 10/10 trên Postgres thật (API e7f3f7da + efcb6905, FE trungkien), ảnh ở `_scratch/e2e-wv3/`.
+
+**Chạy lại E2E:** `playwright.config.ts` dùng :3000 và tự dựng webServer, nên cần một config tạm có `webServer: undefined`, baseURL :5173, rồi đặt `E2E_API_URL=http://localhost:5045/api`.
+
+**Dữ liệu thử còn trong DB local:** các series "E2E WV3 …" và "Audit Writer V3 mxrda5t9" trong KomaForge Studio.
+<!-- SECTION:FINAL_SUMMARY:END -->
