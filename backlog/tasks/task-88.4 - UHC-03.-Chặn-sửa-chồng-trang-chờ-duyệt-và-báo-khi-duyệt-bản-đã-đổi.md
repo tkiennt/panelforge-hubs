@@ -1,9 +1,10 @@
 ---
 id: TASK-88.4
 title: UHC-03. Chặn sửa chồng trang chờ duyệt và báo khi duyệt bản đã đổi
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-14T07:09:35Z'
+updated_date: '2026-12-18T11:09:47Z'
 labels:
   - v3
   - UHC
@@ -28,11 +29,17 @@ Chặn sửa canvas khi trang đang chờ duyệt hiện chỉ áp cho Artist v�
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Ghi canvas hoặc panel của trang đang chờ duyệt xử lý đúng theo quyết định UHC-Q1 cho mọi vai
+- [x] #1 Ghi canvas hoặc panel của trang đang chờ duyệt xử lý đúng theo quyết định UHC-Q1 cho mọi vai
 - [ ] #2 Duyệt ô mà canvas đã đổi sau khi nộp trả 409 kèm danh sách trang đổi; Editor chọn duyệt bản hiện tại hoặc trả về
-- [ ] #3 Mã bản nộp bắt buộc khi duyệt
-- [ ] #4 Mọi xung đột version canvas trả 409 với mã lỗi thống nhất
-- [ ] #5 Thời kỳ Bible mới được báo Writer và Producer của các chương đang sản xuất có nhân vật đó, không đổi bản đang gắn
+- [x] #3 Mã bản nộp bắt buộc khi duyệt
+- [x] #4 Mọi xung đột version canvas trả 409 với mã lỗi thống nhất
+- [x] #5 Thời kỳ Bible mới được báo Writer và Producer của các chương đang sản xuất có nhân vật đó, không đổi bản đang gắn
 - [ ] #6 Luồng đề xuất sửa kịch bản sau Gate 1 chỉ làm nếu UHC-Q2 đồng ý
 - [ ] #7 Test module artwork và review xanh
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-18 BE merged trungkien (Codex 1611a5da + review fix 29457dc8): C1 page awaiting review blocks canvas/panel writes for every role (UHC-Q1) with 409 PAGE_AWAITING_REVIEW; translation layer (BR-34) excluded on purpose. C2 approve requires submissionId, compares CanvasVersionsJson, 409 SUBMISSION_CANVAS_CHANGED with details.changedPages, acceptCurrentCanvas override audited. C3 canvas version conflicts always 409. C5 new Bible era notifies Writer/Producer of other in-production chapters. FE for C1/C2 running (Codex uhc-03-fe). C4 last (UHC-Q2).
+<!-- SECTION:NOTES:END -->

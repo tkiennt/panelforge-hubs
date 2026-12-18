@@ -1,11 +1,11 @@
 ---
 id: TASK-93.3
 title: MIG-P0-2. Writer tự tạo chương với số trang mục tiêu
-status: In Progress
+status: Done
 assignee:
   - mig-p0-2
 created_date: '2026-12-16T08:07:25Z'
-updated_date: '2026-12-16T09:04:04Z'
+updated_date: '2026-12-18T17:52:20Z'
 labels:
   - v3
   - MIG
@@ -81,3 +81,9 @@ Kiểm: dotnet build slnx xanh; test BE bộ lọc module script + Chapters/Page
 
 Chưa làm (ngoài AC): cảnh báo N2 khi đổi số chương (cần PlotThread, P0-4); FE hiện PAGE_COUNT_OFF_TARGET trong hộp Gate 1/Gate 3 dùng danh sách warnings sẵn có, chưa kiểm hiển thị bằng trình duyệt; E2E 07-script-flow (TASK-93.13). Chưa merge trungkien, chưa push.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+BE 04cc8db0 và FE 34c3ac75 đã nằm trong trungkien. Đối chiếu AC với code ngày 2026-12-19: Writer và Producer tạo, xoá chương; trần 100 trang trả CHAPTER_PAGE_LIMIT; còn một CreateChapterModal dùng chung.
+<!-- SECTION:FINAL_SUMMARY:END -->

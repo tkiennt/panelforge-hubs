@@ -1,9 +1,10 @@
 ---
 id: TASK-87.6
 title: F6. Bỏ nhánh "Gỡ khoá duyệt" không bao giờ hiện trên thẻ việc
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-14T07:08:28Z'
+updated_date: '2026-12-18T11:09:30Z'
 labels:
   - v3
   - v3-fix
@@ -26,7 +27,13 @@ Trong TaskGridWorkCards của FE có một nhánh thứ hai hiện nút "Gỡ kh
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Nhánh điều kiện tự mâu thuẫn được gỡ
-- [ ] #2 Producer vẫn thấy và dùng được nút Gỡ khoá duyệt khi ô đang do Editor khác duyệt
-- [ ] #3 Test của TaskGridWorkCards xanh
+- [x] #1 Nhánh điều kiện tự mâu thuẫn được gỡ
+- [x] #2 Producer vẫn thấy và dùng được nút Gỡ khoá duyệt khi ô đang do Editor khác duyệt
+- [x] #3 Test của TaskGridWorkCards xanh
 <!-- AC:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+FE trungkien 9d3d1aee: removed the unreachable second release-review branch in TaskGridWorkCards; producer force-release button unchanged. MyWorkView tests 13/13. (TaskGridWorkCards.tsx has 2 pre-existing prettier errors at lines ~497/505, not touched.)
+<!-- SECTION:FINAL_SUMMARY:END -->

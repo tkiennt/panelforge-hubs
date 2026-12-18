@@ -106,7 +106,10 @@ if ($status -eq 'SUCCESS' -and ($dirty.Count -gt 0 -or $merging)) {
             $m = [regex]::Matches([IO.File]::ReadAllText($lastPath, $utf8), '(?m)^\s*COMMIT_MSG:\s*`?(.+?)`?\s*$')
             if ($m.Count) { $msg = $m[$m.Count - 1].Groups[1].Value.Trim() }
         }
-        git -C $Worktree add -A | Out-Null
+        # CRLF warnings go to stderr; with ErrorActionPreference=Stop they would abort the commit
+        $eap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+        git -C $Worktree -c core.safecrlf=false add -A 2>$null | Out-Null
+        $ErrorActionPreference = $eap
         if ($merging -and -not $msg) { git -C $Worktree commit --no-edit -q }
         else {
             if (-not $msg) { $msg = "chore(config): apply codex task $Id" }

@@ -1,9 +1,10 @@
 ---
 id: TASK-87.1
 title: F1. Tiền vào không khớp đơn được ghi thành ngoại lệ để Admin thấy
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-14T07:08:22Z'
+updated_date: '2026-12-18T11:09:17Z'
 labels:
   - v3
   - v3-fix
@@ -26,9 +27,15 @@ Khi SePay báo có tiền vào mà nội dung chuyển khoản không có mã đ
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Webhook có tiền vào nhưng không có mã đơn tạo một ngoại lệ tiền vào, giữ dữ liệu webhook gốc
-- [ ] #2 Webhook có mã đơn không tồn tại cũng tạo ngoại lệ
-- [ ] #3 Ngoại lệ hiện ở màn Ngoại lệ tiền vào của Admin và Admin xử lý được bằng hoàn Ví
-- [ ] #4 Gửi lại cùng webhook không tạo ngoại lệ trùng
-- [ ] #5 Có unit test cho cả hai nhánh
+- [x] #1 Webhook có tiền vào nhưng không có mã đơn tạo một ngoại lệ tiền vào, giữ dữ liệu webhook gốc
+- [x] #2 Webhook có mã đơn không tồn tại cũng tạo ngoại lệ
+- [x] #3 Ngoại lệ hiện ở màn Ngoại lệ tiền vào của Admin và Admin xử lý được bằng hoàn Ví
+- [x] #4 Gửi lại cùng webhook không tạo ngoại lệ trùng
+- [x] #5 Có unit test cho cả hai nhánh
 <!-- AC:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+2026-12-18 merged into BE trungkien (780de09c, Codex 3952c65e + enum pin 72bb0e91). Webhook without order code or with unknown code records PaymentException(Unmatched) with the raw payload, idempotent per SePay transaction reference; shown in the existing Admin exceptions list, settled with wallet refund. Tests in SePayWebhookTests.
+<!-- SECTION:FINAL_SUMMARY:END -->

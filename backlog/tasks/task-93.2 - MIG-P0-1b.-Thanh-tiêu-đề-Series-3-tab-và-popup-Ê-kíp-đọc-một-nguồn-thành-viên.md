@@ -1,11 +1,11 @@
 ---
 id: TASK-93.2
 title: MIG-P0-1b. Thanh tiêu đề Series 3 tab và popup Ê-kíp đọc một nguồn thành viên
-status: In Progress
+status: Done
 assignee:
   - claude-mig-p0-1
 created_date: '2026-12-16T08:07:23Z'
-updated_date: '2026-12-16T09:20:06Z'
+updated_date: '2026-12-18T17:52:18Z'
 labels:
   - v3
   - MIG
@@ -68,3 +68,9 @@ Kiểm: tsc xanh; vitest 13 file đụng tới 173/173 xanh; routes.producer/con
 
 Đã merge vào trungkien (chưa push): BE 92d1f622, FE a9c27af9 (FE có thêm f1f3026a của P0-2 đặt lên trên). Sau merge: tsc, i18n:check xanh; test đụng tới xanh trừ 6 ca task-board có sẵn; BE build xanh, SeriesCommandTests 23/24 (ca hỏng có sẵn).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Đã merge vào trungkien (BE 92d1f622, FE a9c27af9). Đối chiếu AC với code ngày 2026-12-19: buildNav không còn mục crew, popup Ê-kíp không gọi endpoint thành viên Studio, các màn crew cũ đã xoá. Test SeriesCrewDialog và buildNav xanh.
+<!-- SECTION:FINAL_SUMMARY:END -->

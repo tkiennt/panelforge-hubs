@@ -1,11 +1,11 @@
 ---
 id: TASK-93.1
 title: MIG-P0-1a. Producer vào thẳng Studio và tạo Series chỉ ở chế độ Thủ công
-status: In Progress
+status: Done
 assignee:
   - claude-mig-p0-1
 created_date: '2026-12-16T08:07:22Z'
-updated_date: '2026-12-16T09:20:09Z'
+updated_date: '2026-12-18T17:52:16Z'
 labels:
   - v3
   - MIG
@@ -60,3 +60,9 @@ Kiểm: tsc xanh; vitest memberLanding, StartProductionModal, CreateSeriesModal,
 
 Đã merge vào trungkien (chưa push): BE 92d1f622, FE a9c27af9.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Đã merge vào trungkien (BE 92d1f622, FE a9c27af9). Đối chiếu AC với code ngày 2026-12-19: handler tạo và sửa Series chặn DraftPerStep, FE vào thẳng Studio khi chỉ có một. Test memberLanding xanh; SeriesCommandTests còn một ca hỏng có sẵn (CreateSeries_WithoutTemplate_FallbackPipelineAssignsReviewAndApprovedToEditor).
+<!-- SECTION:FINAL_SUMMARY:END -->

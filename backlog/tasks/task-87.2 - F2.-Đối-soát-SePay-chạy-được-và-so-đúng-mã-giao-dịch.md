@@ -1,9 +1,10 @@
 ---
 id: TASK-87.2
 title: F2. Đối soát SePay chạy được và so đúng mã giao dịch
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-14T07:08:23Z'
+updated_date: '2026-12-18T11:09:21Z'
 labels:
   - v3
   - v3-fix
@@ -27,7 +28,13 @@ Màn đối soát SePay của Admin luôn báo lỗi vì BE chưa có class nào
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 Admin bấm đối soát nhận được danh sách giao dịch từ SePay thay vì lỗi
-- [ ] #2 Giao dịch đã vào qua webhook được coi là khớp, không báo lệch giả
-- [ ] #3 Khoá API SePay lấy từ cấu hình, không ghi trong code
-- [ ] #4 Có test cho phần so khớp với client giả
+- [x] #2 Giao dịch đã vào qua webhook được coi là khớp, không báo lệch giả
+- [x] #3 Khoá API SePay lấy từ cấu hình, không ghi trong code
+- [x] #4 Có test cho phần so khớp với client giả
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-18 merged BE trungkien 780de09c: SepayTransactionsClient (typed HttpClient, key from config), unified key sepay:{Id} via SepayReference, tests with fake client. AC#1 not verified: needs a real SePay API key on a running env. Daily schedule goes to TASK-88.5 (Codex uhc-05-be).
+<!-- SECTION:NOTES:END -->
