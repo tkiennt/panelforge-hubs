@@ -215,7 +215,7 @@ Spec SCP-1, COL-12, COL-18. Lỗi dưới đây đọc từ code `trungkien` ng�
 | WST-6 | E2E: chấp nhận khi có chương trống; viết tiếp rồi gửi kèm nhân vật mới; tải lại trang vẫn đúng trạng thái; Studio góp ý rồi qua Gate 1 | FE e2e | WST-1..5 |
 | WST-7 | Hộp đề nghị hợp tác đang chờ nằm gần đầu màn tổng quan Studio, thấy ngay ở 1440x900 không cần cuộn | FE | WST-4 |
 
-**Trạng thái 2026-12-19:** WST-1 đến WST-5 và WST-7 đã merge vào `trungkien`, chưa push (BE `93003301`, FE `5595dc21`). WST-6 đã viết trong `13-col-flow2-collab.spec.ts` trên nhánh `feature/wst-6-fe`, chưa chạy: backend cần migration `AddStageTaskReviewClaimedAt`, đang chờ Kiên duyệt.
+**Trạng thái 2026-12-19:** WST-1 đến WST-7 đã merge vào `trungkien`, chưa push (BE `93003301`, FE `a20adade`). E2E trên Postgres local: `13-col-flow2-collab.spec.ts` 12/12, `14-writer-v3-flow.spec.ts` 10/10. Migration `AddStageTaskReviewClaimedAt` mới áp dụng ở DB local `panelforge`; VM test và chính chưa có.
 
 API: `GET api/series/{sourceSeriesId}/studio-chapters` trả `chapterId, chapterNumber, title, state, studioChapterId`, với `state` là `NoScript`, `Ready` hoặc `InStudio`; chỉ chủ nguyên tác, chưa có hợp tác `Active` thì `409`. `SeriesCollaborationDto` thêm `importChapterCount` và `importBibleEntryCount`, chỉ có khi `Pending`.
 
