@@ -279,6 +279,15 @@ Hợp đồng API:
 | `POST /api/wallet/studio-plans/{id}/purchase` | User (không phải Admin/Publisher) | `{ expectedPriceVnd }` → `{ planId, planName, priceVnd, storageBytesAdded, aiTokensAdded, remainingBalanceVnd, orderCode, openedStudio, canCreateStudio }`; 400 thiếu tiền, 403 sai vai trò, 404 gói ẩn, 409 `PRICE_CHANGED` |
 
 #### OPS-43 · Gói mở Studio, gói Miễn phí và gói mua thêm (spec Q51) — DB + BE + FE ✅ (08/12, TASK-64, BE `bd946701` merge `ba0d6228`, FE `a28c7143` merge `52d22499`)
+> **22/12 (Q67):** Kiên chốt "không cho free mở 1 studio nữa". Ngừng cấp gói Miễn phí, muốn mở Studio phải mua gói trả phí; các mô tả gói 0đ bên dưới giữ làm lịch sử. Code trên nhánh `feature/no-free-studio-be` và `feature/no-free-studio-fe`, chưa gộp vào `trungkien`; gộp cùng lúc hai repo. Không có migration: ràng buộc `ck_studio_plans_price_valid` vẫn cho 0đ vì dòng gói cũ còn trong DB.
+>
+> | Endpoint | Thay đổi so với OPS-43 |
+> |---|---|
+> | `GET /api/catalog/studio-plans` | Không trả gói 0đ |
+> | `GET /api/admin/studio-plans` | Vẫn trả gói 0đ cũ, `purchaseCount` gồm lượt nhận cũ |
+> | `POST/PUT /api/admin/studio-plans` | Giá 0đ → 400; gói 0đ có sẵn chỉ lưu được khi `isActive = false` hoặc khi đặt giá từ 1.000đ |
+> | `POST /api/wallet/studio-plans/{id}/purchase` | Gói 0đ → 404 "Gói Miễn phí đã ngừng cấp", không cấp quyền, không cộng kho |
+
 Kiên chốt 08/12: bậc giá Miễn phí / 50.000đ / 100.000đ; số Studio theo gói cao nhất; gói mua thêm cộng thật vào kho; token trong gói dành cho AI kịch bản, AI dịch và AI ảnh ngoài phạm vi; tính theo token, không theo lượt gọi AI.
 - [x] [DB] `studio_plans.kind` (`OpenStudio` / `TopUp`, gói cũ = `OpenStudio`), `studio_plans.max_studios` (gói mở Studio 1–100, gói mua thêm null; gói cũ = 1), `studio_resource_pools.max_studios` (null = không giới hạn, kho có trước OPS-43). Ràng buộc giá đổi thành `price_vnd > 0 OR (price_vnd = 0 AND kind = 'OpenStudio')`. Migration `AddStudioPlanKindAndStudioLimit`.
 - [x] [BE] Gói 0đ chỉ cho gói mở Studio. Nhận gói Miễn phí khi chưa có quyền tạo Studio: cấp quyền, cộng kho, đặt giới hạn Studio, không trừ Ví, không tạo giao dịch, audit `STUDIO_PLAN_FREE_CLAIMED` (EntityId = id gói); đã có quyền → 409 `ALREADY_OWNED`. Gói mua thêm khi chưa có quyền → 403. Gói mở Studio nâng `max_studios` của kho lên số của gói (không cộng dồn); kho null giữ null. Tạo Studio vượt giới hạn → 409 `STUDIO_LIMIT_REACHED`. Lượt mua ở Admin cộng lượt nhận Miễn phí.
