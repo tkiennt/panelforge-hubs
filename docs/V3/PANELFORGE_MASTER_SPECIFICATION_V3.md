@@ -884,7 +884,31 @@ Người vừa là Writer vừa là Producer theo luật 3. Điểm này suy ra 
 - **Series của tôi**: series trong không gian viết riêng, số chương, trạng thái hợp tác (§15), nút *Tạo series*.
 - **Series ở Studio**: series mà người này giữ vai Writer, kèm tên Studio, ghi rõ *Nguyên tác của bạn* hay *Studio giao*.
 - Nguyên tác và bản ở Studio có link qua lại. Mỗi nhóm hiện 4 series đầu, có ô tìm và nút xem tất cả.
-- **Việc viết cần làm tiếp**: chỉ việc của vai Writer ở mọi nơi, lọc theo trạng thái, hiện 8 việc đầu.
+- **Việc viết cần làm tiếp**: chỉ việc của vai Writer ở mọi nơi, lọc theo trạng thái và theo nơi (`?studio=`), hiện 8 việc đầu.
+
+**Luồng màn hình của Writer** (Kiên duyệt 2026-12-22). Ba cấp, mỗi cấp một lối về: Tổng quan `/writer` ⇄ Tổng quan series ⇄ Soạn kịch bản. Với người chỉ làm Writer, Studio là nhãn trên series và bộ lọc trên `/writer`, không phải một tầng điều hướng.
+
+| Cấp | Mục trong menu | Việc làm ở đây |
+|---|---|---|
+| 1. `/writer` | Tổng quan · Thông báo · Hồ sơ | Tạo series, mở series, mở việc viết |
+| 2. Series | Tổng quan series · Series Bible · Đọc bộ truyện (không có ở series riêng) | Nơi duy nhất quản lý chương: tạo, đổi số, mở chương. Tab Kho kịch bản (series ở Studio) và Cốt truyện. Series riêng có đề nghị hợp tác, rút đề nghị, gửi chương sang Studio (§15) |
+| 3. Soạn kịch bản | Như cấp 2 | Luôn quay lại Tổng quan series |
+
+Link cũ của Writer:
+
+| Mở | Tới |
+|---|---|
+| Trang cấp Studio (tổng quan, `my-work`, `schedule`, `board`), người chỉ làm Writer | `/writer?studio=<id>` |
+| Trang cấp Studio của không gian viết riêng | `/writer` |
+| `script`, `script/editor` có chương | Trình soạn của chương đó |
+| `script`, `script/editor` không kèm chương | Tổng quan series |
+| `production` ở series riêng | Trình soạn của chương; không kèm chương thì Tổng quan series |
+
+- Series ở Studio vẫn mở được `production` từ nút của chương đang sản xuất trong Tổng quan series (chương còn việc kịch bản thì nút mở trình soạn); menu không có mục này.
+- Tổng quan series của Writer hiện cả chương đã phát hành, vì đây là danh sách chương duy nhất.
+- Tài khoản còn vai khác Writer giữ nhóm Studio, *Việc của tôi* và các trang cấp Studio.
+- `/workspaces` vẫn mở được để xem gói Studio, chỉ không nằm trong menu của người chỉ làm Writer.
+- Luồng của Producer, Editor, Artist, Letterer không đổi.
 
 **Ê-kíp Series thành popup:**
 - Mở từ nút trên thanh tiêu đề Series, icon Lucide `Users` kèm số thành viên trong `Badge`. Bỏ mục sidebar `crew`; route cũ chuyển hướng về Tổng quan Series và mở popup.
