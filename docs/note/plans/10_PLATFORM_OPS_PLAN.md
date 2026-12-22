@@ -279,7 +279,7 @@ Hợp đồng API:
 | `POST /api/wallet/studio-plans/{id}/purchase` | User (không phải Admin/Publisher) | `{ expectedPriceVnd }` → `{ planId, planName, priceVnd, storageBytesAdded, aiTokensAdded, remainingBalanceVnd, orderCode, openedStudio, canCreateStudio }`; 400 thiếu tiền, 403 sai vai trò, 404 gói ẩn, 409 `PRICE_CHANGED` |
 
 #### OPS-43 · Gói mở Studio, gói Miễn phí và gói mua thêm (spec Q51) — DB + BE + FE ✅ (08/12, TASK-64, BE `bd946701` merge `ba0d6228`, FE `a28c7143` merge `52d22499`)
-> **22/12 (Q67):** Kiên chốt "không cho free mở 1 studio nữa". Ngừng cấp gói Miễn phí, muốn mở Studio phải mua gói trả phí; các mô tả gói 0đ bên dưới giữ làm lịch sử. Code trên nhánh `feature/no-free-studio-be` và `feature/no-free-studio-fe`, chưa gộp vào `trungkien`; gộp cùng lúc hai repo. Không có migration: ràng buộc `ck_studio_plans_price_valid` vẫn cho 0đ vì dòng gói cũ còn trong DB.
+> **22/12 (Q67):** Kiên chốt "không cho free mở 1 studio nữa". Ngừng cấp gói Miễn phí, muốn mở Studio phải mua gói trả phí; các mô tả gói 0đ bên dưới giữ làm lịch sử. Đã gộp vào `trungkien` 22/12: BE `cae12b24` merge `066d1cf0`, FE `41cf3c3c` merge `c6edb61e`; triển khai cùng lúc hai repo. Không có migration: ràng buộc `ck_studio_plans_price_valid` vẫn cho 0đ vì dòng gói cũ còn trong DB.
 >
 > | Endpoint | Thay đổi so với OPS-43 |
 > |---|---|
