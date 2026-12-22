@@ -944,7 +944,7 @@ Chốt 2026-12-17 (COL-Q1, COL-Q2). Writer viết sẵn trong không gian cá nh
 | 2 | Writer | Tạo Series, arc, tuyến, Bible dạng chữ, kịch bản; sửa tên, mô tả Series (COL-16) | Màn P0 giữ nguyên. Ẩn Ê-kíp, Bảng việc, Kho, Doanh thu, Gate 1, tải ảnh, cài đặt chỉ của Studio |
 | 3 | Writer | *Đề nghị hợp tác*: email Producer, chọn chương mẫu, lời nhắn, tick xác nhận điều khoản (COL-09) | `SeriesCollaboration` `Pending`, chụp phiên bản hiện tại của chương mẫu, lưu `TermsAcceptedAt`, báo Producer |
 | 4 | Producer | Đọc chương mẫu, chỉ đọc | Không thấy chương khác, không góp ý (COL-02) |
-| 5 | Producer | *Chấp nhận* / *Từ chối* (có lý do). Writer *Rút* khi còn `Pending` | `Active` / `Declined` / `Withdrawn` |
+| 5 | Producer | *Chấp nhận* (chọn hướng đọc, COL-19) / *Từ chối* (có lý do). Writer *Rút* khi còn `Pending` | `Active` / `Declined` / `Withdrawn` |
 | 6 | Hệ thống | Khi chấp nhận, trong một giao dịch | Tạo Series mới trong Studio: `OwnershipMode = CoProduced`, `SourceSeriesId`, `OriginAuthorUserId`. Sao chép arc (về `Planned`), tuyến, mục Bible dạng chữ (về Nháp, COL-17), mọi chương kèm trang, khung, dòng; mỗi chương có `ScriptVersion` v1 `Source = Import`, `InReview`, `LastSubmittedVersionId` = v1. Thêm Writer vào Studio và ê-kíp Series với vai Writer. Ghi audit (BR-18) |
 | 7 | Producer, Editor, Writer | Góp ý, sửa, gửi duyệt, Kho, Gate 1, sản xuất | Như §5.7 và V2.6. Writer chỉ thấy Series này trong Studio (BR-07). Chương ở tầng *Chờ Bible* tới khi nhân vật có tên của chương được khoá Canon (COL-17) |
 | 8 | Writer | *Gửi sang Studio* cho chương viết sau | Chương mới vào Studio thành v1 `Import`, `InReview`. Gửi lại chương đã gửi trả `409` |
@@ -967,7 +967,7 @@ Chốt 2026-12-17 (COL-Q1, COL-Q2). Writer viết sẵn trong không gian cá nh
 | COL-15 | `Pending` rút được; từ `Active` không rút |
 | COL-16 | Sửa tên, mô tả Series: Writer sửa được Series trong không gian cá nhân của mình và Series `CoProduced` có `OriginAuthorUserId` là mình. Bìa chỉ tải được ở Series `CoProduced`, vì không gian cá nhân không tải ảnh (COL-01). Series `OwnershipMode = Studio` do Producer tạo thì Writer không sửa, giữ luật cũ (trả `403`). Cài đặt chỉ của Studio (pipeline, ê-kíp, chế độ sản xuất) vẫn chỉ Producer. API trả cờ `canEditBasics` để FE ẩn, hiện |
 | COL-17 | Mục Bible nhập vào ở trạng thái Nháp. Canon chỉ khoá trong Studio theo BR-06: Artist nộp concept, Editor khác người khoá. Gate 1 chỉ đòi Canon cho mục gắn vào chương, bỏ qua vai quần chúng, nên chương mẫu nên giữ ít nhân vật có tên |
-| COL-19 | Kiên chốt 2026-12-22: ở không gian cá nhân, hộp tạo Series hỏi tên và tóm tắt; tóm tắt không bắt buộc, để trống thì lưu `null`. Thể loại để trống; định dạng, hướng đọc, kiểu hiển thị, màu dùng mặc định và Producer đặt khi Series đã sang Studio. Series `CoProduced` đổi được hướng đọc tới khi có chương qua Gate 1; Series do Studio tạo vẫn khoá khi đã có chương |
+| COL-19 | Kiên chốt 2026-12-22: ở không gian cá nhân, hộp tạo Series hỏi tên và tóm tắt; tóm tắt không bắt buộc, để trống thì lưu `null`. Thể loại để trống; định dạng, kiểu hiển thị, màu dùng mặc định và Producer đặt khi Series đã sang Studio. Hướng đọc không cần ở giai đoạn kịch bản: Producer bắt buộc chọn khi *Chấp nhận* hợp tác để vẽ, không lấy từ nguyên tác. Series `CoProduced` đổi được hướng đọc tới khi có chương qua Gate 1; Series do Studio tạo vẫn khoá khi đã có chương |
 
 ### 15.3. Phiên bản kịch bản
 
