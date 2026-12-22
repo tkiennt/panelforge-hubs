@@ -866,6 +866,26 @@ Ghi chú đối chiếu code:
 - **Lịch** cấp Series chỉ hiện cho vai khác Producer; Producer dùng Lịch cấp Studio. Giữ nguyên.
 - **Danh sách chương** không phải mục sidebar riêng; nằm trong Tổng quan Series. Chọn chương thì vào cấp 4.
 
+**Màn đầu tiên sau đăng nhập** (chốt 2026-12-22, code ở `app/memberLanding.ts`). Áp dụng luật đầu tiên khớp:
+
+| Thứ tự | Người dùng | Vào màn |
+|---|---|---|
+| 1 | Có trang đích trong link đăng nhập (`redirect`, lời mời) | Trang đó |
+| 2 | Admin; độc giả | `/admin`; `/catalog` |
+| 3 | Writer ở ít nhất một nơi, kể cả chỉ có không gian viết riêng | Dashboard riêng của Writer `/writer` |
+| 4 | Thuộc đúng 1 Studio, kể cả Producer | Tổng quan Studio đó |
+| 5 | Từ 2 Studio, có vai Producer | Danh sách Studio `/workspaces` |
+| 6 | Từ 2 Studio, không có vai Producer | `/my-work` |
+| 7 | Chưa thuộc Studio nào | `/workspaces` |
+
+Người vừa là Writer vừa là Producer theo luật 3. Điểm này suy ra từ yêu cầu "sau khi writer login, sẽ vào dashboard", chờ Kiên xác nhận.
+
+**Dashboard riêng của Writer `/writer`** (Kiên chốt 2026-12-22). Writer không dùng chung `/my-work`; Artist, Letterer giữ `/my-work` như cũ. Tài khoản nhiều vai vẫn được phép: menu có thêm mục *Việc của tôi* mở `/my-work`. Người chỉ làm Writer mở link `/my-work` thì được chuyển sang `/writer`; người không phải Writer mở `/writer` thì về `/my-work`. Thứ tự trên màn:
+- **Series của tôi**: series trong không gian viết riêng, số chương, trạng thái hợp tác (§15), nút *Tạo series*.
+- **Series ở Studio**: series mà người này giữ vai Writer, kèm tên Studio, ghi rõ *Nguyên tác của bạn* hay *Studio giao*.
+- Nguyên tác và bản ở Studio có link qua lại. Mỗi nhóm hiện 4 series đầu, có ô tìm và nút xem tất cả.
+- **Việc viết cần làm tiếp**: chỉ việc của vai Writer ở mọi nơi, lọc theo trạng thái, hiện 8 việc đầu.
+
 **Ê-kíp Series thành popup:**
 - Mở từ nút trên thanh tiêu đề Series, icon Lucide `Users` kèm số thành viên trong `Badge`. Bỏ mục sidebar `crew`; route cũ chuyển hướng về Tổng quan Series và mở popup.
 - Producer thêm, bớt người từ thành viên Studio. Vai khác chỉ xem.
