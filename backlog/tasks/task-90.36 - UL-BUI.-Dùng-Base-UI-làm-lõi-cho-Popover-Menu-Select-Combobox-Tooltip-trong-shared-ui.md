@@ -3,11 +3,11 @@ id: TASK-90.36
 title: >-
   UL-BUI. Dùng Base UI làm lõi cho Popover, Menu, Select, Combobox, Tooltip
   trong shared/ui
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-23T07:20:39Z'
-updated_date: '2026-12-23T08:08:15Z'
+updated_date: '2026-12-23T08:20:51Z'
 labels:
   - v3
   - RDS
@@ -82,4 +82,12 @@ Sandbox `panelforge-agent-base-ui/panelforge-fe`, nhánh `feature/base-ui-fe` t�
 - Kiểm tra: typecheck, lint file đã sửa, ui:check, i18n:check, build xanh. Test: shared/ui, collaboration, production, language-edition, series-bible, writer/script, app = 989/990; lỗi còn lại `routePaths.routes.test.ts` (route /story thiếu cổng vai trò) có từ trước. ui:debt đỏ 45 file có sẵn, không file nào của nhánh này.
 - Bundle: tổng JS 7 363 649 → 7 539 144 B (+175 KB thô), gzip 2 072 642 → 2 133 252 (+60,6 KB). Chunk index +151 KB vì Popover nằm trong khung app.
 - Xem gallery dev sáng/tối: Menu, Popover, Tooltip, Combobox, SelectMenu đúng màu token.
+
+2026-12-23 · Đã merge vào FE `trungkien` ở d1db235e (cha c1f16c75 + 6a15820d). Trên trungkien: typecheck sạch, 274/274 test liên quan (shared/ui, language-edition, BibleDesignAssignment, NotificationBell, production, ScriptRightBiblePanel) qua. Chưa push. Sandbox `panelforge-agent-base-ui` còn giữ.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Base UI 1.10.0 là lõi của Popover, Menu, SelectMenu, Combobox, Tooltip trong shared/ui; PanelSelect và MemberSelect đã chuyển. Đã merge vào trungkien FE ở d1db235e; typecheck, ui:check, i18n:check sạch, test liên quan xanh. Còn lại: gỡ @floating-ui/react (không còn ai dùng).
+<!-- SECTION:FINAL_SUMMARY:END -->
