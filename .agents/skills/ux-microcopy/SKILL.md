@@ -124,6 +124,15 @@ Nguồn duy nhất: `panelforge-fe/scripts/copy-labels.json`, key ở `common.ac
 
 Trạng thái chuẩn (badge) ở cùng file: *Bản nháp, Chưa bắt đầu, Đang làm, Đã nộp, Đang duyệt, Cần sửa, Đã duyệt, Đã khoá Canon, Kịch bản đã khoá, Đã giao, Chưa giao, Bị chặn, Tiền kỳ, Đang sản xuất, Đã phát hành, Đã huỷ*.
 
+## 12b. Trần chữ của cả màn
+
+Từng chuỗi đúng luật vẫn chưa đủ: cả màn cũng có trần (DESIGN_RULES §9.10). Tính phần nhìn thấy khi mở màn, chỉ chữ giao diện.
+
+- Màn thường 100 chữ; bàn làm việc, trình soạn, màn duyệt 140 chữ.
+- Mỗi hàng tối đa 3 dòng chữ. Mỗi mục tối đa 1 dòng phụ.
+- Một câu không lặp quá 3 lần. Vượt trần thường do **lặp**, không do câu dài: gom hàng giống nhau thành một hàng có số đếm trước khi rút câu.
+- Đo: `npm run copy:budget -- <vai>`.
+
 ## 13. Máy kiểm chữ `copy:check`
 
 `npm run i18n:check` gọi luôn `copy:check` (`panelforge-fe/scripts/check-copy.mjs`), CI cũng chạy.

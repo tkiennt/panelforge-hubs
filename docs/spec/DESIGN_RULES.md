@@ -479,6 +479,13 @@ Apply the strict copywriting ceilings from `@skill:ux-microcopy`:
 7. **Titles & Headers:** Page and section titles are 2–4 word noun phrases ($\le 30$ chars) in sentence case; modal and drawer titles at most 6 words ($\le 40$). Never repeat context already on screen (*"trong series"*), never join two ideas with "/", never put notes in the title; counts go in a `Badge`. Table headers are 1–2 words; empty cells show "—".
 8. **One action, one label:** The same action carries the same verb label on every screen (*"Viết kịch bản"*, not *"Viết"* here and *"Làm tiếp"* there). The primary action is a button, never an underlined text link. Labels come from the label book (`panelforge-fe/scripts/copy-labels.json`, skill §12).
 9. **Machine check:** `npm run i18n:check` runs `copy:check` (`panelforge-fe/scripts/check-copy.mjs`). Hard rules (`{{x}}`, internal codes, filler, *"thành công"*, vague errors) block new strings; existing ones sit in `copy-baseline.json` until plan 21 fixes them. Length and style rules warn.
+10. **Word budget per screen (chốt 2026-12-24):** đo phần nhìn thấy khi mở màn ở 1440×900, tiếng Việt, trong vùng `main`. Chỉ tính chữ giao diện (chuỗi trong `src/locales`), không tính dữ liệu người dùng nhập.
+    - Màn thường: tối đa **100 chữ**. Bàn làm việc, trình soạn và màn duyệt chương: tối đa **140 chữ**.
+    - Mỗi hàng danh sách hoặc bảng: tối đa **3 dòng chữ**.
+    - Không lặp cùng một câu quá **3 lần** trong một màn. Nhiều hàng giống nhau thì gom thành một hàng có số đếm (*"8 chương chờ bắt đầu sản xuất"*); giá trị bình thường ở mọi hàng thì ghi *"—"* hoặc bỏ cột.
+    - Mỗi mục: tối đa **1 dòng phụ**, và chỉ khi dòng đó mang dữ liệu thật.
+    - Ngoại lệ: nút ở mỗi hàng, cột trạng thái có giá trị khác nhau giữa các hàng, Trung tâm thông báo.
+    - Đo bằng `npm run copy:budget -- <vai>` ở `panelforge-fe` (cần web và API đang chạy).
 
 ---
 
