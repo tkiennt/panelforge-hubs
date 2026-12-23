@@ -887,19 +887,3 @@ Tổng số vị trí chưa trùng token: **293** trên **23** file.
 | `src/shared/views/UserProfileView.css` | 15 | `rgb(0 0 0 / 55%)`, `rgb(255 255 255 / 35%)`, `#000`, `rgb(28 25 23 / 72%)` |
 | `src/shared/views/workspaceShelf.css` | 81 | `rgba(231, 229, 228, 0.8)`, `rgba(28, 25, 23, 0.05)`, `rgba(28, 25, 23, 0.18)`, `#e7e1d5` |
 | `src/styles/modules/auth.css` | 13 | `#44403c`, `#b91c1c`, `rgba(41, 37, 36, 0.18)`, `rgba(0, 0, 0, 0.03)` |
-| `src/styles/modules/lucian/lucian-011.css` | 6 | `rgba(234, 88, 12, 0.5)`, `rgba(255, 255, 255, 0.4)`, `#475569`, `rgba(0, 0, 0, 0.35)` |
-| `src/styles/modules/lucian/lucian-036.css` | 3 | `#ef4444`, `rgba(0, 0, 0, 0.05)`, `#f0ede6` |
-| `src/styles/modules/lucian/lucian-040.css` | 8 | `rgba(28, 25, 23, 0.25)`, `rgba(255, 255, 255, 0.08)`, `rgba(249, 115, 22, 0.35)`, `rgba(252, 251, 248, 0.12)` |
-| `src/styles/modules/lucian/lucian-070.css` | 19 | `rgba(0, 0, 0, 0.05)`, `rgba(0, 0, 0, 0.1)`, `rgba(0, 0, 0, 0.06)`, `rgba(16, 185, 129, 0.32)` |
-| `src/styles/modules/lucian/lucian-072.css` | 1 | `rgba(0, 0, 0, 0.05)` |
-| `src/styles/modules/lucian/lucian-074.css` | 4 | `rgba(28, 25, 23, 0.05)`, `rgba(28, 25, 23, 0.16)`, `rgba(249, 115, 22, 0.08)`, `rgba(28, 25, 23, 0.08)` |
-| `src/styles/modules/lucian/lucian-088.css` | 5 | `rgba(28, 25, 23, 0.08)`, `#ebe7de`, `#e5e0d5`, `#c9c2b3` |
-| `src/styles/modules/lucian/lucian-091.css` | 12 | `rgba(28, 25, 23, 0.08)`, `#fcd34d`, `#78350f`, `#a7f3d0` |
-| `src/styles/modules/lucian/lucian-104.css` | 5 | `rgba(28, 25, 23, 0.15)`, `rgba(28, 25, 23, 0.05)`, `rgba(249, 115, 22, 0.18)`, `rgba(249, 115, 22, 0.4)` |
-| `src/styles/modules/lucian/lucian-117.css` | 4 | `rgba(28, 25, 23, 0.05)`, `#f5f2ea`, `rgba(28, 25, 23, 0.1)`, `rgba(0, 0, 0, 0.2)` |
-| `src/styles/modules/lucian/lucian-122.css` | 12 | `rgba(28, 25, 23, 0.04)`, `rgba(255, 255, 255, 0.9)`, `rgba(28, 25, 23, 0.18)`, `rgba(28, 25, 23, 0.08)` |
-| `src/styles/modules/lucian/lucian-250.css` | 8 | `rgba(28, 25, 23, 0.3)`, `#dc2626`, `#16a34a`, `rgba(255, 255, 255, 0.2)` |
-| `src/styles/modules/lucian/lucian-269.css` | 14 | `rgba(28, 25, 23, 0.6)`, `rgba(28, 25, 23, 0.35)`, `rgba(28, 25, 23, 0.05)`, `#fee2e2` |
-| `src/styles/modules/lucian/lucian-285.css` | 38 | `#faf8f4`, `#f3f1eb`, `#e7e7e7`, `#d4d4d4` |
-| `src/styles/modules/lucian/lucian-430-chapter-switcher.css` | 1 | `rgb(28 27 27 / 22%)` |
-| `src/styles/modules/lucian/lucian-439.css` | 2 | `rgb(255 255 255 / 0.75)`, `rgb(255 255 255 / 0.07)` |

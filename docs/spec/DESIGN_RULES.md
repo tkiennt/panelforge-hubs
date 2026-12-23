@@ -82,7 +82,7 @@ The admin area uses its own `--color-admin-*` tokens so production-role screens 
 
 ### 1.7. Token Layers
 
-`--studio-*` is the single source of truth for shared UI. Tailwind `@theme` entries and Lucian `--ux-*` tokens may only alias a `--studio-*` token; they must not introduce independent colors, radii, shadows, stacking values, or durations. Role-scoped tokens such as `--color-admin-*` remain limited to their documented role boundary.
+`--studio-*` is the single source of truth for shared UI. Tailwind `@theme` entries may only alias a `--studio-*` token; they must not introduce independent colors, radii, shadows, stacking values, or durations. Role-scoped tokens such as `--color-admin-*` remain limited to their documented role boundary.
 
 | Category | Shared component tokens |
 | :--- | :--- |
@@ -98,7 +98,7 @@ The admin area uses its own `--color-admin-*` tokens so production-role screens 
 | Stack | `--studio-z-sticky: 30`, `--studio-z-dropdown: 40`, `--studio-z-drawer: 50`, `--studio-z-modal: 60`, `--studio-z-toast: 70`, `--studio-z-tooltip: 80` |
 | Motion | `--studio-motion-fast: 100ms`, `--studio-motion-base: 150ms`, `--studio-motion-overlay: 200ms`, `--studio-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1)` |
 
-Lucian ports map by meaning: `--ux-page` to `--studio-surface-0`; `--ux-surface`, `--ux-surface-2`, and `--ux-surface-3` to the matching studio surface; `--ux-ink`, `--ux-ink-2`, and `--ux-ink-3` to ink, muted, and subtle; `--ux-line` and `--ux-line-2` to line and line-strong; each `--ux-accent*` to its matching studio accent; `--ux-mint`, `--ux-warn`, `--ux-danger`, and `--ux-info` to success, warning, danger, and info; `--ux-shadow` and `--ux-shadow-strong` to shadow 1 and 3; and `--ux-ease` and `--ux-spring` to the standard ease. Legacy `--ux-glass`, `--ux-glass-line`, and `--ux-grad` alias surface 2, line, and accent respectively until Lucian consumers stop using them. Lucian tokens do not own a separate `prefers-color-scheme` branch; they inherit the active studio theme. Alias declarations belong in the token layer only.
+**Không port lại Lucian UX/UI** (gỡ toàn bộ 2026-12-23, plan 35 / TASK-96): không thêm CSS `lucian-*`, class `u###-*` hay token `--ux-*`; `npm run ui:check` chặn cả ba (luật `lucian`). Thiếu mẫu nào thì thêm biến thể vào primitive `src/shared/ui/`.
 
 ## 2. TYPOGRAPHY & ICONOGRAPHY HIERARCHY
 
@@ -158,12 +158,12 @@ Applies to `ScriptEditorView`, `ArtistDeskView`, `LetteringWorkspace`, and `Revi
 - **Left Pane (Structure Tree / Scene List / Tool Palette):** `w-64` or `w-72` `shrink-0 border-r border-stone-200 bg-white flex flex-col overflow-y-auto`.
 - **Center Pane (Main Canvas / Script Editor / Diff Viewport):** `flex-1 relative overflow-auto flex flex-col`. Floating canvas toolbars (Zoom, Pan, Mode Switcher) must use `bg-white border border-stone-200 shadow-sm rounded-lg px-3 py-1.5` (nền đặc, không kính mờ: §10 Q3).
 - **Right Pane (Inspector / Properties / Bible Reference / Consistency Findings / Change Requests):** `w-80` or `w-96` `shrink-0 border-l border-stone-200 bg-white flex flex-col overflow-y-auto`.
-- **Artist desk (chốt 2026-12-04, cập nhật Q45 2026-12-06):** tối đa ba vùng: thanh công cụ trái (ngăn Trang/Kịch bản… đóng mặc định), trang ở giữa, một cột phải `w-72` "Khung". Cột phải là inspector của khung đang chọn: lưới ô khung (4 cột) → chi tiết khung chọn (xem/tải/gỡ) → Phiên bản ảnh (dạng filmstrip v1·v2·v3, một nút "Dùng lại bản này" cho bản đang chọn, theo Lucian UX/UI #176) → Kiểm tra thiết kế (Vision). **Đã gỡ hoàn toàn khối `AI cho panel` / sinh ảnh AI khỏi Artist (Q45).** Không thêm cột hay thanh xếp chồng dưới trang cho công cụ theo khung; Vision không có ô trống "chưa có cảnh báo". Dải trang dưới ẩn khi ngăn Trang bên trái đang mở (không lặp điều hướng trang).
+- **Artist desk (chốt 2026-12-04, cập nhật Q45 2026-12-06):** tối đa ba vùng: thanh công cụ trái (ngăn Trang/Kịch bản… đóng mặc định), trang ở giữa, một cột phải `w-72` "Khung". Cột phải là inspector của khung đang chọn: lưới ô khung (4 cột) → chi tiết khung chọn (xem/tải/gỡ) → Phiên bản ảnh (dạng filmstrip v1·v2·v3, một nút "Dùng lại bản này" cho bản đang chọn) → Kiểm tra thiết kế (Vision). **Đã gỡ hoàn toàn khối `AI cho panel` / sinh ảnh AI khỏi Artist (Q45).** Không thêm cột hay thanh xếp chồng dưới trang cho công cụ theo khung; Vision không có ô trống "chưa có cảnh báo". Dải trang dưới ẩn khi ngăn Trang bên trái đang mở (không lặp điều hướng trang).
 - **Editor AI Studio & Bible AI Image (chốt Q45 2026-12-06, Plan 19):** Tab `ai-studio` bên trong `EditorChapterProductionView` (bật `canvasAutoCollapse` thu gọn `ChapterRail` ở độ rộng `1024–1599px`), chỉ hiện khi **Series được Producer bật AI (`series.aiImageLevel !== 'Off'`)**. AI chỉ xuất **ảnh thuần** (không chữ, không bong bóng thoại/SFX). Bố cục 3 cột chuẩn §3.4:
   - Cột trái (`w-72`): danh sách Trang/Panel kèm trạng thái sinh ảnh, Kịch bản panel (chỉ đọc từ `ScriptLines`), và mẫu nhân vật Series Bible hiệu lực (`PanelModelSheetBlock`).
   - Vùng giữa (`flex-1`): ảnh thuần AI đã chọn (`AuthenticatedImage`), thanh chuyển chế độ đối chiếu (Xem đơn / So với mẫu Bible / So sánh phiên bản qua `AiVersionGraphModal`), filmstrip lịch sử draft, kiểm tra Vision Consistency.
   - Cột phải (`w-80`/`w-96`, dùng `Card tone="ai"`): ngữ cảnh Script + tham chiếu Bible truyền vào AI, ô chỉnh Prompt + ràng buộc khóa (giữ quy tắc ảnh thuần), nút `Sinh ảnh` (`Button variant="ai"` + `Sparkles`), ô yêu cầu sửa nhanh / `Regenerate`, provenance (`provider`, `model`, `seed`, `promptHash`), nút Chọn ảnh chính / Gửi Producer duyệt (`Button variant="primary"`).
-  - **Luồng chương ảnh AI (Plan 19 §6.6, 2026-12-06):** màn `/series/:id/ai-images` của Editor và Producer mở đầu bằng dải 4 bước `AiChapterSteps` (Lucian #444: Chốt ảnh → Lớp chữ → Nộp chương → Producer duyệt) với nút của bước hiện tại bên phải và một dòng gợi ý; không dùng khung `Alert` dài để giải thích luồng. Dải ảnh nháp dùng chip `v1, v2…` (Lucian #176) như bàn vẽ Artist. Mục đang chọn dùng `bg-studio-accent-soft`; tím chỉ cho nút/biểu tượng AI. Hạn mức & chi phí AI chỉ ở Cài đặt Series.
+  - **Luồng chương ảnh AI (Plan 19 §6.6, 2026-12-06):** màn `/series/:id/ai-images` của Editor và Producer mở đầu bằng dải 4 bước (Chốt ảnh → Lớp chữ → Nộp chương → Producer duyệt) với nút của bước hiện tại bên phải và một dòng gợi ý; không dùng khung `Alert` dài để giải thích luồng. Dải ảnh nháp dùng chip `v1, v2…` như bàn vẽ Artist. Mục đang chọn dùng `bg-studio-accent-soft`; tím chỉ cho nút/biểu tượng AI. Hạn mức & chi phí AI chỉ ở Cài đặt Series.
   - Trong **Series Bible** (`EditorSeriesBibleView` / `BibleEntryReviewPanel`): khi Series bật AI, Editor có thêm khối sinh ảnh Model Sheet bằng AI dựa trên mô tả tạo hình của Editor (`Button variant="ai"` + `Sparkles`). Dùng 100% primitives `src/shared/ui/` và token `studio-tokens.css`.
 
 ---
@@ -337,9 +337,9 @@ All shared primitives below live in `src/shared/ui/`, consume only the token con
 | Trạng thái | `Badge` (`tone` như §1.5, icon tuỳ chọn), `StatusBadge` (`kind` + `status`, đọc `statusTone.ts`) | 11 hàm/bảng màu trạng thái riêng | Một trạng thái nghiệp vụ có đúng một màu và một nhãn trên toàn hệ thống |
 | Nhập liệu | `Field` (nhãn, gợi ý, lỗi, `aria-describedby`), `Input`, `Textarea`, `Select`, `SearchInput` | input/select tự style | Lỗi hiển thị bằng chữ + màu rose |
 | Điều hướng trong trang | `Tabs` (`role="tablist"`, phím mũi tên, `aria-selected`) | 11 bộ tab tự viết | |
-| Trống & đang tải | `EmptyState` (§4), `Skeleton` | `border-dashed` rời, `animate-pulse` rời; `lucian/EmptyFolderState` | |
+| Trống & đang tải | `EmptyState` (§4), `Skeleton` | `border-dashed` rời, `animate-pulse` rời | |
 | Dữ liệu | `ProgressBar` (chặn chia cho 0, §3.3), `Metric` (nhãn + số `font-mono`), `Avatar` (ảnh hoặc chữ cái đầu), `CountChip` (kraft, §4.8) | thanh tiến độ, thẻ KPI, avatar tự dựng | |
-| Overlay | `Modal`, `Drawer`, `ConfirmDialog`, `Alert`, `Toast` (đã có) | `lucian/LucianConfirmModal`, `lucian/TypeToConfirmModal`, `lucian/LucianInlineAlert`, `fixed inset-0` tự dựng | |
+| Overlay | `Modal`, `Drawer`, `ConfirmDialog`, `Alert`, `Toast` (đã có) | `fixed inset-0` tự dựng | |
 
 **Cụm tính năng dùng chung** (`src/shared/features/`): màn chọn chương của Writer/Artist/Letterer gộp thành `chapter-selection/` nhận cấu hình theo vai trò (nhãn CTA §5.1, cột trạng thái, đích điều hướng); ba file trong `src/roles/*` chỉ còn khai báo cấu hình.
 
@@ -348,7 +348,7 @@ All shared primitives below live in `src/shared/ui/`, consume only the token con
 2. `className` truyền vào primitive chỉ dùng cho bố cục (margin, width, grid), không đổi màu/viền/cỡ chữ.
 3. Trạng thái nghiệp vụ mới (enum BE mới) phải được thêm vào `statusTone.ts` cùng lượt với khoá i18n vi/en.
 4. Mỗi primitive có test trong `src/shared/ui/ui.test.tsx` và một dòng trong `src/shared/README.md`.
-5. Thư mục `src/shared/components/ui/` bị xoá; `src/shared/components/lucian/` chỉ giữ thành phần chưa có bản tương đương (minimap, ruler, layer order…).
+5. Thư mục `src/shared/components/ui/` bị xoá; `src/shared/components/lucian/` đã xoá hết (TASK-96, 2026-12-23).
 
 ### 4.10. Lưới bìa & bìa screentone (màn chọn studio / series)
 

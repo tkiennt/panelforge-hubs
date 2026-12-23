@@ -65,7 +65,7 @@ flowchart TD
 1. **Tập hợp Primitives Chuẩn tại `src/shared/ui/`:**
    - Mọi trang màn hình, view nghiệp vụ hoặc modal trong Frontend **BẮT BUỘC** sử dụng các component dùng chung tại `src/shared/ui/`:
      - `PageHeader`, `SectionHeader`: Header tiêu chuẩn màn hình và khối nghiệp vụ (điểm nhấn "Mực Cam & Giấy Kraft").
-     - `Card`, `CardHeader`, `CardBody`: Thẻ hiển thị dữ liệu chuẩn theo thiết kế Stitch & Lucian.
+     - `Card`, `CardHeader`, `CardBody`: Thẻ hiển thị dữ liệu chuẩn theo `DESIGN_RULES.md` §4.8.
      - `SidebarItem`: Mục menu thanh điều hướng có hỗ trợ tooltip, badge, trạng thái read-only.
      - `Button`, `Badge`, `Tone`: Các nút bấm, nhãn trạng thái có tone màu chuẩn (`brand`, `neutral`, `success`, `warning`, `danger`, `info`).
 2. **Quy tắc Tái sử dụng (Reuse over Rewrite):**

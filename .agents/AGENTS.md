@@ -3,7 +3,7 @@
 > **Dự án:** PanelForge Manga Production Platform (`SEP490_FA26SE251`)  
 > **Kiến trúc hệ thống:** Multi-Repo gồm:  
 > - Backend: .NET 9 Clean Architecture + CQRS MediatR + EF Core + PostgreSQL 16 + PanelForge.AI  
-> - Web Frontend: React 19 + TypeScript + Tailwind CSS + Lucian UX/UI + TanStack Query  
+> - Web Frontend: React 19 + TypeScript + Tailwind CSS + Base UI (headless) + TanStack Query  
 > - Mobile App: Flutter 3.44 + Dart 3.12 + Riverpod + GoRouter + Dio  
 > **Quy chuẩn áp dụng:** Conventional Commits v1.0.0, Zero-Trust RBAC, Content-Addressed Storage (CAS SHA-256).
 
@@ -19,7 +19,7 @@ flowchart TD
     
     subgraph MultiAgents ["Đội ngũ Multi-Agents chuyên môn"]
         BE["backend-expert<br/>(.NET 9 Clean Architecture & CQRS)"]
-        FE["frontend-expert<br/>(React 19 & Lucian UX/UI)"]
+        FE["frontend-expert<br/>(React 19 & shared/ui)"]
         ME["mobile-expert<br/>(Flutter & Riverpod Mobile)"]
         DB["db-architect<br/>(PostgreSQL & EF Core Migrations)"]
         QA["qa-tester<br/>(xUnit, Vitest & Regression Testing)"]
@@ -50,7 +50,7 @@ flowchart TD
 | Tên Sub-Agent | Phạm vi thư mục | Trọng tâm công nghệ | Tiêu chuẩn chất lượng / Lệnh kiểm tra (Pre-commit & Test) |
 |---|---|---|---|
 | **`backend-expert`** | `PanelForge_FA26SE251/src/PanelForge.*` | C# 13, .NET 9, Clean Architecture, MediatR CQRS, Domain Rules, CAS SHA-256 | `dotnet build PanelForge_FA26SE251/PanelForge.slnx`<br/>*(Test khi yêu cầu)*: `powershell -File panelforge-hub/.agents/scripts/run_module_tests.ps1 -Module <name> -Target backend` |
-| **`frontend-expert`** | `panelforge-fe/src/*` | React 19, TypeScript, Vite, Tailwind CSS, Lucian UX/UI, Fabric/Canvas, Zustand, `panelforge-hub/docs/spec/DESIGN_RULES.md` | `cd panelforge-fe && npm run typecheck`<br/>`cd panelforge-fe && npm run i18n:check`<br/>*(Test khi yêu cầu)*: `powershell -File panelforge-hub/.agents/scripts/run_module_tests.ps1 -Module <name> -Target frontend` |
+| **`frontend-expert`** | `panelforge-fe/src/*` | React 19, TypeScript, Vite, Tailwind CSS, Base UI (headless cho Popover/Menu/Select/Combobox/Tooltip, bọc trong `src/shared/ui/`), Fabric/Canvas, Zustand, `panelforge-hub/docs/spec/DESIGN_RULES.md` | `cd panelforge-fe && npm run typecheck`<br/>`cd panelforge-fe && npm run i18n:check`<br/>*(Test khi yêu cầu)*: `powershell -File panelforge-hub/.agents/scripts/run_module_tests.ps1 -Module <name> -Target frontend` |
 | **`mobile-expert`** | `panelforge-mobile/lib/*` | Flutter 3.44, Dart 3.12, Riverpod, GoRouter, Dio, CachedNetworkImage, Mobile Reader & Review Canvas, `lib/theme/app_theme.dart` | `cd panelforge-mobile && flutter analyze`<br/>*(Test khi yêu cầu)*: `powershell -File panelforge-hub/.agents/scripts/run_module_tests.ps1 -Module <name> -Target mobile` |
 | **`db-architect`** | `db/*`, `PanelForge_FA26SE251/src/PanelForge.Infrastructure/Persistence/Migrations/*` | PostgreSQL 16, EF Core Migrations, snake_case mapping, Data Safety | `dotnet ef migrations add`<br/>`powershell -File db/check_db_sync.ps1` |
 | **`qa-tester`** | `PanelForge_FA26SE251/test/*`, `panelforge-fe/src/**/*.test.*`, `panelforge-mobile/test/*` | xUnit, Moq, FluentAssertions, Vitest, Edge cases, Role gate assertions | Viết/cập nhật test theo module; CHỈ chạy test module đang sửa + module liên quan theo `MODULE_TEST_EXECUTION_MATRIX.md`; CẤM chạy full test hệ thống |
