@@ -2,7 +2,7 @@
 
 > **Nguồn:** Master Spec V2.6 BR-07, BR-22, BR-32, BR-33, D11–D13, Q43, Q44, Q50, Q51, Q56, Q57; core-flows §7, lệch L12, L16.
 > **Liên quan:** [10](10_PLATFORM_OPS_PLAN.md) (`OPS`, hạn mức, System Health), [24](24_AI_PROVIDER_CONFIG_PLAN.md) (`AIP`, tuyến AI), [22](22_UI_SLOP_AUDIT_PLAN.md)/[23](23_UI_BADGE_DIET_PLAN.md) (kiểm tra giao diện, badge).
-> **Giao diện:** `docs/spec/DESIGN_RULES.md` (§1.6 token Admin, §4, §10 bảng ghi đè). Biểu đồ theo skill **Hallmark** `references/data-viz.md` (§4 dưới đây). Phần tử tương tác lấy từ **Lucian UX/UI** (`.agents/skills/lucian-uxui`) khi `src/shared/ui` chưa có. Chuỗi song ngữ vi/en (`locales/*/admin.json`).
+> **Giao diện:** `docs/spec/DESIGN_RULES.md` (§1.6 token Admin, §4, §10 bảng ghi đè). Biểu đồ theo skill **Hallmark** `references/data-viz.md` (§4 dưới đây). Phần tử tương tác dùng primitive `src/shared/ui` (Lucian UX/UI đã gỡ 2026-12-23, plan 35; không port thêm). Chuỗi song ngữ vi/en (`locales/*/admin.json`).
 >
 > **Minh hoạ:** [26_ADMIN_CONSOLE_MOCKUP.html](26_ADMIN_CONSOLE_MOCKUP.html) (HTML tĩnh, dữ liệu giả).
 >
@@ -83,6 +83,8 @@ Ghi đè giữ nguyên: header cột bảng chữ hoa và eyebrow của `PageHea
 | Token chữ / ký tự dịch theo ngày | Hai đường nhỏ, mỗi cái một trục | `StatLineChart` ×2 |
 
 ## 5. Lucian UX/UI
+
+> **Hết hiệu lực 2026-12-23:** Lucian đã gỡ toàn bộ (plan 35 / TASK-96). Các component dưới đây đã viết lại trên `shared/ui` (`DashboardEmptyState` → `EmptyState`, `Odometer` hiện số tĩnh); bảng giữ làm lịch sử, không port thêm.
 
 `src/shared/ui/dashboard` đã có phần tử Lucian: #163 `BulletBar`, #426 `Odometer`, #439 khung xương, #090 `DashboardErrorState`, #440 `DashboardEmptyState`, #047/#416 `SegTabs`. Dùng lại. Port mới (ADM-08), giữ dòng license đầu file. Không dùng #098 (đường xu hướng) vì dashboard bỏ phần 8 tuần (§11):
 

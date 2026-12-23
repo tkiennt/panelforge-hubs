@@ -147,7 +147,7 @@ series-bible/
 - [ ] **Detail** → sheet bên phải, 3 tab (Hồ sơ / Biến thể / Phiên bản concept & góp ý); bỏ History modal riêng. *(Cần user chốt: sheet hay giữ full-screen — đề xuất sheet.)*
 - [ ] `AddRevisionModal` → 4 modal: `EditContent`, `NewVariant` (báo trùng nhãn khi nhập), `SubmitConcept`, `Supersede`.
 - [ ] `Rework`: 2 cột (ảnh concept bị trả | ô nhận xét bắt buộc).
-- [ ] Xác nhận nộp/khoá: `LucianConfirmModal`, copy cụ thể ("Xác nhận concept v3 và khoá Canon cho biến thể Trưởng thành?").
+- [ ] Xác nhận nộp/khoá: `ConfirmDialog`, copy cụ thể ("Xác nhận concept v3 và khoá Canon cho biến thể Trưởng thành?").
 - [ ] `AddEntityModal` → `BibleDialog size="lg"`.
 
 #### BIB-07 · i18n & văn phong — FE · ❌ · cũ bước 6
