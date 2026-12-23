@@ -70,8 +70,8 @@ Người dùng gõ Telex/VNI qua IME: `Enter` xác nhận chữ đang ghép bị
 - **Xong khi:** số file overlay tự dựng (§2) = 0.
 
 #### MWG-05 · Dropdown/menu/popover dùng Popover API — FE · ❌ · P1
-- [ ] [FE] Thay listener "click outside" bằng `popover="auto"` + `popovertarget`/`showPopover()`: `app/AppShellSidebar.tsx:174`, `roles/artist/components/ArtistAuxiliaryRadialMenu.tsx:103`, `writesolo/WriteSoloElementMenu.tsx:108`, `flow/BibleRefFloatingMenu.tsx:243`, `script/ScriptStudioRail.tsx:72`, `lucian/NotificationBellDropdown.tsx:131`, `collaboration/NotificationBell.tsx:131`, `views/StudioOverviewView.tsx:610`.
-- [ ] [FE] Định vị: CSS anchor positioning + `position-try-fallbacks` khi `@supports (anchor-name: --a)`; fallback tính toạ độ đơn giản (≤ 20 dòng). Quyết định gỡ `@floating-ui/react` (đang không dùng) trong cùng task.
+- [ ] [FE] Thay listener "click outside" bằng `popover="auto"` + `popovertarget`/`showPopover()`: `app/AppShellSidebar.tsx`, `flow/BibleRefFloatingMenu.tsx`, `collaboration/NotificationBell.tsx`, `views/StudioOverviewView.tsx` (`ArtistAuxiliaryRadialMenu`, `WriteSoloElementMenu`, `ScriptStudioRail`, `lucian/NotificationBellDropdown` đã bị xoá).
+- [ ] [FE] Định vị: CSS anchor positioning + `position-try-fallbacks` khi `@supports (anchor-name: --a)`; fallback tính toạ độ đơn giản (≤ 20 dòng). `@floating-ui/react` đã gỡ (TASK-96.7, 2026-12-23).
 - [ ] [FE] Menu có điều hướng mũi tên, `role="menu"` chỉ khi đúng là menu lệnh (`menu`, `app-menus`).
 - **Xong khi:** listener click outside = 0; `@floating-ui/react` đã gỡ hoặc có chỗ dùng ghi rõ lý do.
 
