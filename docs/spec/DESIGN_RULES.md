@@ -271,6 +271,19 @@ All shared primitives below live in `src/shared/ui/`, consume only the token con
 
 **Ý tưởng màu:** giữ thân thẻ trắng; đưa điểm nhấn vào *đầu* mỗi khối bằng họ màu cùng nhiệt độ với cam `#F97316` — kem giấy, giấy kraft, nâu sienna — thay vì thêm màu mới. Cam đặc chỉ xuất hiện ở các nét mảnh (thanh mực) và CTA.
 
+#### 4.8.0. Không dùng thẻ (chốt 2026-12-23, thay mọi quy tắc thẻ cũ)
+
+Nội dung nằm thẳng trên nền trang. Các mục tách nhau bằng **tiêu đề, đường kẻ 1px và khoảng trắng**, không bằng khung.
+
+- `Panel`, `Card`, `CardHeader`, `KpiCard`, `StatCard`, `SummaryBand`: không viền bao, không nền, không bo góc, không bóng, không đệm ngang. Mép trái của nội dung thẳng hàng với tiêu đề mục.
+- Mục thường: tiêu đề `text-lg font-bold`, đường kẻ `border-studio-line` bên dưới.
+- Mục việc chính (`emphasis='attention'`, tối đa 1 mỗi màn): tiêu đề `text-studio-accent-text`, đường kẻ 2px `studio-accent-dark`.
+- Mục tham chiếu (`emphasis='quiet'`): tiêu đề `text-sm font-semibold text-studio-ink-muted`.
+- Hàng chỉ số: các ô tách nhau bằng vạch dọc `border-l border-studio-line`; tông chỉ đổi màu ô icon.
+- Danh sách việc (`NeedsYouPanel`): hàng có đường kẻ, chia hai cột từ `lg`. Không xếp lưới ô bo góc, không vạch màu dày ở mép trái.
+- Vẫn có khung: hộp thoại, ngăn kéo, menu nổi, ô nhập, nút, bìa truyện, thẻ kanban kéo được, thông báo `Alert`.
+- Còn các chỗ màn hình tự viết khung (`rounded-xl border bg-…`): chuyển dần sang primitive ở trên, không viết thêm chỗ mới.
+
 #### 4.8.1. Bảng màu nhấn (token mới trong `studio-tokens.css`, alias Tailwind trong `@theme`)
 
 | Token | Light | Dark | Tailwind | Dùng cho | Tương phản |
