@@ -15,10 +15,10 @@
 - Có ba lớp token chồng nhau:
   - `--color-*` trong `@theme`, gồm 130 khai báo và nhiều họ cũ gần như không dùng;
   - `--studio-*` trong `styles/tokens/studio-tokens.css`, kèm ~166 dòng vá palette Tailwind cho dark mode;
-  - `--ux-*` alias sang `--studio-*`.
+  - `--ux-*` alias sang `--studio-*` (đã xoá 2026-12-23, TASK-96).
 - Admin có token riêng `--color-admin-*` và bộ primitive riêng (`AdminUi.tsx`, 406 dòng).
 - Sidebar có 4 theme `--sb-*`.
-- 36 file CSS module Lucian (~5.400 dòng), class kiểu `u###-*`.
+- 36 file CSS module Lucian (~5.400 dòng), class kiểu `u###-*` (đã gỡ hết 2026-12-23, plan 35 / TASK-96).
 
 **Mã ghi cứng (đếm thô, file không phải test)**
 
@@ -113,7 +113,7 @@ Token gốc                               → bảng màu, font, thang cỡ củ
 ### 2A.3. Primitive kiểu adapter
 
 - Màn **chỉ** gọi primitive bằng props ngữ nghĩa, ví dụ `<Button variant="primary" size="md">`, `<Badge tone="warn">`. Màn không truyền class màu.
-- Ruột primitive được phép đổi: tự viết, hoặc bọc một thư viện headless (Radix, React Aria) cho Menu, Popover, Tooltip, Select. Đổi ruột không đổi props, nên màn không biết.
+- Ruột primitive được phép đổi: tự viết, hoặc bọc thư viện headless Base UI (`@base-ui/react`, Kiên chốt 2026-12-23, xem `UI_LIBRARY_REVIEW.md`) cho Menu, Popover, Tooltip, Select, Combobox. Đổi ruột không đổi props, nên màn không biết.
 - Mỗi primitive có: kiểu props cố định, trang gallery, test hành vi, ảnh chụp trong test so ảnh.
 - `className` chỉ dùng cho layout (khoảng cách, lưới). Lint cấm truyền class màu vào primitive.
 
@@ -149,7 +149,7 @@ Làm được ngay, không cần chờ bản sắc trên Figma. Mọi task ở �
 | ID | Backlog | Việc |
 |---|---|---|
 | RDS-S1 | TASK-90.25 | Tách giá trị `--studio-*` sáng/tối ra `styles/themes/v2.css`, test hợp đồng cho mọi bộ, contrast.test chạy trên mọi bộ, công tắc dev `?kit=` (§2A.2). Bản thử: `SEP490/_handoff/rds-s1-kit-v2.patch` |
-| RDS-S2 | TASK-90.26 | Menu, Popover, Tooltip trong `shared/ui`, chưa thay vào màn. Chờ Kiên chốt thư viện: `@floating-ui/react` có sẵn trong FE (chưa dùng) hay thêm Radix |
+| RDS-S2 | TASK-90.26 | Menu, Popover, Tooltip trong `shared/ui`, chưa thay vào màn. Thư viện: Base UI (Kiên chốt 2026-12-23, UL-1). `Popover` của LUC-2 (TASK-96.3) giữ API, thay ruột sang Base UI sau LUC-4 |
 | RDS-S3 | TASK-90.27 | `ui:debt`: đếm nợ UI theo file và loại, baseline chỉ được giảm, chạy trong CI |
 | RDS-S4 | TASK-90.28 | Kiểm kê class thô theo tần suất, bản nháp `RDS_TOKEN_MAP.md` với cột token đích để trống |
 | RDS-S5 | TASK-90.29 | Trang gallery chỉ có ở dev và ảnh mốc Playwright của bộ v2 |
@@ -193,7 +193,7 @@ Làm được ngay, không cần chờ bản sắc trên Figma. Mọi task ở �
 |---|---|
 | RDS-00 | Dọn trước: bỏ deps `konva`/`react-konva` và chunk `vendor-konva`; bỏ CSS chết (`.badge-status-*`, họ token cũ không dùng). Làm được ngay ở v2.x |
 | RDS-04 | Lớp token ba tầng theo §2A.1: `styles/themes/v2.css` (ánh xạ token cũ), `styles/themes/v3-light.css`, `v3-dark.css`; `@theme` chỉ xuất tầng ngữ nghĩa; chuyển bộ qua `data-kit` (§2A.2) cùng công tắc dev. Tạm giữ alias từ tên cũ để app vẫn chạy trong lúc chuyển. Viết lại `contrast.test.ts` để kiểm mọi cặp chữ/nền ngữ nghĩa trên **mọi** bộ |
-| RDS-05 | Primitive kiểu adapter theo §2A.3: Button, Field, Input, Select, Textarea, Badge, Tabs, Modal, Drawer, Toast, DataTable, EmptyState, Skeleton, Avatar, Menu, Popover, Tooltip, Card/Surface, PageHeader. Chốt props trước, ruột sau. Ruột của Menu, Popover, Tooltip, Select bọc thư viện headless (Radix hoặc React Aria, RDS-Q6). Mỗi primitive có trang gallery, test hành vi và ảnh chụp trên cả bộ `v2` và `v3` |
+| RDS-05 | Primitive kiểu adapter theo §2A.3: Button, Field, Input, Select, Textarea, Badge, Tabs, Modal, Drawer, Toast, DataTable, EmptyState, Skeleton, Avatar, Menu, Popover, Tooltip, Card/Surface, PageHeader. Chốt props trước, ruột sau. Ruột của Menu, Popover, Tooltip, Select bọc thư viện headless (Base UI, RDS-Q6 đã chốt). Mỗi primitive có trang gallery, test hành vi và ảnh chụp trên cả bộ `v2` và `v3` |
 | RDS-06 | Đã kéo lên giai đoạn B0 (giữ nguyên hình) |
 | RDS-07 | Viết lại chốt chặn: `ui:check`, ESLint (cấm palette thô, cấm arbitrary value, cấm phần tử thô khi đã có primitive), `badge:check`. Baseline đặt theo số lần hiện có và chỉ được giảm |
 | RDS-07a | Bảng ánh xạ `docs/spec/RDS_TOKEN_MAP.md` (§2A.4): mọi lớp palette thô, arbitrary value và phần tử thô đang dùng → token ngữ nghĩa hoặc primitive. Kiên hoặc người phụ trách UI duyệt trước khi chạy codemod |
@@ -230,7 +230,7 @@ Khi đụng các file trên 1.500 dòng, tách thành component nhỏ trong cùn
 
 | ID | Việc |
 |---|---|
-| RDS-21 | Gỡ alias token cũ, bộ `v2`, 36 module CSS Lucian, CSS riêng theo màn đã thay. Baseline chốt chặn về 0, không còn `RDS-REVIEW` |
+| RDS-21 | Gỡ alias token cũ, bộ `v2`, CSS riêng theo màn đã thay. Baseline chốt chặn về 0, không còn `RDS-REVIEW`. Phần Lucian (module CSS, `--ux-*`, skill) đã xong qua TASK-96 (plan 35, 2026-12-23) |
 | RDS-22 | Thêm test so ảnh (Playwright `toHaveScreenshot`) cho 10 màn đại diện, sáng và tối, 390px và 1440px. Ảnh gốc chụp ở bộ `v2` trước RDS-08 để so từng đợt codemod; sau RDS-21 chụp lại ở `v3` |
 | RDS-22a | Diễn tập đổi bộ: dựng một bộ token thử (ví dụ tương phản cao), chỉ thêm file `styles/themes/*.css`. Đạt khi không phải sửa file màn nào và test so ảnh chỉ đổi màu, không đổi bố cục |
 | RDS-23 | Viết lại `UI_CURRENT_SCREENS_REPORT.md`, cập nhật `CODEBASE_MAP`, đóng plan 08/20/23/27 |
@@ -253,7 +253,7 @@ Khi đụng các file trên 1.500 dòng, tách thành component nhỏ trong cùn
 |---|---|---|
 | Q66 | Ai đề xuất bản sắc | Kiên vẽ bản sắc trên Figma (RDS-01) |
 | RDS-Q5 | Bản sắc có vẽ trên Figma để nối Tokens Studio và Style Dictionary không | Có. Kiên đang vẽ; nối theo §2A.5 (RDS-01a) |
-| RDS-Q6 | Ruột của Menu, Popover, Tooltip, Select | Bọc thư viện headless (Radix hoặc React Aria) |
+| RDS-Q6 | Ruột của Menu, Popover, Tooltip, Select | **Đã chốt 2026-12-23: Base UI** (`UI_LIBRARY_REVIEW.md`), thêm Combobox; dự phòng React Aria |
 
 Còn chờ:
 
