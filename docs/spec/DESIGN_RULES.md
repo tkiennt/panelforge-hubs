@@ -19,7 +19,7 @@ PanelForge uses a tactile **Manga Paper & Ink / Warm Stone** foundation paired w
 4. **AI-Generated Elements Must Be Clear**: Every AI-generated or AI-suggested asset must feature visual provenance (border accent, purple badge, or sparkles icon).
 
 ### 1.2. Surfaces & Backgrounds
-- **App Background (L0 Canvas):** `bg-studio-canvas` (`--studio-canvas`: `#EFEAE0` light / `#0F0D0B` dark). Never use `bg-studio-paper-warm` as page background.
+- **App Background (L0 Canvas):** `bg-studio-canvas` (`--studio-canvas`: `#FFFFFF` light / `#0F0D0B` dark, chốt 2026-12-23: nền trang trắng, thẻ tách bằng viền `line-card`). Never use `bg-studio-paper-warm` as page background.
 - **Muted / Sub-zone Surface (L0.5 Zone):** `bg-studio-zone` (`--studio-zone`: `#E8E2D6` light / `#171411` dark) for read-only reference blocks (`Panel emphasis='quiet'`), filter bars, side wells, and kanban track lanes.
 - **Card / Panel Surface (L1 Raised):** `bg-studio-raised` (`--studio-raised`: `#FFFFFF` light / `#221E1A` dark) with `shadow-studio-1` (`Card`, `Panel`, `DataTable`, kanban columns).
 - **Overlay Surface (L2 Overlay):** `bg-studio-overlay` (`--studio-overlay`: `#FFFFFF` light / `#2A2520` dark) with `shadow-3` for modals, drawers, popovers, dropdowns.
