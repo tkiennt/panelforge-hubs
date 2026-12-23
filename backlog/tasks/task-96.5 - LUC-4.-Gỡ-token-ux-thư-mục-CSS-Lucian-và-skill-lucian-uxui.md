@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - claude-luc-4
 created_date: '2026-12-23T05:32:34Z'
-updated_date: '2026-12-23T07:23:44Z'
+updated_date: '2026-12-23T07:57:23Z'
 labels:
   - fe
   - lucian
@@ -65,4 +65,12 @@ Không còn chỗ nào import CSS Lucian hay dùng `var(--ux-` trước khi xoá
 Kiểm tra: typecheck sạch, ui:check và i18n:check không có vi phạm mới. Test styles/themes + shared/ui + AppShell + Toast + các file đổi test id: 236/240; 3–4 ca hỏng của ArtistDeskView.test hỏng y hệt trên base fc66d880 (script-lines, ảnh nháp; không liên quan). Xem bằng mắt: gallery dev và /catalog/pricing (FAQ) sáng/tối, không còn rule `--ux-`/`.ux` trong stylesheet đã nạp. CHƯA xem sidebar, tổng quan Studio/Series, bàn sản xuất chương, chuông: cần đăng nhập, phiên này không được duyệt mật khẩu local (AC #4 còn mở).
 
 2026-12-23: đã merge vào FE `trungkien` (LUC-4 `71e1b854`). Để In Progress vì AC #4 (xem bằng mắt toàn app sáng/tối) còn mở; một phiên khác đang xem.
+
+2026-12-23 (luc-check): xem bằng mắt sau đăng nhập, sửa trên FE `feature/luc-check-fe` (sandbox panelforge-agent-luc-check, từ trungkien @71e1b854, CHƯA merge, chưa push). Commit: `e64a1152` fix(ui) Tất cả studio + Tổng quan Studio theo dark mode (CSS riêng ghim nền trắng/mực tối; đổi sang token studio-*, sidebar paper chỉ tint ở sáng, gợi ý KPI 11.2px → 12px); `5dae737b` fix(ui) TaskCard: AvatarInitials 12px trong vòng 16px bị tràn chữ, tên người làm bị bóp còn 1 ký tự (dưới 24px hiện 1 chữ, hạn xuống dòng); `6cfd4a9b` refactor(ui) bỏ 11 chỗ backdrop-blur (thanh trên ChapterReview, ProducerSharedHeader, FocusWorkspaceLayout, LandingNav, Terms, chip ảnh…) và class .glass/.glass-strong/.orb-glow không dùng; `b383b81c` SegTabs `sliding` viết lại: translate + width, motion-safe, --studio-ease-standard, bỏ cờ moved, API giữ nguyên; `3bf15307` Reader: bỏ highlight trượt có spring ở dải thể loại (chỉ trang trí, nút chọn đã có nền riêng), bỏ blur chip + 2 bóng nổi trong catalog; `c40e4c47` test(artist) ArtistDeskView 47/47.
+
+Nguyên nhân test ArtistDeskView: (1) 2 ca kịch bản cũ: từ 7a812356 bàn Artist đọc kịch bản đã khoá hoặc bản đã nộp (readMemberScriptLines), mock chương không có isScriptFrozen nên ra rỗng; sửa test. (2) 4 ca AI phụ thuộc thứ tự: useChapterLiveUpdates mở SignalR thật tới VITE_API_URL; khi API local đang chạy, 401 → /Auth/refresh 401 → clearSession() xoá `user` giữa test nên nút AI ẩn (không có API thì chỉ lỗi mạng, test qua, nên lúc hỏng lúc không); mock hook trong test. (3) ca blob sketch: bấm 'Cả trang' trước khi trang 1 được chọn thì bị bỏ qua; test chờ canvas-panel-frame-1. Không đổi logic app.
+
+Đã xem sáng + tối (ảnh ở SEP490/_scratch/luc-check/*.png): Tất cả studio, Tổng quan Studio, Bảng việc (TaskCard), Tổng quan của tôi (Needs-you), Thông báo + chuông, Tổng quan Series, Ê-kíp (modal thành viên), Sản xuất chương Producer (cột công đoạn, bảng việc), Duyệt chương, Kịch bản (danh sách chương), bàn Artist, Bảng giá Reader, gallery dev (Alert, ConfirmDialog danger, skeleton, empty/error), sidebar thu gọn + menu đổi theme. Kiểm tự động mỗi màn: không còn bóng thật (shadow-* đã phẳng ở index.css; pf-panel-head dùng box-shadow làm dải nền, không phải bóng), không còn blur ở studio, không còn chữ < 12px. Kiểm tra: typecheck, ui:check (backdropBlur 0), i18n:check sạch; test dashboard, dashboardMotion, TaskBoardColumns, StudioOverviewView, PublicCatalogView, ArtistDeskView xanh.
+
+Còn để lại (AC #4 chưa tick): chưa xem Admin (cần mật khẩu admin, phiên này không được duyệt), màn Editor (chỉ xem bằng Producer), chọn panel trong Writer script editor và dải phiên bản Artist (seed không có chương/khung phù hợp), ChapterSwitcher (không thấy trên route đã thử). Chờ Kiên chốt: ảnh nền mờ (filter blur) ở hero catalog, ranking board và banner Reader; sidebar theme 'Giấy sáng' vẫn sáng khi app tối (có vẻ chủ ý). Lỗi nhỏ ghi lại, chưa sửa: header modal Ê-kíp chữ 'Series' dính '5 thành viên'; chip lọc Trạng thái có viền ở tối, không viền ở sáng; bàn Artist bật hộp beforeunload ngay khi chưa sửa gì. Prettier báo 4 file đã lệch từ trước (ChapterReviewView, studioHome.css, catalog-banner.css, index.css), không format lại để diff gọn.
 <!-- SECTION:NOTES:END -->

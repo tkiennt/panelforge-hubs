@@ -66,6 +66,8 @@ Chốt: UL-1 Base UI · UL-2 chỉ Popover/Menu/Select/Combobox/Tooltip · UL-3 
 | UL-3 | Thời điểm | Sau LUC-4 · ngay trong LUC-2 | **Sau LUC-4,** để không đổi cùng lúc hai lớp; LUC-2 vẫn xong với Floating UI |
 | UL-4 | Cập nhật RDS-Q6 ở plan 33 thành "Base UI" | Có · Không | **Có**, khi Kiên chốt UL-1 |
 
+- 2026-12-23 · TASK-90.36 · FE `feature/base-ui-fe` (03c4a43c..6a15820d, chưa merge): `@base-ui/react` 1.10.0; `Popover` đổi ruột sang Base UI, giữ API; thêm `Menu`, `SelectMenu` (tên khác vì Field đã có `Select` gốc), `Combobox`, `Tooltip`; lớp nổi tự portal vào `<dialog>` đang mở; `PanelSelect` dùng `SelectMenu`, `MemberSelect` dùng `Combobox`. Bundle +60,6 KB gzip (chunk `index` +151 KB thô). `@floating-ui/react` không còn file nào dùng.
+
 ## 6. Nguồn
 
 - shadcn/ui changelog: [Base UI (1/2026)](https://ui.shadcn.com/docs/changelog/2026-01-base-ui), [Base UI mặc định (7/2026)](https://ui.shadcn.com/docs/changelog/2026-07-base-ui-default), [React Aria (7/2026)](https://ui.shadcn.com/docs/changelog/2026-07-react-aria)
