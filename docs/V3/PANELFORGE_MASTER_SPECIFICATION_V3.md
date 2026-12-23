@@ -891,8 +891,15 @@ Người vừa là Writer vừa là Producer theo luật 3. Điểm này suy ra 
 | Cấp | Mục trong menu | Việc làm ở đây |
 |---|---|---|
 | 1. `/writer` | Tổng quan · Thông báo · Hồ sơ | Tạo series, mở series, mở việc viết |
-| 2. Series | Tổng quan series · Series Bible · Đọc bộ truyện (không có ở series riêng) | Nơi duy nhất quản lý chương: tạo, đổi số, mở chương. Tab Kho kịch bản (series ở Studio) và Cốt truyện. Series riêng có đề nghị hợp tác, rút đề nghị, gửi chương sang Studio (§15) |
+| 2a. Series ở Studio | Tổng quan series · Series Bible · Đọc bộ truyện | Nơi duy nhất quản lý chương: tạo, đổi số, mở chương. Tab Kho kịch bản và Cốt truyện |
+| 2b. Series riêng | Tổng quan series · Cốt truyện · Series Bible | Màn quản lý series (mô tả bên dưới). Không có dải tab: mọi phần của series nằm ở menu |
 | 3. Soạn kịch bản | Như cấp 2 | Luôn quay lại Tổng quan series |
+
+**Tổng quan series riêng:** Writer tự làm nên không có *Tới lượt bạn* và số việc trên menu.
+- Danh sách chương là phần chính. Mỗi dòng có số trang kịch bản, arc, phần còn thiếu (kịch bản, tên, tóm tắt chương, arc khi series đã có arc) và thao tác tại dòng: viết, sửa tên và số chương.
+- Khi đang hợp tác (§15), dòng có thêm nút gửi chương sang Studio. Chương đã ở Studio có link mở bản ở Studio kèm số góp ý đang mở.
+- Nút chính: *Tạo chương* khi series chưa có chương; còn lại là viết chương nhỏ nhất chưa có kịch bản, đủ kịch bản thì viết tiếp chương cuối. Chương đã ở Studio không được gợi ý.
+- Cốt truyện, Series Bible, Hợp tác với Studio chỉ tóm tắt và dẫn tới chỗ làm. *Đề nghị hợp tác* chỉ hiện khi có chương đã có kịch bản và không còn đề nghị đang chờ hay hợp tác đang chạy (COL-06).
 
 Link cũ của Writer:
 
