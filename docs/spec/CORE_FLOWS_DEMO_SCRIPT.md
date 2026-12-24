@@ -1,14 +1,489 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # Kịch bản demo 5 Core Flow trước hội đồng
 
-| Mục | Nội dung |
-|---|---|
-| Dùng cho | Người vận hành trên sân khấu, buổi bảo vệ SEP490 FA26SE251 |
-| Môi trường | Bản test `:8443` (Kiên chốt 2026-12-12). Gói mua trên sân khấu: "Cơ bản" 50.000đ |
-| Đối chiếu code | BE `main` `8b3b2d87`, FE `main` `3688c58e`, ngày 2026-12-12. Đã gồm sửa L-01 (nút *Duyệt* khoá sẵn khi còn cờ Balloon Fit) và L-09 (link xem thử tối đa 72 giờ) |
-| Đi cùng | [Kế hoạch demo](CORE_FLOWS_DEMO_PLAN_HOI_DONG.md): chuẩn bị dữ liệu §2, phương án dự phòng §4, danh sách lỗi §5. Bản trực quan: [CORE_FLOWS_DEMO.html](CORE_FLOWS_DEMO.html) |
-| Thời lượng | 25 phút bản đầy đủ, 15 phút bản rút. Bước có nhãn **(rút)** thì bỏ khi chạy bản rút |
+| Mục              | Nội dung                                                                                                                                                                                    |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Dùng cho         | Người vận hành trên sân khấu, buổi bảo vệ SEP490 FA26SE251                                                                                                                         |
+| Môi trường     | Bản test `:8443` (Kiên chốt 2026-12-12). Gói mua trên sân khấu: "Cơ bản" 50.000đ                                                                                                 |
+| Đối chiếu code | BE `main` `8b3b2d87`, FE `main` `3688c58e`, ngày 2026-12-12. Đã gồm sửa L-01 (nút *Duyệt* khoá sẵn khi còn cờ Balloon Fit) và L-09 (link xem thử tối đa 72 giờ)    |
+| Đi cùng         | [Kế hoạch demo](CORE_FLOWS_DEMO_PLAN_HOI_DONG.md): chuẩn bị dữ liệu §2, phương án dự phòng §4, danh sách lỗi §5. Bản trực quan: [CORE_FLOWS_DEMO.html](CORE_FLOWS_DEMO.html) |
+| Thời lượng     | 25 phút bản đầy đủ, 15 phút bản rút. Bước có nhãn **(rút)** thì bỏ khi chạy bản rút                                                                                 |
 
 Tài liệu này chỉ ghi những gì code đang làm được. Mỗi bước có bốn phần:
+
 - **Bấm**: vai nào, ở màn nào, bấm gì.
 - **Nói**: câu gợi ý cho người trình bày. Nói theo ý, không cần thuộc lòng.
 - **Thấy**: kết quả hội đồng nhìn thấy trên màn hình.
@@ -29,19 +504,19 @@ Mật khẩu không ghi ở đây. Email `demo.*@<hộp thư nhóm>` là tài kh
 
 Mỗi vai một hồ sơ Chrome, đặt tên theo mã vai và đã đăng nhập sẵn. Chuyển vai bằng cách chuyển cửa sổ; không đăng xuất giữa buổi.
 
-| Mã | Vai | Tài khoản | Ghi chú |
-|---|---|---|---|
-| PN | Producer mới | `demo.producer.moi@<hộp thư nhóm>` | Chưa có gói, chưa có Studio, Ví 100.000đ |
-| PN2 | Producer mới, dự phòng | `demo.producer.moi2@<hộp thư nhóm>` | Như PN |
-| PS | Producer có Studio | `producer@panelforge.com` | Chủ KomaForge Studio |
-| W | Writer | `writer@panelforge.com` | |
-| A | Artist | `artist@panelforge.com` | |
-| L | Letterer | `letterer@panelforge.com` | Chữ gốc tiếng Việt |
-| LD | Letterer dịch | `demo.letterer.dich@<hộp thư nhóm>` | Chưa thuộc KomaForge khi bắt đầu |
-| E | Editor | `editor@panelforge.com` | |
-| PB | Publisher | `publisher@panelforge.com` | |
-| R | Độc giả | `demo.reader@<hộp thư nhóm>` | Ví 50.000đ. Không dùng `reader@` vì đã mở khoá sẵn vài chương |
-| AD | Admin | `admin@panelforge.com` | Chỉ dùng ở bước 4.3 (rút) |
+| Mã | Vai                       | Tài khoản                              | Ghi chú                                                                     |
+| --- | ------------------------- | ---------------------------------------- | ---------------------------------------------------------------------------- |
+| PN  | Producer mới             | `demo.producer.moi@<hộp thư nhóm>`  | Chưa có gói, chưa có Studio, Ví 100.000đ                              |
+| PN2 | Producer mới, dự phòng | `demo.producer.moi2@<hộp thư nhóm>` | Như PN                                                                      |
+| PS  | Producer có Studio       | `producer@panelforge.com`              | Chủ KomaForge Studio                                                        |
+| W   | Writer                    | `writer@panelforge.com`                |                                                                              |
+| A   | Artist                    | `artist@panelforge.com`                |                                                                              |
+| L   | Letterer                  | `letterer@panelforge.com`              | Chữ gốc tiếng Việt                                                       |
+| LD  | Letterer dịch            | `demo.letterer.dich@<hộp thư nhóm>` | Chưa thuộc KomaForge khi bắt đầu                                        |
+| E   | Editor                    | `editor@panelforge.com`                |                                                                              |
+| PB  | Publisher                 | `publisher@panelforge.com`             |                                                                              |
+| R   | Độc giả                | `demo.reader@<hộp thư nhóm>`        | Ví 50.000đ. Không dùng `reader@` vì đã mở khoá sẵn vài chương |
+| AD  | Admin                     | `admin@panelforge.com`                 | Chỉ dùng ở bước 4.3 (rút)                                              |
 
 ### 0.3. Trạng thái dữ liệu phải đúng trước giờ
 
@@ -71,6 +546,7 @@ Chi tiết cách dựng ở [kế hoạch §2](CORE_FLOWS_DEMO_PLAN_HOI_DONG.md)
 **Bấm:** A mở trang chủ `:8443`, rồi mở trang [CORE_FLOWS_DEMO.html](CORE_FLOWS_DEMO.html) ở tab bên cạnh, chỉ để chỉ sơ đồ.
 
 **Nói:**
+
 > "PanelForge là nơi một studio truyện tranh làm một chương từ kịch bản tới tay độc giả. Hôm nay nhóm chạy một chương thật, 2 trang, đi qua đủ 5 luồng chính. Luồng 1 dựng studio và kịch bản. Luồng 2 sản xuất tranh và chữ. Luồng 3 duyệt và trả sửa. Luồng 4 là phiên bản và truy vết, chạy ngầm suốt các luồng kia. Luồng 5 chốt chương, phát hành và độc giả trả tiền đọc.
 >
 > Có ba cổng. Cổng 1 chặn sản xuất khi kịch bản và Bible chưa sẵn sàng. Cổng 2 là Editor duyệt từng trang. Cổng 3 là Producer chốt chương trước khi phát hành. Mỗi cổng nhóm sẽ cho hội đồng thấy một lần bị chặn và một lần qua."
@@ -358,6 +834,7 @@ Trong lúc A nói CF3, B đặt chữ trang 2 bằng cửa sổ L và nộp Ink 
 ## 7. Kết (25:40 – 26:10)
 
 **Nói:**
+
 > "Một chương vừa đi từ kịch bản tới tay độc giả trả tiền. Hội đồng đã thấy ba cổng, mỗi cổng một lần chặn và một lần qua. Mọi bước đều để lại phiên bản và dấu vết không sửa được. Các luật vừa thấy đều được kiểm ở máy chủ, có test tự động; giao diện chỉ khoá sẵn để người dùng biết trước. Nhóm xin nhận câu hỏi."
 
 ---
@@ -372,17 +849,17 @@ Khi bỏ 5.5 thì chỉ phát hành bản `vi` ở bước 5.6. Bước 5.7 bỏ
 
 ## 9. Câu hỏi hội đồng hay hỏi
 
-| Câu hỏi | Trả lời ngắn |
-|---|---|
-| Ai cũng gọi API thẳng được thì sao? | Mọi luật (vai, cổng, bốn mắt, đóng băng) đều kiểm ở máy chủ. Giao diện chỉ khoá sẵn cho tiện |
+| Câu hỏi                                                  | Trả lời ngắn                                                                                                                                     |
+| ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ai cũng gọi API thẳng được thì sao?                 | Mọi luật (vai, cổng, bốn mắt, đóng băng) đều kiểm ở máy chủ. Giao diện chỉ khoá sẵn cho tiện                                     |
 | Sơ đồ ghi `ApproveGate1Command`, sao code không có? | Tên trong sơ đồ là tên khái niệm. Code gộp bước sang sản xuất vào lệnh *Bắt đầu sản xuất* (`StartChapterProductionCommand`) |
-| Sao không tính chồng lấn ≥ 15% để khoanh lỗi? | Spec đã bỏ (Q35). Editor chọn khung trực tiếp, chính xác hơn tính hình học |
-| Lịch sử có thật sự không sửa được? | Các bảng lịch sử bị chặn sửa và xoá ở tầng lưu trữ, có test `AppendOnlyHistoryGuardTests` |
-| Có dùng Event Store cho cả hệ thống không? | Chỉ phần tử canvas của trang dùng Marten. Phần còn lại dùng EF, chặn sửa và xoá khi lưu |
-| Watermark có in vào ảnh không? | Chưa. Hiện là lớp phủ trên trình duyệt; đây là hạn chế đã biết |
-| Ví có phải sổ cái chỉ thêm? | Số dư được cập nhật trực tiếp. Lịch sử nằm ở bảng giao dịch, và bảng này không sửa được |
-| Artist có phản đối yêu cầu sửa được không? | Chưa có nút; hiện chỉ Letterer có. Đã ghi vào danh sách việc sau buổi demo |
-| Chọn ngôn ngữ phát hành ở đâu? | Hiện mọi Series phát hành vi, en và ja. Màn chọn ngôn ngữ là việc sau buổi demo |
+| Sao không tính chồng lấn ≥ 15% để khoanh lỗi?      | Spec đã bỏ (Q35). Editor chọn khung trực tiếp, chính xác hơn tính hình học                                                              |
+| Lịch sử có thật sự không sửa được?               | Các bảng lịch sử bị chặn sửa và xoá ở tầng lưu trữ, có test `AppendOnlyHistoryGuardTests`                                           |
+| Có dùng Event Store cho cả hệ thống không?           | Chỉ phần tử canvas của trang dùng Marten. Phần còn lại dùng EF, chặn sửa và xoá khi lưu                                               |
+| Watermark có in vào ảnh không?                         | Chưa. Hiện là lớp phủ trên trình duyệt; đây là hạn chế đã biết                                                                      |
+| Ví có phải sổ cái chỉ thêm?                         | Số dư được cập nhật trực tiếp. Lịch sử nằm ở bảng giao dịch, và bảng này không sửa được                                      |
+| Artist có phản đối yêu cầu sửa được không?      | Chưa có nút; hiện chỉ Letterer có. Đã ghi vào danh sách việc sau buổi demo                                                              |
+| Chọn ngôn ngữ phát hành ở đâu?                     | Hiện mọi Series phát hành vi, en và ja. Màn chọn ngôn ngữ là việc sau buổi demo                                                         |
 
 ---
 
@@ -401,10 +878,10 @@ Khi bỏ 5.5 thì chỉ phát hành bản `vi` ở bước 5.6. Bước 5.7 bỏ
 
 Nhóm tự điền trước buổi tập.
 
-| Luồng | Người A (trình bày) | Người B (vai phụ) |
-|---|---|---|
-| Mở đầu, CF1 |  |  |
-| CF2 |  |  |
-| CF3 |  |  |
-| CF4 |  |  |
-| CF5, kết |  |  |
+| Luồng         | Người A (trình bày) | Người B (vai phụ) |
+| -------------- | ----------------------- | -------------------- |
+| Mở đầu, CF1 |                         |                      |
+| CF2            |                         |                      |
+| CF3            |                         |                      |
+| CF4            |                         |                      |
+| CF5, kết      |                         |                      |

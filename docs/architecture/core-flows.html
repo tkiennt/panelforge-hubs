@@ -82,7 +82,7 @@
 <main>
   <h1>Sơ đồ 5 core flow của PanelForge</h1>
   <p class="lead">Bộ 5 flow chia lại theo code ngày 2026-12-10. Mỗi flow có người khởi động, điểm bắt đầu và điểm kết thúc. Ba cổng duyệt nằm ở CF2, CF3, CF4. Phiên bản và truy vết không còn là một flow riêng mà là quy tắc áp cho mọi flow.</p>
-  <p class="meta">Đối chiếu code nhánh <code>trungkien</code> (BE, FE, mobile) ngày 2026-12-10, gồm quyết định Q55–Q58. Đây là bản đề xuất; tài liệu chi tiết <a href="core-flows-sequence-diagrams.md">core-flows-sequence-diagrams.md</a> vẫn dùng cách chia cũ cho tới khi Kiên chốt.</p>
+  <p class="meta">Đối chiếu code nhánh <code>trungkien</code> (BE, FE, mobile) ngày 2026-12-10, gồm quyết định Q55–Q58. Ngày 2026-12-16 Kiên chốt giữ 5 flow; CF2, CF3, CF4 là trọng tâm sản xuất, CF1 và CF5 giữ nghiệp vụ V2.6. Dòng bắt đầu bằng <b>V3</b> là cải tiến theo <a href="../V3/PANELFORGE_MASTER_SPECIFICATION_V3.md">Master Spec V3</a>, chưa code; bảng đầy đủ ở <a href="SYSTEM_OVERVIEW_BY_CORE_FLOWS.md">SYSTEM_OVERVIEW_BY_CORE_FLOWS.md</a>. Tài liệu chi tiết <a href="core-flows-sequence-diagrams.md">core-flows-sequence-diagrams.md</a> vẫn dùng cách chia cũ.</p>
 
   <section id="tong-quan">
     <div class="card">
@@ -93,9 +93,9 @@
         <thead><tr><th>Flow</th><th>Bắt đầu → kết thúc</th><th>Vai</th><th>Cổng / trạng thái</th></tr></thead>
         <tbody>
           <tr><td><a href="#cf1">CF1 Nền tảng &amp; Studio</a></td><td>Admin cấu hình nền tảng → Series có ê-kíp</td><td>Admin, người dùng, Producer, Publisher</td><td>Gói <code>OpenStudio</code> / <code>TopUp</code>, giới hạn số Studio, kho tài nguyên</td></tr>
-          <tr><td><a href="#cf2">CF2 Tiền kỳ</a></td><td>Writer viết chương → chương <code>InProduction</code></td><td>Writer, Artist, Editor, Producer</td><td><span class="gate">Gate 1</span> <code>ScriptStatus</code>, <code>BibleRevisionStatus</code></td></tr>
-          <tr><td><a href="#cf3">CF3 Sản xuất &amp; duyệt trang</a></td><td>Lưới việc vừa sinh → mọi ô <code>Approved</code></td><td>Producer, Artist, Letterer, Editor</td><td><span class="gate">Gate 2</span> <code>StageTaskStatus</code>, <code>ChangeRequestStatus</code></td></tr>
-          <tr><td><a href="#cf4">CF4 Hậu kỳ &amp; phát hành</a></td><td>Producer duyệt chương → ấn bản <code>Published</code></td><td>Producer, Editor, Letterer, Publisher</td><td><span class="gate">Gate 3</span> <code>ChapterLockGate</code>, <code>EditionStatus</code></td></tr>
+          <tr><td><a href="#cf2">CF2 Tiền kỳ</a> <span class="gate">Trọng tâm</span></td><td>Writer viết chương → chương <code>InProduction</code></td><td>Writer, Artist, Editor, Producer</td><td><span class="gate">Gate 1</span> <code>ScriptStatus</code>, <code>BibleRevisionStatus</code></td></tr>
+          <tr><td><a href="#cf3">CF3 Sản xuất &amp; duyệt trang</a> <span class="gate">Trọng tâm</span></td><td>Lưới việc vừa sinh → mọi ô <code>Approved</code></td><td>Producer, Artist, Letterer, Editor</td><td><span class="gate">Gate 2</span> <code>StageTaskStatus</code>, <code>ChangeRequestStatus</code></td></tr>
+          <tr><td><a href="#cf4">CF4 Hậu kỳ &amp; phát hành</a> <span class="gate">Trọng tâm</span></td><td>Producer duyệt chương → ấn bản <code>Published</code></td><td>Producer, Editor, Letterer, Publisher</td><td><span class="gate">Gate 3</span> <code>ChapterLockGate</code>, <code>EditionStatus</code></td></tr>
           <tr><td><a href="#cf5">CF5 Độc giả, Ví &amp; tiền</a></td><td>Khách vào catalog → đọc chương trả phí, tiền khớp sổ</td><td>Reader, Admin, Producer/Publisher (chỉ xem)</td><td><code>PaymentTransactionStatus</code>, không rơi về ngôn ngữ gốc (D9b)</td></tr>
         </tbody>
       </table>
@@ -123,6 +123,7 @@
             <li>Mọi Series dùng chung một quy trình (<code>SystemFlowPolicy</code>, STANDARD_MANGA) và phát hành vi/en/ja. Không còn màn Cài đặt Series (Q56).</li>
             <li>Hướng đọc khoá khi Series đã có chương. <code>ReaderLayout</code> chỉ là kiểu hiển thị (Q54).</li>
             <li>Admin đặt tuyến AI Chữ/Ảnh/Dịch, mỗi tuyến một API chính và một API dự phòng (Q50). Hạn mức AI chỉ đến từ gói đã mua.</li>
+            <li><b>V3</b> Hộp tạo Series chỉ còn chế độ Thủ công (X12). Ê-kíp Series thành popup trên thanh tiêu đề Series; có 1 Studio thì vào thẳng Studio (UIP-1, UIP-2, spec V3 §13).</li>
           </ul>
         </div>
       </div>
@@ -148,6 +149,9 @@
             <li>Editor giao người vẽ và đặt hạn, Artist nộp bản tạo hình, Editor khoá Canon. Người khoá phải khác Artist đã nộp (BR-06).</li>
             <li>Editor và Producer chỉ góp ý theo dòng. Writer đóng góp ý bằng <code>Fixed</code> hoặc <code>Kept</code> (Q33).</li>
             <li>Gate 1 chỉ kiểm tra, khoá kịch bản và dựng lưới việc. Gate 1 <b>không giao việc</b> (TASK-22.9).</li>
+            <li><b>V3</b> Writer và Producer đều tạo chương (X1). Tab Kho kịch bản ba tầng: Sẵn sàng, Chờ Bible, Cần Writer; chỉ tầng Sẵn sàng có nút <i>Bắt đầu sản xuất</i> (X11, O1–O3).</li>
+            <li><b>V3</b> Kiểm thêm <code>MANIFEST_IN_SYNC</code>; lệch thứ tự chương thì bắt lý do; báo Producer khi kịch bản gửi duyệt (X5, WQ3, X9). Lớp cốt truyện: arc, tuyến, dữ kiện theo chương (Q61).</li>
+            <li><b>V3</b> Số trang: trần 100, mục tiêu mặc định 20, cảnh báo khi lệch quá ±20% (PG-1..4, spec V3 §14).</li>
             <li>Bị chặn khi: <span class="err">SCRIPT_VERSION_OUTDATED</span>, Bible chưa khoá (kèm danh sách chặn), <span class="err">SCRIPT_MANIFEST_OUTDATED</span>, chương chưa có trang.</li>
             <li>Sau Gate 1 không đổi trang, khung hay gắn dòng nữa (<code>ScriptLayoutLock</code>).</li>
           </ul>
@@ -173,6 +177,8 @@
             <li>Công đoạn: Pencil (có cổng) → Ink → Color (chỉ trang màu) ∥ Letter (cổng Final). Ink và Color nộp xong là tự duyệt.</li>
             <li>Chi tiết giao việc, đổi người, gỡ người ở phần <a href="#gan-viec">Gán việc</a> bên dưới.</li>
             <li>Tự động hoá luôn bật (Q56): R1 giao công đoạn kế cho người đang giữ trang, R2 chuyển bài cho Editor duyệt, R3 nhắc trước hạn 24 giờ và báo Owner khi quá hạn 24 giờ.</li>
+            <li><b>V3</b> Gỡ thành viên có hộp xem trước 4 nhóm việc, giao tại chỗ hoặc gỡ ngay; việc dở hiện ở thẻ <i>Việc chưa giao</i> (UHC-P3, spec V3 §12.1).</li>
+            <li><b>V3</b> Yêu cầu sửa ô của người đã rời: gợi ý người sửa hoặc <i>Để Producer giao</i> (UHC-P2, §12.2). Trần 100 trang mỗi chương (PG-2).</li>
             <li>Cổng nộp Pencil xét từng trang: có khung, thứ tự đọc hợp lệ, khung có vị trí và có ảnh. Thứ tự đọc do BE tự tính (Q54).</li>
             <li>Trả sửa bắt buộc chọn khung, lớp Tranh/Chữ và ghi nhận xét. Lỗi Tranh trả về ô Ink/Color, lỗi Chữ trả về ô Letter (Q35, Q41).</li>
             <li>Người nhận phiếu có thể Phản đối kèm lý do; phiếu vẫn giữ <code>Open</code>.</li>
@@ -234,6 +240,7 @@
           <ul>
             <li>Gate 3 chặn khi: <span class="err">NO_PAGES</span>, <span class="err">TASK_GRID_NOT_APPROVED</span>, <span class="err">OPEN_CHANGE_REQUESTS</span>, <span class="err">BLOCKING_FINDINGS</span>, <span class="err">IMPACT_FLAGS</span>.</li>
             <li>Qua Gate 3, hệ thống tạo <code>ChapterSnapshot</code> + <code>ManifestHash</code>, và ấn bản tiếng Việt tự chuyển <code>Approved</code> (D5).</li>
+            <li><b>V3</b> Gate 3 cảnh báo mềm khi số trang lệch quá ±20% mục tiêu (PG-4). Giao lại ấn bản khi người dịch rời (UHC-P6) còn chờ chốt.</li>
             <li>Link xem thử gắn email người nhận, có hạn và hiện watermark chữ. Bàn giao Publisher chỉ một lần; bàn giao lần 2 trả 409.</li>
             <li>Ấn bản dịch: <code>Draft → InReview → EditorApproved → Approved → Published</code>. Bản dịch của mỗi trang mở ngay khi Pencil trang đó được duyệt (Q41).</li>
             <li>Producer giao ấn bản dịch cho một Letterer chính và hạn nộp, có thể chia trang cho nhiều Letterer (xem <a href="#gan-viec">Gán việc</a>).</li>
@@ -260,6 +267,7 @@
         <div class="notes">
           <ul>
             <li>Trang khoá trả <span class="err">403 CHAPTER_LOCKED</span> từ server. Ngôn ngữ chưa phát hành trả <span class="err">404 EDITION_NOT_PUBLISHED</span> và không rơi về tiếng Việt (D9b).</li>
+            <li><b>V3</b> Không đổi nghiệp vụ. Đề xuất ở plan 31 nhóm tiền (vd đơn nạp <code>Pending</code> quá hạn) chưa chốt.</li>
             <li>Chỉ nạp Ví mới đi qua VietQR, vào <b>tài khoản nền tảng</b> (Q57, Q58).</li>
             <li>Mở khoá chương chỉ trừ Ví. Giá đổi giữa chừng trả <span class="err">409 PRICE_CHANGED</span>; mở trùng không trừ tiền lần hai.</li>
             <li>Webhook SePay khớp mã đơn, tài khoản và số tiền thì tự duyệt. Không khớp thì lưu ca ngoại lệ, Admin xem rồi hoàn vào Ví kèm lý do và Audit. Có đối soát SePay mỗi ngày.</li>

@@ -4,11 +4,13 @@
 |---|---|
 | Phạm vi | Toàn hệ thống: Backend, Web, Mobile, quy tắc nghiệp vụ |
 | Đối chiếu | Code nhánh `trungkien` ngày 2026-12-10: BE `9650552f`, FE `564d5253`, Mobile `89ceb06` |
-| Quyết định áp dụng | Master Spec V2.6 tới Q58 |
+| Quyết định áp dụng | Master Spec V2.6 tới Q58. Cải tiến CF2–CF4: [Master Spec V3](../V3/PANELFORGE_MASTER_SPECIFICATION_V3.md) (2026-12-16) |
 | Sơ đồ đi kèm | [core-flows.html](./core-flows.html) (sơ đồ từng flow), [core-flows-sequence-diagrams.md](./core-flows-sequence-diagrams.md) (chi tiết theo cách chia cũ) |
-| Trạng thái | Bản đề xuất cách chia 5 flow mới, chờ Kiên chốt |
+| Trạng thái | Giữ 5 flow (2026-12-16). CF2, CF3, CF4 là trọng tâm sản xuất; CF1, CF5 giữ nghiệp vụ V2.6. Bản trực quan: `V3-Research/bao-cao/PanelForge_V3_CoreFlow.html` (local, ngoài repo) |
 
 Tài liệu này dành cho người cần hiểu cả hệ thống trong một lần đọc: thành viên mới, giảng viên hướng dẫn, hội đồng. Nó kể hệ thống theo đường đi của một bộ truyện, từ lúc mở Studio đến lúc độc giả trả tiền đọc. Chi tiết API, mã lỗi và sơ đồ tuần tự nằm ở hai tài liệu đi kèm.
+
+Từ V3, ba flow sản xuất (CF2 Tiền kỳ, CF3 Sản xuất & duyệt trang, CF4 Hậu kỳ & phát hành) là trọng tâm. Mỗi flow này có thêm mục **Cải tiến V3** ghi vấn đề cũ, cách sửa và mã quyết định. Thanh toán của độc giả vẫn là CF5 nhưng không phải trọng tâm.
 
 ---
 
@@ -94,6 +96,10 @@ flowchart LR
     G3 --> CF4["CF4<br/>Hậu kỳ & phát hành"]
     CF4 --> CF5["CF5<br/>Độc giả, Ví & tiền"]
     CF5 -.->|"doanh thu Studio"| CF1
+    classDef core fill:#fff1e6,stroke:#EA580C,color:#7c2d12
+    classDef sup fill:#f4f1ec,stroke:#a8a29e,color:#57534e
+    class CF2,CF3,CF4 core
+    class CF1,CF5 sup
 ```
 
 | Flow | Câu hỏi nghiệp vụ | Bắt đầu → kết thúc | Cổng |
@@ -109,6 +115,15 @@ So với cách chia cũ (CF1 Setup, CF2 Production, CF3 QC, CF4 Version Control,
 - Sản xuất và duyệt gộp làm một (CF3), vì từ Q56 hệ thống tự chuyển bài cho Editor và tự giao công đoạn kế.
 - "Version Control & Provenance" không có người khởi động riêng, nên trở thành quy tắc xuyên suốt (mục 10).
 - Thêm CF1 Nền tảng và CF5 Độc giả & tiền, vì đây là hai phần có nhiều code mới (gói Studio, cổng Admin, Ví, SePay).
+
+### Trọng tâm V3 (2026-12-16)
+
+| Nhóm | Flow | Ở tài liệu này |
+|---|---|---|
+| Sản xuất, trọng tâm | CF2, CF3, CF4 | Diễn biến V2.6 + mục **Cải tiến V3** |
+| Nền và thương mại | CF1, CF5 | Diễn biến V2.6 + mục **Điểm chạm V3** ngắn |
+
+Mức trong bảng cải tiến: **Đổi** sửa luồng cũ · **Mới** thêm ở V3 · **Chờ chốt** đề xuất ở plan 31, chưa quyết · **Giữ** như V2.6. Mã § trỏ về Master Spec V3.
 
 ---
 
@@ -135,6 +150,8 @@ So với cách chia cũ (CF1 Setup, CF2 Production, CF3 QC, CF4 Version Control,
 
 **Màn hình chính.** Admin: Gói Studio, Cấu hình AI, Người dùng, Studio. Producer: danh sách Studio, Thành viên, Tổng quan Series, Ê-kíp Series.
 
+**Điểm chạm V3.** Writer có thể *Viết riêng* trong không gian cá nhân rồi đề nghị hợp tác; Studio chấp nhận thì nhận một bản sao Series `CoProduced` (Spec V3 §15, đã code 2026-12-17). Hộp tạo Series chỉ còn chế độ Thủ công (X12). Ê-kíp Series thành popup trên thanh tiêu đề Series, vai Series vẫn độc lập (UIP-2, §13). Có 1 Studio thì vào thẳng Studio (UIP-1). Gỡ thành viên có hộp xem trước (§12.1, xem CF3).
+
 ---
 
 ## 6. CF2 — Tiền kỳ: kịch bản, Series Bible và Gate 1
@@ -157,6 +174,23 @@ So với cách chia cũ (CF1 Setup, CF2 Production, CF3 QC, CF4 Version Control,
 **Gate 1 không giao việc** (TASK-22.9). Sau Gate 1 không thêm bớt trang, khung hay đổi gắn dòng được nữa.
 
 **Màn hình chính.** ScriptEditor (Writer), Series Bible (Editor, Artist), tab Tiền kỳ của Sản xuất chương (Producer).
+
+**Cải tiến V3.**
+
+| Vấn đề ở luồng cũ | Cải tiến V3 | Mức | Nguồn |
+|---|---|---|---|
+| Code chỉ cho Producer tạo chương; Writer không viết trước được | Writer và Producer đều tạo chương; Writer xoá được chương trống mình tạo | Đổi | X1, §5.1 |
+| Producer phải mở từng chương để biết chương nào bấm được Gate 1 | Tab Kho kịch bản 3 tầng (Sẵn sàng, Chờ Bible, Cần Writer) tính từ 6 điều kiện; chỉ tầng Sẵn sàng bấm được. Producer, Writer, Editor cùng thấy kho, nút theo vai; chỉ Producer có nút Gate 1 (V-Q1) | Mới | X11, O1–O3, §5.3 |
+| Manifest Bible chỉ kiểm lúc bấm, gây `409` bất ngờ | Kiểm thêm `MANIFEST_IN_SYNC` ở truy vấn sẵn sàng | Đổi | D2, §5.3 |
+| Không có chỗ ghi ý đồ cốt truyện qua nhiều chương | Lớp cốt truyện: StoryArc, PlotThread, StoryFact; Writer sở hữu | Mới | Q61, §7 |
+| Producer không được báo khi kịch bản gửi duyệt | Báo khi `InReview`, nhắc sau N ngày | Mới | X9, §5.5 |
+| Không nói về thứ tự chương | Lệch thứ tự: cảnh báo, bắt nhập lý do, Audit Log | Mới | WQ3, §5.4 |
+| Gate 1 có thể qua mà không sinh được việc | Thêm điều kiện sinh được lưới việc | Đổi | X6 |
+| Không giới hạn, không có mục tiêu số trang | Trần 100 trang, mục tiêu mặc định 20, cảnh báo khi lệch quá ±20% | Mới | PG-1..4, §14 |
+| Góp ý kịch bản một chiều: không gắn phiên bản, người góp ý không được báo khi Writer đóng, không mở lại được, Producer góp ý ở màn này được màn kia không | Góp ý gắn phiên bản, báo người góp ý, *Mở lại* một lần, Producer và Editor góp ý ở mọi màn đọc; khi `Draft` góp ý trên bản gửi gần nhất; sau `Frozen` chỉ đọc | Mới | GY-1..7, §5.7 |
+| `DraftPerStep` chạy song song luồng tay | Ẩn, API trả `400`; chế độ AI làm sau | Đổi | X12, X12a, §6 |
+| Kiểm nhất quán chỉ đối chiếu Bible | Đọc thêm chương trước | Chờ chốt | Q62, §8 |
+| Kịch bản Frozen vĩnh viễn | Giữ | Giữ | Q32 |
 
 ---
 
@@ -196,6 +230,19 @@ Quyết định Q59 (2026-12-10): sau khi duyệt hết trang, hệ thống mở
 
 **Màn hình chính.** Lưới việc (Producer), Bàn vẽ (Artist), Bàn đặt chữ (Letterer), Duyệt chương (Editor), Việc của tôi (mọi vai).
 
+**Cải tiến V3.**
+
+| Vấn đề ở luồng cũ | Cải tiến V3 | Mức | Nguồn |
+|---|---|---|---|
+| Gỡ thành viên: ô dở về Chưa giao, nhưng phiếu sửa, ấn bản dịch, thiết kế Bible của người đó không ai thấy | Hộp xem trước 4 nhóm việc, giao tại chỗ hoặc gỡ ngay; thẻ *Việc chưa giao* cho Producer. Thu hồi quyền không chờ giao xong | Mới | UHC-P3, §12.1 |
+| Trả sửa ô của người đã rời: phiếu sửa gắn cho người không còn trong Studio | Gợi ý người sửa, chọn người khác hoặc *Để Producer giao*; không gắn phiếu cho người đã rời | Mới | UHC-P2, §12.2 |
+| Admin vô hiệu hoá tài khoản: việc dở không được báo | Việc dở về Chưa giao, hiện ở thẻ của từng Studio | Mới | UHC-P4, §12.1 |
+| Thêm trang không giới hạn | Trần 100 trang mỗi chương | Mới | PG-2, §14 |
+| Editor mở duyệt rồi bỏ đi, khoá treo | Tự nhả khoá sau N giờ | Chờ chốt | BR-41, UHC-S1 |
+| Ô đã nộp chờ duyệt lâu | SLA hàng đợi Gate 2 | Chờ chốt | UHC-S2 |
+| Phiếu sửa quá hạn không leo thang | Báo Editor mở phiếu và Producer | Chờ chốt | UHC-S5 |
+| Luồng trang Q41, trả sửa theo panel và lớp, 4 mắt, R1–R3 | Giữ cho chế độ Thủ công; chế độ AI làm sau | Giữ | Q41, Q35, BR-06, BR-39, Q56 |
+
 ---
 
 ## 8. CF4 — Hậu kỳ, đa ngôn ngữ và phát hành
@@ -221,6 +268,15 @@ Quyết định Q59 (2026-12-10): sau khi duyệt hết trang, hệ thống mở
 
 **Màn hình chính.** tab Hậu kỳ của Sản xuất chương (Producer), Bàn dịch (Letterer), Duyệt bản dịch (Editor), Phát hành và Doanh thu (Publisher).
 
+**Cải tiến V3.** CF4 gần như giữ nguyên.
+
+| Vấn đề ở luồng cũ | Cải tiến V3 | Mức | Nguồn |
+|---|---|---|---|
+| Gate 3 chỉ kiểm có ít nhất 1 trang | Cảnh báo mềm khi số trang lệch quá ±20% mục tiêu | Mới | PG-4, §14 |
+| Người dịch rời: ấn bản và trang dịch kẹt | Lệnh giao lại ấn bản và trang dịch | Chờ chốt | UHC-P6 |
+| Hạn ấn bản dịch không nhắc | Thêm vào bộ quét nhắc hạn | Chờ chốt | UHC-S7 |
+| Điều kiện Gate 3, snapshot, link xem thử, xuất file, bàn giao, đặt giá, phát hành | Giữ | Giữ | BR-28, BR-09, BR-16, D4, D5 |
+
 ---
 
 ## 9. CF5 — Độc giả, Ví và dòng tiền
@@ -241,6 +297,8 @@ Quyết định Q59 (2026-12-10): sau khi duyệt hết trang, hệ thống mở
 **Trạng thái giao dịch.** `Pending → Approved`, hoặc `Rejected`, `Expired`.
 
 **Màn hình chính.** Web: Catalog, Đọc truyện, Ví. Mobile: Khám phá, Đọc truyện, Ví, mở khoá chương. Admin: Thanh toán, Ca ngoại lệ, Đối soát, Doanh thu Studio.
+
+**Điểm chạm V3.** Không đổi nghiệp vụ. Plan 31 nhóm 4 (M1–M10, vd đơn nạp `Pending` quá hạn) còn là đề xuất, chưa chốt.
 
 ---
 
@@ -317,6 +375,15 @@ Hệ thống báo khi được giao việc, đổi người, có bài chờ duy�
 - Xây lại cổng Admin: đối soát, dung lượng R2, doanh thu Studio (plan 26).
 - Duyệt cả chương luôn bật; Producer giao cho Editor hoặc tự duyệt, có thông báo khi ô mở (Q59).
 
+**Cải tiến V3 chưa code** (2026-12-16).
+
+| Flow | Việc | Plan |
+|---|---|---|
+| CF2 | Writer tạo chương, Kho kịch bản, Gate 1 mới, ẩn `DraftPerStep`, số trang (STY-11..16) | [32](../note/plans/32_V3_STORYLINE_PLAN.md) |
+| CF2 | Lớp cốt truyện (STY-00..10) | [32](../note/plans/32_V3_STORYLINE_PLAN.md) |
+| CF3 | Hộp gỡ thành viên, trả sửa khi người nộp đã rời (UHC-07, UHC-08) | [31](../note/plans/31_V3_UNHAPPY_CASE_PLAN.md) |
+| CF1, CF2, CF3 | Điều hướng Producer, popup Ê-kíp (RDS-09, RDS-12); refactor UI hiện có theo luồng V3, 6 đợt theo vai (§6 `RDS-V`) | [33](../note/plans/33_V3_UI_REDESIGN_PLAN.md) |
+
 **Đã code V3** (2026-12-17): hợp tác Writer–Studio COL-01..05, COL-16 và phiên bản kịch bản VER-1..4, xem [plan 34](../note/plans/34_V3_MIGRATION_PLAN.md) §6.
 
 **Còn mở.**
@@ -341,6 +408,8 @@ Hệ thống báo khi được giao việc, đổi người, có bài chờ duy�
 ## 12. Tài liệu liên quan
 
 - Master Spec: [`../V2.6/PANELFORGE_MASTER_SPECIFICATION_V2_6.md`](../V2.6/PANELFORGE_MASTER_SPECIFICATION_V2_6.md) (nhật ký quyết định Q1–Q58, BR)
+- Master Spec V3: [`../V3/PANELFORGE_MASTER_SPECIFICATION_V3.md`](../V3/PANELFORGE_MASTER_SPECIFICATION_V3.md) (cải tiến CF2–CF4)
+- Plan V3: [`30`](../note/plans/30_V3_MASTER_PLAN.md) tổng, [`31`](../note/plans/31_V3_UNHAPPY_CASE_PLAN.md) tình huống hỏng, [`32`](../note/plans/32_V3_STORYLINE_PLAN.md) cốt truyện và tiền kỳ, [`33`](../note/plans/33_V3_UI_REDESIGN_PLAN.md) giao diện
 - Sơ đồ 5 flow: [`core-flows.html`](./core-flows.html)
 - Sơ đồ tuần tự chi tiết (cách chia cũ): [`core-flows-sequence-diagrams.md`](./core-flows-sequence-diagrams.md)
 - Kiến trúc mã nguồn: [`clean-architecture-structure.md`](./clean-architecture-structure.md)
