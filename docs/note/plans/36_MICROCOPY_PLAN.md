@@ -3,7 +3,7 @@
 > **Chuẩn:** `docs/spec/DESIGN_RULES.md` §9 (kể cả §9.10) · skill `ux-microcopy` · `panelforge-fe/scripts/check-copy.mjs`, `copy-labels.json`.
 > **Nối tiếp:** [21](21_UI_COPY_SKILL_REFACTOR_PLAN.md) (`UXC`), [25](25_UI_COPY_ANTISLOP_FLOW_PLAN.md) (`UCA`) và hai đợt cắt chữ thừa (`d5f6c3b8`, `0e9fdb78`). Không làm lại phần đã xong ở đó.
 > **Lập ngày:** 2026-12-24 · **Đo trên:** `panelforge-fe` `trungkien` `0e9fdb78`, 17.752 khoá mỗi ngôn ngữ. **Sau MIC-01** (HEAD `07997172`): 11.721 khoá.
-> **Trạng thái:** MIC-01 (`7ddace5b`) và MIC-02 (`5933235a`) đã commit ở `trungkien`, chưa push. MIC-10 đợt một nằm trong `5933235a`, đợt hai ở `a92de117`. Các đợt còn lại chờ Kiên duyệt; chưa tạo task Backlog.
+> **Trạng thái:** MIC-01 (`7ddace5b`) và MIC-02 (`5933235a`) đã xong. MIC-10 đợt một nằm trong `5933235a`, đợt hai ở `a92de117`. MIC-05 xong phần tên vai (`de3004d8`) và Series (`ad20fcdb`). Tất cả đã push lên `trungkien`. Các đợt còn lại chờ Kiên duyệt; chưa tạo task Backlog.
 
 ---
 
@@ -152,17 +152,17 @@ Số dưới đây chỉ đếm khoá đang dùng, không tính landing. Một c
 
 | Khái niệm | Đang lẫn (số chuỗi vi) | Đề xuất | Đã có luật? |
 |---|---|---|---|
-| Producer | Producer 98 · Nhà sản xuất 6 · Chủ nhiệm 1 | Producer | Q1 |
-| Artist | Artist 56 · Hoạ sĩ 53 | Artist | Q1 |
-| Writer | Writer 61 · Biên kịch 25 | Writer | Q1 |
-| Editor | Editor 110 · Biên tập 31 | Editor | Q1 |
-| Letterer | "Letterer (Thoại & FX)", "Letterer (Thoại & SFX)", "Hoạ sĩ thoại & FX (Letterer)", "Chèn chữ", "Chèn chữ (Letterer)", "Người điền chữ", "Đặt chữ" | Letterer; công đoạn là "Đặt chữ" | Q1 |
+| Producer | Producer 98 · Nhà sản xuất 6 · Chủ nhiệm 1 | Producer | Q1 ✅ `de3004d8` |
+| Artist | Artist 56 · Hoạ sĩ 53 | Artist | Q1 ✅ `de3004d8` |
+| Writer | Writer 61 · Biên kịch 25 | Writer | Q1 ✅ `de3004d8` |
+| Editor | Editor 110 · Biên tập 31 | Editor | Q1 ✅ `de3004d8` |
+| Letterer | "Letterer (Thoại & FX)", "Letterer (Thoại & SFX)", "Hoạ sĩ thoại & FX (Letterer)", "Chèn chữ", "Chèn chữ (Letterer)", "Người điền chữ", "Đặt chữ" | Letterer; công đoạn là "Đặt chữ" | Q1 ✅ `de3004d8` |
 | Studio | Workspace 32 · Không gian làm việc | Studio | Có (plan 08 §6), chưa làm theo |
 | Giai đoạn đầu | Tiền kỳ · Tiền sản xuất · Tiền SX | Tiền kỳ | Có (sổ nhãn), skill ghi ngược |
 | Kịch bản đã khoá | đóng băng · niêm phong · khoá | Khoá | Có (sổ nhãn) |
 | Phát hành | Phát hành 154 · Xuất bản 54 | Phát hành (giữ "file xuất bản" khi nói về xuất file) | Có (sổ nhãn) |
 | Bản nháp | Bản nháp 52 · Bản thảo 28 | Bản nháp | Có (sổ nhãn) |
-| Series | series 210 · bộ truyện 139 | Q2 | Chưa |
+| Series | series 210 · bộ truyện 139 | Series trong studio, truyện cho người đọc | Q2 ✅ `ad20fcdb` |
 | Panel | khung 418 · panel 128 | Khung | Plan 08 §6 dùng "khung tranh" |
 
 Màn Sản xuất chương của Producer hiện "Tiền sản xuất"; màn Tổng quan cùng series hiện "Tiền kỳ". Một chữ tiếng Anh cũng đang có nhiều bản vi: *Verified* có 7, *Pending* có 7, *Rejected* có 7. Có trường hợp khác nghĩa thật nên phải xem từng màn, không thay hàng loạt.
@@ -312,7 +312,7 @@ Màn Sản xuất chương của Producer hiện "Tiền sản xuất"; màn T�
 | `publisher.detail.tabMatrix` | Ma trận xuất bản | **Phát hành** · *Release* | 4 → 2 |
 | `payments.insights.readerDashboard` | Bảng độc giả 360° | **Độc giả** · *Readers* | 4 → 2 |
 | `payments.ledger.byLanguageTitle` | Doanh thu theo ngôn ngữ ấn bản | **Theo ngôn ngữ** · *By language* | 7 → 3 |
-| `payments.revenue.title` | Doanh thu theo bộ truyện | **Giữ nguyên**, cùng lý do với dòng dưới | 5 |
+| `payments.revenue.title` | Doanh thu theo bộ truyện | **Doanh thu theo Series** (`ad20fcdb`), không rút thêm vì cùng lý do với dòng dưới | 5 |
 | `payments.charts.revenueOverTime` | Doanh thu theo thời gian | **Giữ nguyên**: rút ngắn thì không phân biệt được với biểu đồ lượt đọc ngay cạnh | 5 |
 | `admin.home.needs.paymentExceptions` | Tiền vào không cộng được Ví | **Tiền chưa vào Ví** · *Unmatched payments* | 6 → 4 |
 | `admin.home.needs.aiRoutesMissing` | Chức năng AI chưa có tuyến | **AI chưa gắn API** · *AI without an API* | 6 → 4 |
@@ -366,14 +366,14 @@ Mỗi đợt độc lập, một commit cho mỗi namespace hoặc màn. Kiểm 
 | **MIC-02** ✅ | Màn duyệt của Editor: đưa trạng thái và công đoạn qua `common.status.*`, `workStageLabel` (§4.1) | `ChapterReviewView.tsx`, `ArtistDeskView.tsx`, `ChapterProvenanceModal.tsx`, `InviteResultModal.tsx`, `review.json`, `workspace.json` | Mở `/chapters/:id/review` bằng Editor, cả vi và en | Claude |
 | **MIC-03** | Hộp xác nhận (§4.3): đọc handler backend cho từng hậu quả rồi mới sửa câu | `workspace.json`, `bible.json`, `production.json`, `admin.json`, `artist.json`, `StudioMembersView.tsx`, `AiProvidersPanel.tsx`, `StoryFacts.tsx`, `StoryActivity.tsx` | Mở từng hộp, không bấm xác nhận | Claude |
 | **MIC-04** | Một việc một nhãn (§4.2) | `workspace.json`, `publisher.json`, `MyTodoList.tsx`, `useLettererTodos.ts` | Tổng quan của Writer, Letterer, Publisher | Claude phần chọn khoá theo loại việc. agy phần đổi chuỗi |
-| **MIC-05** | Tên vai và thuật ngữ (§4.4), sau khi chốt Q1, Q2 | `members`, `profile`, `workspace`, `production`, `bible`, `common`; hub: skill §5, plan 08 §6 | `--variants` (luật mới) trước và sau | agy theo bảng thay thế, một namespace mỗi lượt. Claude duyệt diff |
+| **MIC-05** | **Đang làm:** tên vai và Series xong. Còn các dòng chưa có ✅ ở §4.4 (Workspace/Studio, Tiền sản xuất/Tiền kỳ, đóng băng/khoá, xuất bản/phát hành, bản thảo/bản nháp, panel/khung) và ba chỗ luật tự mâu thuẫn | `members`, `profile`, `workspace`, `production`, `bible`, `common`; hub: skill §5, plan 08 §6 | `--variants` (luật mới) trước và sau | agy theo bảng thay thế, một namespace mỗi lượt. Claude duyệt diff |
 | **MIC-06** | Lỗi có bước tiếp theo (§4.5). Bắt đầu ở mã lỗi chung, rồi các dịch vụ `chapter`, `assignment`, `bible` | `errors.json`, `common.json` | Test của `api-error.ts`; giả lập 403, 409, mất mạng trên một màn | Claude mã chung. agy đổi "Không thể…" theo mẫu |
 | **MIC-07** | Chữ kỹ thuật, chữ Anh trong ngoặc, bảng lệnh (§4.6) | `common`, `writer`, `artist`, `publisher`, `production` | Mở bảng lệnh (Ctrl+K), bàn viết | agy phần ngoặc. Claude phần lời dẫn, vì tên mục phải giữ đúng nghĩa luật kiểm tra |
 | **MIC-08** | Câu sai ngữ cảnh (§4.7) và nhóm thấp (§4.8) | `PreProductionTab.tsx`, `ChapterPhaseTabs.tsx`, các namespace còn lại | Producer: Tổng quan series, Sản xuất chương | Claude hai file `.tsx`. agy nhóm thấp |
 | **MIC-09** | Luật mới cho `check-copy.mjs` (§6) và phép thử 5 giây: đưa 5 màn cho 3 người, hỏi "bấm nút này thì chuyện gì xảy ra?" | `scripts/check-copy.mjs`, `copy-labels.json`, skill `ux-microcopy` | Mỗi luật có một chuỗi mẫu phải bị bắt | Codex viết luật. Claude duyệt. Kiên chọn người thử |
 | **MIC-10** | **Phần bố cục xong, commit `5933235a` và `a92de117`** (số đo ở Changelog). Còn: `/my-work` của Artist 102 và Email của Admin 104, câu dài và nhãn dài ở §4.9. Giảm chữ (§4.9): hàng lặp ở Tổng quan series, Sản xuất chương, Bảng việc, Việc của tôi; rồi câu dài và nhãn dài | Màn `series-overview`, `chapter-production`, `task-board`, `my-todos`; locale liên quan | `copy:budget` của Producer, Artist, Letterer, Admin, Publisher không còn màn vượt 100; test của màn bị sửa | Claude phần bố cục. agy đổi chuỗi theo bảng |
 
-**Thứ tự:** MIC-01 và MIC-02 đã xong. MIC-03 và 04 chạy tiếp. MIC-05 chờ Kiên chốt. MIC-09 làm cuối, riêng luật `rawEnum` nên vào cùng MIC-02.
+**Thứ tự:** MIC-01 và MIC-02 đã xong. MIC-03 và 04 chạy tiếp. MIC-05 đã đủ quyết định, còn phần thuật ngữ. MIC-09 làm cuối, riêng luật `rawEnum` nên vào cùng MIC-02.
 
 **Rủi ro**
 - Test tìm theo chữ sẽ vỡ khi đổi nhãn: sửa trong cùng commit.
@@ -401,7 +401,7 @@ Mỗi đợt độc lập, một commit cho mỗi namespace hoặc màn. Kiểm 
 | # | Câu hỏi | Đề xuất |
 |---|---|---|
 | Q1 | Tên vai trong bản tiếng Việt: giữ tiếng Anh (Producer, Writer, Artist, Letterer, Editor, Publisher) hay dịch? **Kiên chốt 2026-12-24: giữ tiếng Anh.** | Giữ tiếng Anh ở mọi màn trong studio. Câu hướng dẫn và glossary đang dùng cách này nhiều nhất. Landing và trang độc giả được dịch |
-| Q2 | "Series" hay "bộ truyện"? | "Series" trong studio, "truyện" ở trang độc giả |
+| Q2 | "Series" hay "bộ truyện"? **Kiên chốt 2026-12-24: "Series" (viết hoa) trong studio, "truyện" cho người đọc.** | "Series" trong studio, "truyện" ở trang độc giả |
 | Q3 | ~~Cho xoá khoá không dùng không?~~ | **Kiên đồng ý, 2026-12-24.** Đã xoá ở MIC-01 |
 | Q4 | Kiên gửi nội dung hai bài bị chặn ([U], [D]) được không? | Dán chữ hoặc gửi PDF. Không cần chờ hai bài này để bắt đầu MIC-01 và MIC-02 |
 | Q5 | Tạo task Backlog cho 9 đợt này không? | Một task cha `MIC` và 9 task con |
@@ -427,3 +427,4 @@ Hai quyết định tôi lấy theo luật sẵn có, không hỏi lại: "Tiề
 | 2026-12-24 | Theo góp ý của Kiên: khối "Cần bạn làm" ở Tổng quan Studio của Producer còn một cột, tiêu đề ngắn ("4 việc trễ", "Bắt đầu sản xuất"), nút "Xem". |
 | 2026-12-24 | Chấp nhận lặp: cột trạng thái có giá trị khác nhau ("Tiền kỳ", "Hoàn thành", "Đăng nhập" ở Audit) và nút mỗi hàng. |
 | 2026-12-24 | MIC-01 commit `7ddace5b`; MIC-02, các câu và nhãn ở §4.1, §4.9 cùng MIC-10 đợt một commit `5933235a`. Khác đề xuất: trạng thái yêu cầu sửa dùng `common.status.*`; giữ "Doanh thu theo thời gian" và "Doanh thu theo bộ truyện"; câu cổng duyệt ghi "tab Bản dịch"; bản en của `submitConfirmBody` viết lại vì "You can" phạm luật chữ đệm. |
+| 2026-12-24 | MIC-05: Kiên chốt Q1 (`de3004d8`, tên vai tiếng Anh trong studio, công đoạn là "Đặt chữ", landing và trang độc giả vẫn dịch) và Q2 (`ad20fcdb`, "Series" trong studio, "truyện" cho người đọc). |
