@@ -19,11 +19,11 @@ PanelForge uses a tactile **Manga Paper & Ink / Warm Stone** foundation paired w
 4. **AI-Generated Elements Must Be Clear**: Every AI-generated or AI-suggested asset must feature visual provenance (border accent, purple badge, or sparkles icon).
 
 ### 1.2. Surfaces & Backgrounds
-- **App Background (L0 Canvas):** `bg-studio-canvas` (`--studio-canvas`: `#FFFFFF` light / `#0F0D0B` dark, chốt 2026-12-23: nền trang trắng, thẻ tách bằng viền `line-card`). Never use `bg-studio-paper-warm` as page background.
-- **Muted / Sub-zone Surface (L0.5 Zone):** `bg-studio-zone` (`--studio-zone`: `#E8E2D6` light / `#171411` dark) for read-only reference blocks (`Panel emphasis='quiet'`), filter bars, side wells, and kanban track lanes.
-- **Card / Panel Surface (L1 Raised):** `bg-studio-raised` (`--studio-raised`: `#FFFFFF` light / `#221E1A` dark) with `shadow-studio-1` (`Card`, `Panel`, `DataTable`, kanban columns).
-- **Overlay Surface (L2 Overlay):** `bg-studio-overlay` (`--studio-overlay`: `#FFFFFF` light / `#2A2520` dark) with `shadow-3` for modals, drawers, popovers, dropdowns.
-- **"Your Turn" Highlight Surface:** `bg-studio-turn` (`--studio-turn`: `#FDEBD9` light / accent 16% `#45311F` dark) + `--studio-turn-line` (`#FDBA74` / accent 55%) for `Panel emphasis='attention'` headers and `DataTable` `<tr data-emphasis='turn'>` rows.
+- **App Background (L0 Canvas):** `bg-studio-canvas` (`--studio-canvas`: `#FFFFFF` light / `#0F0D0B` dark, chốt 2026-12-23: nền trang trắng; bỏ thẻ, xem §4.8.0). Never use `bg-studio-paper-warm` as page background.
+- **Muted / Sub-zone Surface (L0.5 Zone):** `bg-studio-zone` (`--studio-zone`: `#E8E2D6` light / `#171411` dark) for filter bars, side wells, and kanban track lanes.
+- **Raised Surface (L1):** `bg-studio-raised` (`--studio-raised`: `#FFFFFF` light / `#221E1A` dark) only for things that really float or are picked up: draggable kanban cards, cover tiles. `Card`, `Panel`, `KpiCard`, `StatCard`, `SummaryBand` have no surface (§4.8.0).
+- **Overlay Surface (L2 Overlay):** `bg-studio-overlay` (`--studio-overlay`: `#FFFFFF` light / `#2A2520` dark) with a thin border and no shadow for modals, drawers, popovers, dropdowns.
+- **"Your Turn" Highlight Surface:** `bg-studio-turn` (`--studio-turn`: `#FDEBD9` light / accent 16% `#45311F` dark) + `--studio-turn-line` (`#FDBA74` / accent 55%) for `DataTable` `<tr data-emphasis='turn'>` rows.
 - **Comic Page / Artwork Canvas (`.pf-paper-light`):** Always stays light (`#FFFFFF` / `#FAF8F5`), even when the app is in dark mode.
 - **Canvas Dark Surface (Artist / Letterer / Review viewport):** `bg-stone-900` or `bg-neutral-900` (`.pf-band-dark`).
 - **Active Selection Highlight:** `bg-studio-turn/35 border-2 border-studio-accent-dark` (or `bg-orange-50 text-orange-700 border-l-4 border-orange-500`).
@@ -45,16 +45,16 @@ PanelForge uses a tactile **Manga Paper & Ink / Warm Stone** foundation paired w
 All statuses for `AssignmentStatus`, `StageProgress`, `ChapterStatus`, `ChangeRequest`, and `ConsistencyFinding` must use these exact semantic mappings:
 - **Brand / Creator Primary CTA (Mực Cam Studio):**
   - Utility Class: `.btn-cta-primary`
-  - Inline Tokens: `bg-[#EA580C] hover:bg-[#C2410C] text-white shadow-soft-sm rounded-full`
+  - Inline Tokens: `bg-[#EA580C] hover:bg-[#C2410C] text-white rounded-full`
   - Soft Tint / Active Tab: `bg-orange-50 text-orange-800 border border-orange-200 hover:bg-orange-100`
 - **AI Action / Consistency / Series Bible Lore (Mực Tím Trí Tuệ):**
   - Utility Class: `.btn-cta-ai`
-  - Inline Tokens: `bg-violet-600 hover:bg-violet-700 text-white shadow-soft-sm rounded-full`
+  - Inline Tokens: `bg-violet-600 hover:bg-violet-700 text-white rounded-full`
   - Soft Badge / AI Pill: `bg-violet-50 text-violet-800 border border-violet-200`
   - AI Suggestion Border: `border-l-2 border-violet-500`
 - **Approved / Verified / Resolved / Completed / Published (Mực Ngọc Hoàn Tất):**
   - Utility Class: `.btn-cta-success`
-  - Inline Tokens: `bg-emerald-600 hover:bg-emerald-700 text-white shadow-soft-sm rounded-full`
+  - Inline Tokens: `bg-emerald-600 hover:bg-emerald-700 text-white rounded-full`
   - Badge: `bg-emerald-50 text-emerald-800 border border-emerald-200`
   - Artwork Annotation Bounding Box (`Resolved/Verified`): Green `#10B981` (`border-emerald-500 bg-emerald-500/15`)
 - **InReview / Warning / Submitted / Approaching Deadline (≤ 2 days) (Mực Hổ Phách):**
@@ -71,7 +71,7 @@ All statuses for `AssignmentStatus`, `StageProgress`, `ChapterStatus`, `ChangeRe
   - Badge: `bg-blue-50 text-blue-800 border border-blue-200`
 - **Neutral / Secondary Action (Mực Tro Yên Tĩnh):**
   - Utility Class: `.btn-cta-secondary`
-  - Inline Tokens: `bg-white hover:bg-[#F5F5F4] text-[#292524] border border-[#E7E5E4] rounded-full shadow-soft-sm`
+  - Inline Tokens: `bg-white hover:bg-[#F5F5F4] text-[#292524] border border-[#E7E5E4] rounded-full`
   - Badge/Track: `bg-stone-100 text-stone-600 border border-stone-200`
 
 ---
@@ -94,7 +94,7 @@ The admin area uses its own `--color-admin-*` tokens so production-role screens 
 | Status | `--studio-status-success`, `--studio-status-success-soft`, `--studio-status-success-line`; the same three-part set for `warning`, `danger`, and `info`; neutral uses the surface, ink, and line tokens above |
 | Focus | `--studio-focus-ring`, with a `2px` outline and `2px` offset |
 | Radius | `--studio-radius-sm` (`6px`), `--studio-radius-md` (`12px`), `--studio-radius-lg` (`16px`) |
-| Shadow | `--studio-shadow-1: 0 4px 20px -2px rgb(28 27 27 / 4%)`, `--studio-shadow-2: 0 12px 32px -4px rgb(28 27 27 / 6%)`, `--studio-shadow-3: 0 24px 54px -12px rgb(28 27 27 / 8%)` |
+| Shadow | Không đổ bóng (chốt 2026-12-21). `--studio-shadow-1/2/3` và mọi `--shadow-*` của Tailwind là `0 0 0 transparent`. Tách lớp bằng viền 1px và nền. `box-shadow` chỉ còn dùng cho vòng focus, đường viền và vạch trạng thái (blur = 0). |
 | Stack | `--studio-z-sticky: 30`, `--studio-z-dropdown: 40`, `--studio-z-drawer: 50`, `--studio-z-modal: 60`, `--studio-z-toast: 70`, `--studio-z-tooltip: 80` |
 | Motion | `--studio-motion-fast: 100ms`, `--studio-motion-base: 150ms`, `--studio-motion-overlay: 200ms`, `--studio-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1)` |
 
@@ -105,19 +105,19 @@ The admin area uses its own `--color-admin-*` tokens so production-role screens 
 **⛔ STRICT PROHIBITION:** Never use micro font sizes such as `text-[9px]`, `text-[10px]`, or `text-[11px]` for readable UI text. The minimum allowed font size across the entire application is `text-xs` (`12px`).
 
 ### 2.1. Font Families (Standardized Studio Stack)
-- **Body / Interface:** `font-sans` (`Plus Jakarta Sans`, system-ui, sans-serif) — High clarity, modern geometric grotesque, perfect at 12px–14px.
-- **Headings / Studio Brand:** `font-serif` (`Playfair Display`, Georgia, serif) with `lining-nums`
-- **Manga Studio Headings / Shonen Titles:** `font-studio` (`Be Vietnam Pro`, sans-serif, weights 700/900) — Bold, impactful, 100% Vietnamese diacritic support.
+**Decided by Kiên on 2026-12-20: one interface font, Inter, on web and mobile.** Load its Vietnamese subset.
+- **Body, headings, brand:** `font-sans` (`Inter`, system-ui, sans-serif). Separate levels by size and weight, not by a second family. `font-serif`, `font-display` and `font-heading` are old names that now resolve to Inter; new code uses `font-sans`.
+- **Lettering text in the interface (SFX gloss):** `font-studio` (`Be Vietnam Pro`). Lettering fonts (Mali, Patrick Hand, Be Vietnam Pro, Bangers, M PLUS Rounded 1c, Dela Gothic One) are page data shared with the backend export. Do not use them for interface text, and do not swap them for Inter.
 - **Manga Lettering & Speech Balloons:** `font-comic` (`Patrick Hand SC`, `Patrick Hand`, cursive) — Authentic manga pencil/ink lettering, 100% Vietnamese diacritic support.
 - **Manuscript Notes & Handwritten Annotations:** `font-handwriting` (`Patrick Hand`, cursive) — Tactile manuscript memo notes.
-- **Data / Codes / Panel IDs / Metrics / Timestamps:** `font-mono` (`JetBrains Mono`, monospace)
+- **Data / Codes / Panel IDs / Metrics / Timestamps / Script page body:** `font-mono` (`JetBrains Mono`, monospace)
 
 ### 2.2. Typography Hierarchy Table (Primitive-bound)
 | Level | Primitive / Target | Standard Classes | Spacing |
 | :--- | :--- | :--- | :--- |
-| **Page Title (H1)** | `PageHeader` | Eyebrow sienna `12/700` caps + H1 `text-2xl font-serif font-bold text-studio-ink` + meta `13px` + ink rule | Bottom `24px` |
+| **Page Title (H1)** | `PageHeader` | Eyebrow sienna `12/700` caps + H1 `text-2xl font-bold text-studio-ink` + meta `13px` + ink rule | Bottom `24px` |
 | **Section Title (H2)** | `SectionHeader` | H2 `text-lg font-bold text-studio-ink` + `CountChip` + optional `note` `12px text-studio-ink-subtle` + right actions | Top `32px` (`--studio-gap-zone`), bottom `12px` |
-| **Card / Panel Title (H3)** | `CardHeader` / `Panel` | `head-wash` band + 28px icon tile + title `15-16px font-bold` | Padding `12×20` |
+| **Section Title (H2/H3)** | `Panel` / `CardHeader` | Title `text-lg font-bold` (`CardHeader`: `text-sm`), rule under it, no band | `pb-2`, body `pt-3` |
 | **Row / Item Title** | Table / List rows | Name `text-sm font-bold text-studio-ink`, subline `text-xs text-studio-ink-subtle` | Padding `12×16` |
 | **Meta / KPI Metric** | Footnotes, timestamps, counts | `text-xs text-studio-ink-subtle`; numeric metrics `font-mono tabular-nums` | Gap between cards `16px` (`--studio-gap-card`) |
 | **Badge / Pill** | `Badge`, `StatusBadge` | `text-xs font-medium px-2.5 py-0.5 rounded-full whitespace-nowrap` | — |
@@ -142,7 +142,7 @@ The admin area uses its own `--color-admin-*` tokens so production-role screens 
 ### 3.2. Equal Height Grid Cards & Balanced Whitespace
 - Every card grid (such as the 4 Quota/Usage cards or the 3-column Series grid) must enforce equal card heights:
   - Grid Container: `grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch` (or `lg:grid-cols-3 gap-6` for Series cards).
-  - Individual Card: `flex flex-col justify-between h-full bg-white rounded-xl border border-stone-200/80 p-5 shadow-xs hover:shadow-md transition-all`.
+  - Individual Card: `flex flex-col justify-between h-full bg-white rounded-xl border border-stone-200/80 p-5 hover:border-stone-300 transition-colors`.
 - Keep top headers, middle metrics/progress bars, and bottom helper text aligned across all cards in a row. Avoid cramming long paragraphs into a single KPI card.
 
 ### 3.3. Progress Bar Guard Rule
@@ -156,7 +156,7 @@ The admin area uses its own `--color-admin-*` tokens so production-role screens 
 Applies to `ScriptEditorView`, `ArtistDeskView`, `LetteringWorkspace`, and `ReviewView`:
 - **Viewport Container:** `h-[calc(100dvh-4rem)] flex overflow-hidden bg-stone-50` (`dvh`, không `vh`: thanh địa chỉ mobile không che đáy màn).
 - **Left Pane (Structure Tree / Scene List / Tool Palette):** `w-64` or `w-72` `shrink-0 border-r border-stone-200 bg-white flex flex-col overflow-y-auto`.
-- **Center Pane (Main Canvas / Script Editor / Diff Viewport):** `flex-1 relative overflow-auto flex flex-col`. Floating canvas toolbars (Zoom, Pan, Mode Switcher) must use `bg-white border border-stone-200 shadow-sm rounded-lg px-3 py-1.5` (nền đặc, không kính mờ: §10 Q3).
+- **Center Pane (Main Canvas / Script Editor / Diff Viewport):** `flex-1 relative overflow-auto flex flex-col`. Floating canvas toolbars (Zoom, Pan, Mode Switcher) must use `bg-white border border-stone-200 rounded-lg px-3 py-1.5` (nền đặc, không kính mờ: §10 Q3).
 - **Right Pane (Inspector / Properties / Bible Reference / Consistency Findings / Change Requests):** `w-80` or `w-96` `shrink-0 border-l border-stone-200 bg-white flex flex-col overflow-y-auto`.
 - **Artist desk (chốt 2026-12-04, cập nhật Q45 2026-12-06):** tối đa ba vùng: thanh công cụ trái (ngăn Trang/Kịch bản… đóng mặc định), trang ở giữa, một cột phải `w-72` "Khung". Cột phải là inspector của khung đang chọn: lưới ô khung (4 cột) → chi tiết khung chọn (xem/tải/gỡ) → Phiên bản ảnh (dạng filmstrip v1·v2·v3, một nút "Dùng lại bản này" cho bản đang chọn) → Kiểm tra thiết kế (Vision). **Đã gỡ hoàn toàn khối `AI cho panel` / sinh ảnh AI khỏi Artist (Q45).** Không thêm cột hay thanh xếp chồng dưới trang cho công cụ theo khung; Vision không có ô trống "chưa có cảnh báo". Dải trang dưới ẩn khi ngăn Trang bên trái đang mở (không lặp điều hướng trang).
 - **Editor AI Studio & Bible AI Image (chốt Q45 2026-12-06, Plan 19):** Tab `ai-studio` bên trong `EditorChapterProductionView` (bật `canvasAutoCollapse` thu gọn `ChapterRail` ở độ rộng `1024–1599px`), chỉ hiện khi **Series được Producer bật AI (`series.aiImageLevel !== 'Off'`)**. AI chỉ xuất **ảnh thuần** (không chữ, không bong bóng thoại/SFX). Bố cục 3 cột chuẩn §3.4:
@@ -171,9 +171,9 @@ Applies to `ScriptEditorView`, `ArtistDeskView`, `LetteringWorkspace`, and `Revi
 ## 4. SHARED COMPONENT PATTERNS
 
 - **Standard Card:** Header with title and badge, body section, footer with action buttons.
-- **Empty States:** Border dashed `border-2 border-dashed border-stone-300 rounded-xl p-8 flex flex-col items-center justify-center text-center`, warm orange icon container (`bg-orange-50 text-orange-600 p-3 rounded-xl`), `font-serif` title, and clear action CTA.
+- **Empty States:** Border dashed `border-2 border-dashed border-stone-300 rounded-xl p-8 flex flex-col items-center justify-center text-center`, warm orange icon container (`bg-orange-50 text-orange-600 p-3 rounded-xl`), bold title, and clear action CTA.
 - **Loading States:** Skeleton pulse with `bg-stone-200/70 rounded-md animate-pulse`, matching the target surface geometry. Avoid full-screen blocking spinners except for page transitions.
-- **Tooltips:** `bg-stone-900 text-white text-xs rounded-md px-2 py-1 shadow-md`.
+- **Tooltips:** `bg-stone-900 text-white text-xs rounded-md px-2 py-1`.
 
 All shared primitives below live in `src/shared/ui/`, consume only the token contract in section 1.7, accept a `className` escape hatch for layout only, and forward native HTML attributes and refs where applicable.
 
@@ -288,14 +288,14 @@ Nội dung nằm thẳng trên nền trang. Các mục tách nhau bằng **tiêu
 
 | Token | Light | Dark | Tailwind | Dùng cho | Tương phản |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `--studio-head-wash` | `#FBF5EC` kem giấy | `#1F1A15` | `bg-head-wash` | Dải header thẻ, header bảng, header modal/drawer | nền |
+| `--studio-head-wash` | `#FBF5EC` kem giấy | `#1F1A15` | `bg-head-wash` | Header bảng, header modal/drawer | nền |
 | `--studio-head-line` | `#EFE3D1` | `rgba(251,146,60,0.18)` | `border-head-line` | Viền dưới dải header | trang trí |
 | `--studio-kraft` | `#F6E7D3` giấy kraft | `rgba(251,146,60,0.14)` | `bg-kraft` | Chip đếm số, nhãn phân nhóm | nền |
 | `--studio-kraft-ink` | `#5B4636` | `#E9D5BC` | `text-kraft-ink` | Chữ trên kraft, chữ header bảng | 7.3:1 |
 | `--studio-sienna` | `#9A3412` | `#FDBA74` | `text-sienna` | Eyebrow (nhãn nhỏ trên tiêu đề), nhãn nhấn | 6.7:1 trên wash |
 | `--studio-accent-soft` (có sẵn) | `#FFF2E6` | có sẵn | `bg-accent-soft` | Ô icon (icon tile) | nền |
 | `--studio-accent-dark` (có sẵn) | `#C2410C` | có sẵn | `text-accent-dark` | Icon trong ô icon | 4.9:1 |
-| `--studio-accent` (có sẵn) | `#F97316` | có sẵn | `bg-accent` | Thanh mực 3px, dải đầu thẻ nổi bật | trang trí |
+| `--studio-accent` (có sẵn) | `#F97316` | có sẵn | `bg-accent` | Thanh mực 3px | trang trí |
 
 - Không dùng `amber-*` để trang trí: hổ phách đã mang nghĩa Cảnh báo/Chờ duyệt (§1.5).
 - Không gradient, không tô đặc cam cả dải header.
@@ -304,36 +304,35 @@ Nội dung nằm thẳng trên nền trang. Các mục tách nhau bằng **tiêu
 
 | Cấp | Primitive | Công thức |
 | :--- | :--- | :--- |
-| **Header trang** | `PageHeader` | Nằm trên nền giấy, không bọc thẻ. Trái: ô icon 40px (`bg-accent-soft text-accent-dark rounded-xl`), eyebrow `text-xs font-semibold uppercase tracking-wider text-sienna`, H1 `text-2xl font-serif font-bold text-stone-900`, mô tả `text-sm text-stone-600`. Phải: nút hành động. Đáy: `border-b border-head-line` kèm **thanh mực** cam 48×3px nằm đè lên viền ở mép trái — dấu nhận diện của mọi header trang. |
+| **Header trang** | `PageHeader` | Nằm trên nền giấy, không bọc thẻ. Trái: ô icon 40px (`bg-accent-soft text-accent-dark rounded-xl`), eyebrow `text-xs font-semibold uppercase tracking-wider text-sienna`, H1 `text-2xl font-bold text-stone-900`, mô tả `text-sm text-stone-600`. Phải: nút hành động. Đáy: `border-b border-head-line` kèm **thanh mực** cam 48×3px nằm đè lên viền ở mép trái — dấu nhận diện của mọi header trang. |
 | **Header thanh công cụ dính** (bàn làm việc) | `PageHeader variant="toolbar"` | `bg-white/95 border-b border-stone-200` + vạch cam 2px ở mép trên (`shadow-[inset_0_2px_0_var(--studio-accent)]`). Không thanh mực ở đáy. |
 | **Header mục** (trên nền giấy) | `SectionHeader` | Eyebrow sienna (tuỳ chọn) + H2 `text-lg font-bold text-stone-900` + chip đếm `bg-kraft text-kraft-ink text-xs font-semibold rounded-full px-2` + hành động bên phải. Không viền trái (viền trái cam là trạng thái *đang chọn*, §1.2). |
-| **Header thẻ** | `CardHeader` trong `Card` | Dải `bg-head-wash border-b border-head-line px-4 py-3`. Trái: ô icon 28px (`bg-accent-soft text-accent-dark rounded-lg`, icon `w-4`), tiêu đề `text-sm font-bold text-stone-900` (`text-base font-serif` cho thẻ chính), phụ đề `text-xs text-stone-600`. Phải: badge trạng thái, nút phụ. Thân thẻ giữ `bg-white`. |
+| **Header mục con** | `CardHeader` trong `Card` | Không dải nền. Trái: ô icon 28px (tuỳ chọn), tiêu đề `text-sm font-bold`, phụ đề `text-xs`. Phải: badge, nút phụ. Đáy: `border-b border-studio-line`. |
 
 #### 4.8.3. Tông theo ngữ nghĩa (`tone`)
 
-`Card`/`CardHeader` nhận `tone`: `brand` (mặc định) · `ai` · `success` · `warning` · `danger` · `info` · `neutral`. Tông **chỉ đổi màu ô icon** (theo bảng §1.5: violet/emerald/amber/rose/blue/stone); dải `head-wash` giữ nguyên cho mọi tông để cả màn hài hoà. Ngoại lệ: `tone="ai"` được dùng `bg-violet-50/60 border-violet-100` cho dải header để giữ quy tắc "AI phải nhận ra được" (§1.1).
+`Card`/`CardHeader` nhận `tone`: `brand` (mặc định) · `ai` · `success` · `warning` · `danger` · `info` · `neutral`. Tông **chỉ đổi màu ô icon** (theo bảng §1.5: violet/emerald/amber/rose/blue/stone); không tông nào có dải nền.
 
-#### 4.8.4. Thẻ nổi bật, vùng "Tới lượt bạn" & ngân sách cam
+#### 4.8.4. Mục việc chính & ngân sách cam
 
-- `Panel emphasis='attention'` / `Card featured`: thêm dải đầu 3px `border-t-[3px] border-t-studio-accent-dark`, header nền `--studio-turn`, ô icon `accent-soft` và chip đếm nền `action`. Tối đa **1 vùng/thẻ nổi bật mỗi khung nhìn** (vd: khối "Tới lượt bạn" đầu trang).
-- `Panel emphasis='quiet'`: nền `--studio-zone`, không bóng, không dải `head-wash`, tiêu đề `text-sm font-semibold text-studio-ink-muted` — dùng cho khối chỉ xem / tham chiếu (việc người khác, tiến độ).
+- `Panel emphasis='attention'`: theo §4.8.0. Tối đa **1 mục mỗi khung nhìn**.
 - Hàng bảng của người xem (`DataTable` `<tr data-emphasis='turn'>`): nền `--studio-turn`, vạch trái 3px cam, `StatusBadge kind='chapterWaiting' status='mine' appearance='solid'`, và tối đa 1 nút `ButtonLink variant='primary'` ở hàng hạn gần nhất (các hàng của mình khác dùng `secondary`, hàng chờ người khác dùng `ghost`).
-- Thẻ đại diện một trạng thái (bản nộp bị trả về, finding chặn `Blocking`/`Open`) dùng dải đầu 3px theo màu trạng thái (`border-t-rose-500` / `border-t-amber-500`) thay cho cam.
+- Mục đại diện một trạng thái (bản nộp bị trả về, finding chặn `Blocking`/`Open`) dùng nét 3px phía trên theo màu trạng thái (`Card featured` + `tone`).
 - Ngân sách cam đặc trên một khung nhìn: 1 vùng chính + 1 nút `primary` + thanh mực của header trang. Ô icon, eyebrow, chip kraft là "cam mềm", không tính vào ngân sách.
 
 #### 4.8.5. Bảng, modal, drawer, khối lồng
 
 - **Header bảng:** `bg-head-wash text-kraft-ink text-xs font-semibold uppercase tracking-wide border-b border-head-line` (thay `bg-stone-50`).
-- **Header Modal/Drawer:** dùng cùng dải `head-wash` như header thẻ; primitive `Modal`/`Drawer` áp sẵn, màn hình không tự viết lại.
-- **Khối lồng trong thẻ trắng:** không đặt thẻ trắng có viền trong thẻ trắng. Khối con dùng `bg-head-wash` hoặc `bg-[#FAF9F5]` + `border-stone-200/80` (§3.1).
+- **Header Modal/Drawer:** dùng dải `head-wash`; primitive `Modal`/`Drawer` áp sẵn, màn hình không tự viết lại.
+- **Khối lồng:** không lồng khung trong khung. Cần phân nhóm thì dùng tiêu đề nhỏ và đường kẻ.
 - **Tiêu đề:** chỉ `text-stone-900`; bỏ các mã màu rời `#1C1917`, `#44403C` (ngoại lệ: khu `/admin` theo §1.6).
 
 #### 4.8.6. Cấm
 
-- ❌ `bg-stone-50`, `bg-[#FCFBF8]`, `bg-gray-*` cho dải header thẻ.
+- ❌ Bọc một mục nội dung bằng khung bo góc hoặc nền màu.
 - ❌ Tô cam đặc cả header, gradient cam, chữ cam nhạt (`text-orange-400/500`) làm chữ đọc.
-- ❌ Thêm thẻ nổi bật thứ hai trong cùng khung nhìn; dùng `amber` hay `violet` chỉ để trang trí.
-- ❌ Màn hình tự dựng header thẻ bằng `div` khi `CardHeader` đáp ứng được.
+- ❌ Thêm mục việc chính thứ hai trong cùng khung nhìn; dùng `amber` hay `violet` chỉ để trang trí.
+- ❌ Màn hình tự dựng header mục bằng `div` khi `CardHeader` đáp ứng được.
 
 ### 4.9. Bản đồ UI dùng chung (một mẫu = một primitive)
 

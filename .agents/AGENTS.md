@@ -170,7 +170,7 @@ flowchart LR
      - Màu thương hiệu chính là Mực Cam Studio (`#F97316` / `#EA580C`, `.btn-cta-primary`).
      - Màu ngữ nghĩa chuẩn: Tím (`violet-*`) cho AI/Bible, Xanh ngọc (`emerald-*`) cho Duyệt/Xong, Hổ phách (`amber-*`) cho Cảnh báo/Chờ duyệt, Đỏ (`rose-*`) cho Lỗi/Sửa, Lam (`blue-*`) cho Đang làm.
      - Cỡ chữ tối thiểu `text-xs` (12px), cấm dùng cỡ chữ siêu nhỏ `text-[10px]` hay `text-[11px]`.
-     - Phông chữ chuẩn: `font-sans` (Plus Jakarta Sans), `font-serif` (Playfair Display), `font-studio` (Be Vietnam Pro), `font-comic` (Patrick Hand), `font-mono` (JetBrains Mono).
+     - Phông chữ chuẩn: `font-sans` (Inter) cho toàn bộ giao diện, kể cả tiêu đề; `font-mono` (JetBrains Mono) cho mã, số và trang kịch bản. Font chữ thoại trên trang truyện (`font-studio`, `font-comic`…) là dữ liệu lettering, không dùng cho giao diện.
      - Chỉ dùng icon họ **Lucide Icons** (`w-3.5` inline/badge, `w-4` button/nav).
    - **Chuẩn nền tảng web (Modern Web Guidance):** trước khi viết/sửa HTML/CSS/JS phía client, tra skill offline `panelforge-fe/.claude/skills/modern-web-guidance/` (bản cố định của GoogleChrome/modern-web-guidance). Mặc định bắt buộc và chính sách trình duyệt ở `panelforge-fe/CLAUDE.md` mục "Modern Web Guidance"; kế hoạch refactor ở `docs/note/plans/09_MODERN_WEB_PLAN.md` (`MWG`).
    - **Mobile UI:** Tuân thủ `panelforge-mobile/lib/theme/app_theme.dart` (Tangerine `#F97316`, Paper `#FCF9F2`, Obsidian `#07080D`, Mint `#10B981`, Rose `#EF4444`).
