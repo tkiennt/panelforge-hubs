@@ -4,7 +4,7 @@ title: 'RDS-13. Màn Writer: soạn kịch bản'
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:14:11Z'
-updated_date: '2026-12-14T07:35:31Z'
+updated_date: '2026-12-16T07:59:55Z'
 labels:
   - v3
   - RDS
@@ -17,6 +17,7 @@ dependencies:
 documentation:
   - docs/note/plans/33_V3_UI_REDESIGN_PLAN.md
   - docs/note/plans/32_V3_STORYLINE_PLAN.md
+  - docs/note/plans/34_V3_MIGRATION_PLAN.md
 parent_task_id: TASK-90
 priority: medium
 type: feature
@@ -38,3 +39,9 @@ Màn soạn kịch bản là file lớn thứ hai của FE (ScriptEditorView 362
 - [ ] #5 Hành vi và data-testid không đổi; test của nhóm xanh
 - [ ] #6 Kiên duyệt bằng ảnh chụp
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-16: trước khi đổi hình, màn này nhận thêm việc luồng V3 trên bộ v2: plan 33 RDS-V20, V21, V23, V43 và plan 34 MIG-11 (chế độ Theo khung, cột Liên kết khung; Sửa khung chuyển sang trình soạn văn bản, MIG-Q3). AC #5 "hành vi không đổi" tính từ sau các việc đó.
+<!-- SECTION:NOTES:END -->

@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:14:10Z'
-updated_date: '2026-12-14T07:35:29Z'
+updated_date: '2026-12-16T08:00:07Z'
 labels:
   - v3
   - RDS
@@ -18,6 +18,7 @@ dependencies:
   - TASK-90.10
 documentation:
   - docs/note/plans/33_V3_UI_REDESIGN_PLAN.md
+  - docs/note/plans/34_V3_MIGRATION_PLAN.md
 parent_task_id: TASK-90
 priority: medium
 type: feature
@@ -38,3 +39,9 @@ Producer có các màn tổng quan dày thông tin nhất (ProducerStudioOvervie
 - [ ] #4 Hành vi và data-testid không đổi; test của nhóm xanh
 - [ ] #5 Kiên duyệt bằng ảnh chụp
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-16: trước khi đổi hình, các màn Producer nhận việc luồng V3 trên bộ v2 (plan 33 §6 đợt V0, V1; plan 34 P0): thanh tiêu đề Series 3 tab, popup Ê-kíp thay mục crew, tab Kho kịch bản, hộp Gate 1 mới, hộp gỡ thành viên, thẻ Việc chưa giao. AC #4 "hành vi không đổi" tính từ sau các việc đó.
+<!-- SECTION:NOTES:END -->
