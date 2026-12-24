@@ -71,3 +71,143 @@ Mức độ: **Chặn** = phải xong trước khi deploy · **Nên làm** = là
 7. Admin: bật 2FA, khai tài khoản nhận tiền nền tảng hoặc đặt `SePay__DefaultBank__*` (C8). Cấu hình SMTP.
 8. Admin: thêm key Gemini và OpenAI, đặt tuyến Chữ, Ảnh, Dịch (C7).
 9. Smoke test: đăng nhập, tạo Studio bằng gói Miễn phí, tạo Series và chương, gọi 1 lượt AI chữ, mở khoá 1 chương bằng VietQR (số tiền nhỏ), rồi chạy T1–T6.
+
+---
+
+## 6. Rà lại 2026-12-11
+
+> Rà chỉ đọc theo yêu cầu Orchestrator (đợt 2, ưu tiên deploy). Không SSH, không push, không chạy migration.
+> Đã `git fetch origin` ở BE và FE. Nguồn rà: BE `trungkien` `a2645973`, FE `trungkien` `2e96d9c3`. `origin/deploy`: BE `2c4364a4` (04/12), FE `cbac4845` (09/12).
+
+### 6.1 Trạng thái C1–C8
+
+| # | Trạng thái | Ghi chú 11/12 |
+|---|---|---|
+| C1 | **Đã xử lý** | Lỗi `WorkspacesController.cs` không còn. Thư mục làm việc BE chỉ còn 1 thay đổi chưa commit: `Program.cs` thêm lệnh `seed-admin-demo`, có ghi chú "TẠM (local, không commit)". Lệnh này gọi `AdminDemoSeeder.cs`, file bị gitignore. FE sạch. Build từ commit (`git archive trungkien`) cho kết quả ở §6.4. Deploy phải đi từ commit, không đi từ thư mục làm việc, và không commit `Program.cs` này. |
+| C2 | **Đã xử lý** | `origin/deploy` đã nằm trọn trong `trungkien` ở cả BE và FE: `git cherry` không còn commit `+`, merge-base = đỉnh `deploy`. Đẩy `trungkien` sang `deploy` sẽ là fast-forward. |
+| C3 | **Đã xử lý, có việc mới** | Commit Q52 (BE `f82b300e`, `336962ec`; FE `6b236533`, `74b93a4b`) đã có trên `origin/trungkien`. Q52 đã bị gỡ sau đó: migration `RemoveStudioBankAccounts`, tiền chỉ về tài khoản nền tảng. Việc mới: BE `trungkien` local hơn `origin/trungkien` **6 commit** (AI unify, cux seed). FE local hơn **45**, nhưng **thiếu 2** commit MinhTHB đã đẩy lên `origin/trungkien` (`ffd085c6`, `5b1df83a`). Cần merge 2 commit này trước khi push FE. |
+| C4 | **Còn chặn** | Chuỗi migration nay là **197** (09/12: 184). `deploy` có 133 nên cần áp thêm **64**. Chưa chạy thử trên Postgres trống: Kiên chưa cho chạy (11/12). Kế hoạch và lệnh ở §6.5. |
+| C5 | **Cần Kiên** | Không đổi. Kiên đã chốt dùng DB mới, nhưng vẫn cần `pg_dump` tay `pg_main` và `pg_dev`, kiểm file mở được, rồi mới xoá volume. |
+| C6 | **Còn, làm sau deploy** | Code không đổi: `StudioPlanCatalogSeeder` chưa có Admin thì bỏ qua (`StudioPlanCatalogSeeder.cs:49`). Vẫn phải tạo Admin bằng SQL theo `deploy/staging/README.md` §"Tạo tài khoản Admin đầu tiên", rồi khởi động lại API. |
+| C7 | **Còn, làm sau deploy** | Không đổi: chưa có tuyến thì gọi AI trả `AI_NOT_CONFIGURED`. TASK-81 (AIU) đã gộp dịch và SFX vào tuyến AI chung (`17b3cafa`, chưa push), nên sau deploy chỉ cần đặt tuyến Chữ và Ảnh. Cần đối chiếu lại khi TASK-81 merge. |
+| C8 | **Cần Kiên** | Compose vẫn chưa có `SePay__DefaultBank__*`. API chỉ log cảnh báo khi môi trường không phải Development (`Program.cs:287`). `80a78f1c` đặt tên người nhận mặc định theo nền tảng. Kiên chọn: đặt biến trong `.env`, hoặc Admin khai tài khoản nền tảng ngay sau khi tạo. |
+
+Nhánh khác:
+- `origin/dev` có commit `trungkien` chưa có. BE: `db759710` và `6b424a62` (catalog ranking, MinhTHB), **kèm migration `20261210070945_AddChapterViewsViewedAtIndex`, chỉ tạo index**. FE: `02a3ba65` (nối tab xếp hạng).
+- `origin/main` có commit `trungkien` chưa có: BE `371f75b6` (backup R2 offsite, standby), FE `fb2fe8b5` (netlify). Không đổi so với N3.
+
+### 6.2 Migration trên `trungkien` mà `deploy` chưa có (64, theo thứ tự)
+
+Ký hiệu: ⚠ = xoá hoặc đổi dữ liệu có sẵn. Deploy dùng DB mới nên các lệnh UPDATE/DELETE chạy trên bảng rỗng; ⚠ chỉ gây mất dữ liệu nếu áp lên DB cũ.
+
+| # | Migration | Làm gì |
+|---|---|---|
+| 1 | `20261128091610_AddPlatformEmailSettings` | Bảng cấu hình email nền tảng |
+| 2 | `20261128095114_AddEmailDeliveryLogs` | Bảng nhật ký gửi email |
+| 3 | `20261128100036_AddPlatformEmailTemplates` | Bảng mẫu email |
+| 4 | `20261128125401_SplitEmailTemplateIntoPlainTextParts` ⚠ | Tách mẫu email thành phần chữ thường; xoá mềm mọi mẫu HTML cũ |
+| 5 | `20261129161803_ConsistencyFindingHistoryAndPanel` ⚠ | Lịch sử và Panel cho phát hiện nhất quán; UPDATE findings, chèn lịch sử từ dữ liệu cũ |
+| 6 | `20261130025520_NotificationSeriesAndBibleEntry` | Thêm cột series, mục Bible cho thông báo |
+| 7 | `20261130034912_AddBibleGlossaryTerms` | Bảng thuật ngữ Bible |
+| 8 | `20261130112302_AddReadershipMetricsAndChapterRatings` | 3 bảng chỉ số đọc và đánh giá chương |
+| 9 | `20261130112830_AddEditionLocalizedMetadata` | Metadata theo ngôn ngữ của ấn bản |
+| 10 | `20261130120441_AddChangeRequestDisputeRoundAndKeep` | Vòng phản đối, giữ yêu cầu sửa |
+| 11 | `20261130124728_AddPageTranslationReview` | Bảng duyệt bản dịch theo trang |
+| 12 | `20261130145142_AddEditionLocalizedCover` | Bìa theo ngôn ngữ |
+| 13 | `20261130153516_AddChapterArchive` | Lưu trữ chương |
+| 14 | `20261201035829_AddPageTranslationAssignee` | Người dịch được giao theo trang |
+| 15 | `20261202032909_AddTranslationGovernance` | 2 bảng quản trị dịch |
+| 16 | `20261202044904_AddTranslationProviderFlags` | Bảng cờ nhà cung cấp dịch (bị xoá ở #57) |
+| 17 | `20261203090600_AddSeriesAiImageLevelAndArtworkAiSource` ⚠ | Mức AI ảnh của Series; UPDATE `asset_references` điền nguồn AI từ tên file |
+| 18 | `20261203091558_AddPipelineStageAiImageTool` ⚠ | Công cụ AI ảnh theo công đoạn; UPDATE `pipeline_stages` |
+| 19 | `20261203093248_AddAiImageDrafts` | Bảng nháp ảnh AI |
+| 20 | `20261203094839_AddAiImageDailyQuotaAndPreviousPanel` | Hạn mức ảnh/ngày, panel trước |
+| 21 | `20261203115845_AddAccountSecurity` | Bảo mật tài khoản |
+| 22 | `20261203120000_EnforcePencilApprovalGate` ⚠ | UPDATE: bật cổng duyệt cho mọi công đoạn Pencil |
+| 23 | `20261203130000_AddChapterSplitPlan` | Kế hoạch tách chương (bị xoá ở #63) |
+| 24 | `20261203131323_UniquePageArtworkVersion` | Index unique phiên bản artwork; dữ liệu cũ trùng thì lỗi |
+| 25 | `20261203140000_AddChapterEditionDueDate` | Hạn của ấn bản |
+| 26 | `20261203160000_AddScriptLineSfxHint` | Gợi ý SFX cho dòng kịch bản |
+| 27 | `20261203173000_AddEditionHandover` ⚠ | Bàn giao ấn bản; UPDATE `chapter_editions` từ dữ liệu cũ |
+| 28 | `20261203190000_AddStudioPublisherGrants` ⚠ | Bảng quyền Publisher theo Studio; chèn từ dữ liệu cũ |
+| 29 | `20261203200000_AddEditionBalloonChangeRequests` | Yêu cầu sửa bóng thoại theo ấn bản |
+| 30 | `20261204021722_AddAiImageDraftDownloads` | Lượt tải nháp ảnh AI |
+| 31 | `20261204030152_AddAiReviewMode` | Chế độ duyệt AI |
+| 32 | `20261204034613_AddAssetReferenceAiMarkClearance` | Xác nhận dấu AI trên artwork |
+| 33 | `20261204035907_AddAssetReferenceAiBackgroundKept` | Giữ nền AI |
+| 34 | `20261204041252_AddAiImageDraftContentFingerprint` | Vân tay nội dung nháp ảnh |
+| 35 | `20261204042024_AddWorkspaceAiImageBlockedTerms` | Từ cấm khi sinh ảnh |
+| 36 | `20261204042948_AddAiProviderCredentialDataPolicy` | Chính sách dữ liệu của khoá AI |
+| 37 | `20261204044429_AddAiImageModelPinFallbackSeed` | Ghim model ảnh, dự phòng, seed |
+| 38 | `20261204050336_AddChangeRequestReason` | Lý do yêu cầu sửa |
+| 39 | `20261205040823_ChapterEditionXminConcurrency` | Khoá lạc quan xmin cho ấn bản |
+| 40 | `20261205084851_PublisherStudioMemberRole` ⚠ | Chuyển Publisher thành vai thành viên Studio: chèn `workspace_members`, đổi `users.role` Publisher thành User |
+| 41 | `20261205091733_AddBibleArtistAssignment` | Giao Artist cho mục Bible |
+| 42 | `20261206075006_AddAiPageReviews` | Bảng AI duyệt trang |
+| 43 | `20261206080713_AddBibleModelSheetAiDrafts` | Nháp AI cho model sheet; đổi kiểu 3 cột |
+| 44 | `20261206091125_AddAiChapterSubmissions` | Bảng bài nộp chương cho AI |
+| 45 | `20261206093336_AddAiChapterSubmissionPageVersions` | Phiên bản trang của bài nộp AI |
+| 46 | `20261207042610_AddPageTranslationReviewFingerprint` | Vân tay duyệt bản dịch |
+| 47 | `20261207043404_AddSeriesColorMode` ⚠ | Kiểu màu Series; UPDATE `color_mode` theo định dạng |
+| 48 | `20261208064358_AddAiRoutes` ⚠ | Bảng `ai_routes`; bỏ FK và index cũ; nới NOT NULL cột cấu hình AI cũ |
+| 49 | `20261208161337_AddStudioPlanKindAndStudioLimit` ⚠ | Loại gói và giới hạn Studio; UPDATE `studio_plans` |
+| 50 | `20261208163823_AddAiRouteIsEnabled` | Bật/tắt tuyến AI |
+| 51 | `20261208175347_AddStudioBankAccounts` | Bảng tài khoản ngân hàng Studio (bị xoá ở #55) |
+| 52 | `20261209062350_RemoveBibleSupersedeAddDefaultStage` ⚠ | **Xoá cột** `bible_entry_revisions.supersedes_revision_id`; thêm công đoạn mặc định |
+| 53 | `20261209074639_SplitReadingDirectionAndReaderLayout` ⚠ | Tách hướng đọc và bố cục đọc; UPDATE `series` |
+| 54 | `20261209083938_SplitAiImageAndShareTokenPool` ⚠ | Sao lưu mức AI ảnh vào `series_ai_image_backup` rồi **đặt mọi Series về Off**; tính lại `used_tokens` của kho; đặt `workspace_ai_configs` thành trả trước, quota 0; chèn `ai_routes` từ khoá AI cũ |
+| 55 | `20261209085727_RemoveStudioBankAccounts` ⚠ | **Xoá bảng** `studio_bank_accounts` và cột `payment_transactions.paid_to_studio` |
+| 56 | `20261209090904_RemoveScenesMoveToChapter` ⚠ | Chuyển dòng kịch bản từ Scene sang Chương, đánh lại số `content_revisions`; **xoá bảng** `scenes` và cột `scene_id` ở 7 bảng |
+| 57 | `20261210054743_RemoveUnusedLegacyTables` ⚠ | **Xoá bảng** `chapter_scripts`, `studio_package_prices`, `translation_provider_flags` |
+| 58 | `20261210062256_FixSeriesReleaseLanguages` ⚠ | **Ghi đè** `release_languages` mọi Series = vi, en, ja |
+| 59 | `20261210062805_RemoveLegacyAssignmentWorkflow` ⚠ | **DELETE** `change_requests` không gắn ô; **xoá bảng** `assignments`, `submissions`, `stage_progress` |
+| 60 | `20261210074913_DropPerSeriesFlowSettings` ⚠ | **Xoá bảng** `consistency_rules`, `series_translation_configs`, `typography_presets`, `workspace_automation_settings` |
+| 61 | `20261210083211_RemoveUnreadAiAndSplitModeColumns` ⚠ | Xoá 3 cột không dùng (`workspace_ai_configs.is_enabled`, `quota_policies.ai_enabled_by_default`, `chapters.split_mode`) |
+| 62 | `20261210090052_RemoveChapterSplitPlan` ⚠ | Xoá `series.default_split_mode`, `chapters.split_plan` |
+| 63 | `20261210102414_AddAdminPaymentExceptionTables` | 3 bảng ngoại lệ thanh toán cho Admin |
+| 64 | `20261210120000_EnableChapterReviewStage` ⚠ | Bật công đoạn Review cấp chương; chèn ô `stage_tasks` cho chương đang sản xuất |
+
+Sắp có thêm:
+- **TASK-81 (AIU-12)** sẽ thêm migration xoá bảng và cột dịch. Hiện chưa merge vào `trungkien` (worktree `panelforge-agent-aiu`, nhánh `feature/aiu-be`). Nếu merge trước deploy thì danh sách thành 65+ và phải chạy thử lại.
+- `origin/dev` có `20261210070945_AddChapterViewsViewedAtIndex` (chỉ index). Mã thời gian nằm giữa #62 và #63. Trên DB mới thứ tự không gây lỗi.
+
+### 6.3 So nhánh `deploy` với `trungkien`
+
+| Repo | `deploy..trungkien` | `trungkien..deploy` | Ghi chú |
+|---|---|---|---|
+| BE | 388 | 0 | Đỉnh `deploy` `2c4364a4` là tổ tiên của `trungkien` |
+| FE | 1323 | 0 | Đỉnh `deploy` `cbac4845` là tổ tiên của `trungkien` |
+
+Không có commit nào chỉ nằm trên `deploy`. `trungkien` local còn lệch so với `origin/trungkien`: xem C3.
+
+### 6.4 Build BE `trungkien`
+
+✅ `dotnet build PanelForge.slnx` từ `git archive trungkien` (`a2645973`) vào thư mục scratch: **0 lỗi**, 35 cảnh báo. Không build tại chỗ được vì API dev đang khoá DLL. Bản build này không gồm `Program.cs` sửa dở trong thư mục làm việc. Chưa chạy test.
+
+### 6.5 Kế hoạch chạy thử chuỗi migration trên Postgres trống
+
+**AC #2 của TASK-67: chưa chạy thử, Kiên chưa cho (11/12).** Phần dưới chỉ là kế hoạch và lệnh: không tạo DB tạm, không chạy `dotnet ef database update` trên DB nào.
+
+Dùng Postgres 17 để giống VM (`postgres:17-alpine`), cần bật Docker Desktop. Chạy từ bản archive của commit, không chạy từ thư mục làm việc. Chuỗi kết nối truyền qua biến môi trường, nên DB dev `panelforge` không bị đụng.
+
+```powershell
+docker run -d --name pf-migtest -e POSTGRES_PASSWORD=migtest -p 5439:5432 postgres:17-alpine
+$src = "$env:TEMP\pf-migtest-src"; New-Item -ItemType Directory -Force $src | Out-Null
+git -C D:\FPT-STUDY\10_FALL-2026\SEP490\PanelForge_FA26SE251 archive trungkien -o "$src\be.tar"; tar -xf "$src\be.tar" -C $src
+Set-Location $src
+$env:Database__Target = "Local"
+$env:ConnectionStrings__PostgreSQL = "Host=localhost;Port=5439;Database=pf_migtest;Username=postgres;Password=migtest"
+dotnet ef database update --project src/PanelForge.Infrastructure --startup-project src/PanelForge.API
+docker exec pf-migtest psql -U postgres -d pf_migtest -tAc 'select count(*), max("MigrationId") from "__EFMigrationsHistory"'   # mong đợi 197 | 20261210120000_EnableChapterReviewStage
+# Tuỳ chọn: API trỏ vào DB tạm, áp seed như lần khởi động đầu, kiểm swagger (deploy.sh cũng kiểm đường này)
+$env:ASPNETCORE_ENVIRONMENT = "Development"; $env:ASPNETCORE_URLS = "http://localhost:5099"
+dotnet run --project src/PanelForge.API --no-launch-profile   # cửa sổ khác: curl http://localhost:5099/swagger/v1/swagger.json
+# Dọn
+Remove-Item Env:ConnectionStrings__PostgreSQL, Env:Database__Target, Env:ASPNETCORE_URLS, Env:ASPNETCORE_ENVIRONMENT
+docker rm -f pf-migtest; Remove-Item -Recurse -Force $src
+```
+
+Ghi chú:
+- Không có Docker thì có thể dùng Postgres 18 cài trên máy (cổng 5432) với DB tạm: `CREATE DATABASE pf_migtest_1211`, chạy như trên, rồi `DROP DATABASE pf_migtest_1211`. Bản này khác bản trên VM (18 thay vì 17).
+- Bước API tuỳ chọn chạy ở môi trường Development, nên sẽ chạy cả seed demo. `DemoComicSeeder` ghi ảnh vào thư mục ảnh của dev (lưu theo hash, không ghi đè). Repo không có endpoint `/health`: kiểm bằng swagger như `deploy.sh`.
+- Nếu TASK-81 merge trước deploy, chạy lại kế hoạch này sau khi merge.

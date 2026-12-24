@@ -296,7 +296,7 @@ stateDiagram-v2
 
 #### B. Bàn Vẽ Kỹ thuật số Tập trung (`ArtistDeskView`)
 - **Đường dẫn URL:** `/workspaces/:workspaceId/series/:seriesId/artist/desk?chapterId=...&page=...`
-- **Mục đích:** Không gian làm việc đồ họa toàn diện dựa trên nền tảng Canvas HTML5/Konva, phục vụ vẽ tranh, cắt khung và dàn trang.
+- **Mục đích:** Không gian làm việc đồ họa toàn diện dựa trên nền tảng DOM, SVG và Canvas HTML5, phục vụ vẽ tranh, cắt khung và dàn trang.
 
 ```mermaid
 graph LR

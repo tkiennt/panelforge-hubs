@@ -135,8 +135,8 @@ Ngoài locale:
 - [x] [FE] Bỏ mã nội bộ ở 32 chuỗi. Lý do nghiệp vụ viết bằng lời, ví dụ *"Chương chưa đủ hồ sơ Bible nên chưa qua Gate 1."*
 - **Ảnh hưởng:** mọi màn dùng toast, xác nhận, lỗi.
 
-#### UXC-03 · Tổng quan của người đóng góp — FE · 🔄 giao kèm **VHC-04** (TASK-57.4) · **Phụ thuộc:** UXC-01 (sổ nhãn)
-- [ ] [FE] `ContributorStudioOverview`, Tổng quan series của Writer/Artist/Letterer, `MyWorkHubView`:
+#### UXC-03 · Tổng quan của người đóng góp — FE · ✅ 2026-12-10 (cùng **VHC-04**, FE `4ecda474`, `99e49d8c`) · **Phụ thuộc:** UXC-01 (sổ nhãn)
+- [x] [FE] `ContributorStudioOverview`, Tổng quan series của Writer/Artist/Letterer, `MyWorkHubView`:
   - gộp 3 khối trùng việc (Q3 của plan 20);
   - một nhãn cho mỗi hành động;
   - tiêu đề và nhãn cột theo skill;
@@ -203,7 +203,7 @@ UXC-01 ─> UXC-02 ─┬─> UXC-03 (cùng VHC-04) ─(Kiên duyệt ảnh)─>
 
 | Ngày | Màn | Đợt | Commit FE | Chuỗi đổi | Ghi chú |
 |---|---|---|---|---|---|
-| — | — | — | — | — | — |
+| 2026-12-10 | `MyWorkHubView`, `ContributorStudioOverview`, `ContributorSeriesOverview` | UXC-03 (cùng VHC-04) | `4ecda474`, `99e49d8c` | Gộp 3 khối trùng việc thành `Tới lượt bạn`, 1 nhãn hành động chuẩn, tiêu đề 2–4 từ, cột 1–2 từ, ô hạn trống `—` | Ảnh 1440/390 dùng chung tại `docs/note/screenshots/vhc/{before,after}/` (`01`–`05`); đã kiểm Chromium 390×844 cho Writer, Artist, Letterer |
 
 ---
 

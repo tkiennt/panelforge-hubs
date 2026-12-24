@@ -279,6 +279,15 @@ Hợp đồng API:
 | `POST /api/wallet/studio-plans/{id}/purchase` | User (không phải Admin/Publisher) | `{ expectedPriceVnd }` → `{ planId, planName, priceVnd, storageBytesAdded, aiTokensAdded, remainingBalanceVnd, orderCode, openedStudio, canCreateStudio }`; 400 thiếu tiền, 403 sai vai trò, 404 gói ẩn, 409 `PRICE_CHANGED` |
 
 #### OPS-43 · Gói mở Studio, gói Miễn phí và gói mua thêm (spec Q51) — DB + BE + FE ✅ (08/12, TASK-64, BE `bd946701` merge `ba0d6228`, FE `a28c7143` merge `52d22499`)
+> **22/12 (Q67):** Kiên chốt "không cho free mở 1 studio nữa". Ngừng cấp gói Miễn phí, muốn mở Studio phải mua gói trả phí; các mô tả gói 0đ bên dưới giữ làm lịch sử. Đã gộp vào `trungkien` 22/12: BE `cae12b24` merge `066d1cf0`, FE `41cf3c3c` merge `c6edb61e`; triển khai cùng lúc hai repo. Không có migration: ràng buộc `ck_studio_plans_price_valid` vẫn cho 0đ vì dòng gói cũ còn trong DB.
+>
+> | Endpoint | Thay đổi so với OPS-43 |
+> |---|---|
+> | `GET /api/catalog/studio-plans` | Không trả gói 0đ |
+> | `GET /api/admin/studio-plans` | Vẫn trả gói 0đ cũ, `purchaseCount` gồm lượt nhận cũ |
+> | `POST/PUT /api/admin/studio-plans` | Giá 0đ → 400; gói 0đ có sẵn chỉ lưu được khi `isActive = false` hoặc khi đặt giá từ 1.000đ |
+> | `POST /api/wallet/studio-plans/{id}/purchase` | Gói 0đ → 404 "Gói Miễn phí đã ngừng cấp", không cấp quyền, không cộng kho |
+
 Kiên chốt 08/12: bậc giá Miễn phí / 50.000đ / 100.000đ; số Studio theo gói cao nhất; gói mua thêm cộng thật vào kho; token trong gói dành cho AI kịch bản, AI dịch và AI ảnh ngoài phạm vi; tính theo token, không theo lượt gọi AI.
 - [x] [DB] `studio_plans.kind` (`OpenStudio` / `TopUp`, gói cũ = `OpenStudio`), `studio_plans.max_studios` (gói mở Studio 1–100, gói mua thêm null; gói cũ = 1), `studio_resource_pools.max_studios` (null = không giới hạn, kho có trước OPS-43). Ràng buộc giá đổi thành `price_vnd > 0 OR (price_vnd = 0 AND kind = 'OpenStudio')`. Migration `AddStudioPlanKindAndStudioLimit`.
 - [x] [BE] Gói 0đ chỉ cho gói mở Studio. Nhận gói Miễn phí khi chưa có quyền tạo Studio: cấp quyền, cộng kho, đặt giới hạn Studio, không trừ Ví, không tạo giao dịch, audit `STUDIO_PLAN_FREE_CLAIMED` (EntityId = id gói); đã có quyền → 409 `ALREADY_OWNED`. Gói mua thêm khi chưa có quyền → 403. Gói mở Studio nâng `max_studios` của kho lên số của gói (không cộng dồn); kho null giữ null. Tạo Studio vượt giới hạn → 409 `STUDIO_LIMIT_REACHED`. Lượt mua ở Admin cộng lượt nhận Miễn phí.
@@ -299,7 +308,8 @@ Hợp đồng API (thay đổi so với OPS-42):
 
 `CreateWorkspaceModal` (FE `14fc7dae`): đã đủ số Studio thì hiện thông báo kèm nút "Xem gói mở Studio" và khoá nút tạo; server trả `STUDIO_LIMIT_REACHED` cũng hiện thông báo này. Phần chia mặc định cho Studio mới (BE `1f5149d1`) = min(chính sách Admin, phần kho còn lại), cả khi client không gửi phần chia lẫn giá trị gợi ý trong `GET /api/workspaces/resources`; kho gói Miễn phí (1 GB, 200.000 token) tạo được Studio đầu tiên ngay với toàn bộ kho. Gói Miễn phí nhận một lần cho mỗi tài khoản (BE `2beb6d1a`): đã có kho hoặc đã có audit `STUDIO_PLAN_FREE_CLAIMED` thì trả `ALREADY_OWNED` (409), kể cả sau khi Admin thu hồi quyền tạo Studio.
 
-#### OPS-44 · Tài khoản Studio nhận tiền mở khoá và dashboard tiền (spec Q52) — DB + BE + FE ✅ (09/12, BE `f82b300e` `336962ec`, FE `6b236533` `74b93a4b`)
+#### OPS-44 · Tài khoản Studio nhận tiền mở khoá và dashboard tiền (spec Q52) — DB + BE + FE ✅ (09/12, BE `f82b300e` `336962ec`, FE `6b236533` `74b93a4b`) — **đã gỡ 10/12 theo Q57**
+> **10/12 (Q57):** Kiên chốt theo nhánh `payment` của Danh (BE `3eac3db3`, FE `a0009fbc`, merge vào `trungkien` BE `99033e19`, FE `bd0da267`). Gỡ tài khoản Studio, `paid_to_studio`, API `payments/bank-account` và duyệt cấp Studio; sổ giao dịch Studio chỉ xem cho Producer/Owner và Publisher (`StudioLedgerAccess`); mọi tiền vào tài khoản nền tảng; Admin chỉ duyệt tay gói Studio và tài nguyên, nạp Ví và mở khoá chờ SePay tự xác nhận. Migration `RemoveStudioBankAccounts` chưa chạy trên máy deploy. Phần dưới giữ làm lịch sử.
 Cập nhật ngày 09/12 theo TASK-65.1. Phạm vi đối soát dưới đây thay thế các mô tả trước về quyền Admin xem doanh thu ấn bản, duyệt nạp ví và hoàn ví thủ công.
 
 - Khi trừ ví thành công hoặc SePay xác nhận đơn mua truyện, hệ thống ghi doanh thu cho Studio sở hữu truyện và cấp quyền đọc đúng chương, đúng ngôn ngữ trong cùng lần lưu. Thông báo lặp cho cùng đơn không tạo doanh thu hoặc quyền đọc lần hai.

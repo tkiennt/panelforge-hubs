@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PanelForge · Việc của tôi (/my-work) · bản đề xuất</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3f0e9;--card:#fcfbf8;--pure:#fff;--line:#d8d2c5;--line-soft:#e8e4da;--head:#fbf5ec;--head-line:#efe3d1;
+  --ink:#1c1917;--muted:#57534e;--subtle:#66605a;--faint:#7f7871;
+  --accent:#f97316;--action:#c2410c;--action-hover:#9a3412;--accent-soft:#fff2e6;--accent-text:#b23a0a;--turn:#fdebd9;--turn-line:#fdba74;
+  --bad:#be123c;--bad-soft:#fff1f2;--bad-line:#fecdd3;
+  --warn:#b45309;--warn-soft:#fffbeb;
+  --doing:#1d4ed8;--doing-soft:#eff6ff;
+  --ok:#047857;--ok-soft:#ecfdf5;
+  --wait:#78716c;--wait-soft:#f5f5f4;
+  --side:#1c1917;--side-2:#292524;--side-ink:#e7e5e4;--side-muted:#a8a29e;
+}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:14px/1.45 "Be Vietnam Pro",system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--action);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+
+/* demo bar */
+.demo{position:sticky;top:0;z-index:30;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:6px 16px;background:#0c0a09;color:#d6d3d1;font-size:12px}
+.demo b{color:#fdba74}.demo .sp{flex:1}
+.demo button{all:unset;cursor:pointer;padding:2px 10px;border-radius:99px;border:1px solid #44403c}
+.demo button[aria-pressed="true"]{background:var(--action);border-color:var(--action);color:#fff}
+
+/* shell */
+.app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:calc(100vh - 32px)}
+.side{background:var(--side);color:var(--side-ink);display:flex;flex-direction:column;padding:14px 12px;gap:2px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;padding:4px 8px 16px;border-bottom:1px solid var(--side-2);margin-bottom:8px}
+.logo i{width:24px;height:24px;border-radius:5px;background:#fff;display:grid;place-items:center;color:var(--side);font-style:normal;font-size:13px;font-weight:800}
+.sec{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--side-muted);padding:14px 10px 6px}
+.nav{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;color:var(--side-ink);font-weight:500}
+.nav:hover{background:var(--side-2)}
+.nav.on{background:#3a3532;color:#fff;font-weight:600}
+.nav svg{width:16px;height:16px;flex:none;color:var(--side-muted)}
+.nav .badge{margin-left:auto}
+.dot{width:8px;height:8px;border-radius:2px;flex:none}
+.nav .hint{margin-left:auto;font-size:12px;color:var(--side-muted)}
+.me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:var(--side-2)}
+.av{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.me small{display:block;color:var(--side-muted);font-size:12px}
+
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:20px;padding:0 7px;border-radius:99px;font-size:12px;font-weight:700}
+.badge.hot{background:#e11d48;color:#fff}
+.badge.soft{background:var(--line-soft);color:var(--muted)}
+
+.top{height:60px;display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:0 24px;background:var(--pure);border-bottom:1px solid var(--line-soft)}
+.tbtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--line-soft);border-radius:10px;background:var(--pure);font-weight:600}
+.lang{display:inline-flex;border:1px solid var(--line-soft);border-radius:99px;padding:3px}
+.lang span{padding:3px 10px;border-radius:99px;font-weight:600;font-size:13px;color:var(--subtle)}
+.lang span.on{background:var(--ink);color:#fff}
+.bell{position:relative}
+.bell .badge{position:absolute;top:-7px;right:-8px;min-width:20px;height:18px;padding:0 5px;background:var(--accent);color:#fff}
+
+main{padding:22px 28px 56px}
+.wrap{max-width:1320px;margin:0 auto}
+
+/* header */
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.ph h1{font-size:24px;line-height:1.2;margin:0}
+.ph p{margin:4px 0 0;color:var(--subtle)}
+.ph p b{color:var(--bad)}
+.scope{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.select{height:36px;border:1px solid var(--line);border-radius:10px;background:var(--pure);padding:0 10px;font:inherit;font-weight:600}
+
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+
+/* panel */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.panel-h{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;background:var(--head);border-bottom:1px solid var(--head-line)}
+.panel-h h2{font-size:16px;margin:0;display:flex;align-items:center;gap:8px}
+
+/* state tabs = the only counters */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line-soft)}
+.tab{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;flex:none;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--pure);font-weight:600;color:var(--muted)}
+.tab .c{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink)}
+.tab[aria-selected="true"]{border-color:var(--action);background:var(--accent-soft);color:var(--accent-text)}
+.tab[aria-selected="true"] .c{color:var(--accent-text)}
+.tab.zero{border-style:dashed;color:var(--faint)}.tab.zero .c{color:var(--faint)}
+.tab .sw{width:8px;height:8px;border-radius:50%}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:2px;background:var(--pure)}
+.seg button{all:unset;cursor:pointer;padding:5px 12px;border-radius:8px;font-weight:600;color:var(--subtle)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+/* groups */
+.list{padding:6px 16px 16px}
+.gh{display:flex;align-items:center;gap:8px;margin:14px 0 8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--subtle)}
+.gh.bad{color:var(--bad)}.gh.warn{color:var(--warn)}
+.gh .badge{letter-spacing:0}
+.gh .meta{font-weight:500;text-transform:none;letter-spacing:0;color:var(--faint)}
+
+/* chapter row */
+.row{background:var(--pure);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+.row.first{border-color:var(--turn-line);box-shadow:0 0 0 3px var(--turn)}
+.rh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px 6px}
+.rh .t{font-weight:700;font-size:15px}
+.rh .s{color:var(--subtle)}
+.flag{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--turn);color:var(--accent-text)}
+.note{margin:0 14px 6px;padding:6px 10px;border-left:3px solid var(--line);background:var(--paper);border-radius:0 8px 8px 0;font-size:13px;color:var(--muted)}
+.note b{color:var(--ink)}
+
+/* stage line: fixed columns so due + action align on every row */
+.ln{display:grid;grid-template-columns:150px 110px minmax(0,1fr) 150px 112px;align-items:center;gap:12px;padding:7px 14px;border-top:1px solid var(--line-soft)}
+.ln:first-of-type{border-top:0}
+.ln.dim{opacity:.38}
+.st{display:inline-flex;align-items:center;gap:7px;font-weight:600}
+.st i{width:9px;height:9px;border-radius:50%;flex:none}
+.pg{color:var(--subtle)}
+.state{font-size:13px}
+.state.doing{color:var(--doing);font-weight:600}
+.state.ready{color:var(--ok);font-weight:600}
+.state.wait{color:var(--wait)}
+.state.fix{color:var(--bad);font-weight:600}
+.due{text-align:right;font-size:13px;line-height:1.3}
+.due b{display:block;font-weight:600}
+.due span{color:var(--faint)}
+.due.bad b{color:var(--bad)}.due.warn b{color:var(--warn)}
+.act{display:flex;justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 14px;border-radius:10px;border:1px solid transparent;font-weight:700;white-space:nowrap}
+.btn.primary{background:var(--action);color:#fff}.btn.primary:hover{background:var(--action-hover)}
+.btn.ghost{border-color:var(--line);background:var(--pure);color:var(--ink)}.btn.ghost:hover{border-color:var(--line-control,#8f877c)}
+.btn.sm{height:30px;padding:0 10px;font-size:13px}
+
+.more{width:100%;margin-top:4px;height:40px;border:1px dashed var(--line);border-radius:12px;background:transparent;font-weight:600;color:var(--muted)}
+.empty{padding:28px;text-align:center;color:var(--subtle)}
+
+/* kanban */
+.kb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:16px}
+.col{background:var(--paper);border:1px solid var(--line-soft);border-radius:12px;padding:10px}
+.col h3{margin:0 0 8px;font-size:13px;display:flex;align-items:center;justify-content:space-between}
+.kc{background:var(--pure);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:13px}
+.kc b{display:block}
+.kc .m{display:flex;justify-content:space-between;color:var(--subtle);margin-top:2px}
+.kc .m .bad{color:var(--bad);font-weight:600}
+
+/* rail */
+.rail{display:flex;flex-direction:column;gap:16px}
+.rail .body{padding:12px 16px}
+.studio{display:flex;flex-direction:column;gap:6px}
+.studio .n{font-weight:700;font-size:15px}
+.studio .r{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--subtle);font-size:13px}
+.pill{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:99px;border:1px solid var(--line);background:var(--pure);font-size:12px;font-weight:600;color:var(--muted)}
+.pill.bad{border-color:var(--bad-line);background:var(--bad-soft);color:var(--bad)}
+.foot{font-size:12px;color:var(--faint);padding:10px 16px;border-top:1px solid var(--line-soft)}
+.nt{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line-soft)}
+.nt:first-child{border-top:0;padding-top:0}
+.nt i{width:8px;height:8px;border-radius:50%;background:var(--accent);margin-top:6px;flex:none}
+.nt p{margin:0;font-size:13px}
+.nt small{color:var(--faint);font-size:12px}
+.lnk{font-weight:700;color:var(--accent-text);font-size:13px}
+.lnk:hover{text-decoration:underline}
+
+/* design notes */
+.notes{margin-top:24px;background:var(--pure);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.notes h2{font-size:15px;margin:0 0 6px}
+.notes ol{margin:0;padding-left:20px;color:var(--muted)}
+.notes li{margin:4px 0}
+.notes li b{color:var(--ink)}
+.notes[hidden]{display:none}
+
+/* 390px */
+@media (max-width:1080px){.grid{grid-template-columns:1fr}.kb{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  .app{grid-template-columns:1fr}.side{display:none}
+  .top{padding:0 12px}.top .tbtn.read{display:none}
+  main{padding:16px 12px 40px}
+  .ln{grid-template-columns:1fr auto;grid-template-areas:"st act" "pg act" "state due";row-gap:2px}
+  .ln .st{grid-area:st}.ln .pg{grid-area:pg}.ln .state{grid-area:state}.ln .due{grid-area:due}.ln .act{grid-area:act}
+  .tabs{flex-wrap:nowrap;overflow-x:auto}
+  .kb{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="demo" role="region" aria-label="Điều khiển bản mẫu">
+  <span><b>Bản mẫu</b> /my-work · Artist <b>Chloe</b> · hôm nay Thứ Năm 10/12/2026 18:08</span>
+  <span class="sp"></span>
+  <button type="button" id="toggleNotes" aria-pressed="true">Ghi chú thiết kế</button>
+</div>
+
+<div class="app">
+  <aside class="side" aria-label="Điều hướng">
+    <div class="logo"><i>P</i>PanelForge</div>
+
+    <div class="sec">Của tôi</div>
+    <a class="nav on" href="#" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+      Việc của tôi <span class="badge hot" title="3 việc quá hạn">3</span>
+    </a>
+    <a class="nav" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+      Thông báo
+    </a>
+
+    <div class="sec">Studio</div>
+    <a class="nav" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg>
+      Tất cả studio
+    </a>
+    <a class="nav" href="#"><span class="dot" style="background:#a855f7"></span>Toei Animation <span class="hint">24 việc</span></a>
+    <a class="nav" href="#"><span class="dot" style="background:#f97316"></span>Studio Cơ bản của Chloe</a>
+    <a class="nav" href="#"><span class="dot" style="background:#3b82f6"></span>STUDIO 0612</a>
+    <a class="nav" href="#"><span class="dot" style="background:#10b981"></span>KomaForge Studio</a>
+
+    <div class="sec">Tài khoản</div>
+    <a class="nav" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+      Hồ sơ
+    </a>
+
+    <div class="me"><span class="av">C</span><div>Chloe Artist<small>Hoạ sĩ · Toei Animation</small></div></div>
+  </aside>
+
+  <div>
+    <header class="top">
+      <a class="tbtn read" href="#">Truyện</a>
+      <span class="lang" aria-label="Ngôn ngữ"><span class="on">VI</span><span>EN</span></span>
+      <a class="tbtn bell" href="#" aria-label="Thông báo, 19 chưa đọc">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        <span class="badge">19</span>
+      </a>
+      <span class="tbtn"><span class="av" style="width:24px;height:24px;font-size:12px">C</span>Chloe Artist</span>
+    </header>
+
+    <main>
+      <div class="wrap">
+        <div class="ph">
+          <div>
+            <h1>Việc của tôi</h1>
+            <p><span class="num">24</span> việc trong 12 chương · <b><span class="num">3</span> việc quá hạn</b></p>
+          </div>
+          <div class="scope">
+            <label class="sr-only" for="studio" style="position:absolute;left:-9999px">Studio</label>
+            <select id="studio" class="select"><option>Mọi studio có việc (1)</option><option>Toei Animation</option></select>
+          </div>
+        </div>
+
+        <div class="grid">
+          <section class="panel" aria-labelledby="todoTitle">
+            <div class="panel-h">
+              <h2 id="todoTitle">Việc cần làm</h2>
+              <div class="seg" role="group" aria-label="Cách xem">
+                <button type="button" data-view="list" aria-pressed="true">Danh sách</button>
+                <button type="button" data-view="kanban" aria-pressed="false">Kanban</button>
+              </div>
+            </div>
+            <div class="tabs" role="tablist" aria-label="Lọc theo trạng thái" id="tabs"></div>
+            <div id="view"></div>
+          </section>
+
+          <aside class="rail">
+            <section class="panel" aria-labelledby="stTitle">
+              <div class="panel-h"><h2 id="stTitle">Studio có việc</h2></div>
+              <div class="body">
+                <div class="studio">
+                  <span class="n">Toei Animation</span>
+                  <div class="r"><span class="pill">Hoạ sĩ · 4 series</span><span class="num">24 việc</span></div>
+                  <div class="r"><span class="pill bad">Hạn sớm nhất: trễ 2 ngày</span></div>
+                  <div style="margin-top:6px"><a class="btn ghost sm" href="#">Vào studio</a></div>
+                </div>
+              </div>
+              <div class="foot">3 studio khác bạn tham gia chưa giao việc cho bạn.</div>
+            </section>
+
+            <section class="panel" aria-labelledby="ntTitle">
+              <div class="panel-h"><h2 id="ntTitle">Thông báo chưa đọc</h2><a class="lnk" href="#">Xem cả 19</a></div>
+              <div class="body">
+                <div class="nt"><i></i><div><p>Producer giao <b>Phác thảo</b> One Piece · Ch.2, trang 1–8</p><small>32 phút trước</small></div></div>
+                <div class="nt"><i></i><div><p>Editor duyệt <b>Phác thảo</b> Dragonball · Ch.9, trang 1</p><small>2 giờ trước</small></div></div>
+                <div class="nt"><i></i><div><p>Producer dời hạn <b>Lên màu</b> One Piece · Ch.3 sang 15/12</p><small>Hôm qua</small></div></div>
+                <div class="nt"><i></i><div><p>Writer gửi lại kịch bản Dragonball · Ch.10</p><small>Hôm qua</small></div></div>
+                <div class="nt"><i></i><div><p>Bạn được thêm vào series One Piece với vai Hoạ sĩ</p><small>08/12</small></div></div>
+              </div>
+            </section>
+          </aside>
+        </div>
+
+        <section class="notes" id="notes" aria-labelledby="notesTitle">
+          <h2 id="notesTitle">Khác bản hiện tại ở đâu</h2>
+          <ol>
+            <li><b>Không còn thẻ "Ưu tiên làm ngay" riêng.</b> Việc nên làm trước là dòng đầu danh sách, có nhãn "Làm trước" và viền cam, nên không hiện hai lần.</li>
+            <li><b>Một cách ghi trễ hạn.</b> Mọi chỗ dùng cùng một hàm: dưới 1 ngày ghi giờ ("Trễ 18 giờ"), từ 1 ngày ghi ngày ("Trễ 2 ngày").</li>
+            <li><b>Ô đếm thay bằng tab lọc chia hết tổng.</b> Cần sửa + Đang làm + Sẵn sàng + Chờ công đoạn trước = 24. "Quá hạn" là nhóm theo hạn trong danh sách và số trên tiêu đề, không phải ô đếm chồng lên ô khác.</li>
+            <li><b>Đơn vị đếm là "việc"</b> (một lô trang × công đoạn). Dòng gộp theo chương ghi rõ số việc trong chương; tiêu đề ghi "24 việc trong 12 chương".</li>
+            <li><b>Mỗi công đoạn trong dòng gộp có trạng thái riêng</b> (Đang làm, Sẵn sàng, Chờ Phác thảo được duyệt) và nút riêng. Việc đang chờ không có nút "Bắt đầu" (BR-19).</li>
+            <li><b>Nút mở đúng công đoạn</b> của dòng bấm (đi cùng sửa <code>stage</code>/<code>stageId</code>, CUX-01).</li>
+            <li><b>Cột hạn và cột nút cố định độ rộng</b>, căn thẳng trên mọi dòng. Hạn ghi một lần: nhãn tương đối kèm ngày.</li>
+            <li><b>Tiêu đề chương không lặp số</b> và có dấu ("Chương 1 · Neo Tokyo khởi đầu").</li>
+            <li><b>Thẻ studio báo hạn sớm nhất theo màu</b>: đã qua thì đỏ "trễ 2 ngày", không ghi "Hạn 09/12" trung tính.</li>
+            <li><b>Tab bằng 0 viền đứt, chữ nhạt</b>; không có ô màu nhấn cho số 0.</li>
+            <li><b>Bỏ câu mô tả dưới tiêu đề khối.</b> Phạm vi nằm ở ô chọn studio.</li>
+            <li><b>Bớt số lặp:</b> sidebar "Việc của tôi" chỉ báo số quá hạn (đỏ); studio trong sidebar ghi "24 việc" ở một chỗ; số thông báo chỉ ở chuông.</li>
+            <li><b>Chip vai ẩn</b> vì người dùng chỉ có một vai; ghi chú của Producer/Editor luôn hiện trong dòng, không cần rê chuột.</li>
+          </ol>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+const STATES = {
+  fix:   {label:'Cần sửa', color:'#be123c'},
+  doing: {label:'Đang làm', color:'#1d4ed8'},
+  ready: {label:'Sẵn sàng', color:'#047857'},
+  wait:  {label:'Chờ công đoạn trước', color:'#a8a29e'}
+};
+// due: {rel, date, tone}
+const D = {
+  late18h:{rel:'Trễ 18 giờ', date:'09/12', tone:'bad', order:1},
+  late2d:{rel:'Trễ 2 ngày', date:'08/12', tone:'bad', order:0},
+  today:{rel:'Hôm nay 23:59', date:'10/12', tone:'warn', order:2},
+  sat:{rel:'Thứ Bảy', date:'12/12', order:3},
+  sun:{rel:'Chủ Nhật', date:'13/12', order:4},
+  tue:{rel:'Thứ Ba', date:'15/12', order:5},
+  wed:{rel:'Thứ Tư', date:'16/12', order:6},
+  d21:{rel:'Thứ Hai', date:'21/12', order:7},
+  d23:{rel:'Thứ Tư', date:'23/12', order:8},
+  d28:{rel:'Thứ Hai', date:'28/12', order:9},
+};
+const CH = [
+  {id:'db5', group:'late', first:true, series:'Dragonball', ch:'Chương 5', title:'Ngôi làng phía bắc', note:['Producer','Ưu tiên trang 2, trang 3 đã có người khác lên màu.'], cells:[
+    {stage:'Lên màu', pages:'Trang 2', state:'doing', due:'late2d'},
+  ]},
+  {id:'db7', group:'late', series:'Dragonball', ch:'Chương 7', title:'Giải đấu bắt đầu', cells:[
+    {stage:'Phác thảo', pages:'Trang 1', state:'doing', due:'late18h'},
+    {stage:'Đi nét', pages:'Trang 1', state:'wait', wait:'Phác thảo', due:'late18h'},
+    {stage:'Đặt chữ', pages:'Trang 1', state:'wait', wait:'Lên màu', due:'sun'},
+  ]},
+  {id:'op1', group:'today', series:'One Piece', ch:'Chương 1', title:'Neo Tokyo khởi đầu', cells:[
+    {stage:'Phác thảo', pages:'Trang 1–9', state:'ready', due:'today'},
+    {stage:'Đi nét', pages:'Trang 1–9', state:'wait', wait:'Phác thảo', due:'tue'},
+  ]},
+  {id:'db9', group:'today', series:'Dragonball', ch:'Chương 9', title:'Cơn mưa đá', cells:[
+    {stage:'Đi nét', pages:'Trang 1', state:'doing', due:'today'},
+    {stage:'Lên màu', pages:'Trang 1', state:'wait', wait:'Đi nét', due:'sat'},
+  ]},
+  {id:'op2', group:'week', series:'One Piece', ch:'Chương 2', title:'Bến cảng mù sương', cells:[
+    {stage:'Phác thảo', pages:'Trang 1–8', state:'ready', due:'sat'},
+    {stage:'Đi nét', pages:'Trang 1–8', state:'wait', wait:'Phác thảo', due:'tue'},
+    {stage:'Lên màu', pages:'Trang 1–8', state:'wait', wait:'Đi nét', due:'d21'},
+  ]},
+  {id:'db10', group:'week', series:'Dragonball', ch:'Chương 10', title:'Người lạ trên đồi', cells:[
+    {stage:'Phác thảo', pages:'Trang 1–2', state:'ready', due:'sun'},
+    {stage:'Đi nét', pages:'Trang 1–2', state:'wait', wait:'Phác thảo', due:'wed'},
+  ]},
+  {id:'op3', group:'week', series:'One Piece', ch:'Chương 3', title:'Hải trình phía đông', cells:[
+    {stage:'Lên màu', pages:'Trang 1–6', state:'doing', due:'tue'},
+  ]},
+  {id:'db11', group:'week', series:'Dragonball', ch:'Chương 11', title:'Lời hứa cũ', cells:[
+    {stage:'Phác thảo', pages:'Trang 1–3', state:'ready', due:'wed'},
+    {stage:'Đặt chữ', pages:'Trang 1–3', state:'wait', wait:'Lên màu', due:'d28'},
+  ]},
+  {id:'op4', group:'later', series:'One Piece', ch:'Chương 4', title:'Đảo không tên', cells:[
+    {stage:'Phác thảo', pages:'Trang 1–10', state:'ready', due:'d21'},
+    {stage:'Đi nét', pages:'Trang 1–10', state:'wait', wait:'Phác thảo', due:'d28'},
+  ]},
+  {id:'db12', group:'later', series:'Dragonball', ch:'Chương 12', title:'Trận cuối', cells:[
+    {stage:'Phác thảo', pages:'Trang 1–4', state:'ready', due:'d21'},
+    {stage:'Đi nét', pages:'Trang 1–4', state:'wait', wait:'Phác thảo', due:'d28'},
+  ]},
+  {id:'op5', group:'later', series:'One Piece', ch:'Chương 5', title:'Ngọn hải đăng', cells:[
+    {stage:'Phác thảo', pages:'Trang 1–6', state:'ready', due:'d23'},
+    {stage:'Đi nét', pages:'Trang 1–6', state:'wait', wait:'Phác thảo', due:'d28'},
+  ]},
+  {id:'db13', group:'later', series:'Dragonball', ch:'Chương 13', title:'Sau cơn bão', cells:[
+    {stage:'Phác thảo', pages:'Trang 1–5', state:'ready', due:'d23'},
+    {stage:'Đi nét', pages:'Trang 1–5', state:'wait', wait:'Phác thảo', due:'d28'},
+  ]},
+];
+const GROUPS = [
+  {key:'late', label:'Quá hạn', tone:'bad'},
+  {key:'today', label:'Hôm nay', tone:'warn'},
+  {key:'week', label:'7 ngày tới', tone:''},
+  {key:'later', label:'Sau 7 ngày', tone:'', collapsed:true},
+];
+const STAGE_DOT = {'Phác thảo':'#a8a29e','Đi nét':'#57534e','Lên màu':'#f97316','Đặt chữ':'#7c3aed'};
+
+let filter = 'all', view = 'list', laterOpen = false;
+const all = CH.flatMap(c => c.cells);
+const count = s => s === 'all' ? all.length : all.filter(x => x.state === s).length;
+
+function renderTabs(){
+  const t = document.getElementById('tabs');
+  const items = [['all','Tất cả'], ...Object.entries(STATES).map(([k,v])=>[k,v.label])];
+  t.innerHTML = items.map(([k,l]) => {
+    const n = count(k);
+    const sw = k==='all' ? '' : `<span class="sw" style="background:${STATES[k].color}"></span>`;
+    return `<button type="button" role="tab" class="tab${n===0?' zero':''}" aria-selected="${filter===k}" data-f="${k}">${sw}${l} <span class="c">${n}</span></button>`;
+  }).join('');
+}
+
+function stateText(c){
+  if (c.state==='doing') return '<span class="state doing">Đang làm</span>';
+  if (c.state==='ready') return '<span class="state ready">Sẵn sàng</span>';
+  if (c.state==='fix')   return '<span class="state fix">Cần sửa</span>';
+  return `<span class="state wait">Chờ ${c.wait} được duyệt</span>`;
+}
+function action(c){
+  if (c.state==='doing') return `<a class="btn primary" href="#" title="Mở bàn vẽ ở ${c.stage}">Làm tiếp</a>`;
+  if (c.state==='ready') return `<a class="btn primary" href="#" title="Mở bàn vẽ ở ${c.stage}">Bắt đầu</a>`;
+  if (c.state==='fix')   return `<a class="btn primary" href="#">Sửa</a>`;
+  return `<a class="btn ghost sm" href="#" title="Xem trang ở chế độ chỉ đọc">Xem</a>`;
+}
+function dueCell(c){
+  const d = D[c.due];
+  return `<div class="due ${d.tone||''}"><b>${d.rel}</b><span class="num">${d.date}/2026</span></div>`;
+}
+function rowHtml(ch){
+  const hit = filter==='all' || ch.cells.some(c=>c.state===filter);
+  if (!hit) return '';
+  const n = ch.cells.length;
+  const lines = ch.cells.map(c => {
+    const dim = filter!=='all' && c.state!==filter ? ' dim' : '';
+    return `<div class="ln${dim}">
+      <span class="st"><i style="background:${STAGE_DOT[c.stage]}"></i>${c.stage}</span>
+      <span class="pg">${c.pages}</span>
+      ${stateText(c)}
+      ${dueCell(c)}
+      <div class="act">${action(c)}</div>
+    </div>`;
+  }).join('');
+  const note = ch.note ? `<div class="note"><b>${ch.note[0]}:</b> ${ch.note[1]}</div>` : '';
+  return `<article class="row${ch.first && filter==='all'?' first':''}">
+    <div class="rh">
+      ${ch.first && filter==='all' ? '<span class="flag">Làm trước</span>' : ''}
+      <span class="t">${ch.series} · ${ch.ch}</span><span class="s">${ch.title}</span>
+      <span class="s" style="margin-left:auto">${n} việc</span>
+    </div>
+    ${note}
+    ${lines}
+  </article>`;
+}
+
+function renderList(){
+  let html = '<div class="list">';
+  let any = false;
+  for (const g of GROUPS){
+    const rows = CH.filter(c=>c.group===g.key);
+    const visible = rows.filter(c => filter==='all' || c.cells.some(x=>x.state===filter));
+    if (!visible.length) continue;
+    any = true;
+    const cells = visible.reduce((s,c)=> s + (filter==='all' ? c.cells.length : c.cells.filter(x=>x.state===filter).length), 0);
+    html += `<div class="gh ${g.tone}">${g.label} <span class="badge soft num">${cells}</span><span class="meta">việc · ${visible.length} chương</span></div>`;
+    if (g.collapsed && !laterOpen){
+      html += `<button type="button" class="more" id="moreBtn">Hiện ${visible.length} chương sau 7 ngày</button>`;
+      continue;
+    }
+    html += visible.map(rowHtml).join('');
+  }
+  if (!any) html += `<div class="empty">Không có việc ở trạng thái "${STATES[filter].label}".</div>`;
+  return html + '</div>';
+}
+
+function renderKanban(){
+  const cols = Object.entries(STATES).map(([k,v]) => {
+    const cards = CH.flatMap(ch => ch.cells.filter(c=>c.state===k).map(c=>({ch,c})))
+      .sort((a,b)=>D[a.c.due].order-D[b.c.due].order);
+    const body = cards.length ? cards.map(({ch,c}) => {
+      const d = D[c.due];
+      return `<div class="kc"><b>${ch.series} · ${ch.ch}</b>${c.stage} · ${c.pages}
+        <div class="m"><span>${k==='wait'?'Chờ '+c.wait:''}</span><span class="${d.tone==='bad'?'bad':''}">${d.rel}</span></div></div>`;
+    }).join('') : '<div class="empty" style="padding:12px">Trống</div>';
+    return `<div class="col"><h3><span>${v.label}</span><span class="badge soft num">${cards.length}</span></h3>${body}</div>`;
+  }).join('');
+  return `<div class="kb">${cols}</div>`;
+}
+
+function render(){
+  renderTabs();
+  document.getElementById('view').innerHTML = view==='list' ? renderList() : renderKanban();
+  document.getElementById('tabs').style.display = view==='list' ? '' : 'none';
+}
+
+document.getElementById('tabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-f]'); if (!b) return;
+  filter = b.dataset.f; render();
+});
+document.getElementById('view').addEventListener('click', e => {
+  if (e.target.id==='moreBtn'){ laterOpen = true; render(); }
+  if (e.target.closest('a[href="#"]')) e.preventDefault();
+});
+document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {
+  view = b.dataset.view;
+  document.querySelectorAll('[data-view]').forEach(x => x.setAttribute('aria-pressed', x===b));
+  render();
+}));
+document.getElementById('toggleNotes').addEventListener('click', e => {
+  const n = document.getElementById('notes');
+  n.hidden = !n.hidden; e.currentTarget.setAttribute('aria-pressed', !n.hidden);
+});
+render();
+</script>
+</body>
+</html>
