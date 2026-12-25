@@ -107,8 +107,8 @@
 | UHC-03 | Nhóm 3 (C1–C5) | BE + FE | UHC-Q1, UHC-Q2 | 🟡 BE C1–C3, C5 `1611a5da`, `29457dc8`; C4 sau cùng |
 | UHC-04 | Nhóm 4 (M1–M10) | BE + FE + Mobile (M8) | UHC-00 | ❌ |
 | UHC-05 | Màn "Cần xử lý" cho Producer, Admin, người liên quan | FE | UHC-00, plan 33 primitive | ❌ |
-| UHC-07 | Hộp thoại gỡ thành viên có xem trước và giao tại chỗ; API trả danh sách việc dở 4 nhóm; giao và gỡ trong một transaction; thẻ "Việc chưa giao" trên dashboard Producer (spec V3 §12.1). Chuỗi vi/en theo bảng §12.1, §12.3 | BE + FE | UHC-P5, UHC-P6, UHC-P7 | 🟡 BE xong `c2706c3f`; FE chưa (RDS-V04, V13) |
-| UHC-08 | Trả sửa khi người nộp đã rời: gợi ý người nhận, giao và trả sửa trong một lệnh, lựa chọn "Để Producer giao"; sửa `HolderOf`; hàng đợi Chưa giao hiện badge Cần sửa và số phiếu sửa (spec V3 §12.2) | BE + FE | — | 🟡 BE xong `c2706c3f`; FE chưa (RDS-V14) |
+| UHC-07 | Hộp thoại gỡ thành viên có xem trước và giao tại chỗ; API trả danh sách việc dở 4 nhóm; giao và gỡ trong một transaction; thẻ "Việc chưa giao" trên dashboard Producer (spec V3 §12.1). Chuỗi vi/en theo bảng §12.1, §12.3 | BE + FE | UHC-P5, UHC-P6, UHC-P7 | ✅ BE `c2706c3f`, FE `9c74d353` (hộp gỡ ở Nhân sự, Tổng quan, Thành viên Series; thẻ Việc chưa giao) |
+| UHC-08 | Trả sửa khi người nộp đã rời: gợi ý người nhận, giao và trả sửa trong một lệnh, lựa chọn "Để Producer giao"; sửa `HolderOf`; hàng đợi Chưa giao hiện badge Cần sửa và số phiếu sửa (spec V3 §12.2) | BE + FE | — | 🟡 BE `c2706c3f`, FE `9c74d353` (lựa chọn người sửa thay ở bảng duyệt trang). Chưa: badge Cần sửa ở hàng đợi Chưa giao; 4 chỗ trả sửa khác dùng mặc định BE "Để Producer giao" |
 | UHC-06 | Test theo module: assignment, review, release, reader | QA | Từng nhóm | ❌ |
 
 M1, M2, M5 và S1 (phần FE chết) có thể làm ngay ở v2.x (plan 30 §4, F1–F3, F6).

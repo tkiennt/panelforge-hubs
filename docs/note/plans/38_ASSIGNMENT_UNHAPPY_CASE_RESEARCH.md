@@ -182,7 +182,8 @@ Tự gộp được, không xung đột: `AssignStageTaskLotsCommand.cs`, `Reque
 - `NotificationType`: `MemberWorkUnassigned = 73`, `ReviewLockReleased = 74`, `ReworkNeedsAssignee = 75`. `AttentionKind.OrphanWork` đặt cuối enum.
 - `ChangeRequestDetector`: giữ leo thang Producer, lọc người không còn hoạt động khỏi mọi danh sách nhận. Test `ChangeRequest_Overdue_NotifiesResponsibleAndEditor_ThenProducer` đăng ký Editor là thành viên Series.
 - Build xanh. Test: Assignments, SeriesPipeline, TaskGrid, Progress, SeriesMembers, ScriptLines, Panels, MemberWork, Workspaces, Notifications, PreviewLinks, Pages, Chapters.Editions, Admin, ApiSecurityRatchet: **515/515 qua**.
-- Chưa làm: §4.3 mục 2 (`Guid.Empty`, chờ ASR-Q2), mục 3 (handler gọi handler), FE (RDS-V04, V13, V14).
+- FE gộp vào `trungkien` `9c74d353` (2026-12-25): hộp gỡ thành viên có xem trước, giao từng việc và "Giao tất cả cho" (Nhân sự, Tổng quan studio, Thành viên Series); thẻ "Việc chưa giao" trên Tổng quan; lựa chọn người sửa thay khi người nộp đã rời ở bảng duyệt trang của Editor. Đã thử trên trình duyệt với dữ liệu seed (KomaForge): hộp liệt kê đúng ô việc và phiếu sửa; danh sách người nhận lọc theo vai nên trống khi Series không có người cùng vai.
+- Chưa làm: §4.3 mục 2 (`Guid.Empty`, chờ ASR-Q2), mục 3 (handler gọi handler); badge "Cần sửa" ở hàng đợi Chưa giao (§12.2); 4 chỗ trả sửa khác (ChapterReviewView, ReviewView, ChapterReaderView, TaskGridWorkCards) chưa hỏi người sửa thay, dựa vào mặc định BE "Để Producer giao".
 
 ### 4.5. Kết luận: gộp, không viết lại
 
