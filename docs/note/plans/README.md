@@ -34,6 +34,7 @@ Cập nhật 2026-12-25 theo mã trên `trungkien`. Trạng thái chi tiết ở
 | 36 | [36_MICROCOPY_PLAN.md](36_MICROCOPY_PLAN.md) | `MIC` | Chữ trên giao diện | MIC-01..03 xong; đang làm phần còn lại |
 | 37 | [37_UI_COPY_AI_RULES_RESEARCH.md](37_UI_COPY_AI_RULES_RESEARCH.md) | `—` | Luật cho AI viết chữ giao diện | Đang nghiên cứu, chờ Kiên trả lời Q1–Q11 |
 | 38 | [38_ASSIGNMENT_UNHAPPY_CASE_RESEARCH.md](38_ASSIGNMENT_UNHAPPY_CASE_RESEARCH.md) | — | Nghiên cứu luồng chia việc và tình huống hỏng | Đề xuất, chờ Kiên duyệt |
+| 39 | [39_MERGE_PLAN_2026_12_25.md](39_MERGE_PLAN_2026_12_25.md) | — | Thứ tự gộp nhánh vào `trungkien`, `tam`, `dev` | Chờ Kiên duyệt |
 
 ### 1.2. Đã lưu trữ
 
