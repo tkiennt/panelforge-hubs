@@ -4,12 +4,11 @@ title: RDS-02. Sửa DESIGN_RULES khớp bản sắc đã chốt
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:11:58Z'
-updated_date: '2026-12-25T07:43:19Z'
+updated_date: '2026-12-25T08:11:12Z'
 labels:
   - v3
   - RDS
   - docs
-  - hold
 milestone: m-0
 dependencies: []
 documentation:
@@ -34,3 +33,9 @@ DESIGN_RULES còn câu của bản sắc cũ nằm cạnh quyết định mới:
 - [ ] #3 Bảng ghi đè quy tắc chống slop ở §10 khớp bản sắc đã chốt
 - [ ] #4 AGENTS.md §3.8 và §7.2 nói cùng nội dung với DESIGN_RULES
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-25: Kiên bỏ tạm giữ. Đã rà xong chỗ mâu thuẫn, chưa sửa file nào: chế độ auto chặn lệnh sửa DESIGN_RULES cùng các file luật cho agent, đang chờ Kiên cho phép.
+<!-- SECTION:NOTES:END -->
