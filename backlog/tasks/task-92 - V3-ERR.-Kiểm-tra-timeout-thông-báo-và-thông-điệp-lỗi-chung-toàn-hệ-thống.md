@@ -4,7 +4,7 @@ title: '[V3] ERR. Kiểm tra timeout, thông báo và thông điệp lỗi chung
 status: In Progress
 assignee: []
 created_date: '2026-12-14T08:10:48Z'
-updated_date: '2026-12-25T08:12:31Z'
+updated_date: '2026-12-25T08:36:06Z'
 labels:
   - v3
   - ERR
@@ -57,4 +57,6 @@ Liên quan: plan 31 (UHC) xử lý tình huống nghiệp vụ hỏng; ERR là l
 2026-12-25: xong phần đọc tĩnh của 92.1 đến 92.7, báo cáo ở docs/audit/err-2026-12/REPORT.md. Không sửa mã. Còn lại: chạy thử theo §7 và §8 của báo cáo, và Kiên duyệt danh sách task sửa ở §10.
 
 2026-12-25: đã chạy thử bốn điểm nặng, cả bốn đều xảy ra. Thứ tự sửa đề xuất đổi: FIX-FE2 (màn soạn kịch bản gửi bản thiếu) lên đầu. Chờ Kiên duyệt danh sách ở REPORT.md §10.
+
+2026-12-25: danh sách task sửa đã được duyệt trong phiên và tạo thành TASK-98 (20 task con). Phần chạy thử còn lại của 92.4 #3 và 92.6 #2, #3 nằm ở TASK-98.19.
 <!-- SECTION:NOTES:END -->

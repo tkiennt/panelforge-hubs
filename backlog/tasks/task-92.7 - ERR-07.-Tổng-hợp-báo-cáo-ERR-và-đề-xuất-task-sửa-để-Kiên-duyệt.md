@@ -4,7 +4,7 @@ title: ERR-07. Tổng hợp báo cáo ERR và đề xuất task sửa để Kiê
 status: In Progress
 assignee: []
 created_date: '2026-12-14T08:12:23Z'
-updated_date: '2026-12-25T07:59:12Z'
+updated_date: '2026-12-25T08:35:57Z'
 labels:
   - v3
   - ERR
@@ -50,4 +50,6 @@ Tổng hợp thành docs/audit/err-2026-12/REPORT.md, đề xuất task sửa th
 
 <!-- SECTION:NOTES:BEGIN -->
 2026-12-25: báo cáo đã viết, nhưng nằm ở docs/audit/err-2026-12/REPORT.md theo đường dẫn được giao, không phải docs/spec/ERR_AUDIT_REPORT.md như #1 ghi; để #1 trống cho tới khi chốt đường dẫn. #3: 20 task đề xuất nằm trong §10 của báo cáo, chưa tạo Draft trong backlog vì được yêu cầu không tự tạo task sửa. #4 chờ Kiên duyệt. Đối chiếu RDS ở §9.
+
+2026-12-25: người dùng duyệt danh sách ngay trong phiên kiểm tra; đã tạo TASK-98 và 98.1 đến 98.20 ở To Do, có phụ thuộc, bỏ bước Draft. #3 để trống vì không qua Draft; #4 để trống tới khi xác nhận người duyệt là Kiên.
 <!-- SECTION:NOTES:END -->

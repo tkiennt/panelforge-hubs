@@ -449,48 +449,48 @@ Việc xoá dữ liệu trên máy sau khi kết thúc phiên là đọc từ m�
 
 ---
 
-## 10. Task sửa đề xuất, chờ Kiên duyệt
+## 10. Task sửa, đã duyệt 2026-12-25
 
-Chưa tạo task nào trong backlog. Mã dưới đây chỉ để tham chiếu.
+Đã tạo trong backlog dưới TASK-98. Tiêu chí nghiệm thu nằm ở từng task.
 
 ### Backend
 
 | Mã | Ưu tiên | Việc | Gồm | Phụ thuộc |
 |---|---|---|---|---|
-| FIX-BE1 | Cao | Exception handler chung và khuôn lỗi có `code`, `traceId`; model binding và rate limiter cùng khuôn | B1, B2, B3, B7 | |
-| FIX-BE2 | Cao | Tách hạn mức refresh khỏi hạn mức đăng nhập, trả `Retry-After` | B6 | |
-| FIX-BE3 | Trung bình | Một hàm đổi `Result` sang HTTP; bỏ dò chữ "không tồn tại" và `ex.Message`; câu tiếng Anh ở Story | B4, B5, B8, B9 | FIX-BE1 |
-| FIX-BE4 | Trung bình | Timeout request, `CommandTimeout`, chỉnh chuỗi copilot và ngưỡng quét AI | T3, T4, T6 | FIX-BE1 |
-| FIX-BE5 | Trung bình | Thu hồi job xuất kẹt, giới hạn thời gian | T5 | |
+| FIX-BE1<br>TASK-98.1 | Cao | Exception handler chung và khuôn lỗi có `code`, `traceId`; model binding và rate limiter cùng khuôn | B1, B2, B3, B7 | |
+| FIX-BE2<br>TASK-98.2 | Cao | Tách hạn mức refresh khỏi hạn mức đăng nhập, trả `Retry-After` | B6 | |
+| FIX-BE3<br>TASK-98.3 | Trung bình | Một hàm đổi `Result` sang HTTP; bỏ dò chữ "không tồn tại" và `ex.Message`; câu tiếng Anh ở Story | B4, B5, B8, B9 | FIX-BE1 |
+| FIX-BE4<br>TASK-98.4 | Trung bình | Timeout request, `CommandTimeout`, chỉnh chuỗi copilot và ngưỡng quét AI | T3, T4, T6 | FIX-BE1 |
+| FIX-BE5<br>TASK-98.5 | Trung bình | Thu hồi job xuất kẹt, giới hạn thời gian | T5 | |
 
 ### Frontend
 
 | Mã | Ưu tiên | Việc | Gồm | Phụ thuộc |
 |---|---|---|---|---|
-| FIX-FE1 | Cao | Refresh chỉ kết thúc phiên khi 401 hoặc 403; báo hết phiên ngay trong hộp đăng nhập | F2, F8 | |
-| FIX-FE2 | **Làm đầu tiên** | Màn soạn kịch bản: tải lỗi thì báo lỗi, khoá soạn, khoá lưu và tự lưu | N1 | |
-| FIX-FE3 | Cao | Màn duyệt và hộp bắt đầu sản xuất: tải lỗi thì khoá nút quyết định | N2, N4 | |
-| FIX-FE4 | Cao | Một hàm rút lỗi cho mọi service, đọc lỗi Blob, thứ tự ưu tiên câu | F1, F3, F4 | |
-| FIX-FE5 | Cao | Timeout theo nhóm và câu riêng khi hết giờ | T1, T7 | FIX-FE4; mức số theo FIX-BE4 |
-| FIX-FE6 | Cao | Đăng xuất Google lỗi vẫn kết thúc phiên | N3 | |
-| FIX-FE7 | Trung bình | Các màn còn lại: phân biệt rỗng với không tải được | N5 đến N12 | FIX-FE4 |
-| FIX-FE8 | Trung bình | Bổ sung câu cho mã ở §3.4, gộp với MIC-06 | §3.4, §4.5, F7 | FIX-FE4, plan 36 |
-| FIX-FE9 | Trung bình | Toast bắt buộc `tone`, giữ lỗi chưa đọc; bỏ thông báo trùng; so lỗi bằng `code`; ErrorBoundary | F5, F6, §5 | trước khi plan 36 đổi câu "Không thể…" |
-| FIX-FE10 | Thấp | Xoá `offlineQueue.service.ts` | N13 | |
+| FIX-FE1<br>TASK-98.6 | Cao | Refresh chỉ kết thúc phiên khi 401 hoặc 403; báo hết phiên ngay trong hộp đăng nhập | F2, F8 | |
+| FIX-FE2<br>TASK-98.7 | **Làm đầu tiên** | Màn soạn kịch bản: tải lỗi thì báo lỗi, khoá soạn, khoá lưu và tự lưu | N1 | |
+| FIX-FE3<br>TASK-98.8 | Cao | Màn duyệt và hộp bắt đầu sản xuất: tải lỗi thì khoá nút quyết định | N2, N4 | |
+| FIX-FE4<br>TASK-98.9 | Cao | Một hàm rút lỗi cho mọi service, đọc lỗi Blob, thứ tự ưu tiên câu | F1, F3, F4 | |
+| FIX-FE5<br>TASK-98.10 | Cao | Timeout theo nhóm và câu riêng khi hết giờ | T1, T7 | FIX-FE4; mức số theo FIX-BE4 |
+| FIX-FE6<br>TASK-98.11 | Cao | Đăng xuất Google lỗi vẫn kết thúc phiên | N3 | |
+| FIX-FE7<br>TASK-98.12 | Trung bình | Các màn còn lại: phân biệt rỗng với không tải được | N5 đến N12 | FIX-FE4 |
+| FIX-FE8<br>TASK-98.13 | Trung bình | Bổ sung câu cho mã ở §3.4, phối hợp với MIC-06 (TASK-97.7) | §3.4, §4.5, F7 | FIX-FE4, plan 36 |
+| FIX-FE9<br>TASK-98.14 | Trung bình | Toast bắt buộc `tone`, giữ lỗi chưa đọc; bỏ thông báo trùng; so lỗi bằng `code`; ErrorBoundary | F5, F6, §5 | trước khi plan 36 đổi câu "Không thể…" |
+| FIX-FE10<br>TASK-98.15 | Thấp | Xoá `offlineQueue.service.ts` | N13 | |
 
 ### Mobile
 
 | Mã | Ưu tiên | Việc | Gồm | Phụ thuộc |
 |---|---|---|---|---|
-| FIX-MO1 | Cao | Refresh: chỉ kết thúc phiên khi server từ chối; gửi lại bằng `Dio` riêng; kèm test cho cả hai | M1, M2 | |
-| FIX-MO2 | Trung bình | Nâng timeout nhận, thêm timeout gửi, câu riêng cho thao tác ghi | T2 | FIX-BE4 |
-| FIX-MO3 | Trung bình | Dịch lỗi theo `code` và mã HTTP; bỏ exception thô; báo khi lưu tuỳ chọn lỗi | M3 đến M6 | FIX-BE1 |
+| FIX-MO1<br>TASK-98.16 | Cao | Refresh: chỉ kết thúc phiên khi server từ chối; gửi lại bằng `Dio` riêng; kèm test cho cả hai | M1, M2 | |
+| FIX-MO2<br>TASK-98.17 | Trung bình | Nâng timeout nhận, thêm timeout gửi, câu riêng cho thao tác ghi | T2 | FIX-BE4 |
+| FIX-MO3<br>TASK-98.18 | Trung bình | Dịch lỗi theo `code` và mã HTTP; bỏ exception thô; báo khi lưu tuỳ chọn lỗi | M3 đến M6 | FIX-BE1 |
 
 ### Kiểm thử
 
 | Mã | Ưu tiên | Việc | Phụ thuộc |
 |---|---|---|---|
-| FIX-QA1 | Trung bình | Chạy phần còn lại của ma trận §7, chụp ảnh vi và en (bốn điểm nặng đã thử, §8.1) | |
-| FIX-QA2 | Trung bình | Chạy lại sau khi sửa để so sánh | các task trên |
+| FIX-QA1<br>TASK-98.19 | Trung bình | Chạy phần còn lại của ma trận §7, chụp ảnh vi và en (bốn điểm nặng đã thử, §8.1) | |
+| FIX-QA2<br>TASK-98.20 | Trung bình | Chạy lại sau khi sửa để so sánh | các task trên |
 
 **Thứ tự đề xuất:** FIX-FE2 (mất kịch bản), rồi FIX-MO1, FIX-FE1 và FIX-BE2 (văng phiên, treo app), FIX-FE3 (duyệt nhầm), FIX-BE1 và FIX-FE4 (câu lỗi đúng), sau đó tới phần còn lại.
