@@ -4,12 +4,14 @@
 
 ---
 
-## 1. CORE PRINCIPLES & COLOR TOKENS ("WARM EDITORIAL STUDIO")
+## 1. CORE PRINCIPLES & COLOR TOKENS (NỀN TRẮNG, MỰC CAM)
 
-PanelForge uses a tactile **Manga Paper & Ink / Warm Stone** foundation paired with **Tangerine Orange** accents and deterministic semantic colors to evoke a professional editorial and manga studio workspace. Avoid mixing cold blue-grays (`gray-*` / `slate-*`) with warm `stone-*` tokens on the same screen.
+PanelForge dùng **nền trắng phẳng, chữ mực ấm, một màu nhấn cam** và bộ màu trạng thái cố định. Không khung thẻ, không đổ bóng. Bảng quyết định đã chốt: plan 33 §2B.
+
+**Hai bộ màu.** Studio dùng `v3` (`src/styles/themes/v3.css`, `data-kit='v3'`). Trang độc giả, trang chủ và đăng nhập dùng `v2` (`src/styles/themes/v2.css`, bản trắng cam `tam`). Trang đọc chương có bảng riêng ở `src/styles/tokens/reader-chapter.css`. Màn hình chỉ đọc token `studio-*`; không dùng class palette thô (`stone-*`, `orange-*`, `gray-*`, `slate-*`…) hay mã hex. `npm run ui:debt` chặn chỗ mới. Giá trị ghi trong file này là để tra nhanh; khi lệch thì file theme đúng.
 
 ### 1.1. Core Principles
-1. **Paper & Ink Foundation**: The background is rooted in tactile manga paper (`#FAF9F5`, `#FAF8F5`) and rich ink borders (`#171717`, `#E7E7E7`, `stone-200`). Warm and studio-grade editorial aesthetics over cold flat designs.
+1. **White page, warm ink**: Every page background is white (`bg-studio-canvas`). Sections are separated by headings, 1px rules and whitespace, not by boxes or shadows (§4.8.0). Paper tints are only for small sub-zones.
 2. **Deterministic Color Semantics**: 
    - One color marker = exactly one meaning across the entire system.
    - Orange always = primary CTA / active highlight.
@@ -20,59 +22,43 @@ PanelForge uses a tactile **Manga Paper & Ink / Warm Stone** foundation paired w
 
 ### 1.2. Surfaces & Backgrounds
 - **App Background (L0 Canvas):** `bg-studio-canvas` (`--studio-canvas`: `#FFFFFF` light / `#0F0D0B` dark, chốt 2026-12-23: nền trang trắng; bỏ thẻ, xem §4.8.0). Never use `bg-studio-paper-warm` as page background.
-- **Muted / Sub-zone Surface (L0.5 Zone):** `bg-studio-zone` (`--studio-zone`: `#E8E2D6` light / `#171411` dark) for filter bars, side wells, and kanban track lanes.
+- **Muted / Sub-zone Surface (L0.5 Zone):** `bg-studio-zone` (`--studio-zone`: `#E8E2D6` light / `#171411` dark) for kanban lanes, table headers in the studio and progress tracks. Never as a page background.
 - **Raised Surface (L1):** `bg-studio-raised` (`--studio-raised`: `#FFFFFF` light / `#221E1A` dark) only for things that really float or are picked up: draggable kanban cards, cover tiles. `Card`, `Panel`, `KpiCard`, `StatCard`, `SummaryBand` have no surface (§4.8.0).
 - **Overlay Surface (L2 Overlay):** `bg-studio-overlay` (`--studio-overlay`: `#FFFFFF` light / `#2A2520` dark) with a thin border and no shadow for modals, drawers, popovers, dropdowns.
 - **"Your Turn" Highlight Surface:** `bg-studio-turn` (`--studio-turn`: `#FDEBD9` light / accent 16% `#45311F` dark) + `--studio-turn-line` (`#FDBA74` / accent 55%) for `DataTable` `<tr data-emphasis='turn'>` rows.
 - **Comic Page / Artwork Canvas (`.pf-paper-light`):** Always stays light (`#FFFFFF` / `#FAF8F5`), even when the app is in dark mode.
-- **Canvas Dark Surface (Artist / Letterer / Review viewport):** `bg-stone-900` or `bg-neutral-900` (`.pf-band-dark`).
-- **Active Selection Highlight:** `bg-studio-turn/35 border-2 border-studio-accent-dark` (or `bg-orange-50 text-orange-700 border-l-4 border-orange-500`).
+- **Canvas Dark Surface (Artist / Letterer / Review viewport):** `.pf-band-dark`, which switches the `studio-*` tokens inside it to their dark values.
+- **Active Selection Highlight:** `bg-studio-accent-soft text-studio-accent-text`; on a canvas object add `border-2 border-studio-accent-dark`.
 
 ### 1.3. Standard Borders
-- **Card / Table Outer Border:** `border-studio-line-card` (`--studio-line-card`: `#D3CABA` light / ink 18% dark; ≥ 1.3:1 vs canvas).
-- **Subtle Inner Divider:** `border-studio-line-soft` (`--studio-line-soft`: `#E8E4DA` light / ink 10% dark) for row dividers inside cards.
-- **Control / Input / Secondary Button Border:** `border-studio-line-control` (`--studio-line-control`: `#8F877C` light / ink 45% dark; ≥ 3:1 WCAG 1.4.11 vs `raised`).
-- **Interactive Hover / Focus Border:** `hover:border-studio-accent-border` or `focus:border-orange-500`.
+- **Outer border of things that keep a frame** (§4.8.0 list) **and tables:** `border-studio-line-card` (`--studio-line-card`: `#D3CABA` light / ink 18% dark; ≥ 1.3:1 vs canvas).
+- **Subtle Inner Divider:** `border-studio-line-soft` (`--studio-line-soft`: `#DDD5C7` studio, `#E8E4DA` reader / ink 10% dark) for row dividers. Section rules use `border-studio-line` (`#D3CABA` studio, `#D8D2C5` reader / ink 14% dark).
+- **Control / Input / Secondary Button Border:** `border-studio-line-control` (`--studio-line-control`: `#8F877C` light / ink 45% dark; 3.54:1 on white, WCAG 1.4.11).
+- **Interactive Hover / Focus:** `hover:border-studio-accent-border`; focus uses the shared `focus-ring` utility.
 
 ### 1.4. Typography Colors
 - **Primary Text (Headings, core content):** `text-studio-ink` (`#1C1917` light)
 - **Secondary Text (Subtitles, descriptions, field labels):** `text-studio-ink-muted`
-- **Subtle / Helper Text (Captions, timestamps, hints):** `text-studio-ink-subtle` (`#66605A` light; ≥ 4.81:1 on `zone`, ≥ 5.17:1 on `canvas`, ≥ 6.20:1 on `raised`).
-- **Accent Link / Eyebrow Text:** `text-studio-accent-text` (`#B23A0A` light; ≥ 4.65:1 on `canvas`/`zone`/`raised`/`turn`).
+- **Subtle / Helper Text (Captions, timestamps, hints):** `text-studio-ink-subtle` (`#66605A` light; 6.20:1 on white, 4.81:1 on `zone`).
+- **Accent Link / Eyebrow Text:** `text-studio-accent-text` (`#B23A0A` light; 6.00:1 on white, 4.65:1 on `zone`).
 - **Icons, Dividers & Placeholders Only:** `text-studio-ink-faint` (`#7F7871` light; ≥ 3.37:1). **FORBIDDEN** for readable text (enforced by ESLint `VHC-08`).
 
 ### 1.5. Semantic & Domain Status Colors ("Artisan Ink Pigments")
 All statuses for `AssignmentStatus`, `StageProgress`, `ChapterStatus`, `ChangeRequest`, and `ConsistencyFinding` must use these exact semantic mappings:
-- **Brand / Creator Primary CTA (Mực Cam Studio):**
-  - Utility Class: `.btn-cta-primary`
-  - Inline Tokens: `bg-[#EA580C] hover:bg-[#C2410C] text-white rounded-full`
-  - Soft Tint / Active Tab: `bg-orange-50 text-orange-800 border border-orange-200 hover:bg-orange-100`
-- **AI Action / Consistency / Series Bible Lore (Mực Tím Trí Tuệ):**
-  - Utility Class: `.btn-cta-ai`
-  - Inline Tokens: `bg-violet-600 hover:bg-violet-700 text-white rounded-full`
-  - Soft Badge / AI Pill: `bg-violet-50 text-violet-800 border border-violet-200`
-  - AI Suggestion Border: `border-l-2 border-violet-500`
-- **Approved / Verified / Resolved / Completed / Published (Mực Ngọc Hoàn Tất):**
-  - Utility Class: `.btn-cta-success`
-  - Inline Tokens: `bg-emerald-600 hover:bg-emerald-700 text-white rounded-full`
-  - Badge: `bg-emerald-50 text-emerald-800 border border-emerald-200`
-  - Artwork Annotation Bounding Box (`Resolved/Verified`): Green `#10B981` (`border-emerald-500 bg-emerald-500/15`)
-- **InReview / Warning / Submitted / Approaching Deadline (≤ 2 days) (Mực Hổ Phách):**
-  - Utility Class: `.btn-cta-warning`
-  - Inline Tokens: `bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 rounded-full`
-  - Badge: `bg-amber-50 text-amber-800 border border-amber-200`
-- **Blocking Error / Rejected / ReworkRequired / Danger / Delete (Mực Đỏ Chặn / Sửa Lại):**
-  - Utility Class: `.btn-cta-danger`
-  - Inline Tokens: `border border-rose-300 text-rose-700 hover:bg-rose-50 rounded-full` (hoặc `bg-rose-600 hover:bg-rose-700 text-white` khi xác nhận xóa vĩnh viễn)
-  - Badge: `bg-rose-50 text-rose-800 border border-rose-200`
-  - Artwork Annotation Bounding Box (`Open`): Red `#EF4444` (`border-red-500 bg-red-500/15`)
-- **InProgress / Info / Active Stage (Mực Lam Tiến Độ):**
-  - Inline Tokens: `bg-blue-50 text-blue-800 border border-blue-200 hover:bg-blue-100 rounded-full`
-  - Badge: `bg-blue-50 text-blue-800 border border-blue-200`
-- **Neutral / Secondary Action (Mực Tro Yên Tĩnh):**
-  - Utility Class: `.btn-cta-secondary`
-  - Inline Tokens: `bg-white hover:bg-[#F5F5F4] text-[#292524] border border-[#E7E5E4] rounded-full`
-  - Badge/Track: `bg-stone-100 text-stone-600 border border-stone-200`
+
+Dùng primitive trước (`Button variant`, `StatusBadge`, `Badge tone`); class dưới đây chỉ cho chỗ primitive không phủ tới. Giá trị sáng ghi theo thứ tự Studio (`v3`) / độc giả (`v2`).
+
+| Ý nghĩa | Nút | Chữ · nền nhạt · viền | Giá trị sáng (chữ) |
+| :--- | :--- | :--- | :--- |
+| Việc chính, thương hiệu | `Button variant='primary'`: nền phẳng `--studio-action`, chữ `--studio-accent-ink` | `studio-accent-text` · `studio-accent-soft` · `studio-accent-border` | `#B23A0A`; nền nút `#CC4B0B` / `#C2410C` |
+| AI (gợi ý, sinh ảnh, kiểm tra nhất quán) | `variant='ai'` | `violet-*` trong primitive; chưa có token | `violet-600` |
+| Đã duyệt, xong, đã phát hành | `variant='success'` | `studio-mint` · `studio-mint-soft` · `--studio-status-success-line` | `#047857` / `#119C72` |
+| Chờ duyệt, cảnh báo, hạn còn ≤ 2 ngày | `variant='warning'` | `studio-amber` · `studio-amber-soft` · `--studio-status-warning-line` | `#B45309` / `#D6731E` |
+| Lỗi chặn, trả lại, xoá | `variant='danger'` | `studio-danger` · `studio-danger-soft` · `--studio-status-danger-line` | `#BE123C` / `#D93A55` |
+| Đang làm, thông tin | (không có nút riêng) | `--studio-status-info`, `-soft`, `-line` | `#1D4ED8` / `#2563EB` |
+| Phụ, trung tính | `variant='secondary'`, `variant='ghost'` | `studio-ink-muted` · `studio-hover` · `studio-line` | `#57534E` |
+
+Khung ghi chú trên trang tranh: chỗ còn mở dùng viền `studio-danger` nền 10%, chỗ đã xử lý dùng `studio-mint`.
 
 ---
 
@@ -89,7 +75,7 @@ The admin area uses its own `--color-admin-*` tokens so production-role screens 
 | Surfaces | `--studio-surface-0: var(--studio-canvas)`, `--studio-surface-1: var(--studio-zone)`, `--studio-surface-2: var(--studio-raised)`, `--studio-surface-3: var(--studio-overlay)` |
 | Ink | `--studio-ink`, `--studio-ink-muted`, `--studio-ink-subtle`, `--studio-ink-faint` |
 | Structure | `--studio-line`, `--studio-line-soft`, `--studio-line-strong` |
-| Accent | `--studio-accent`, `--studio-accent-hover`, `--studio-accent-soft`, `--studio-accent-border`, `--studio-accent-ink: #fff` |
+| Accent | `--studio-accent`, `--studio-accent-hover`, `--studio-accent-soft`, `--studio-accent-border`, `--studio-accent-ink` (`#FFF` light / `#1C1917` dark), `--studio-action`, `--studio-action-hover` |
 | Header accents | `--studio-head-wash`, `--studio-head-line`, `--studio-kraft`, `--studio-kraft-ink`, `--studio-sienna` (quy ước dùng ở §4.8) |
 | Status | `--studio-status-success`, `--studio-status-success-soft`, `--studio-status-success-line`; the same three-part set for `warning`, `danger`, and `info`; neutral uses the surface, ink, and line tokens above |
 | Focus | `--studio-focus-ring`, with a `2px` outline and `2px` offset |
@@ -115,11 +101,11 @@ The admin area uses its own `--color-admin-*` tokens so production-role screens 
 ### 2.2. Typography Hierarchy Table (Primitive-bound)
 | Level | Primitive / Target | Standard Classes | Spacing |
 | :--- | :--- | :--- | :--- |
-| **Page Title (H1)** | `PageHeader` | Eyebrow sienna `12/700` caps + H1 `text-2xl font-bold text-studio-ink` + meta `13px` + ink rule | Bottom `24px` |
+| **Page Title (H1)** | `PageHeader` | Eyebrow sienna `12/700` caps + H1 `text-2xl font-bold text-studio-ink` + meta `13px` + 1px rule | Bottom `24px` |
 | **Section Title (H2)** | `SectionHeader` | H2 `text-lg font-bold text-studio-ink` + `CountChip` + optional `note` `12px text-studio-ink-subtle` + right actions | Top `32px` (`--studio-gap-zone`), bottom `12px` |
 | **Section Title (H2/H3)** | `Panel` / `CardHeader` | Title `text-lg font-bold` (`CardHeader`: `text-sm`), rule under it, no band | `pb-2`, body `pt-3` |
 | **Row / Item Title** | Table / List rows | Name `text-sm font-bold text-studio-ink`, subline `text-xs text-studio-ink-subtle` | Padding `12×16` |
-| **Meta / KPI Metric** | Footnotes, timestamps, counts | `text-xs text-studio-ink-subtle`; numeric metrics `font-mono tabular-nums` | Gap between cards `16px` (`--studio-gap-card`) |
+| **Meta / KPI Metric** | Footnotes, timestamps, counts | `text-xs text-studio-ink-subtle`; numeric metrics `font-mono tabular-nums` | Gap between cells `16px` (`--studio-gap-card`) |
 | **Badge / Pill** | `Badge`, `StatusBadge` | `text-xs font-medium px-2.5 py-0.5 rounded-full whitespace-nowrap` | — |
 
 ### 2.3. Iconography Guidelines
@@ -135,29 +121,29 @@ The admin area uses its own `--color-admin-*` tokens so production-role screens 
 ## 3. LAYOUT, SPACING & CONTAINER RULES
 
 ### 3.1. No Double Container Boxing & `OverviewLayout`
-- **Incorrect:** Wrapping a grid of cards inside a heavy white outer container (`bg-white border rounded-2xl p-6`) and then rendering bordered white cards inside it. This wastes horizontal space and creates visual clutter.
-- **Correct:** Place `SectionHeader` directly on `bg-studio-canvas` and render the card grid directly underneath.
+- **Incorrect:** Wrapping a section or a grid in a rounded, bordered container (`border rounded-2xl p-6`), with or without more boxes inside it.
+- **Correct:** Place `SectionHeader` directly on `bg-studio-canvas` and render the content directly underneath.
 - **Overview Workspace Grid (`OverviewLayout` in `src/shared/ui/Layout.tsx`):** Standardizes studio & series overviews as `PageHeader → [turn] (full width) → [main 2/3 | aside 1/3 at @5xl] → [reference] (full width quiet zone)` with `gap-6` (`24px`) and container queries.
 
-### 3.2. Equal Height Grid Cards & Balanced Whitespace
-- Every card grid (such as the 4 Quota/Usage cards or the 3-column Series grid) must enforce equal card heights:
-  - Grid Container: `grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch` (or `lg:grid-cols-3 gap-6` for Series cards).
-  - Individual Card: `flex flex-col justify-between h-full bg-white rounded-xl border border-stone-200/80 p-5 hover:border-stone-300 transition-colors`.
-- Keep top headers, middle metrics/progress bars, and bottom helper text aligned across all cards in a row. Avoid cramming long paragraphs into a single KPI card.
+### 3.2. Equal Height Grid Cells & Balanced Whitespace
+- Every grid (such as the 4 Quota/Usage metrics or the 3-column Series grid) must enforce equal cell heights:
+  - Grid Container: `grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch` (or `lg:grid-cols-3 gap-6` for Series covers).
+  - Individual cell: `flex flex-col justify-between h-full`, no frame of its own (§4.8.0). Cover tiles keep the cover image as their only surface.
+- Keep top headers, middle metrics/progress bars, and bottom helper text aligned across all cells in a row. Avoid cramming long paragraphs into a single KPI cell.
 
 ### 3.3. Progress Bar Guard Rule
 - Every progress bar (Storage Quota, AI Token Quota, Stage Progress) must safely guard against zero division:
   ```ts
   const safePercent = total > 0 ? Math.min(100, Math.max(0, (used / total) * 100)) : 0;
   ```
-  When `safePercent === 0` (e.g., `0.0 / 0.0 GB`), the inner fill bar MUST have `style={{ width: '0%' }}` so only the gray track (`bg-stone-100`) is visible. Never render a 100% full orange/red bar when usage is 0%.
+  When `safePercent === 0` (e.g., `0.0 / 0.0 GB`), the inner fill bar MUST have `style={{ width: '0%' }}` so only the track (`bg-studio-track`) is visible. Never render a 100% full orange/red bar when usage is 0%.
 
 ### 3.4. Standard 3-Pane Studio Workbench Layout
 Applies to `ScriptEditorView`, `ArtistDeskView`, `LetteringWorkspace`, and `ReviewView`:
-- **Viewport Container:** `h-[calc(100dvh-4rem)] flex overflow-hidden bg-stone-50` (`dvh`, không `vh`: thanh địa chỉ mobile không che đáy màn).
-- **Left Pane (Structure Tree / Scene List / Tool Palette):** `w-64` or `w-72` `shrink-0 border-r border-stone-200 bg-white flex flex-col overflow-y-auto`.
-- **Center Pane (Main Canvas / Script Editor / Diff Viewport):** `flex-1 relative overflow-auto flex flex-col`. Floating canvas toolbars (Zoom, Pan, Mode Switcher) must use `bg-white border border-stone-200 rounded-lg px-3 py-1.5` (nền đặc, không kính mờ: §10 Q3).
-- **Right Pane (Inspector / Properties / Bible Reference / Consistency Findings / Change Requests):** `w-80` or `w-96` `shrink-0 border-l border-stone-200 bg-white flex flex-col overflow-y-auto`.
+- **Viewport Container:** `h-[calc(100dvh-4rem)] flex overflow-hidden bg-studio-canvas` (`dvh`, không `vh`: thanh địa chỉ mobile không che đáy màn).
+- **Left Pane (Structure Tree / Scene List / Tool Palette):** `w-64` or `w-72` `shrink-0 border-r border-studio-line flex flex-col overflow-y-auto`.
+- **Center Pane (Main Canvas / Script Editor / Diff Viewport):** `flex-1 relative overflow-auto flex flex-col`. Floating canvas toolbars (Zoom, Pan, Mode Switcher) must use `bg-studio-overlay border border-studio-line-card rounded-lg px-3 py-1.5` (nền đặc, không kính mờ: §10 Q3).
+- **Right Pane (Inspector / Properties / Bible Reference / Consistency Findings / Change Requests):** `w-80` or `w-96` `shrink-0 border-l border-studio-line flex flex-col overflow-y-auto`.
 - **Artist desk (chốt 2026-12-04, cập nhật Q45 2026-12-06):** tối đa ba vùng: thanh công cụ trái (ngăn Trang/Kịch bản… đóng mặc định), trang ở giữa, một cột phải `w-72` "Khung". Cột phải là inspector của khung đang chọn: lưới ô khung (4 cột) → chi tiết khung chọn (xem/tải/gỡ) → Phiên bản ảnh (dạng filmstrip v1·v2·v3, một nút "Dùng lại bản này" cho bản đang chọn) → Kiểm tra thiết kế (Vision). **Đã gỡ hoàn toàn khối `AI cho panel` / sinh ảnh AI khỏi Artist (Q45).** Không thêm cột hay thanh xếp chồng dưới trang cho công cụ theo khung; Vision không có ô trống "chưa có cảnh báo". Dải trang dưới ẩn khi ngăn Trang bên trái đang mở (không lặp điều hướng trang).
 - **Editor AI Studio & Bible AI Image (chốt Q45 2026-12-06, Plan 19):** Tab `ai-studio` bên trong `EditorChapterProductionView` (bật `canvasAutoCollapse` thu gọn `ChapterRail` ở độ rộng `1024–1599px`), chỉ hiện khi **Series được Producer bật AI (`series.aiImageLevel !== 'Off'`)**. AI chỉ xuất **ảnh thuần** (không chữ, không bong bóng thoại/SFX). Bố cục 3 cột chuẩn §3.4:
   - Cột trái (`w-72`): danh sách Trang/Panel kèm trạng thái sinh ảnh, Kịch bản panel (chỉ đọc từ `ScriptLines`), và mẫu nhân vật Series Bible hiệu lực (`PanelModelSheetBlock`).
@@ -170,14 +156,12 @@ Applies to `ScriptEditorView`, `ArtistDeskView`, `LetteringWorkspace`, and `Revi
 
 ## 4. SHARED COMPONENT PATTERNS
 
-- **Standard Card:** Header with title and badge, body section, footer with action buttons.
-- **Empty States:** Border dashed `border-2 border-dashed border-stone-300 rounded-xl p-8 flex flex-col items-center justify-center text-center`, warm orange icon container (`bg-orange-50 text-orange-600 p-3 rounded-xl`), bold title, and clear action CTA.
-- **Loading States:** Skeleton pulse with `bg-stone-200/70 rounded-md animate-pulse`, matching the target surface geometry. Avoid full-screen blocking spinners except for page transitions.
-- **Tooltips:** `bg-stone-900 text-white text-xs rounded-md px-2 py-1`.
+- **Section:** `Panel` or `SectionHeader` with title, optional badge and actions, 1px rule, then content. No frame (§4.8.0).
+- **Empty States:** `EmptyState` primitive: icon, short title, one action. Screens do not draw their own dashed box.
+- **Loading States:** `Skeleton` primitive, matching the target surface geometry. Avoid full-screen blocking spinners except for page transitions.
+- **Tooltips:** `Tooltip` primitive.
 
 All shared primitives below live in `src/shared/ui/`, consume only the token contract in section 1.7, accept a `className` escape hatch for layout only, and forward native HTML attributes and refs where applicable.
-
-> **Implementation status (2026-11-15):** the shared UI foundation merged in FE `f4d7773`. UI-2 shared and producer migration batches merged in `77f6bd2` and `552a35b`; writer, artist, remaining roles, Series Bible, and sidebars are pending.
 
 ### 4.1. Modal (Centered Dialog)
 
@@ -265,11 +249,9 @@ All shared primitives below live in `src/shared/ui/`, consume only the token con
 - Preserve every existing `data-testid` exactly during migration. Shared primitives accept test IDs needed by current tests.
 - Migrate one product area at a time in later tasks. This contract does not authorize a broad component rewrite.
 
-### 4.8. Header & Card Header Accents ("Mực Cam & Giấy Kraft")
+### 4.8. Header và mục nội dung
 
-> **Vấn đề (rà soát 2026-11-27):** các màn nhiều thẻ trắng nằm cạnh nhau, header trang và header thẻ không có điểm nhấn nên khó quét mắt. Mỗi màn tự chế một kiểu: header thẻ lúc `bg-stone-50`, lúc `bg-[#FCFBF8]`, lúc không có; tiêu đề lúc `text-stone-900`, lúc `#1C1917`, lúc `#44403C`; header bảng `bg-stone-50/70`. Quy ước này thay thế toàn bộ các biến thể đó.
-
-**Ý tưởng màu:** giữ thân thẻ trắng; đưa điểm nhấn vào *đầu* mỗi khối bằng họ màu cùng nhiệt độ với cam `#F97316` — kem giấy, giấy kraft, nâu sienna — thay vì thêm màu mới. Cam đặc chỉ xuất hiện ở các nét mảnh (thanh mực) và CTA.
+Điểm nhấn nằm ở *đầu* mỗi mục, bằng chữ và nét mảnh. Cam đặc chỉ dùng cho nút việc chính.
 
 #### 4.8.0. Không dùng thẻ (chốt 2026-12-23, thay mọi quy tắc thẻ cũ)
 
@@ -284,18 +266,18 @@ Nội dung nằm thẳng trên nền trang. Các mục tách nhau bằng **tiêu
 - Vẫn có khung: hộp thoại, ngăn kéo, menu nổi, ô nhập, nút, bìa truyện, thẻ kanban kéo được, thông báo `Alert`.
 - Còn các chỗ màn hình tự viết khung (`rounded-xl border bg-…`): chuyển dần sang primitive ở trên, không viết thêm chỗ mới.
 
-#### 4.8.1. Bảng màu nhấn (token mới trong `studio-tokens.css`, alias Tailwind trong `@theme`)
+#### 4.8.1. Bảng màu nhấn
 
-| Token | Light | Dark | Tailwind | Dùng cho | Tương phản |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `--studio-head-wash` | `#FBF5EC` kem giấy | `#1F1A15` | `bg-head-wash` | Header bảng, header modal/drawer | nền |
-| `--studio-head-line` | `#EFE3D1` | `rgba(251,146,60,0.18)` | `border-head-line` | Viền dưới dải header | trang trí |
-| `--studio-kraft` | `#F6E7D3` giấy kraft | `rgba(251,146,60,0.14)` | `bg-kraft` | Chip đếm số, nhãn phân nhóm | nền |
-| `--studio-kraft-ink` | `#5B4636` | `#E9D5BC` | `text-kraft-ink` | Chữ trên kraft, chữ header bảng | 7.3:1 |
-| `--studio-sienna` | `#9A3412` | `#FDBA74` | `text-sienna` | Eyebrow (nhãn nhỏ trên tiêu đề), nhãn nhấn | 6.7:1 trên wash |
-| `--studio-accent-soft` (có sẵn) | `#FFF2E6` | có sẵn | `bg-accent-soft` | Ô icon (icon tile) | nền |
-| `--studio-accent-dark` (có sẵn) | `#C2410C` | có sẵn | `text-accent-dark` | Icon trong ô icon | 4.9:1 |
-| `--studio-accent` (có sẵn) | `#F97316` | có sẵn | `bg-accent` | Thanh mực 3px | trang trí |
+| Token | Studio (`v3`) sáng / tối | Độc giả (`v2`) sáng / tối | Tailwind | Dùng cho |
+| :--- | :--- | :--- | :--- | :--- |
+| `--studio-head-wash` | `#FFFFFF` / `#1C1917` | `#FBF5EC` / `#2A231C` | `bg-head-wash` | Header modal, drawer; header bảng ở bộ `v2` |
+| `--studio-head-line` | `#D3CABA` / ink 14% | `#EFE3D1` / `rgba(251,146,60,0.18)` | `border-head-line` | Đường kẻ dưới header |
+| `--studio-kraft` | `#E8E2D6` / ink 12% | `#F6E7D3` / `rgba(251,146,60,0.14)` | `bg-kraft` | `CountChip` |
+| `--studio-kraft-ink` | `#57534E` / `#E7DFD2` | `#5B4636` / `#E9D5BC` | `text-kraft-ink` | Chữ trên kraft, chữ header bảng |
+| `--studio-sienna` | `#B23A0A` / `#FDBA74` | `#9A3412` / `#FDBA74` | `text-sienna` | Eyebrow |
+| `--studio-accent-soft` | `#FDEBD9` / cam 16% | `#FFF2E6` / cam 16% | `bg-accent-soft` | Ô icon, mục đang chọn |
+| `--studio-accent-dark` | `#C2410C` / `#EA580C` | `#C2410C` / `#EA580C` | `text-accent-dark` | Icon trong ô icon |
+| `--studio-accent` | `#EA580C` / `#FB923C` | `#F97316` / `#FB923C` | `bg-accent` | Nét nhấn mảnh |
 
 - Không dùng `amber-*` để trang trí: hổ phách đã mang nghĩa Cảnh báo/Chờ duyệt (§1.5).
 - Không gradient, không tô đặc cam cả dải header.
@@ -304,41 +286,39 @@ Nội dung nằm thẳng trên nền trang. Các mục tách nhau bằng **tiêu
 
 | Cấp | Primitive | Công thức |
 | :--- | :--- | :--- |
-| **Header trang** | `PageHeader` | Nằm trên nền giấy, không bọc thẻ. Trái: ô icon 40px (`bg-accent-soft text-accent-dark rounded-xl`), eyebrow `text-xs font-semibold uppercase tracking-wider text-sienna`, H1 `text-2xl font-bold text-stone-900`, mô tả `text-sm text-stone-600`. Phải: nút hành động. Đáy: `border-b border-head-line` kèm **thanh mực** cam 48×3px nằm đè lên viền ở mép trái — dấu nhận diện của mọi header trang. |
-| **Header thanh công cụ dính** (bàn làm việc) | `PageHeader variant="toolbar"` | `bg-white/95 border-b border-stone-200` + vạch cam 2px ở mép trên (`shadow-[inset_0_2px_0_var(--studio-accent)]`). Không thanh mực ở đáy. |
-| **Header mục** (trên nền giấy) | `SectionHeader` | Eyebrow sienna (tuỳ chọn) + H2 `text-lg font-bold text-stone-900` + chip đếm `bg-kraft text-kraft-ink text-xs font-semibold rounded-full px-2` + hành động bên phải. Không viền trái (viền trái cam là trạng thái *đang chọn*, §1.2). |
+| **Header trang** | `PageHeader` | Nằm thẳng trên nền trắng. Trái: ô icon (tuỳ chọn), eyebrow sienna (tuỳ chọn), H1 `text-2xl font-bold text-studio-ink`, mô tả `text-sm text-studio-ink-muted`. Phải: nút hành động. Đáy: `border-b border-head-line`. Thanh mực cam 48×3px chỉ còn ở bộ `v2`; Studio không có. |
+| **Header thanh công cụ dính** (bàn làm việc) | `PageHeader variant="toolbar"` | Primitive tự đặt nền và đường kẻ dưới; màn hình không thêm màu. |
+| **Header mục** | `SectionHeader` | Eyebrow sienna (tuỳ chọn) + H2 `text-lg font-bold text-studio-ink` + `CountChip` + hành động bên phải. Không viền trái. |
 | **Header mục con** | `CardHeader` trong `Card` | Không dải nền. Trái: ô icon 28px (tuỳ chọn), tiêu đề `text-sm font-bold`, phụ đề `text-xs`. Phải: badge, nút phụ. Đáy: `border-b border-studio-line`. |
 
 #### 4.8.3. Tông theo ngữ nghĩa (`tone`)
 
-`Card`/`CardHeader` nhận `tone`: `brand` (mặc định) · `ai` · `success` · `warning` · `danger` · `info` · `neutral`. Tông **chỉ đổi màu ô icon** (theo bảng §1.5: violet/emerald/amber/rose/blue/stone); không tông nào có dải nền.
+`Card`/`CardHeader` nhận `tone`: `brand` (mặc định) · `ai` · `success` · `warning` · `danger` · `info` · `neutral`. Tông **chỉ đổi màu ô icon** (theo bảng §1.5); không tông nào có dải nền.
 
 #### 4.8.4. Mục việc chính & ngân sách cam
 
 - `Panel emphasis='attention'`: theo §4.8.0. Tối đa **1 mục mỗi khung nhìn**.
 - Hàng bảng của người xem (`DataTable` `<tr data-emphasis='turn'>`): nền `--studio-turn`, vạch trái 3px cam, `StatusBadge kind='chapterWaiting' status='mine' appearance='solid'`, và tối đa 1 nút `ButtonLink variant='primary'` ở hàng hạn gần nhất (các hàng của mình khác dùng `secondary`, hàng chờ người khác dùng `ghost`).
 - Mục đại diện một trạng thái (bản nộp bị trả về, finding chặn `Blocking`/`Open`) dùng nét 3px phía trên theo màu trạng thái (`Card featured` + `tone`).
-- Ngân sách cam đặc trên một khung nhìn: 1 vùng chính + 1 nút `primary` + thanh mực của header trang. Ô icon, eyebrow, chip kraft là "cam mềm", không tính vào ngân sách.
+- Ngân sách cam đặc trên một khung nhìn: 1 vùng chính + 1 nút `primary`. Ô icon, eyebrow, chip kraft là "cam mềm", không tính vào ngân sách.
 
 #### 4.8.5. Bảng, modal, drawer, khối lồng
 
-- **Header bảng:** `bg-head-wash text-kraft-ink text-xs font-semibold uppercase tracking-wide border-b border-head-line` (thay `bg-stone-50`).
+- **Header bảng:** `DataTable` tự đặt: chữ `text-kraft-ink text-xs font-semibold`, nền `bg-studio-zone` ở Studio, `bg-head-wash` ở bộ `v2`.
 - **Header Modal/Drawer:** dùng dải `head-wash`; primitive `Modal`/`Drawer` áp sẵn, màn hình không tự viết lại.
 - **Khối lồng:** không lồng khung trong khung. Cần phân nhóm thì dùng tiêu đề nhỏ và đường kẻ.
-- **Tiêu đề:** chỉ `text-stone-900`; bỏ các mã màu rời `#1C1917`, `#44403C` (ngoại lệ: khu `/admin` theo §1.6).
+- **Tiêu đề:** chỉ `text-studio-ink` (ngoại lệ: khu `/admin` theo §1.6).
 
 #### 4.8.6. Cấm
 
 - ❌ Bọc một mục nội dung bằng khung bo góc hoặc nền màu.
-- ❌ Tô cam đặc cả header, gradient cam, chữ cam nhạt (`text-orange-400/500`) làm chữ đọc.
+- ❌ Tô cam đặc cả header, gradient cam, chữ cam nhạt (`text-studio-accent`) làm chữ đọc.
 - ❌ Thêm mục việc chính thứ hai trong cùng khung nhìn; dùng `amber` hay `violet` chỉ để trang trí.
 - ❌ Màn hình tự dựng header mục bằng `div` khi `CardHeader` đáp ứng được.
 
 ### 4.9. Bản đồ UI dùng chung (một mẫu = một primitive)
 
 > **Mục tiêu:** sửa giao diện một chỗ, mọi màn đổi theo. Màn hình chỉ *ghép* primitive; class màu, viền, bo góc, cỡ chữ của mẫu chỉ được viết trong primitive.
->
-> **Hiện trạng (quét 2026-11-27, 228 file `.tsx`):** badge trạng thái tự viết ở 66 file, nút cam tự viết ở 92 file (chỉ 4 file dùng `.btn-cta-*`), khung trống `border-dashed` ở 57 file, ô tìm kiếm ở 29 file, tab ở 11 file, skeleton ở 17 file. Bảng màu trạng thái tự định nghĩa ở 11 chỗ (`renderStatusBadge`, `getStatusBadge`, `STATUS_STYLE`, `statusTone`…). Có ba nơi chứa UI chung: `src/shared/ui/` (đang dùng), `src/shared/components/ui/` (`Badge`, `Button`, `Card`, `Input`… **không file nào import**), `src/shared/components/lucian/` (một phần trùng `ConfirmDialog`, `Alert`). Ba màn chọn chương của Writer/Artist/Letterer (862 + 713 + 537 dòng) gần như chép nhau.
 
 **Nơi duy nhất:** `src/shared/ui/` (primitive) và `src/shared/lib/statusTone.ts` (ánh xạ trạng thái nghiệp vụ → tông + khoá i18n). Không tạo thêm thư mục UI chung khác.
 
@@ -347,7 +327,7 @@ Nội dung nằm thẳng trên nền trang. Các mục tách nhau bằng **tiêu
 | Bề mặt & header | `PageHeader`, `SectionHeader`, `Card`, `CardHeader`, `CardBody` | header/thẻ tự dựng | §4.8 |
 | Hành động | `Button` (`primary` · `secondary` · `ai` · `success` · `warning` · `danger` · `ghost`; `sm` · `md`; `loading`), `IconButton` (bắt buộc `aria-label`) | `bg-orange-600`/`bg-[#EA580C]` rời, `.btn-cta-*` | `.btn-cta-*` trở thành chi tiết bên trong `Button` |
 | Trạng thái | `Badge` (`tone` như §1.5, icon tuỳ chọn), `StatusBadge` (`kind` + `status`, đọc `statusTone.ts`) | 11 hàm/bảng màu trạng thái riêng | Một trạng thái nghiệp vụ có đúng một màu và một nhãn trên toàn hệ thống |
-| Nhập liệu | `Field` (nhãn, gợi ý, lỗi, `aria-describedby`), `Input`, `Textarea`, `Select`, `SearchInput` | input/select tự style | Lỗi hiển thị bằng chữ + màu rose |
+| Nhập liệu | `Field` (nhãn, gợi ý, lỗi, `aria-describedby`), `Input`, `Textarea`, `Select`, `SearchInput` | input/select tự style | Lỗi hiển thị bằng chữ + `studio-danger` |
 | Điều hướng trong trang | `Tabs` (`role="tablist"`, phím mũi tên, `aria-selected`) | 11 bộ tab tự viết | |
 | Trống & đang tải | `EmptyState` (§4), `Skeleton` | `border-dashed` rời, `animate-pulse` rời | |
 | Dữ liệu | `ProgressBar` (chặn chia cho 0, §3.3), `Metric` (nhãn + số `font-mono`), `Avatar` (ảnh hoặc chữ cái đầu), `CountChip` (kraft, §4.8) | thanh tiến độ, thẻ KPI, avatar tự dựng | |
@@ -357,7 +337,7 @@ Nội dung nằm thẳng trên nền trang. Các mục tách nhau bằng **tiêu
 
 **Quy tắc:**
 1. Có primitive thì dùng primitive; thiếu biến thể thì thêm biến thể vào primitive, không vá class ở màn.
-2. `className` truyền vào primitive chỉ dùng cho bố cục (margin, width, grid), không đổi màu/viền/cỡ chữ.
+2. `className` truyền vào primitive chỉ dùng cho bố cục (margin, width, grid), không đổi màu/viền/cỡ chữ. `ui:debt` đếm lỗi này ở mục `primitiveColor`.
 3. Trạng thái nghiệp vụ mới (enum BE mới) phải được thêm vào `statusTone.ts` cùng lượt với khoá i18n vi/en.
 4. Mỗi primitive có test trong `src/shared/ui/ui.test.tsx` và một dòng trong `src/shared/README.md`.
 5. Thư mục `src/shared/components/ui/` bị xoá; `src/shared/components/lucian/` đã xoá hết (TASK-96, 2026-12-23).
@@ -387,14 +367,14 @@ Nội dung nằm thẳng trên nền trang. Các mục tách nhau bằng **tiêu
    - nhãn phân loại để quét hoặc lọc trong danh sách (thể loại ở catalog khi bấm được để lọc, vai trò ở danh sách thành viên).
 2. **Không dùng badge cho:**
    - **Trạng thái bình thường.** *"Ổn"*, *"Bố cục cân đối"*, *"Đạt thiết kế"*, *"Đã khớp"*, *"Hiện tại"*, *"Đang dùng"*: không có cảnh báo đã là tín hiệu. Ngoại lệ: cột trạng thái của danh sách nhiều dòng, nơi các dòng khác trạng thái nhau.
-   - **Mã, ID, phiên bản, ngày, đơn vị tiền tệ, ngôn ngữ.** Viết thành chữ phụ `text-xs text-stone-600`, nối bằng " · ". Mã và phiên bản dùng `font-mono`.
+   - **Mã, ID, phiên bản, ngày, đơn vị tiền tệ, ngôn ngữ.** Viết thành chữ phụ `text-xs text-studio-ink-muted`, nối bằng " · ". Mã và phiên bản dùng `font-mono`.
    - **Thông tin đã có ở tiêu đề, breadcrumb hoặc header trang:** vai trò khi cả trang đã theo vai, tên studio khi đang ở trong studio.
    - **"Chỉ xem".** Nói một lần ở header trang (icon `Eye` + chữ phụ); nút bị khoá có tooltip nêu lý do. Không gắn badge "Chỉ xem" lên từng khối.
 3. **Chữ:**
    - 1–3 từ (tiếng Việt tối đa 4 từ).
    - Không câu, không động từ mệnh lệnh, không ký hiệu (✓ ⚑ ★, emoji), không chữ HOA, không chuỗi tiếng Anh viết cứng.
    - Nhãn trạng thái lấy từ Sổ nhãn (`ux-microcopy` §12). Phần giải thích đưa vào tooltip hoặc dòng phụ.
-4. **Mật độ:** mỗi dòng hoặc header thẻ tối đa **1 badge trạng thái + 1 số đếm**. Thông tin thêm thành chữ phụ. Chú giải màu dùng chấm + chữ, không dùng badge.
+4. **Mật độ:** mỗi dòng hoặc header mục tối đa **1 badge trạng thái + 1 số đếm**. Thông tin thêm thành chữ phụ. Chú giải màu dùng chấm + chữ, không dùng badge.
 5. **Số đếm bằng 0 thì ẩn,** trừ ô số liệu chính của trang.
 6. **Hình thức:**
    - Mỗi badge dùng `dot` hoặc `icon`, không cả hai. Icon chỉ cho cảnh báo và lỗi.
@@ -431,9 +411,9 @@ Shared screens (such as the Studio Overview / Series Selection screen) must insp
 
 - **Color is never the sole indicator:** All badges and status markers must include text labels or icons in addition to color.
 - **Contrast Ratios (WCAG AA + VHC Token Guard in `src/styles/tokens/contrast.test.ts`):**
-  - Normal text: ≥ 4.5:1 (`ink-subtle` ≥ 4.81:1 on `zone` / 5.17:1 on `canvas` / 6.20:1 on `raised`; `accent-text` ≥ 4.65:1).
+  - Normal text: ≥ 4.5:1 (`ink-subtle` 6.20:1 on white, 4.81:1 on `zone`; `accent-text` ≥ 4.65:1).
   - Control borders & non-text icons (`line-control`, `ink-faint` icons): ≥ 3.0:1 (`line-control` 3.54:1 light / 4.00:1 dark).
-  - Layer separation (internal threshold): `raised` ↔ `canvas` ≥ 1.15:1, `raised` ↔ `zone` ≥ 1.10:1, `line-card` ↔ `canvas` ≥ 1.30:1.
+  - Layer separation (internal threshold): `raised` and `canvas` are both white, so floating things need a border; `raised` ↔ `zone` ≥ 1.10:1, `line-card` ↔ `canvas` ≥ 1.30:1.
 - **Transitions:** `transition-all duration-150` for micro-interactions (buttons, hovers); `duration-200` to `300` for drawers and modals.
 - **Scale on Click:** `active:scale-[0.98]` on primary CTA buttons.
 - **Landing scroll reveal:** one shared observer in `LandingPageView` handles `.animate-on-scroll` and `[data-reveal]` (adds `.is-visible` once, never replays). Hero → intro uses `data-reveal='ink'` (orange ink guide 600ms, paper edge lift −12px / −5px mobile, intro copy stagger); the three value cards use `data-reveal='frame'` (ink frame trace, 90ms stagger on desktop). Hidden states apply only under `.js-observer-ready` + `prefers-reduced-motion: no-preference`; no observer, reduced motion and print show the final state.
@@ -453,7 +433,7 @@ PanelForge must look and feel like an authentic, high-end editorial manga workst
 
 1. **Strictly Forbidden Visual Tropes (AI Slop Checklist):**
    - ❌ **No Purple/Violet Default Bias:** Never use violet/purple unless explicitly representing AI features (`PanelForge.AI`, Series Bible Lore, Consistency Checking).
-   - ❌ **No Generic Glow Orbs / Neon Gradients:** Zero background blur blobs, zero animated glowing borders. Surfaces must rely on crisp borders (`border-stone-200/80`) and clean paper elevation.
+   - ❌ **No Generic Glow Orbs / Neon Gradients:** Zero background blur blobs, zero animated glowing borders. No shadows either: separate layers with 1px borders and spacing.
    - ❌ **No Gratuitous Sparkle Icons:** Do not sprinkle `Sparkles` or `Wand` icons on standard buttons, headers, or empty states.
    - ❌ **No Fake Dashboard Analytics:** Never invent arbitrary "+12.4% vs last week" percentage pills or fake sparklines on screens that lack real telemetry metrics.
    - ❌ **No Vast Empty Center Cards:** Never drop a lonely card in the center of a wide desktop view. PanelForge interfaces must feel like high-productivity workbenches with balanced information density.
@@ -497,11 +477,11 @@ Các skill `antislop*`, `checklist-design`, `impeccable` là bản chung của b
 | Luật của skill chung | Ở PanelForge |
 |---|---|
 | `antislop` R-02: cấm "—" trong mọi chữ | **Q1.** Giữ "—" cho ô bảng trống và khoảng ngày (`1–5/12`). Cấm trong câu văn |
-| `antislop` R-04, `antislop-ui`: icon kiểu Lucide là slop; `impeccable` `new-work.md`: Playfair, Plus Jakarta, nền kem + serif + cam đất là "cụm AI" | **Q2.** Không áp dụng. Lucide, bộ phông §2 và bảng màu §1 là bản sắc đã chốt |
-| `antislop` R-10: kính mờ tối đa 1–2 phần tử | **Q3.** Kính mờ chỉ ở header dính (Level 2) và lớp nền sau modal/drawer. Thẻ, panel, toolbar nổi, chính panel modal: nền đặc |
-| `impeccable` craft-floor, `antislop` R-06: cấm eyebrow, chữ hoa giãn | **Q4.** Giữ header cột bảng chữ hoa (§4.8.5) và eyebrow sienna của `PageHeader` (§4.8.2). Bỏ eyebrow trang trí lặp lại tiêu đề trong thẻ |
+| `antislop` R-04, `antislop-ui`: icon kiểu Lucide là slop; `impeccable` `new-work.md`: nền kem + serif + cam đất là "cụm AI" | **Q2.** Lucide vẫn là bộ icon đã chốt. Phần nền kem và serif không còn vướng: nền trắng, một phông Inter (2026-12-20, 2026-12-23) |
+| `antislop` R-10: kính mờ tối đa 1–2 phần tử | **Q3.** Kính mờ chỉ ở header dính (Level 2) và lớp nền sau modal/drawer. Toolbar nổi, chính panel modal: nền đặc |
+| `impeccable` craft-floor, `antislop` R-06: cấm eyebrow, chữ hoa giãn | **Q4.** Giữ eyebrow sienna của `PageHeader` (§4.8.2). Header cột bảng viết thường. Bỏ eyebrow trang trí lặp lại tiêu đề của mục |
 | craft-floor: cấm `border-left` màu > 1px | **Q5.** Sọc trái chỉ để báo trạng thái: tới lượt bạn, đang chọn, cảnh báo, lỗi, AI. Không dùng để trang trí |
-| `impeccable` (`typeset`, `harden`, `adapt`): thân chữ ≥ 16px; `antislop` R-11: cấm nút viên thuốc; R-29: 2–3 màu + 1 nhấn; R-14: tránh thẻ đều | **Q6.** Không áp dụng. Thân 14px, chữ phụ ≥ 12px (§2); CTA, badge `rounded-full` (§1.5); 6 màu ngữ nghĩa; thẻ đều chiều cao ở lưới (§3.2) |
+| `impeccable` (`typeset`, `harden`, `adapt`): thân chữ ≥ 16px; `antislop` R-11: cấm nút viên thuốc; R-29: 2–3 màu + 1 nhấn; R-14: tránh thẻ đều | **Q6.** Không áp dụng. Thân 14px, chữ phụ ≥ 12px (§2); CTA, badge `rounded-full` (§2.2); 6 màu ngữ nghĩa; ô đều chiều cao ở lưới (§3.2) |
 | `antislop-layoutmobile`: `dvh`, hover phải có bản chạm | **Q7.** Áp dụng. Dùng `dvh` (§3.4). Tooltip mở bằng hover, focus và chạm (§9.6) |
 | `antislop`, `antislop-human`, `contrast-check.py`: "chữ lớn" là 18px+ | Dùng ngưỡng WCAG: chữ lớn là ≥ 24px, hoặc ≥ 18,66px đậm. Chữ nhỏ hơn cần 4,5:1 |
 | `antislop` R-26: cho `// TODO` kèm nhãn "Coming soon" | Không áp dụng. AGENTS §7.1.2 cấm TODO trong module đã bàn giao |

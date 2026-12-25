@@ -151,14 +151,14 @@ Chi tiết và giá trị nằm ở [DESIGN_RULES](../../spec/DESIGN_RULES.md). 
 | Chỗ tô màu dùng token (`ui:debt --readiness`) | 50,9% (2026-12-16) | 78,8% (11.166 token, 3.013 ghi cứng) |
 | `<Button>` so với `<button>` thô | 453 / 1.080 (2026-12-14) | 777 / 908 |
 
-Thấp nhất: `roles/reader` 31,6%, `shared/lib` 41,8%, `shared/components` 50,4%, `shared/ui` 56,8%. `ui:debt` đang **đỏ**: 15 file vượt baseline, phần lớn do các đợt gộp gần đây ở Artist, Letterer và Reader. CI chạy lệnh này nên bước đó sẽ lỗi.
+Thấp nhất: `roles/reader` 31,6%, `shared/lib` 41,8%, `shared/components` 50,4%, `shared/ui` 56,8%. `ui:debt` lúc đo **đỏ** (15 file vượt baseline); đã xanh trên nhánh `feature/rds-07`, chờ gộp.
 
 ### Giai đoạn A — Bản sắc
 
 | ID | Backlog | Việc |
 |---|---|---|
 | RDS-01, 01a, 03 | 90.1, 90.2 | **Bỏ 2026-12-25.** Không vẽ và không nối Figma |
-| RDS-02 | 90.3 | Sửa thẳng `DESIGN_RULES.md` cho khớp §2B, không lập bản V3 riêng. File hiện còn mâu thuẫn: §1.1 nói nền giấy `#FAF9F5`, §1.2 nói nền trắng. Sửa cả `AGENTS.md` §3.8 và §7.2 cùng nội dung |
+| RDS-02 | 90.3 | **Xong 2026-12-25.** `DESIGN_RULES.md` khớp §2B và giá trị của `v3.css`, `v2.css`; sửa cùng nội dung ở `AGENTS.md` §3.8, §7.2, `AI_READING_AND_EDITING_GUIDE.md`, `CODEBASE_MAP.md` và `.claude/agents/frontend-expert.md` |
 
 ### Giai đoạn B0 — Nền đồng bộ, chưa đổi giao diện
 
@@ -215,7 +215,7 @@ Thấp nhất: `roles/reader` 31,6%, `shared/lib` 41,8%, `shared/components` 50,
 |---|---|---|---|
 | RDS-04 | 90.4 | Bộ `v2`, `v3` sáng và tối trong `styles/themes`, chuyển bằng `data-kit`, `contrast.test.ts` chạy trên cả hai bộ | Dọn các luật vá màu tối còn trong `studio-tokens.css`; kiểm `@theme` chỉ còn trỏ tới token |
 | RDS-05 | 90.5 | Menu, Popover, Tooltip, Select, Combobox trên Base UI, cùng Button, Field, Tabs, Modal, Drawer, Toast, DataTable… | Avatar dùng chung; gallery và ảnh mốc cho bộ `v3` (ảnh hiện chỉ chụp `v2`) |
-| RDS-07 | 90.7 | `ui:check`, `ui:debt` có baseline chỉ giảm, chạy trong CI | Đưa `ui:debt` về xanh; thêm luật cấm truyền class màu vào primitive |
+| RDS-07 | 90.7 | `ui:check`, `ui:debt` có baseline chỉ giảm, chạy trong CI | Xong trên nhánh `feature/rds-07` (`1a7af257`), chờ gộp: `ui:debt` xanh, thêm loại `primitiveColor` (75 chỗ cũ ở 28 file) |
 | RDS-08 | 90.9 | Codemod đợt đầu (RDS-S9) cho chỗ trùng đúng giá trị | Gồm cả RDS-07a (90.8): điền cột token đích trong `RDS_TOKEN_MAP.md`, Kiên duyệt, rồi đổi 3.013 chỗ ghi cứng và phần tử thô theo từng thư mục |
 
 ### Giai đoạn C — Khung và điều hướng

@@ -12,7 +12,7 @@ Work in the sandbox path the lead gives you (`D:/FPT-STUDY/10_FALL-2026/SEP490/p
 
 Rules:
 - API calls only through `src/services/<domain>.service.ts`; take field names from backend DTOs, never invent them.
-- Design: warm paper background (`bg-[#FAF9F5]`, `stone-50`), white cards, `border-stone-200/80`, studio orange `#F97316`/`#EA580C`. No `slate-*`/`gray-*`, min `text-xs`, Lucide icons only. Semantic colors: violet AI/Bible, emerald approved, amber pending, rose error, blue in progress.
+- Design: white page, no card frames, no shadows, one orange accent. Colours only through `studio-*` tokens and primitive props, never raw palette classes or hex. Min `text-xs`, Lucide icons only. Semantic colors: violet AI, emerald approved, amber pending, rose error, blue in progress.
 - No hardcoded UI text: add keys to both `src/locales/vi/<ns>.json` and `src/locales/en/<ns>.json`.
 - When building or refactoring UI, load the `antislop`, `antislop-ui` and `antislop-copywriting` skills.
 - Handle 401/403/409 explicitly; on 409 reload/merge, never blindly resend. Hidden UI is UX only; the backend enforces permissions.

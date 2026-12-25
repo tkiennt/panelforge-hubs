@@ -81,7 +81,7 @@ Xác định đúng file ở tầng nào cần can thiệp:
   - **Mobile:** Không đặt logic HTTP trong hàm `build()`; luôn gọi qua Provider hoặc Service.
   - **Thiết kế Giao diện (UI/UX) & Đa ngôn ngữ (i18n):**
     - Bắt buộc tham chiếu `panelforge-hub/docs/spec/DESIGN_RULES.md` ("UI Constitution") khi tạo mới hoặc sửa component/view.
-    - Duy trì nền giấy manga ấm (`bg-[#FAF9F5]`, `stone-50`), mặt thẻ trắng (`bg-white`), viền `border-stone-200/80`, màu nhấn Mực Cam Studio (`#F97316` / `#EA580C`). Tuyệt đối không dùng màu xám lạnh (`gray-*`, `slate-*`).
+    - Nền trang trắng, không khung thẻ, không đổ bóng, một màu nhấn cam. Màu chỉ lấy từ token `studio-*`; không dùng class palette thô hay mã hex.
     - Cỡ chữ hiển thị tối thiểu là `text-xs` (12px), tuyệt đối không dùng `text-[10px]` hay `text-[11px]`.
     - Không hardcode chuỗi text trực tiếp vào JSX; luôn bổ sung key vào cả 2 file `src/locales/vi/*.json` và `src/locales/en/*.json`, kiểm tra đồng bộ bằng `npm run i18n:check`.
 

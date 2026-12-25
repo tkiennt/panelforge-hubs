@@ -166,9 +166,10 @@ flowchart LR
 
 8. **Nguyên tắc Đồng bộ UI Design System & Đa ngôn ngữ (UI Consistency & i18n Guardrail):**
    - **Frontend UI:** Bắt buộc tuân thủ `panelforge-hub/docs/spec/DESIGN_RULES.md` ("UI Constitution") và hệ token `src/styles/tokens/studio-tokens.css`.
-     - Tuyệt đối không dùng màu xám lạnh (`slate-*`, `gray-*`); chỉ dùng nền giấy manga ấm (`bg-[#FAF9F5]`, `stone-50`), mặt thẻ trắng (`bg-white`), và viền giấy (`border-stone-200/80`).
-     - Màu thương hiệu chính là Mực Cam Studio (`#F97316` / `#EA580C`, `.btn-cta-primary`).
-     - Màu ngữ nghĩa chuẩn: Tím (`violet-*`) cho AI/Bible, Xanh ngọc (`emerald-*`) cho Duyệt/Xong, Hổ phách (`amber-*`) cho Cảnh báo/Chờ duyệt, Đỏ (`rose-*`) cho Lỗi/Sửa, Lam (`blue-*`) cho Đang làm.
+     - Nền trang trắng (`bg-studio-canvas`), không khung thẻ, không đổ bóng. Các mục tách nhau bằng tiêu đề, đường kẻ 1px và khoảng trắng (DESIGN_RULES §4.8.0).
+     - Màu chỉ lấy từ token `studio-*`; không dùng class palette thô (`stone-*`, `gray-*`, `orange-*`…), mã hex, hay truyền class màu vào primitive. `npm run ui:debt` chặn chỗ mới.
+     - Việc chính dùng `Button variant='primary'` (cam phẳng).
+     - Màu ngữ nghĩa: Tím cho AI, Xanh ngọc (`studio-mint`) cho Duyệt/Xong, Hổ phách (`studio-amber`) cho Cảnh báo/Chờ duyệt, Đỏ (`studio-danger`) cho Lỗi/Sửa, Lam (`--studio-status-info`) cho Đang làm (DESIGN_RULES §1.5).
      - Cỡ chữ tối thiểu `text-xs` (12px), cấm dùng cỡ chữ siêu nhỏ `text-[10px]` hay `text-[11px]`.
      - Phông chữ chuẩn: `font-sans` (Inter) cho toàn bộ giao diện, kể cả tiêu đề; `font-mono` (JetBrains Mono) cho mã, số và trang kịch bản. Font chữ thoại trên trang truyện (`font-studio`, `font-comic`…) là dữ liệu lettering, không dùng cho giao diện.
      - Chỉ dùng icon họ **Lucide Icons** (`w-3.5` inline/badge, `w-4` button/nav).
@@ -340,11 +341,10 @@ Nhằm tối ưu hóa tài nguyên máy và tốc độ xử lý mà vẫn đả
    - ❌ **Cấm Metric ảo:** Không sinh ra các thẻ thống kê kiểu `+12.4% so với tuần trước` hay biểu đồ đường uốn lượn khi không có backend telemetry hoặc dữ liệu thực tế tương ứng.
    - ❌ **Cấm Glassmorphism dày đặc:** Không lạm dụng `backdrop-blur-md` trên mọi thẻ card gây nặng GPU và suy giảm độ tương phản đọc chữ.
 
-2. **Tuân thủ Triệt để Bản sắc Studio "Warm Editorial & Tactile Paper":**
+2. **Tuân thủ Triệt để Bản sắc Studio (nền trắng, mực cam):**
    - Mọi giao diện web phải tuân thủ nghiêm ngặt `panelforge-hub/docs/spec/DESIGN_RULES.md`:
-     - Nền giấy manga ấm: `bg-[#FAF9F5]`, `stone-50`.
-     - Thẻ trắng phẳng chuyên nghiệp: `bg-white`, viền mờ `border-stone-200/80`, bóng nhẹ thanh lịch `shadow-xs`.
-     - Điểm nhấn thương hiệu: Mực Cam Studio (`#EA580C` / `#F97316`).
+     - Nền trang trắng, nội dung nằm thẳng trên nền; không khung thẻ, không đổ bóng.
+     - Điểm nhấn duy nhất là mực cam, qua token `studio-accent*` và `Button variant='primary'`.
    - Mọi giao diện mobile phải tuân thủ `panelforge-mobile/lib/theme/app_theme.dart`.
 
 3. **Chống Bố Cục Lười Biếng (No Lazy Centered Cards & Empty Voids):**
