@@ -215,7 +215,7 @@ Thấp nhất: `roles/reader` 31,6%, `shared/lib` 41,8%, `shared/components` 50,
 |---|---|---|---|
 | RDS-04 | 90.4 | Bộ `v2`, `v3` sáng và tối trong `styles/themes`, chuyển bằng `data-kit`, `contrast.test.ts` chạy trên cả hai bộ | Dọn các luật vá màu tối còn trong `studio-tokens.css`; kiểm `@theme` chỉ còn trỏ tới token |
 | RDS-05 | 90.5 | Menu, Popover, Tooltip, Select, Combobox trên Base UI, cùng Button, Field, Tabs, Modal, Drawer, Toast, DataTable… | Avatar dùng chung; gallery và ảnh mốc cho bộ `v3` (ảnh hiện chỉ chụp `v2`) |
-| RDS-07 | 90.7 | `ui:check`, `ui:debt` có baseline chỉ giảm, chạy trong CI | Xong trên nhánh `feature/rds-07` (`1a7af257`), chờ gộp: `ui:debt` xanh, thêm loại `primitiveColor` (75 chỗ cũ ở 28 file) |
+| RDS-07 | 90.7 | `ui:check`, `ui:debt` có baseline chỉ giảm, chạy trong CI | Xong, đã gộp vào `trungkien` (`2130182b`): `ui:debt` xanh, thêm loại `primitiveColor` (75 chỗ cũ ở 28 file) |
 | RDS-08 | 90.9 | Codemod đợt đầu (RDS-S9) cho chỗ trùng đúng giá trị | Gồm cả RDS-07a (90.8): điền cột token đích trong `RDS_TOKEN_MAP.md`, Kiên duyệt, rồi đổi 3.013 chỗ ghi cứng và phần tử thô theo từng thư mục |
 
 ### Giai đoạn C — Khung và điều hướng
