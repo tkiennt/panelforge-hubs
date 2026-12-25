@@ -26,7 +26,7 @@ Thay bảng cũ ngày 2026-12-16 theo MIG-Q5: P0 gộp luồng Kiên nêu với 
 | **P1-COL** | Hợp tác Writer–Studio (spec §15, COL-Q1, COL-Q2) | Không gian cá nhân, đề nghị hợp tác, nhập bản sao vào Studio, phiên bản kịch bản VER-1..4. Chưa làm kết thúc hợp tác |
 | **P1** | Hoàn thiện lớp cốt truyện | Tóm tắt chương sau Gate 1, phần còn lại của tab Cốt truyện (dòng thời gian, lưới nhân vật × chương), STY-05 lịch sử và quyền sửa của Editor, Producer |
 | **P2** | Làm đủ V3 | `StoryFact`, nhắc kho, vai Artist, Letterer, Editor, Publisher, plan 31 |
-| **P3** | Ngoài spec hoặc pha mở rộng | Beat chương (V3-D8), cỡ cảnh của khung, AI kiểm cốt truyện (Q62), bản sắc mới trên Figma |
+| **P3** | Ngoài spec hoặc pha mở rộng | Beat chương (V3-D8), cỡ cảnh của khung, AI kiểm cốt truyện (Q62), các đợt giao diện còn lại của plan 33 |
 
 **Cập nhật 2026-12-18 (SCP-1):** làm §6C trước. Plan 31 (S1–S10, P1–P8, C1–C4, UHC-07/08) làm sau §6C. Luồng tiền và Reader dừng: 87.2, M2, M4, M9 không làm ở V3; phần đã merge giữ nguyên.
 
@@ -246,7 +246,7 @@ Arc và tuyến của chương gửi sau do Writer gắn trong Studio, không t�
 | Dải *Mạch truyện* và số beat (`ChapterBeat`) | V3-D8 xếp vào pha mở rộng |
 | Cỡ cảnh trên khung | Spec chưa có trường; MIG-Q2 xếp P3 |
 | AI kiểm cốt truyện đọc chương trước (STY-07, STY-08) | Q62 chưa chốt |
-| Bản sắc mới (RDS-01..23) | Chờ Kiên vẽ trên Figma; màn MIG viết trên primitive hiện có và đổi hình theo codemod RDS-08 |
+| Bản sắc mới (RDS-01..23) | Bỏ Figma 2026-12-25, theo plan 33 §2B; màn MIG viết trên primitive hiện có và đổi hình theo codemod RDS-08 |
 
 ## 9. Mock cần sửa trước khi làm theo
 

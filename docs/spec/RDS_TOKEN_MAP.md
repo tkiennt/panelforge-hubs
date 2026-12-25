@@ -1,6 +1,6 @@
 # RDS_TOKEN_MAP — Bảng ánh xạ class thô sang token & primitive (Bản nháp RDS-S4)
 
-> **Trạng thái:** Bản nháp đầu vào cho RDS-07a. Cột **Token đích** để trống chờ bản sắc v3 trên Figma (RDS-01).
+> **Trạng thái:** Bản nháp đầu vào cho RDS-07a. Cột **Token đích** để trống; điền theo bộ `v3` ở `styles/themes/v3.css` trong RDS-08 (bỏ Figma, 2026-12-25).
 > **Nguồn:** `npm run ui:debt -- --report` trên `panelforge-fe`.
 > **Tổng hợp:** 865 class thô duy nhất, 7512 lần xuất hiện, 0 class trùng đúng giá trị token v2 ở cả sáng và tối.
 

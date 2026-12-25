@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:14:10Z'
-updated_date: '2026-12-16T08:00:07Z'
+updated_date: '2026-12-25T07:43:48Z'
 labels:
   - v3
   - RDS
@@ -28,12 +28,12 @@ ordinal: 536000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Producer có các màn tổng quan dày thông tin nhất (ProducerStudioOverview 1461 dòng, SeriesOverviewView 1119) và là vai demo nhiều nhất trước hội đồng. Làm lại theo Figma; tách file lớn thành component nhỏ trong cùng đợt, không đổi hành vi.
+Producer có các màn tổng quan dày thông tin nhất và là vai demo nhiều nhất trước hội đồng. Rà theo DESIGN_RULES, sửa chỗ còn lệch; tách file lớn thành component nhỏ trong cùng đợt, không đổi hành vi.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Các màn trong nhóm khớp thiết kế Figma ở 390px và 1440px, sáng và tối
+- [ ] #1 Các màn trong nhóm theo DESIGN_RULES ở 390px và 1440px, sáng và tối
 - [ ] #2 Không còn màu thô, giá trị tuỳ ý hay phần tử thô trong các file của nhóm
 - [ ] #3 File trên 1.000 dòng được tách thành component nhỏ
 - [ ] #4 Hành vi và data-testid không đổi; test của nhóm xanh

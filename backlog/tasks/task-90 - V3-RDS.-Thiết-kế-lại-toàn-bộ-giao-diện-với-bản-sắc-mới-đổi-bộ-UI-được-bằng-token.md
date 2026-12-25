@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:07:33Z'
-updated_date: '2026-12-25T07:33:44Z'
+updated_date: '2026-12-25T07:42:38Z'
 labels:
   - v3
   - RDS
@@ -23,7 +23,9 @@ ordinal: 502000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Kiên chốt (V3-D5) làm lại toàn bộ UI với bản sắc mới hoàn toàn. Giao diện hiện có khoảng 7.000 chỗ ghi cứng màu, class tuỳ ý và phần tử thô, ba lớp token chồng nhau, bộ component riêng của Admin, nên đổi bản sắc phải sửa từng màn. Mục tiêu kèm theo (plan 33 §2A): sau v3, đổi bộ UI chỉ cần thay file token và ruột component, không sửa màn. Kiên đang vẽ bản sắc trên Figma.
+Kiên chốt (V3-D5) làm lại toàn bộ UI. Ngày 2026-12-25 Kiên bỏ bước vẽ Figma: bản sắc lấy từ giao diện đã chốt trên code (nền trắng, không khung thẻ, không đổ bóng, nút phẳng cam, Inter, Base UI), ghi ở plan 33 §2B và DESIGN_RULES.
+
+Mục tiêu kèm theo (plan 33 §2A): đổi bộ UI chỉ cần thay file token và ruột component, không sửa màn. Hiện 78,8% chỗ tô màu đã đi qua token (đo 2026-12-25), còn 3.013 chỗ ghi cứng.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
@@ -41,4 +43,6 @@ Kiên chốt (V3-D5) làm lại toàn bộ UI với bản sắc mới hoàn toà
 2026-12-16 trạng thái B0 (FE trungkien 8ccb0db7): độ sẵn sàng đổi bộ UI 52,7% (ui:debt --readiness). Codemod trùng đúng đã hết chỗ thay. ui:debt xanh lại (agy 5a0ac5e3, merge b1679378). RDS-S5 đang làm (Codex). Còn chặn: Kiên chọn thư viện Menu/Popover/Tooltip (90.26); cách nghiệm thu AC ảnh chụp của 90.30–90.35 vì các đợt đã merge trước khi có ảnh mốc; bản sắc v3 trên Figma, DESIGN_RULES_V3, duyệt RDS_TOKEN_MAP (giai đoạn B, đang hold). Plan 33 thêm §6 RDS-V (refactor luồng V3, hub b8a7406), chưa tạo task backlog.
 
 2026-12-25 (rà plan): plan 08, 20, 23, 27 đã lưu trữ và ghi rõ phần thay thế. TASK-90.26 lưu trữ vì trùng 90.36. Bản sắc đã chốt thẳng trên code (nền trắng, không khung thẻ, nút phẳng cam, Inter, Base UI), nên đề xuất bỏ các bước Figma và viết lại RDS-02..23 theo hướng đó. CHỜ KIÊN XÁC NHẬN, chưa đổi task con nào.
+
+2026-12-25, Kiên chốt: bỏ Figma. Lưu trữ 90.1, 90.2; gộp 90.8 vào 90.9; viết lại tiêu chí của các task còn mở theo DESIGN_RULES. Nhãn hold giữ nguyên cho tới khi Kiên mở.
 <!-- SECTION:NOTES:END -->

@@ -29,7 +29,7 @@ Cập nhật 2026-12-25 theo mã trên `trungkien`. Trạng thái chi tiết ở
 | 30 | [30_V3_MASTER_PLAN.md](30_V3_MASTER_PLAN.md) | `V3` | Plan tổng V3 | P0, P1, hợp tác Writer–Studio xong |
 | 31 | [31_V3_UNHAPPY_CASE_PLAN.md](31_V3_UNHAPPY_CASE_PLAN.md) | `UHC` | Tình huống hỏng | Một phần xong, phần lớn tạm giữ |
 | 32 | [32_V3_STORYLINE_PLAN.md](32_V3_STORYLINE_PLAN.md) | `STY` | Cốt truyện | Xong trừ STY-07, 08 (Q62) |
-| 33 | [33_V3_UI_REDESIGN_PLAN.md](33_V3_UI_REDESIGN_PLAN.md) | `RDS` | Hệ giao diện | B0 xong; phần Figma đề xuất bỏ |
+| 33 | [33_V3_UI_REDESIGN_PLAN.md](33_V3_UI_REDESIGN_PLAN.md) | `RDS` | Hệ giao diện | B0 xong; bỏ Figma, viết lại theo giao diện đã chốt 2026-12-25 |
 | 34 | [34_V3_MIGRATION_PLAN.md](34_V3_MIGRATION_PLAN.md) | `MIG` | Chuyển sang V3 | P0, P1 xong; P2, P3 chưa mở |
 | 36 | [36_MICROCOPY_PLAN.md](36_MICROCOPY_PLAN.md) | `MIC` | Chữ trên giao diện | MIC-01..03 xong; đang làm phần còn lại |
 | 37 | [37_UI_COPY_AI_RULES_RESEARCH.md](37_UI_COPY_AI_RULES_RESEARCH.md) | `—` | Luật cho AI viết chữ giao diện | Đang nghiên cứu, chờ Kiên trả lời Q1–Q11 |

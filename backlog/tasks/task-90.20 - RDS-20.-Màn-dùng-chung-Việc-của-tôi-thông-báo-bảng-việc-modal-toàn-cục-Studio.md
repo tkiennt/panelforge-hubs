@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:14:21Z'
-updated_date: '2026-12-14T07:35:44Z'
+updated_date: '2026-12-25T07:44:47Z'
 labels:
   - v3
   - RDS
@@ -26,12 +26,12 @@ ordinal: 544000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Các màn dùng chung mọi vai đều thấy (MyWorkView 1755 dòng, NotificationCenterView 877, WorkspaceListView 1077 kèm CSS riêng, TaskBoard, PreviewLinksModal 1017). Làm lại theo Figma.
+Các màn dùng chung mọi vai đều thấy: Việc của tôi, thông báo, danh sách Studio, bảng việc, link xem thử. Còn CSS riêng theo màn (workspaceShelf, workspaceDirectory, UserProfileView). Rà theo DESIGN_RULES và thay CSS riêng bằng token, primitive.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Các màn trong nhóm khớp thiết kế Figma ở 390px và 1440px, sáng và tối
+- [ ] #1 Các màn trong nhóm theo DESIGN_RULES ở 390px và 1440px, sáng và tối
 - [ ] #2 CSS riêng theo màn của nhóm được thay bằng token và primitive
 - [ ] #3 File trên 1.000 dòng được tách thành component nhỏ
 - [ ] #4 Hành vi và data-testid không đổi; test của nhóm xanh

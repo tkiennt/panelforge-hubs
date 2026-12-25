@@ -1,10 +1,10 @@
 ---
 id: TASK-90.21
-title: RDS-21. Gỡ token cũ, bộ v2, CSS Lucian và CSS riêng theo màn
+title: RDS-21. Gỡ alias token cũ và CSS riêng theo màn
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:14:22Z'
-updated_date: '2026-12-16T05:52:54Z'
+updated_date: '2026-12-25T07:44:57Z'
 labels:
   - v3
   - RDS
@@ -36,12 +36,12 @@ ordinal: 545000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Khi mọi nhóm màn đã chuyển, các lớp cũ (alias token, bộ v2, 36 module CSS Lucian khoảng 5.400 dòng, CSS riêng theo màn) chỉ còn là chỗ để code mới bám nhầm. Gỡ hết để chốt chặn về 0.
+Khi mọi nhóm màn đã chuyển, alias token cũ và CSS riêng theo màn chỉ còn là chỗ để code mới bám nhầm. Gỡ hết để chốt chặn về 0. Giữ bộ v2 vì trang độc giả và trang vào cửa đang dùng. CSS Lucian đã gỡ xong ở TASK-96.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Không còn alias token cũ, bộ v2, module CSS Lucian và CSS riêng theo màn đã thay
+- [ ] #1 Không còn alias token cũ và CSS riêng theo màn đã thay; bộ v2 và v3 vẫn chạy
 - [ ] #2 Baseline chốt chặn về 0, không còn chú thích RDS-REVIEW
 - [ ] #3 Build, typecheck và test các module liên quan xanh
 <!-- AC:END -->

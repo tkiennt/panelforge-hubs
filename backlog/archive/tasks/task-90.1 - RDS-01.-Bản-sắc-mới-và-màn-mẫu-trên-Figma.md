@@ -4,6 +4,7 @@ title: RDS-01. Bản sắc mới và màn mẫu trên Figma
 status: In Progress
 assignee: []
 created_date: '2026-12-14T07:11:55Z'
+updated_date: '2026-12-25T07:42:47Z'
 labels:
   - v3
   - RDS
@@ -32,3 +33,9 @@ Kiên đang vẽ bản sắc mới trên Figma (chốt RDS-Q5, 2026-12-14): màu
 - [ ] #4 Có khoảng 10 màn đại diện được Kiên duyệt
 - [ ] #5 Link file Figma ghi vào plan 33
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-25, Kiên chốt: bỏ Figma. Bản sắc đã chốt thẳng trên code, ghi ở plan 33 §2B và DESIGN_RULES. Lưu trữ, không tính là Done.
+<!-- SECTION:NOTES:END -->

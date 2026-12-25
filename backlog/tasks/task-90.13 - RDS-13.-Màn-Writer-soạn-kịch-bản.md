@@ -4,7 +4,7 @@ title: 'RDS-13. Màn Writer: soạn kịch bản'
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:14:11Z'
-updated_date: '2026-12-16T07:59:55Z'
+updated_date: '2026-12-25T07:43:57Z'
 labels:
   - v3
   - RDS
@@ -32,7 +32,7 @@ Màn soạn kịch bản là file lớn thứ hai của FE (ScriptEditorView 362
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Màn khớp thiết kế Figma, sáng và tối
+- [ ] #1 Màn theo DESIGN_RULES, sáng và tối
 - [ ] #2 Không còn màu thô, giá trị tuỳ ý hay phần tử thô trong các file của nhóm
 - [ ] #3 File trên 1.000 dòng được tách thành component nhỏ
 - [ ] #4 Gõ tiếng Việt bằng bộ gõ (IME) vẫn đúng

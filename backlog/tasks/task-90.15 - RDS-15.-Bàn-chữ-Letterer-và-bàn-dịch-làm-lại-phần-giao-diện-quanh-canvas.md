@@ -4,7 +4,7 @@ title: 'RDS-15. Bàn chữ Letterer và bàn dịch: làm lại phần giao di�
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:14:14Z'
-updated_date: '2026-12-14T07:35:35Z'
+updated_date: '2026-12-25T07:44:14Z'
 labels:
   - v3
   - RDS
@@ -30,7 +30,7 @@ Bàn chữ và bàn dịch có nhiều bảng thuộc tính và danh sách ô (L
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Giao diện quanh canvas khớp thiết kế Figma, sáng và tối
+- [ ] #1 Giao diện quanh canvas theo DESIGN_RULES, sáng và tối
 - [ ] #2 Font lettering, hình bóng thoại và ảnh xuất không đổi
 - [ ] #3 File trên 1.000 dòng được tách thành component nhỏ
 - [ ] #4 Hành vi và data-testid không đổi; test bàn chữ và bàn dịch xanh

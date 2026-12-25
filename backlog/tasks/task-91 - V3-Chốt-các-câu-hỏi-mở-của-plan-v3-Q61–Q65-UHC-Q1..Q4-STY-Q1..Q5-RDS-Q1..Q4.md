@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:07:34Z'
-updated_date: '2026-12-16T07:58:59Z'
+updated_date: '2026-12-25T07:45:17Z'
 labels:
   - v3
   - decision
@@ -44,3 +44,9 @@ Còn chờ: Q62, Q63 (tự giao bước sau, run AI Interrupted), Q64 phần m�
 - [ ] #2 Q61–Q63 được thêm vào Nhật ký quyết định của Master Spec V3 §2 (không sửa spec V2.6)
 - [ ] #3 Thứ tự và mốc thời gian v3 (Q64) ghi ở plan 30 §6 và plan 34 §2
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-25, Kiên chốt: bỏ Figma. Q66 đổi thành lấy giao diện đã chốt trên code; RDS-Q5 bỏ (plan 33 §2A.5, §2B).
+<!-- SECTION:NOTES:END -->

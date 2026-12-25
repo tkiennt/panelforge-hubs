@@ -4,7 +4,7 @@
 > **Thay thế:** phần còn mở của [08](archive/08_UI_QUALITY_PLAN.md) (UIQ-02/03/06/08/09d/10), [20](archive/20_VISUAL_HIERARCHY_CONTRAST_PLAN.md) (phần token và giá trị màu), [23](archive/23_UI_BADGE_DIET_PLAN.md) (phần đổi viên tự viết sang primitive), [27](archive/27_UI_HIERARCHY_PLAN.md) (toàn bộ). Giữ làm yêu cầu: UIQ-01 (trung thực dữ liệu, nhãn AI), UIQ-04 (i18n theo vai), quy tắc badge của DESIGN_RULES §4.11, phần copy của [21](archive/21_UI_COPY_SKILL_REFACTOR_PLAN.md) UXC-04..06, ràng buộc kỹ thuật của [09](09_MODERN_WEB_PLAN.md) (`<dialog>`, Popover, IME).
 > **Lập ngày:** 2026-12-14.
 > **Đo trên:** FE `panelforge-fe` `trungkien` `b2a0fc5b`. Có 466 file `.tsx` không phải test, tổng 169.455 dòng.
-> **Trạng thái (2026-12-25):** Giai đoạn B0 xong. Bản sắc đã chốt thẳng trên code: nền trắng, không khung thẻ, nút phẳng cam, font Inter, Base UI làm lõi (plan 35, TASK-96), luật số chữ ở `DESIGN_RULES` §9.10. Vì vậy RDS-01, 01a, 02, 03 (vẽ và nối Figma) đề xuất bỏ, chờ Kiên xác nhận. Kiến trúc đổi bộ UI (§2A) chốt 2026-12-14 vẫn giữ. Backlog: TASK-90 và 90.1–90.24; RDS-00 là TASK-87.7.
+> **Trạng thái (2026-12-25):** Giai đoạn B0 xong. **Kiên chốt 2026-12-25: bỏ Figma.** Bản sắc lấy từ giao diện đã chốt trên code (§2B), nên RDS-01, 01a, 03 bỏ và RDS-07a gộp vào RDS-08. Các đợt còn lại viết lại ở §3 theo số đo ngày 2026-12-25. Task đổi giao diện vẫn mang nhãn `hold` cho tới khi Kiên mở. Backlog: TASK-90.
 
 ---
 
@@ -123,28 +123,50 @@ Token gốc                               → bảng màu, font, thang cỡ củ
 - Script (jscodeshift hoặc ts-morph) đọc bảng, chạy theo thư mục. Chỗ không ánh xạ chắc được thì gắn chú thích `RDS-REVIEW` để người xem; script không đoán.
 - Mỗi đợt một commit, kèm test của thư mục đó và ảnh so trước/sau.
 
-### 2A.5. Đồng bộ với thiết kế (RDS-Q5, chốt 2026-12-14)
+### 2A.5. Nguồn của bộ token
 
-Bản sắc được vẽ trên Figma, nên token đi thẳng từ Figma vào code: Tokens Studio xuất token ra JSON lưu trong repo FE, rồi Style Dictionary sinh `styles/themes/<tên>.css` theo tầng gốc và tầng ngữ nghĩa của §2A.1. Designer đổi token thì code nhận qua một lệnh build, không ai chép tay giá trị (RDS-01a).
+Bỏ đường Figma → Tokens Studio → Style Dictionary (Kiên chốt 2026-12-25). File `styles/themes/<tên>.css` là nguồn duy nhất, sửa tay. `kitContract.test.ts` kiểm mọi bộ có đủ token, `contrast.test.ts` kiểm tương phản ở cả sáng và tối.
+
+## 2B. Bản sắc đã chốt
+
+Chi tiết và giá trị nằm ở [DESIGN_RULES](../../spec/DESIGN_RULES.md). Bảng này chỉ ghi quyết định.
+
+| Phần | Quyết định | Chốt |
+|---|---|---|
+| Nền | Nền trang trắng ở mọi màn (§1.2) | 2026-12-23 |
+| Khung | Không dùng khung thẻ. Mục tách nhau bằng tiêu đề, đường kẻ 1px và khoảng trắng (§4.8.0) | 2026-12-23 |
+| Bóng | Không đổ bóng (§1.7) | 2026-12-21 |
+| Nút | Phẳng, màu cam cho việc chính | 2026-12 |
+| Font | Inter cho toàn bộ giao diện (§2.1). Font lettering là dữ liệu trang truyện, không đổi | 2026-12-20 |
+| Thành phần | Lõi Base UI, bọc trong `shared/ui` | 2026-12-23 |
+| Chữ | Trần 100 chữ mỗi màn thường, 140 cho bàn làm việc và màn duyệt (§9.10) | 2026-12 |
+| Trang độc giả | Trắng cam (bản `tam`), dùng bộ `v2`. Studio dùng bộ `v3` | 2026-12 |
 
 ## 3. Giai đoạn
 
-### Giai đoạn A — Bản sắc (không đụng code app)
+**Đo lại ngày 2026-12-25** (FE `trungkien` `f88a1d10`):
 
-| ID | Việc | Kết quả |
+| Mục | Mốc cũ | Hiện tại |
+|---|---:|---:|
+| Chỗ tô màu dùng token (`ui:debt --readiness`) | 50,9% (2026-12-16) | 78,8% (11.166 token, 3.013 ghi cứng) |
+| `<Button>` so với `<button>` thô | 453 / 1.080 (2026-12-14) | 777 / 908 |
+
+Thấp nhất: `roles/reader` 31,6%, `shared/lib` 41,8%, `shared/components` 50,4%, `shared/ui` 56,8%. `ui:debt` đang **đỏ**: 15 file vượt baseline, phần lớn do các đợt gộp gần đây ở Artist, Letterer và Reader. CI chạy lệnh này nên bước đó sẽ lỗi.
+
+### Giai đoạn A — Bản sắc
+
+| ID | Backlog | Việc |
 |---|---|---|
-| RDS-01 | Kiên vẽ bản sắc trên Figma (màu, font giao diện, chất liệu, mật độ, biểu tượng), kèm bảng token sáng và tối. Thay cho phương án nhóm làm 3 hướng mockup (Q66) | File Figma, link ghi vào plan này. Đang làm |
-| RDS-01a | Nối Figma vào code theo §2A.5: Tokens Studio xuất JSON, Style Dictionary sinh file theme, một lệnh npm | Đổi một màu trong Figma, chạy lệnh thì CSS đổi đúng một chỗ |
-| RDS-02 | Viết `DESIGN_RULES` v3 cho bản sắc trên Figma: token ngữ nghĩa, thang chữ, khoảng cách, bo góc, bóng đổ, chuyển động, màu trạng thái và màu giai đoạn, dark mode, tương phản AA | `docs/spec/DESIGN_RULES_V3.md`. Bản cũ chuyển archive khi xong |
-| RDS-03 | Thiết kế các khung (AppShell, Focus, Reader, Admin) và 10 màn đại diện. Làm trên Figma cùng RDS-01, trong Backlog gộp vào TASK-90.1 | Kiên duyệt trước khi code |
+| RDS-01, 01a, 03 | 90.1, 90.2 | **Bỏ 2026-12-25.** Không vẽ và không nối Figma |
+| RDS-02 | 90.3 | Sửa thẳng `DESIGN_RULES.md` cho khớp §2B, không lập bản V3 riêng. File hiện còn mâu thuẫn: §1.1 nói nền giấy `#FAF9F5`, §1.2 nói nền trắng. Sửa cả `AGENTS.md` §3.8 và §7.2 cùng nội dung |
 
 ### Giai đoạn B0 — Nền đồng bộ, chưa đổi giao diện
 
-Làm được ngay, không cần chờ bản sắc trên Figma. Mọi task ở đây giữ nguyên hình của app; đổi màu chỉ bắt đầu từ RDS-04.
+Đã xong. Mọi task ở đây giữ nguyên hình của app; đổi màu chỉ bắt đầu từ RDS-04.
 
 **Kiểm tra 2026-12-16 trên `trungkien` `53dcc287`:** chưa sẵn sàng đổi bộ UI. 8.544 chỗ dùng token `studio-*` sẽ đổi theo bộ; còn 6.782 class palette thô, 730 giá trị tuỳ ý, 703 mã hex và 1.479 phần tử thô (398 file) không đổi theo. Lớp vá tối, họ token cũ trong `@theme`, `--ux-*`, `--sb-*` và 51 file CSS riêng cũng chưa đi qua file bộ. RDS-S6..S11 xử lý phần làm được mà không đổi hình; phần còn lại (ánh xạ không trùng giá trị, phần tử thô sang primitive) chờ bộ v3 ở RDS-07a, RDS-08.
 
-**Chốt 2026-12-14 (Kiên):** chỉ làm giai đoạn B0, chưa chỉnh sửa giao diện. Backlog gom B0 vào milestone "V3 · Gom và đồng bộ"; mọi task từ Giai đoạn B trở đi mang nhãn `hold` và không nhận cho tới khi Kiên mở. RDS-01 (Figma) vẫn chạy song song.
+**Chốt 2026-12-14 (Kiên):** chỉ làm giai đoạn B0, chưa chỉnh sửa giao diện. Backlog gom B0 vào milestone "V3 · Gom và đồng bộ"; mọi task từ Giai đoạn B trở đi mang nhãn `hold` và không nhận cho tới khi Kiên mở.
 
 | ID | Backlog | Việc |
 |---|---|---|
@@ -189,15 +211,12 @@ Làm được ngay, không cần chờ bản sắc trên Figma. Mọi task ở �
 
 ### Giai đoạn B — Nền
 
-| ID | Việc |
-|---|---|
-| RDS-00 | Dọn trước: bỏ deps `konva`/`react-konva` và chunk `vendor-konva`; bỏ CSS chết (`.badge-status-*`, họ token cũ không dùng). Làm được ngay ở v2.x |
-| RDS-04 | Lớp token ba tầng theo §2A.1: `styles/themes/v2.css` (ánh xạ token cũ), `styles/themes/v3-light.css`, `v3-dark.css`; `@theme` chỉ xuất tầng ngữ nghĩa; chuyển bộ qua `data-kit` (§2A.2) cùng công tắc dev. Tạm giữ alias từ tên cũ để app vẫn chạy trong lúc chuyển. Viết lại `contrast.test.ts` để kiểm mọi cặp chữ/nền ngữ nghĩa trên **mọi** bộ |
-| RDS-05 | Primitive kiểu adapter theo §2A.3: Button, Field, Input, Select, Textarea, Badge, Tabs, Modal, Drawer, Toast, DataTable, EmptyState, Skeleton, Avatar, Menu, Popover, Tooltip, Card/Surface, PageHeader. Chốt props trước, ruột sau. Ruột của Menu, Popover, Tooltip, Select bọc thư viện headless (Base UI, RDS-Q6 đã chốt). Mỗi primitive có trang gallery, test hành vi và ảnh chụp trên cả bộ `v2` và `v3` |
-| RDS-06 | Đã kéo lên giai đoạn B0 (giữ nguyên hình) |
-| RDS-07 | Viết lại chốt chặn: `ui:check`, ESLint (cấm palette thô, cấm arbitrary value, cấm phần tử thô khi đã có primitive), `badge:check`. Baseline đặt theo số lần hiện có và chỉ được giảm |
-| RDS-07a | Bảng ánh xạ `docs/spec/RDS_TOKEN_MAP.md` (§2A.4): mọi lớp palette thô, arbitrary value và phần tử thô đang dùng → token ngữ nghĩa hoặc primitive. Kiên hoặc người phụ trách UI duyệt trước khi chạy codemod |
-| RDS-08 | Codemod đọc bảng RDS-07a: đổi palette thô và arbitrary value sang token; đổi `<button>`/`<input>`/`<select>` thô sang primitive; chỗ không chắc gắn `RDS-REVIEW`. Chạy theo từng thư mục, mỗi đợt một commit, kèm test của thư mục đó |
+| ID | Backlog | Đã có | Còn làm |
+|---|---|---|---|
+| RDS-04 | 90.4 | Bộ `v2`, `v3` sáng và tối trong `styles/themes`, chuyển bằng `data-kit`, `contrast.test.ts` chạy trên cả hai bộ | Dọn các luật vá màu tối còn trong `studio-tokens.css`; kiểm `@theme` chỉ còn trỏ tới token |
+| RDS-05 | 90.5 | Menu, Popover, Tooltip, Select, Combobox trên Base UI, cùng Button, Field, Tabs, Modal, Drawer, Toast, DataTable… | Avatar dùng chung; gallery và ảnh mốc cho bộ `v3` (ảnh hiện chỉ chụp `v2`) |
+| RDS-07 | 90.7 | `ui:check`, `ui:debt` có baseline chỉ giảm, chạy trong CI | Đưa `ui:debt` về xanh; thêm luật cấm truyền class màu vào primitive |
+| RDS-08 | 90.9 | Codemod đợt đầu (RDS-S9) cho chỗ trùng đúng giá trị | Gồm cả RDS-07a (90.8): điền cột token đích trong `RDS_TOKEN_MAP.md`, Kiên duyệt, rồi đổi 3.013 chỗ ghi cứng và phần tử thô theo từng thư mục |
 
 ### Giai đoạn C — Khung và điều hướng
 
@@ -209,7 +228,7 @@ Làm được ngay, không cần chờ bản sắc trên Figma. Mọi task ở �
 
 ### Giai đoạn D — Màn theo nhóm
 
-Thứ tự gợi ý theo mức hiện diện khi demo. Mỗi nhóm là một đợt: code → test của nhóm → Kiên duyệt bằng ảnh chụp.
+Thứ tự gợi ý theo mức hiện diện khi demo. Mỗi nhóm là một đợt: code → test của nhóm → Kiên duyệt bằng ảnh chụp. Chuẩn so là §2B và `DESIGN_RULES.md`. Nhiều màn đã sang nền trắng, bỏ khung thẻ; mỗi đợt mở màn thật xem trước, chỉ sửa chỗ còn lệch. Cỡ file ở bảng dưới đo ngày 2026-12-14.
 
 | ID | Nhóm | File lớn nhất |
 |---|---|---|
@@ -230,10 +249,10 @@ Khi đụng các file trên 1.500 dòng, tách thành component nhỏ trong cùn
 
 | ID | Việc |
 |---|---|
-| RDS-21 | Gỡ alias token cũ, bộ `v2`, CSS riêng theo màn đã thay. Baseline chốt chặn về 0, không còn `RDS-REVIEW`. Phần Lucian (module CSS, `--ux-*`, skill) đã xong qua TASK-96 (plan 35, 2026-12-23) |
-| RDS-22 | Thêm test so ảnh (Playwright `toHaveScreenshot`) cho 10 màn đại diện, sáng và tối, 390px và 1440px. Ảnh gốc chụp ở bộ `v2` trước RDS-08 để so từng đợt codemod; sau RDS-21 chụp lại ở `v3` |
+| RDS-21 | Gỡ alias token cũ và CSS riêng theo màn đã thay. Baseline chốt chặn về 0, không còn `RDS-REVIEW`. **Giữ bộ `v2`** vì trang độc giả và trang vào cửa đang dùng (`app/uiKit.ts`). Phần Lucian đã xong qua TASK-96 (2026-12-23) |
+| RDS-22 | Test so ảnh cho 10 màn đại diện, sáng và tối, 390px và 1440px. Đã có `e2e/visual/v2.spec.ts` cho gallery và vài trang độc giả ở bộ `v2`; còn thiếu màn Studio ở bộ `v3`. Chụp mốc trước RDS-08 |
 | RDS-22a | Diễn tập đổi bộ: dựng một bộ token thử (ví dụ tương phản cao), chỉ thêm file `styles/themes/*.css`. Đạt khi không phải sửa file màn nào và test so ảnh chỉ đổi màu, không đổi bố cục |
-| RDS-23 | Viết lại `UI_CURRENT_SCREENS_REPORT.md`, cập nhật `CODEBASE_MAP`, đóng plan 08/20/23/27 |
+| RDS-23 | Viết lại `UI_CURRENT_SCREENS_REPORT.md`, cập nhật `CODEBASE_MAP`. Plan 08, 20, 23, 27 đã lưu trữ 2026-12-25 |
 
 ## 4. Rủi ro
 
@@ -251,8 +270,8 @@ Khi đụng các file trên 1.500 dòng, tách thành component nhỏ trong cùn
 
 | # | Câu hỏi | Quyết định |
 |---|---|---|
-| Q66 | Ai đề xuất bản sắc | Kiên vẽ bản sắc trên Figma (RDS-01) |
-| RDS-Q5 | Bản sắc có vẽ trên Figma để nối Tokens Studio và Style Dictionary không | Có. Kiên đang vẽ; nối theo §2A.5 (RDS-01a) |
+| Q66 | Ai đề xuất bản sắc | ~~Kiên vẽ trên Figma~~ → **2026-12-25: bỏ Figma**, lấy giao diện đã chốt trên code (§2B) |
+| RDS-Q5 | Nối Figma với code bằng Tokens Studio và Style Dictionary không | ~~Có~~ → **2026-12-25: không.** Token sửa thẳng trong `styles/themes` (§2A.5) |
 | RDS-Q6 | Ruột của Menu, Popover, Tooltip, Select | **Đã chốt 2026-12-23: Base UI** (`UI_LIBRARY_REVIEW.md`), thêm Combobox; dự phòng React Aria |
 
 Còn chờ:
@@ -272,8 +291,8 @@ Còn chờ:
 
 ### 6.1. Phạm vi và quan hệ với §3
 
-- §3 (RDS-01..23) đổi **hình**: token, primitive, bản sắc trên Figma. Mục này đổi **luồng và bố cục chức năng** để UI khớp spec V3: tab mới, popup mới, hộp thoại mới, quyền theo vai mới.
-- RDS-V làm trên bộ `v2` hiện có, chỉ dùng primitive đang có ở `src/shared/ui/` (`Modal`, `ConfirmDialog`, `Tabs`, `Badge`, `CountChip`, `Alert`, `DataTable`, `Field`, `MemberSelect`, `Surface`). Không chờ Figma. Khi RDS-08 chạy codemod, các màn RDS-V đổi hình theo cùng đợt, không phải làm lại.
+- §3 (RDS-01..23) đổi **hình**: token, primitive, bản sắc ở §2B. Mục này đổi **luồng và bố cục chức năng** để UI khớp spec V3: tab mới, popup mới, hộp thoại mới, quyền theo vai mới.
+- RDS-V làm trên bộ `v3` của Studio, chỉ dùng primitive đang có ở `src/shared/ui/` (`Modal`, `ConfirmDialog`, `Tabs`, `Badge`, `CountChip`, `Alert`, `DataTable`, `Field`, `MemberSelect`, `Surface`). Khi RDS-08 chạy codemod, các màn RDS-V đổi hình theo cùng đợt, không phải làm lại.
 - Màn hoặc component mới viết trong RDS-V phải đạt luật §2A.3 ngay: không palette thô, không giá trị tuỳ ý, không mã hex. `ui:debt` (RDS-S3) không được tăng ở file đụng tới.
 - Ràng buộc đã chốt: giữ 4 cấp và mọi mục của `buildNav` (UIP-1); Ê-kíp Series thành popup, icon Lucide `Users` (UIP-2); hộp tạo Series chỉ Thủ công (X12); không làm At Risk, chia việc 1 chạm, người phụ trách mặc định theo công đoạn (UIP-3). Chỉ icon Lucide, không emoji, không `slate-*`/`gray-*`, chữ tối thiểu `text-xs`, mọi chuỗi song ngữ vi/en. Chữ trên màn theo skill `ux-microcopy` và Sổ nhãn `panelforge-fe/scripts/copy-labels.json` (`startProduction`, `canonLocked`, `scriptFrozen`, `unassigned`, `requestChanges`).
 

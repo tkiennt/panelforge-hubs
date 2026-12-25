@@ -4,7 +4,7 @@ title: RDS-07. Chốt chặn mới cấm màu thô, giá trị tuỳ ý và ph�
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:12:38Z'
-updated_date: '2026-12-14T07:35:20Z'
+updated_date: '2026-12-25T07:43:35Z'
 labels:
   - v3
   - RDS
@@ -25,7 +25,7 @@ ordinal: 531000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Các chốt hiện có (ui:check, ESLint, badge:check) gắn với bảng màu cũ, ví dụ luật offPaletteNeutral bắt buộc stone-*. Không có chốt mới thì code mới sẽ tiếp tục ghi cứng màu trong lúc chuyển, và v3 lại trôi như v2.
+ui:check và ui:debt đã chặn màu thô, giá trị tuỳ ý và phần tử thô, có baseline và chạy trong CI. Ngày 2026-12-25 ui:debt đang đỏ trên trungkien: 15 file vượt baseline (Artist, Letterer, Reader, Publisher), nên bước đó của CI sẽ lỗi. Cần đưa về xanh trước khi chạy codemod, và bổ sung luật còn thiếu.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
@@ -35,4 +35,5 @@ Các chốt hiện có (ui:check, ESLint, badge:check) gắn với bảng màu c
 - [ ] #3 Lint báo class màu truyền vào primitive
 - [ ] #4 Baseline ghi số lần hiện có, chỉ được giảm; CI fail khi tăng
 - [ ] #5 Luật cũ gắn bảng màu cũ được gỡ
+- [ ] #6 ui:debt xanh trên trungkien mà không nâng baseline của file đã có
 <!-- AC:END -->

@@ -76,7 +76,7 @@ Lý do đặt UI code sau cùng: màn mới của 31 và 32 (bảng việc treo,
 | Q63 | Giữ ba hành động tự động có sẵn (§3). Chốt một phần 2026-12-16: gỡ thành viên tự trả ô dở (UHC-P3, spec V3 §12.1); hai ý còn lại chờ | Giữ |
 | Q64 | Thứ tự và mốc thời gian v3 (§5) | **Chốt thứ tự 2026-12-16:** theo [plan 34](34_V3_MIGRATION_PLAN.md) §2, P0 → P1 → P2 → P3; §5 ở trên chỉ còn là gợi ý ban đầu. Mốc thời gian chưa chốt |
 | Q65 | Sửa F1–F7 ngay ở v2.x hay gộp vào v3 | Sửa ngay |
-| Q66 | Ai làm bản sắc mới | **Chốt 2026-12-14:** Kiên vẽ bản sắc trên Figma (33 RDS-01). Kèm RDS-Q5 (nối Figma vào code) và RDS-Q6 (bọc thư viện headless) |
+| Q66 | Ai làm bản sắc mới | **Đổi 2026-12-25:** bỏ Figma, lấy giao diện đã chốt trên code ([33](33_V3_UI_REDESIGN_PLAN.md) §2B). RDS-Q5 bỏ theo. Giữ RDS-Q6 (bọc thư viện headless) |
 
 ## 7. Theo dõi
 

@@ -4,7 +4,7 @@ title: 'RDS-14. Bàn vẽ Artist: làm lại phần giao diện quanh canvas'
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:14:12Z'
-updated_date: '2026-12-14T07:35:33Z'
+updated_date: '2026-12-25T07:44:07Z'
 labels:
   - v3
   - RDS
@@ -30,7 +30,7 @@ Bàn vẽ là file lớn nhất FE (ArtistDeskView 4092 dòng, ArtistCanvaSideba
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Giao diện quanh canvas khớp thiết kế Figma, sáng và tối
+- [ ] #1 Giao diện quanh canvas theo DESIGN_RULES, sáng và tối
 - [ ] #2 Overlay và handle lấy màu từ token; toạ độ và kích thước không đổi
 - [ ] #3 Nền trang truyện vẫn trắng, ảnh xuất không đổi
 - [ ] #4 File trên 1.000 dòng được tách thành component nhỏ

@@ -4,7 +4,7 @@ title: 'RDS-19. Màn Admin: người dùng, Studio, giao dịch, gói, AI, hệ 
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:14:20Z'
-updated_date: '2026-12-14T07:35:42Z'
+updated_date: '2026-12-25T07:44:42Z'
 labels:
   - v3
   - RDS
@@ -26,14 +26,14 @@ ordinal: 543000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Sau RDS-06 Admin đã dùng primitive chung, nhưng bố cục các màn (AdminSalesView 751 dòng, AdminAuditLogView 614, SalesCharts 510) vẫn theo bản sắc cũ. Làm lại theo Figma.
+Admin đã dùng primitive chung và 95,8% màu đi qua token (đo 2026-12-25). Rà bố cục theo DESIGN_RULES.
 
-Gộp hai hệ biểu đồ (Recharts và SVG tự vẽ) thành một làm trong task này (chuyển từ RDS-06 sang ngày 2026-12-14), vì gộp sẽ đổi hình biểu đồ nên đi cùng đợt đổi giao diện.
+Gộp các biểu đồ riêng của Admin (SalesCharts, AdminStudioRevenueView) vào shared/ui/charts, vì gộp sẽ đổi hình biểu đồ nên đi cùng đợt này (chuyển từ RDS-06 ngày 2026-12-14).
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Các màn Admin khớp thiết kế Figma, sáng và tối
+- [ ] #1 Các màn Admin theo DESIGN_RULES, sáng và tối
 - [ ] #2 Hai hệ biểu đồ (Recharts và SVG tự vẽ) gộp thành một trong shared/ui/charts, màu từ token
 - [ ] #3 Hành vi và data-testid không đổi; test Admin xanh
 - [ ] #4 Kiên duyệt bằng ảnh chụp

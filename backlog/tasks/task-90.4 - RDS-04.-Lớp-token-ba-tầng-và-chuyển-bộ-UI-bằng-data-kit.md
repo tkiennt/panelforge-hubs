@@ -4,7 +4,7 @@ title: RDS-04. Lớp token ba tầng và chuyển bộ UI bằng data-kit
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:11:59Z'
-updated_date: '2026-12-14T07:35:16Z'
+updated_date: '2026-12-25T07:43:25Z'
 labels:
   - v3
   - RDS
@@ -12,8 +12,6 @@ labels:
   - hold
 milestone: m-0
 dependencies:
-  - TASK-90.2
-  - TASK-90.3
   - TASK-90.25
 documentation:
   - docs/note/plans/33_V3_UI_REDESIGN_PLAN.md
@@ -39,3 +37,9 @@ FE đang có ba lớp token chồng nhau (--color-* trong @theme, --studio-*, --
 - [ ] #6 contrast.test kiểm mọi cặp chữ/nền trên mọi bộ và xanh
 - [ ] #7 App vẫn chạy đúng ở bộ v2 sau khi đổi
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-25 (đọc mã): phần lớn đã có. Bộ v2 và v3 sáng, tối nằm trong src/styles/themes; app/uiKit.ts chuyển bằng data-kit; contrast.test chạy trên cả hai bộ. Còn làm: luật vá màu tối trong studio-tokens.css (48 dòng có bộ chọn data-theme dark), kiểm @theme chỉ trỏ tới token. Chưa chạy test nên chưa tick tiêu chí.
+<!-- SECTION:NOTES:END -->

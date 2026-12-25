@@ -1,0 +1,36 @@
+---
+id: TASK-90.3
+title: RDS-02. Sửa DESIGN_RULES khớp bản sắc đã chốt
+status: To Do
+assignee: []
+created_date: '2026-12-14T07:11:58Z'
+updated_date: '2026-12-25T07:43:19Z'
+labels:
+  - v3
+  - RDS
+  - docs
+  - hold
+milestone: m-0
+dependencies: []
+documentation:
+  - docs/note/plans/33_V3_UI_REDESIGN_PLAN.md
+  - docs/spec/DESIGN_RULES.md
+parent_task_id: TASK-90
+priority: high
+type: docs
+ordinal: 527000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+DESIGN_RULES còn câu của bản sắc cũ nằm cạnh quyết định mới: §1.1 nói nền giấy #FAF9F5, §1.2 nói nền trắng; AGENTS §3.8 và §7.2 vẫn bắt nền giấy, thẻ trắng có viền. Agent đọc đoạn nào thì làm theo đoạn đó, nên giao diện dễ lệch lại. Sửa thẳng file hiện có, không lập bản V3 riêng. Bản sắc đã chốt nằm ở plan 33 §2B.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 DESIGN_RULES không còn câu nào trái với plan 33 §2B về nền, khung thẻ, bóng, nút và font
+- [ ] #2 Giá trị token ghi trong DESIGN_RULES khớp v3.css (Studio) và v2.css (độc giả), cả sáng và tối
+- [ ] #3 Bảng ghi đè quy tắc chống slop ở §10 khớp bản sắc đã chốt
+- [ ] #4 AGENTS.md §3.8 và §7.2 nói cùng nội dung với DESIGN_RULES
+<!-- AC:END -->

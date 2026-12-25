@@ -4,7 +4,7 @@ title: RDS-05. Bộ primitive dùng chung có props cố định, ruột thay đ
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:12:01Z'
-updated_date: '2026-12-14T07:35:18Z'
+updated_date: '2026-12-25T07:45:30Z'
 labels:
   - v3
   - RDS
@@ -13,7 +13,7 @@ labels:
 milestone: m-0
 dependencies:
   - TASK-90.4
-  - TASK-90.26
+  - TASK-90.36
 documentation:
   - docs/note/plans/33_V3_UI_REDESIGN_PLAN.md
 parent_task_id: TASK-90
@@ -25,7 +25,7 @@ ordinal: 529000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Màn hiện dùng 1.080 button thô so với 453 Button, 235 input thô so với 9 Input, và chưa có Menu, Popover, Tooltip, nên mỗi màn tự vẽ. Đổi bộ UI chỉ nhanh khi mọi quyết định hình nằm trong primitive và màn chỉ truyền props ngữ nghĩa. Chốt RDS-Q6 (2026-12-14): Menu, Popover, Tooltip, Select bọc thư viện headless (Radix hoặc React Aria). Thiết kế ở plan 33 §2A.3.
+Đổi bộ UI chỉ nhanh khi mọi quyết định hình nằm trong primitive và màn chỉ truyền props ngữ nghĩa (plan 33 §2A.3). Phần lớn primitive đã có trong src/shared/ui; Menu, Popover, Tooltip, Select, Combobox bọc Base UI. Còn thiếu Avatar dùng chung, và ảnh mốc hiện chỉ chụp bộ v2 trong khi Studio chạy bộ v3.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

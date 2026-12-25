@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:12:43Z'
-updated_date: '2026-12-14T07:35:26Z'
+updated_date: '2026-12-25T07:43:43Z'
 labels:
   - v3
   - RDS
@@ -32,10 +32,10 @@ Khung là thứ hiện trên mọi màn. Hiện Admin dựng nav riêng trong Ap
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 AppShell, sidebar, header, breadcrumb theo thiết kế Figma, dùng primitive mới
+- [ ] #1 AppShell, sidebar, header, breadcrumb theo DESIGN_RULES, dùng primitive chung
 - [ ] #2 Nav của Admin đi qua cùng bộ dựng nav với các vai khác
 - [ ] #3 Ba bộ breadcrumb gộp thành một
-- [ ] #4 Khung bàn làm việc toàn màn, khung chương, khung Reader và Auth theo thiết kế
+- [ ] #4 Khung bàn làm việc toàn màn, khung chương, khung Reader và Auth theo DESIGN_RULES
 - [ ] #5 Theme sidebar xử lý theo RDS-Q2
 - [ ] #6 E2E kiểm 4 cấp điều hướng và test AppShell, FocusWorkspaceLayout xanh
 <!-- AC:END -->

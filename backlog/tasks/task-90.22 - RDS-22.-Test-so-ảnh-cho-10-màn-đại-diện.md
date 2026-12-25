@@ -4,7 +4,7 @@ title: RDS-22. Test so ảnh cho 10 màn đại diện
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:14:24Z'
-updated_date: '2026-12-14T07:35:48Z'
+updated_date: '2026-12-25T07:45:00Z'
 labels:
   - v3
   - RDS
@@ -26,13 +26,13 @@ ordinal: 546000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-FE có 355 file test nhưng không có test so ảnh, nên lỗi hình chỉ phát hiện bằng mắt. Chụp ảnh gốc ở bộ v2 trước khi chạy codemod để so từng đợt; khi xong v3 thì chụp lại làm mốc cho các lần đổi sau.
+Đã có e2e/visual/v2.spec.ts chụp gallery và vài trang độc giả ở bộ v2. Chưa có ảnh mốc cho màn Studio, vốn chạy bộ v3, nên lỗi hình ở đó chỉ phát hiện bằng mắt. Chụp mốc trước khi chạy codemod để so từng đợt.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Có test Playwright toHaveScreenshot cho 10 màn đại diện, sáng và tối, 390px và 1440px
-- [ ] #2 Ảnh gốc bộ v2 được chụp trước đợt codemod đầu tiên
-- [ ] #3 Sau RDS-21, ảnh gốc được chụp lại ở bộ v3
+- [ ] #1 Có test Playwright toHaveScreenshot cho 10 màn đại diện, sáng và tối, 390px và 1440px; màn Studio chụp ở bộ v3, màn độc giả ở bộ v2
+- [ ] #2 Ảnh mốc được chụp trước đợt codemod đầu tiên của TASK-90.9
+- [ ] #3 Sau RDS-21, ảnh mốc được chụp lại
 - [ ] #4 Dữ liệu động (ngày giờ, số liệu) được cố định để ảnh không nhảy
 <!-- AC:END -->

@@ -4,7 +4,7 @@ title: RDS-01a. Token đi từ Figma vào code qua một lệnh build
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:11:56Z'
-updated_date: '2026-12-14T07:35:13Z'
+updated_date: '2026-12-25T07:43:02Z'
 labels:
   - v3
   - RDS
@@ -35,3 +35,9 @@ Vì bản sắc được vẽ trên Figma (RDS-Q5), token nên đi thẳng từ 
 - [ ] #3 Đổi một màu trong Figma, xuất lại, chạy lệnh thì CSS đổi đúng một chỗ
 - [ ] #4 Hướng dẫn xuất và build ghi trong plan 33 hoặc DESIGN_RULES v3
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-25, Kiên chốt: bỏ Figma nên bỏ cả đường Tokens Studio và Style Dictionary. Token sửa thẳng trong src/styles/themes (plan 33 §2A.5). Lưu trữ, không tính là Done.
+<!-- SECTION:NOTES:END -->

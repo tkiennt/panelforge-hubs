@@ -4,7 +4,7 @@ title: RDS-07a. Bảng ánh xạ từ class cũ sang token và primitive mới, 
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:12:39Z'
-updated_date: '2026-12-14T07:35:22Z'
+updated_date: '2026-12-25T07:43:13Z'
 labels:
   - v3
   - RDS
@@ -36,3 +36,9 @@ Codemod chỉ an toàn khi mỗi class cũ có một đích rõ ràng đã đư�
 - [ ] #3 Chỗ không ánh xạ chắc được ghi rõ là cần xem tay
 - [ ] #4 Kiên hoặc người phụ trách UI duyệt bảng trước khi chạy codemod
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-25: gộp vào TASK-90.9. Bảng ánh xạ và bước Kiên duyệt bảng trở thành tiêu chí của 90.9. Lưu trữ.
+<!-- SECTION:NOTES:END -->
