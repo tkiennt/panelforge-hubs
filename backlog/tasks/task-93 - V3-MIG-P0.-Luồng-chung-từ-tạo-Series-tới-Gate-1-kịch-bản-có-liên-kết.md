@@ -4,6 +4,7 @@ title: '[V3] MIG-P0. Luồng chung từ tạo Series tới Gate 1, kịch bản 
 status: To Do
 assignee: []
 created_date: '2026-12-16T08:06:48Z'
+updated_date: '2026-12-25T07:35:10Z'
 labels:
   - v3
   - MIG
@@ -28,8 +29,14 @@ V3 chưa chạy được luồng nào từ đầu tới cuối: Writer chưa t�
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Mọi task con của MIG-P0 và TASK-89.2 (phần P0), TASK-89.3 ở trạng thái Done
-- [ ] #2 E2E P0 (plan 34 §4) chạy xanh
+- [x] #1 Mọi task con của MIG-P0 và TASK-89.2 (phần P0), TASK-89.3 ở trạng thái Done
+- [x] #2 E2E P0 (plan 34 §4) chạy xanh
 - [ ] #3 Không commit refactor nào đổi route API, data-testid hay hành vi
-- [ ] #4 Plan 34 §11 cập nhật trạng thái từng đợt
+- [x] #4 Plan 34 §11 cập nhật trạng thái từng đợt
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-25 (rà plan): 13 task con, TASK-89.2 và TASK-89.3 đều Done; E2E P0 14/14 ghi ở TASK-93.13; bảng plan 34 §11 đã cập nhật. Tiêu chí 3 (không refactor nào đổi route API, data-testid hay hành vi) chưa ai kiểm lại, nên chưa đóng.
+<!-- SECTION:NOTES:END -->

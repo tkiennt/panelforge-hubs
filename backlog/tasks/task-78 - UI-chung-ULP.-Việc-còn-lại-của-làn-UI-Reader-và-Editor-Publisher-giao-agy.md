@@ -1,10 +1,10 @@
 ---
 id: TASK-78
 title: '[UI chung] ULP. Việc còn lại của làn UI Reader và Editor/Publisher (giao agy)'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-10T18:20:27Z'
-updated_date: '2026-12-11T04:58:29Z'
+updated_date: '2026-12-25T07:27:44Z'
 labels:
   - ui-loop
   - agy
@@ -53,3 +53,9 @@ Dừng 2026-12-11:
 - 78.2 và 78.3 chạy tiếp bằng brief `.agy-briefs/ui-reader-r2.md` và `ui-reader-r3.md`, trong một worktree mới tách từ trungkien.
 - 78.6 không còn bị chặn.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Cả 6 task con đã xong và đã vào trungkien. Đóng khi rà plan 2026-12-25.
+<!-- SECTION:FINAL_SUMMARY:END -->

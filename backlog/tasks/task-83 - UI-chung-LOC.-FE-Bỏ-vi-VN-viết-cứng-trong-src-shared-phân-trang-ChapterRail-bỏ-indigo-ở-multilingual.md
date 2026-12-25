@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-11T07:14:54Z'
-updated_date: '2026-12-11T07:15:53Z'
+updated_date: '2026-12-25T07:33:51Z'
 labels:
   - ui
   - fe
@@ -47,4 +47,6 @@ Phạm vi: `src/shared/{features,views,modals,components,lib}/**`. Không đụn
 
 <!-- SECTION:NOTES:BEGIN -->
 2026-12-11: Kiên yêu cầu ưu tiên chuẩn bị deploy, phần UI và logic nhỏ để phiên sau. Task này hoãn tới sau khi deploy.
+
+2026-12-25 (rà plan): còn đúng. 'vi-VN' còn ở khoảng 22 file trong src/shared và 42 file toàn FE; indigo còn ở src/shared/lib/multilingual.ts:123-124. Làm chung đợt với PLR-4 (chuẩn web, MWG-07).
 <!-- SECTION:NOTES:END -->

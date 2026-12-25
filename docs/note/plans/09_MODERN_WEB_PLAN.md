@@ -1,7 +1,14 @@
 # 09 · CHUẨN NỀN TẢNG WEB HIỆN ĐẠI: OVERLAY, BÀN PHÍM, A11Y, HIỆU NĂNG (`MWG`)
 
+> **Rà ngày 2026-12-25** (đọc mã `trungkien`: BE `8efd29c1`, FE `f88a1d10`; không chạy test). Khối này đúng hơn các ô trạng thái cũ bên dưới.
+> - **Đã xong:** MWG-01, 03, 04, 10. Các ô "Chưa làm" bên dưới đã cũ.
+> - **Còn làm (PLR-4):** MWG-02 focus bàn phím (tối đa 39 file), MWG-05 còn 4 chỗ tự bắt bấm ra ngoài, MWG-06 Tooltip chưa màn nào dùng, MWG-07 `vi-VN` ghi cứng ở 42 file (gộp TASK-83), MWG-08 tám dải tab chưa dùng hook chung, MWG-11 form mời, rồi MWG-14 luật lint để giữ kết quả.
+> - **Thu nhỏ:** MWG-09 chỉ gỡ `@tanstack/react-virtual` không dùng; đo INP trước rồi mới làm thêm.
+> - **Để sau:** MWG-12 kích thước ảnh, MWG-13 Trusted Types.
+> - Tham chiếu "nền giấy ấm" của plan 08 đã hết hiệu lực; màu và khung theo `DESIGN_RULES.md`.
+
 > **Chuẩn:** skill offline `panelforge-fe/.claude/skills/modern-web-guidance/` (bản cố định commit `64a6d70` của [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance), Apache-2.0), mục "Modern Web Guidance" trong `panelforge-fe/CLAUDE.md`, `.agents/AGENTS.md` §3.8.
-> **Quan hệ với plan khác:** [08_UI_QUALITY_PLAN.md](08_UI_QUALITY_PLAN.md) lo token màu, cỡ chữ, i18n, văn phong; file này lo **cách dùng nền tảng web** (phần tử HTML gốc, API trình duyệt, a11y, Core Web Vitals). Hai plan không trùng task. Tách file lớn theo màn hình vẫn ở plan module (SCR-20, ART-12…).
+> **Quan hệ với plan khác:** [08_UI_QUALITY_PLAN.md](archive/08_UI_QUALITY_PLAN.md) lo token màu, cỡ chữ, i18n, văn phong; file này lo **cách dùng nền tảng web** (phần tử HTML gốc, API trình duyệt, a11y, Core Web Vitals). Hai plan không trùng task. Tách file lớn theo màn hình vẫn ở plan module (SCR-20, ART-12…).
 > **Repo:** chỉ `[FE]` và `[QA]`. Mobile (Flutter) không áp dụng.
 > **Lập ngày:** 2026-11-17.
 
@@ -114,7 +121,7 @@ Khi modal chuyển sang `showModal()`, phần còn lại của trang bị `inert
 
 #### MWG-14 · Chốt chặn chống tái phát — FE · ❌ · P1
 - [ ] [FE] ESLint `no-restricted-syntax`/`no-restricted-properties`: cấm literal `'vi-VN'` ngoài `src/lib/format.ts`, cấm `document.body.style.overflow`, cấm `role="dialog"` ngoài `shared/ui`.
-- [ ] Thêm 5 mục "Mặc định bắt buộc" (FE `CLAUDE.md`) vào checklist [08_UI_QUALITY_PLAN.md §5](08_UI_QUALITY_PLAN.md).
+- [ ] Thêm 5 mục "Mặc định bắt buộc" (FE `CLAUDE.md`) vào checklist [08_UI_QUALITY_PLAN.md §5](archive/08_UI_QUALITY_PLAN.md).
 
 ## 4. Thứ tự & phụ thuộc
 

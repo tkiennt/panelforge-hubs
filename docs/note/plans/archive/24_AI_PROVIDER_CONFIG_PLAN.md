@@ -1,9 +1,11 @@
 # 24 · TINH GỌN CẤU HÌNH PROVIDER AI VÀ DỰ PHÒNG (`AIP`)
 
+> **Đã lưu trữ 2026-12-25.** Đã làm xong, giữ để tra cứu.
+
 > **Nguồn:** Master Spec V2.6 BR-07 (Admin vận hành nền tảng), Q45 (AI sinh ảnh), Q49 (dịch đa ngôn ngữ, chỉ gọi provider dịch được cặp ngôn ngữ).
 > **Liên quan:**
-> - [10](10_PLATFORM_OPS_PLAN.md) (`OPS`): hạn mức token, lượt gọi AI, System Health.
-> - [11](11_TRANSLATION_PLAN.md) (`TRN`): provider dịch, quota dịch, điều phối TRN-C.
+> - [10](../10_PLATFORM_OPS_PLAN.md) (`OPS`): hạn mức token, lượt gọi AI, System Health.
+> - [11](../11_TRANSLATION_PLAN.md) (`TRN`): provider dịch, quota dịch, điều phối TRN-C.
 > - [19](19_EDITOR_AI_IMAGE_STUDIO_PLAN.md) (`AIIMG`): model ảnh ghim theo Series.
 > **Giao diện:** `docs/spec/DESIGN_RULES.md`, badge theo §4.11. Chuỗi hiển thị song ngữ vi/en.
 >

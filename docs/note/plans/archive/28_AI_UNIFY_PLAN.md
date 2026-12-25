@@ -1,7 +1,9 @@
 # 28 · GỘP "AI CHỮ" VÀ "AI DỊCH" THÀNH MỘT "AI" (`AIU`)
 
+> **Đã lưu trữ 2026-12-25.** Đã làm xong, giữ để tra cứu.
+
 > **Nguồn:** Kiên yêu cầu 2026-12-11: người dùng và Admin chỉ thấy một khái niệm "AI". Khác biệt giữa viết lời, rút gọn thoại, dịch, gợi ý SFX là khác biệt về **tác vụ** (prompt, đầu vào, đầu ra), không phải về **loại AI**.
-> **Liên quan:** [24](24_AI_PROVIDER_CONFIG_PLAN.md) (`AIP`, tuyến chính + dự phòng), [11](11_TRANSLATION_PLAN.md) (`TRN`, dịch và sổ giữ chỗ), [10](10_PLATFORM_OPS_PLAN.md) (`OPS`, hạn mức token, lượt gọi, kho token D12).
+> **Liên quan:** [24](24_AI_PROVIDER_CONFIG_PLAN.md) (`AIP`, tuyến chính + dự phòng), [11](../11_TRANSLATION_PLAN.md) (`TRN`, dịch và sổ giữ chỗ), [10](../10_PLATFORM_OPS_PLAN.md) (`OPS`, hạn mức token, lượt gọi, kho token D12).
 > **Đo trên:** BE `PanelForge_FA26SE251` `trungkien` `80a78f1c` · FE `panelforge-fe` `trungkien` `4bfb26e6`. Chỉ đọc mã, chưa đo DB (MCP postgres không kết nối được).
 > **Trạng thái:** Kiên chốt 2026-12-11 (§6). AIU-01..10 đã merge `trungkien` 2026-12-11. AIU-05b, AIU-11 (BE + phần service/lỗi FE), AIU-12, AIU-13 xong trên nhánh worktree, chờ Orchestrator duyệt merge. Công tắc AI của Series nằm ở modal Sửa Series (Orchestrator chốt; trang Cài đặt Series đã gỡ 2026-12-10).
 > **Bản chính:** file này. [28_AI_UNIFIED_PLAN.md](28_AI_UNIFIED_PLAN.md) (phiên ai-merge-audit) là phụ lục đo cùng hiện trạng và thêm lỗi E1–E7, không cập nhật nữa. Kiên chốt ở plan này; E1–E3, E5, E7 được giải quyết bởi các đợt dưới, E4 hết ý nghĩa khi dịch dùng kho token chung, E6 nằm trong AIU-05.

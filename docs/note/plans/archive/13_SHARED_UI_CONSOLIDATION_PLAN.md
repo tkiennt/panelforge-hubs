@@ -1,7 +1,9 @@
 # 13 · GOM COMPONENT DÙNG CHUNG FRONTEND (`SUI`)
 
+> **Đã lưu trữ 2026-12-25.** Đã làm xong, giữ để tra cứu.
+
 > **Chuẩn:** `.agents/AGENTS.md` §7–8, `docs/spec/DESIGN_RULES.md`, `docs/standards/SYSTEM_DEFINITIONS_AND_COMPONENT_IMMUTABILITY.md`.
-> **Liên quan:** [08_UI_QUALITY_PLAN.md](08_UI_QUALITY_PLAN.md) (quét token/màu/chữ nhỏ toàn bộ), [09_MODERN_WEB_PLAN.md](09_MODERN_WEB_PLAN.md) (`<dialog>`, focus, Popover). Plan này chỉ lo **gom primitive và thay markup tự dựng**; không lặp lại hạng mục của UIQ/MWG.
+> **Liên quan:** [08_UI_QUALITY_PLAN.md](08_UI_QUALITY_PLAN.md) (quét token/màu/chữ nhỏ toàn bộ), [09_MODERN_WEB_PLAN.md](../09_MODERN_WEB_PLAN.md) (`<dialog>`, focus, Popover). Plan này chỉ lo **gom primitive và thay markup tự dựng**; không lặp lại hạng mục của UIQ/MWG.
 > **Lập ngày:** 2026-12-03 · **Đo trên:** `panelforge-fe` commit `ab1915d7`, không tính `*.test.tsx`. Chỉ đọc code, chưa sửa.
 > **Trạng thái (2026-12-07, FE `trungkien` `54612347`):** SUI-01..09 xong, đã vào `trungkien` (cuối: merge `2378b290`). Backlog: TASK-26 (26.1–26.9). Số liệu §1–§2 là mốc đo ngày 03/12, không cập nhật lại.
 

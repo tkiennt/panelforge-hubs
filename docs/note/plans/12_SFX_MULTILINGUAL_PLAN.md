@@ -1,5 +1,10 @@
 # 12 · CHỮ HIỆU ỨNG (SFX) & DÀN CHỮ ĐA NGÔN NGỮ (`SFX`)
 
+> **Rà ngày 2026-12-25** (đọc mã `trungkien`: BE `8efd29c1`, FE `f88a1d10`; không chạy test). Khối này đúng hơn các ô trạng thái cũ bên dưới.
+> - **Đã xong:** SFX-02..08 (SFX-07: chữ tràn bóng chỉ cảnh báo, là chủ ý ở `EditionWorkGuard`). Phần tiếp nối ở [14](archive/14_SFX_TOOL_PLAN.md) cũng xong.
+> - **Bỏ:** SFX-09 chữ dọc, SFX-10.
+> - **Sót nhỏ (PLR-3):** SFX-01, kiểm chồng và tràn chưa tính góc xoay.
+
 > **Spec:** Module 2 (Nhánh B – Vector Layer), BR-05 (bóng 1-1 dòng kịch bản, gồm SFX), BR-20 (Geometry Guard, `TEXT_OVERFLOW`), BR-02 & BR-10 (AI chỉ đề xuất, người quyết), BR-34 (bóng thoại & ấn bản ngôn ngữ). `LETTERER_SPEC.md` §4.2, §4.3, §5.5, §5.6.
 > **Liên quan:** TASK-10 (TRN – dịch thuật; quyết định ở TASK-10.1, Disposition ở TASK-10.3, dịch AI ở TASK-10.4/10.5/10.7), TASK-11 (Letterer: lt-04 = TASK-11.5 đang làm, lt-05 = TASK-11.6 chưa làm), `04_ARTWORK_PLAN.md` (ART-06 Check Balloon Fit, ART-14/15 bản dịch).
 > **Repo:** `PanelForge_FA26SE251` (BE), `panelforge-fe` (FE). Không có phần Mobile.

@@ -1,5 +1,7 @@
 # Rà lớp phản hồi giao diện (modal · alert · banner · toast)
 
+> **Đã lưu trữ 2026-12-25.** Đã làm xong, giữ để tra cứu.
+
 > Ngày: 2026-12-22 · Repo: `panelforge-fe` · Nhánh: `feature/feedback-ui` (worktree `panelforge-fe/.worktrees/feedback-ui-fe`, tách từ `trungkien` @ `bd2edd8f`)
 > Trạng thái: **Kiên duyệt toàn bộ 2026-12-22; đã sửa xong trên `feature/feedback-ui`** (kết quả ở §6). Chưa merge vào `trungkien`.
 > Nguồn: bài về modal trên dev.to (Prateeksha), bài về alert UI của Eleken, guide `persistent-toast-notifications` + `dialog` của Chrome Modern Web Guidance (bản offline `panelforge-fe/.claude/skills/modern-web-guidance/`), `DESIGN_RULES.md` §4.1–4.5.

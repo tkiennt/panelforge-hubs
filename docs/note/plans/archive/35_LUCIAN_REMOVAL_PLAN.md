@@ -1,8 +1,10 @@
 # 35 · Gỡ toàn bộ Lucian UX/UI (`LUC`)
 
+> **Đã lưu trữ 2026-12-25.** Đã làm xong, giữ để tra cứu.
+
 > **Yêu cầu:** Kiên, 2026-12-23: "gỡ bỏ toàn bộ lucianlab, thay thế bằng component thường".
 > **Liên quan:**
-> - [33](33_V3_UI_REDESIGN_PLAN.md) RDS-21 ("gỡ 36 module CSS Lucian") đang xếp cuối đợt V3, sau khi có Figma. Plan này kéo phần Lucian lên làm ngay trên bản sắc phẳng hiện tại; RDS-21 chỉ còn phần token `v2` và CSS riêng theo màn.
+> - [33](../33_V3_UI_REDESIGN_PLAN.md) RDS-21 ("gỡ 36 module CSS Lucian") đang xếp cuối đợt V3, sau khi có Figma. Plan này kéo phần Lucian lên làm ngay trên bản sắc phẳng hiện tại; RDS-21 chỉ còn phần token `v2` và CSS riêng theo màn.
 > - [IDENTITY_REVIEW](IDENTITY_REVIEW.md) Q-J: yêu cầu này chọn "gỡ toàn bộ", rộng hơn J1/J2.
 > - [13](13_SHARED_UI_CONSOLIDATION_PLAN.md) QĐ-1 đã xoá 9 component Lucian chết; D4 (gộp ba EmptyState) và D10 (gộp ConfirmDialog) vẫn đúng hướng.
 > **Lập ngày:** 2026-12-23. **Trạng thái:** Kiên duyệt 2026-12-23, chọn đúng khuyến nghị LQ-1..6 (§5). LUC-0..5 đã merge vào `trungkien` (§6); còn xem bằng mắt toàn app (TASK-96.5).

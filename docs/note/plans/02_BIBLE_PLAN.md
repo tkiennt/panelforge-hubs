@@ -1,5 +1,12 @@
 # 02 · SERIES BIBLE (`BIB`)
 
+> **Rà ngày 2026-12-25** (đọc mã `trungkien`: BE `8efd29c1`, FE `f88a1d10`; không chạy test). Khối này đúng hơn các ô trạng thái cũ bên dưới.
+> - **Đã xong:** BIB-07, 08, 13 và phần nghiệp vụ của BIB-16.
+> - **Đóng:** BIB-05. Giao diện đã đổi sang nền trắng không khung, nên yêu cầu tỉ lệ thẻ và con dấu Canon không còn áp dụng.
+> - **Còn làm (PLR-3):** nhãn "Sẽ tạo bản nháp" khi gõ tên chưa có (BIB-16), hộp trả sửa đặt concept cạnh nhận xét (BIB-06), hỏi lại trước khi Editor khoá Canon.
+> - **Còn làm (PLR-6):** ba ca test của BIB-12: bỏ liên kết khi đổi chữ, mã băm giữ nguyên khi không có liên kết, giữ công đoạn khi chèn khung.
+> - **Nợ kỹ thuật, chưa xếp lịch:** `BibleEntityDetailModal.tsx` 3.420 dòng, `SeriesBibleView.tsx` 2.709 dòng (BIB-04).
+
 > **Spec:** Module 1 mục 2–4 (Danh sách thực thể chương, duyệt Series Bible, biến thể tạo hình, bản theo chương & theo Panel, chốt Bible ở Gate 1), §5.1, §5.2 máy trạng thái 1, BR-01 (không unlock, supersede theo biến thể), BR-06, BR-15, BR-21/30, **BR-35** (Danh sách & Bản đồ thực thể chương). Quyết định **Q16–Q24** (2026-11-14).
 > **Thay cho:** `note/SERIES_BIBLE_REDESIGN_PLAN.md`; `archive/implement-plan/completed/SERIES_BIBLE_REWORK_AND_ERA_VERSIONING_PLAN.md` (đã xong).
 > **Repo:** `PanelForge_FA26SE251` (BE + DB), `panelforge-fe` (chính).
@@ -296,7 +303,7 @@ series-bible/
 
 #### BIB-15 · Bàn vẽ, AI và kiểm tra nhất quán đọc theo binding — BE + FE · ✅ · Q16 (BE merge `a5a6d55`, FE merge `db5a007`)
 - [x] [BE] `GetPanelBible`: lấy bản của từng thực thể trong Panel — `panel_bible_variants` nếu Panel có bản riêng, ngược lại `chapter_bible_bindings.bound_revision_id` — lọc theo thực thể có dòng nhắc tới trong Panel (người nói hoặc bôi đen), trả Model Sheet của bản đó; mục `is_crowd_at_bind` không hiện.
-- [x] [BE] `ConsistencyChecker`, context AI (`AiWorkflowFacts`, Writer Agent / luồng sinh ảnh AI của Editor theo Q45, [Plan 19](19_EDITOR_AI_IMAGE_STUDIO_PLAN.md)), `GetBibleEntriesAtChapterQuery`: thay `EffectiveRevisionAt(N)` bằng binding của chương; chương chưa qua Gate 1 dùng bản tự gắn hiện tại.
+- [x] [BE] `ConsistencyChecker`, context AI (`AiWorkflowFacts`, Writer Agent / luồng sinh ảnh AI của Editor theo Q45, [Plan 19](archive/19_EDITOR_AI_IMAGE_STUDIO_PLAN.md)), `GetBibleEntriesAtChapterQuery`: thay `EffectiveRevisionAt(N)` bằng binding của chương; chương chưa qua Gate 1 dùng bản tự gắn hiện tại.
 - [x] [FE] Bàn vẽ: thêm khối Model Sheet theo Panel đang chọn ở `ArtistDeskView` / `workspace/ScriptReaderColumn.tsx` (ảnh, tên, biến thể, bản; nhãn "Hồi tưởng · Lúc nhỏ v1" khi Panel có giai đoạn riêng).
 - [x] Test: chương 5 giữ bản cũ sau khi bản thay thế được khoá; Panel hồi tưởng hiện Model Sheet "Lúc nhỏ", Panel khác hiện "Mặc định" trong cùng chương.
 

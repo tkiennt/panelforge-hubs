@@ -1,10 +1,10 @@
 ---
 id: TASK-79
 title: '[Publisher] Giảm thẻ và gắn phân trang trên các màn Publisher'
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-10T18:29:15Z'
-updated_date: '2026-12-11T08:42:26Z'
+updated_date: '2026-12-25T07:26:59Z'
 labels:
   - ui-loop
   - publisher
@@ -68,3 +68,9 @@ Quy tắc: UI_LOOP_PROTOCOL.md, gồm các mục "Màn hình quá nhiều thẻ"
 
 2026-12-11 (gom nhánh): `feature/ui-editor-publisher-fe` (Intl ngày ở Editor, i18n ReviewInsights) đã merge trungkien vào nhánh (e9915acf). typecheck, i18n:check, 237/237 test editor + ReviewInsights xanh. Đã vào trungkien FE ở `fafa555d` (chưa push). Nhánh và worktree đã xoá.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Màn Publisher giảm thẻ và có phân trang, merge FE 8b4fd9ca và fafa555d (2026-12-11), 6/6 tiêu chí đạt. Giao diện sau đó đổi tiếp sang dạng không khung. Đóng khi rà plan 2026-12-25, không chạy lại test.
+<!-- SECTION:FINAL_SUMMARY:END -->

@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-08T04:49:00Z'
-updated_date: '2026-12-08T04:52:56Z'
+updated_date: '2026-12-25T07:25:53Z'
 labels:
   - ui
   - copy
@@ -69,4 +69,6 @@ Q1–Q6 in plan 21 §6 still need Kiên's decision.
 - Q4: copy:check runs inside i18n:check. Hard rules block, length rules only warn. A baseline file lists the strings that break a hard rule today, so from UXC-01 on only new hard-rule violations are blocked.
 - Q5: mobile is out of scope for now.
 - Q6: only BE messages that the FE shows verbatim get rewritten, in UXC-10.
+
+2026-12-25 (rà plan): plan 21 đã lưu trữ. Các lô còn mở 58.4, 58.5, 58.6 được thay bằng plan 36 (MIC): giao diện đã đổi sang nền trắng, bỏ khung thẻ, có trần số chữ mỗi màn, nên các tiêu chí theo VHC không còn đúng. Chữ còn phải sửa nằm ở MIC-04 tới MIC-10.
 <!-- SECTION:NOTES:END -->

@@ -4,7 +4,7 @@
 > **Mock:** `V3-Research/mock-ui/PanelForge.html`, ảnh `Kich-ban.png`, `Lien-ket.png`, `Lien-ket-Series.png`, `Kho-kich-ban*.png` (chỉ ở máy).
 > **Plan liên quan:** [30](30_V3_MASTER_PLAN.md) (tổng) · [31](31_V3_UNHAPPY_CASE_PLAN.md) (`UHC`) · [32](32_V3_STORYLINE_PLAN.md) (`STY`) · [33](33_V3_UI_REDESIGN_PLAN.md) (`RDS`, `RDS-V`).
 > **Lập ngày:** 2026-12-16. **Đo trên:** BE `PanelForge_FA26SE251` `trungkien` `8fcd2064` · FE `panelforge-fe` `trungkien` `6d1a26a7`.
-> **Trạng thái:** Kế hoạch, chưa code. MIG-Q1..Q5 chốt 2026-12-16 (§10). Task backlog P0 ở §11.
+> **Trạng thái (2026-12-25):** P0, P1-COL và P1 xong. P2, P3 chưa mở, phần lớn phụ thuộc các mục tạm giữ của plan 31. MIG-Q1..Q5 chốt 2026-12-16 (§10). Task backlog P0 ở §11.
 
 ---
 
@@ -281,7 +281,7 @@ Task cha TASK-93. Task con theo đợt:
 | P0-7 | TASK-93.11 → 93.12 | STY-12, STY-13; STY-14, RDS-V10, V11 | ✅ 93.11 BE e2baf130, 93.12 FE c34c8f7e (2026-12-17) |
 | E2E | TASK-93.13 | E2E P0 | ✅ spec 8c6cf36c, 14/14; sửa 2c83435a, bbd0cdee (2026-12-17) |
 | P1-COL | TASK-94, 94.1–94.7 | §6 | ✅ BE 9cfdf8be, 84c6e93c, 3435d2bd; FE c9e4d632, 142264e3, E2E 05a5266c 17/17 (2026-12-17) |
-| P1 | TASK-89.2 (phần còn lại), 89.5, 89.8 | §6B | ❌ |
+| P1 | TASK-89.2 (phần còn lại), 89.5, 89.8 | §6B | ✅ (3 task Done trong backlog) |
 | P2 | — | §7 | ❌ |
 | P3 | — | §8 | ❌ |
 

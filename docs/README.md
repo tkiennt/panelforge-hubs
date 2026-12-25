@@ -46,9 +46,9 @@
   - [05_REVIEW_PLAN.md](./note/plans/05_REVIEW_PLAN.md): Duyệt kiểm định Gate 2, cô lập lỗi cấp Panel, Pinned Comments & Rework conversion (`REV`).
   - [06_RELEASE_PLAN.md](./note/plans/06_RELEASE_PLAN.md): Nghiệm thu Gate 3, ấn bản ngôn ngữ và Publisher Portal (`REL`).
   - [07_READER_PLAN.md](./note/plans/07_READER_PLAN.md): Độc giả Web/Mobile, nạp ví VNĐ, mở khóa ấn bản và Series Continuous Reader (`RDR`).
-  - [08_UI_QUALITY_PLAN.md](./note/plans/08_UI_QUALITY_PLAN.md): Chuẩn hóa UI/UX, chống AI slop, token thiết kế và gói cải tiến UIQ-11 (`UIQ`).
+  - [08_UI_QUALITY_PLAN.md](./note/plans/archive/08_UI_QUALITY_PLAN.md): Chuẩn hóa UI/UX, chống AI slop, token thiết kế và gói cải tiến UIQ-11 (`UIQ`).
   - [09_MODERN_WEB_PLAN.md](./note/plans/09_MODERN_WEB_PLAN.md): Chuẩn nền tảng Web hiện đại, IME, ARIA và tối ưu tương tác (`MWG`).
-  - [19_EDITOR_AI_IMAGE_STUDIO_PLAN.md](./note/plans/19_EDITOR_AI_IMAGE_STUDIO_PLAN.md): Màn hình mới **Editor AI Studio** sinh ảnh thuần từ Script + Series Bible, Editor sinh ảnh Bible từ mô tả, Producer bật AI cấp Series + duyệt bàn giao, và gỡ sinh ảnh AI khỏi Artist (`AIIMG`, Q45).
+  - [19_EDITOR_AI_IMAGE_STUDIO_PLAN.md](./note/plans/archive/19_EDITOR_AI_IMAGE_STUDIO_PLAN.md): Màn hình mới **Editor AI Studio** sinh ảnh thuần từ Script + Series Bible, Editor sinh ảnh Bible từ mô tả, Producer bật AI cấp Series + duyệt bàn giao, và gỡ sinh ảnh AI khỏi Artist (`AIIMG`, Q45).
 - **[SIDEBAR_CONVENTION.md](./note/SIDEBAR_CONVENTION.md)**: Quy chuẩn Sidebar Theme (`paper`, `ink`, `ocean`, `plum`) và bảo toàn CSS scoped variables.
 - **[TEAM_WORKBOARD.md](./tracking/TEAM_WORKBOARD.md)**: Bảng theo dõi tiến độ và phân công công việc của các thành viên trong nhóm.
 - **[AUDIT_LOGS.md](./tracking/AUDIT_LOGS.md)**: Nhật ký kiểm định chất lượng và audit code hệ thống.
@@ -57,7 +57,7 @@
 - **Đề xuất Kiến trúc Mở rộng & Thiết kế Chi tiết**:
   - [ASSIGNMENT_GRID_V3_PROPOSAL.md](./note/proposals/ASSIGNMENT_GRID_V3_PROPOSAL.md): Đề xuất tái cấu trúc lưới giao việc V3.
   - [MULTILINGUAL_PUBLISHING_BACKEND_GAPS.md](./note/proposals/MULTILINGUAL_PUBLISHING_BACKEND_GAPS.md): Phân tích khoảng cách phát hành đa ngôn ngữ.
-  - Briefs thiết kế giao diện: [UIQ-10a.md](./note/plans/briefs/UIQ-10a.md) và [UIQ-10b.md](./note/plans/briefs/UIQ-10b.md).
+  - Briefs thiết kế giao diện: [UIQ-10a.md](./note/plans/archive/briefs/UIQ-10a.md) và [UIQ-10b.md](./note/plans/archive/briefs/UIQ-10b.md).
 
 ### 5. Cổng thông tin Trực quan PanelForge Hub (`web/`)
 - Giao diện trực quan hóa toàn bộ State Machines, Core Flows, Diff kiến trúc và Bảng tiến độ đa repo (Multi-Repo Task Board).

@@ -1,5 +1,7 @@
 # 14 · CÔNG CỤ SFX (KỊCH BẢN, LETTERER, BẢN DỊCH) (`SFXT`)
 
+> **Đã lưu trữ 2026-12-25.** Đã làm xong, giữ để tra cứu.
+
 > **Spec:** Module 2 (Nhánh B – Vector Layer), BR-05 (bóng 1-1 dòng kịch bản, gồm SFX), BR-11 (version element), BR-20 (`TEXT_OVERFLOW`), BR-02 & BR-10 (AI chỉ đề xuất), BR-34 (ấn bản ngôn ngữ). Hub chưa có `LETTERER_SPEC.md` (plan 12 nhắc tới file này nhưng nó không nằm trong `docs/`). Công thức warp lấy §3.2 của plan này làm chuẩn.
 > **Nối tiếp:** `12_SFX_MULTILINGUAL_PLAN.md` (SFX-01..10, quyết định Q1–Q9 ngày 2026-12-01). Plan này **không lặp lại** khảo sát công cụ mã nguồn mở và font ở plan 12. Nó bổ sung phần plan 12 chưa có: thư viện SFX dùng lại, biến dạng (warp/nghiêng), chế độ hiển thị gốc/dịch/song song, quy trình duyệt và hiển thị SFX khi xuất bản.
 > **Liên quan:** TASK-14 (SFX, task cha), TASK-10 (TRN, đã xong), TASK-11 (màn Letterer, đã xong), TASK-21.9 (bug bàn chữ).

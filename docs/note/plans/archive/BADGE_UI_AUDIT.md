@@ -1,5 +1,7 @@
 # Rà badge / pill
 
+> **Đã lưu trữ 2026-12-25.** Thay bởi `DESIGN_RULES.md` và luật số chữ §9.10.
+
 > Ngày: 2026-12-22 · Repo: `panelforge-fe` · Nhánh: `feature/feedback-ui` (cùng nhánh với [FEEDBACK_UI_AUDIT.md](FEEDBACK_UI_AUDIT.md))
 > Trạng thái: **chờ Kiên duyệt §1–§3** trước khi sửa code.
 > Nguồn: bài Kiên gửi về thay pill bằng kicker, chấm + chữ, metadata nối " · ", typography; `DESIGN_RULES.md` §4.11 (plan 23 BDG).

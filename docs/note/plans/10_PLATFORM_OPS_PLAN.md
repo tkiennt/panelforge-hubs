@@ -94,7 +94,7 @@ BR-22.
 
 #### OPS-02 · Giữ chỗ dung lượng cho mọi luồng ghi file — BE ✅ (28/11)
 - [x] [BE] `Features/Assets/Common/StorageQuota.TryReserveAsync` (bỏ qua khoá CAS đã có) dùng ở bìa Series, ảnh Series, bìa Studio, bìa Chương, ảnh tham chiếu Bible; lưu xung đột `xmin` → 409.
-- [x] [BE] Sinh ảnh AI (`AiImageDraft` / trước đây `RunThumbnail`; chuyển về Editor AI Studio theo Q45 / [Plan 19](19_EDITOR_AI_IMAGE_STUDIO_PLAN.md)): kiểm còn ≥ 2 MB trước khi gọi AI.
+- [x] [BE] Sinh ảnh AI (`AiImageDraft` / trước đây `RunThumbnail`; chuyển về Editor AI Studio theo Q45 / [Plan 19](archive/19_EDITOR_AI_IMAGE_STUDIO_PLAN.md)): kiểm còn ≥ 2 MB trước khi gọi AI.
 - [ ] [BE] Trả lại dung lượng ảnh bị thay thế: chuyển sang OPS-22 (tính lại từ asset còn tham chiếu). Export/DownloadAsset chờ C3.
 - [x] [QA] SeriesCoverTests, SeriesImageTests, BibleReferenceAccessTests, ThumbnailTests.
 - Commit: BE `d383e3d`.

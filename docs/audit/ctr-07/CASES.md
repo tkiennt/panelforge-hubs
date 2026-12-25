@@ -1,7 +1,7 @@
 # CTR-07 (TASK-42.7) · Ca nghiệm thu màn 4 cấp
 
 > Chuẩn bị ngày 2026-12-05. CTR-06 (kể cả #4) đã merge FE `trungkien` `04c60f21`; test E2E CTR-07 merge ở `f0351c32`.
-> Plan: `docs/note/plans/17_CONTRIBUTOR_SCREENS_PLAN.md` §3, §4, §5, §8. Viewport 1440×900.
+> Plan: `docs/note/plans/archive/17_CONTRIBUTOR_SCREENS_PLAN.md` §3, §4, §5, §8. Viewport 1440×900.
 
 Theo ghi chú TASK-42.7 ngày 06/12, lần chạy Chromium với cơ sở dữ liệu `panelforge_ctr07` đạt 26/26 ca. Các ca C2 đối chiếu số việc ở bốn cấp của Writer, Artist và Letterer, gồm cả badge và việc dịch. Ghi chú lưu vị trí báo cáo và 12 ảnh trên máy chạy nghiệm thu.
 

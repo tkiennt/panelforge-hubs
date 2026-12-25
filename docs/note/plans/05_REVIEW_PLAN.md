@@ -1,5 +1,11 @@
 # 05 · GATE 2 — KIỂM DUYỆT TRANG & CÔ LẬP LỖI CẤP PANEL (`REV`)
 
+> **Rà ngày 2026-12-25** (đọc mã `trungkien`: BE `8efd29c1`, FE `f88a1d10`; không chạy test). Khối này đúng hơn các ô trạng thái cũ bên dưới.
+> - **Đã xong:** REV-02, 03, 04, 07. Trả sửa theo trang và đánh dấu khung lỗi, thay cho "khung khác giữ Approved".
+> - **Bỏ:** REV-08 (đã chọn khung trực tiếp), REV-10 (duyệt theo trang là chủ ý).
+> - **Còn làm (PLR-3):** REV-06. `ChapterReviewView.tsx` vẫn mở qua `ReviewView` và lưu danh sách kiểm trong localStorage; gộp vào `ChapterReviewTab`.
+> - **Chờ Kiên:** REV-05 so ảnh kiểu trượt hoặc chồng lớp.
+
 > **Spec:** Module 3, §5.2 máy trạng thái 2 và 3, §6.1 mục 1 (chọn Panel đích, bỏ ngưỡng 15% theo Q35), BR-06/26 (4 mắt), BR-27.2, BR-39..41.
 > **Thay cho:** plan tổng P2-01..P2-05, P6-01; UI GĐ8 của `ANTI_SLOP_REFACTOR_PLAN.md`; `UI_REFACTOR_CHECKLIST` B4; Lucian #302, #176, #180; `panelforge-fe/docs/implement-plan/ongoing/editor-review-screens.md`.
 > **Repo:** `PanelForge_FA26SE251`, `panelforge-fe`.

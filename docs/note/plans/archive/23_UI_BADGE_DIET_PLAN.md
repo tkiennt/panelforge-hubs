@@ -1,5 +1,7 @@
 # 23 · BỚT BADGE THỪA TRÊN GIAO DIỆN (`BDG`)
 
+> **Đã lưu trữ 2026-12-25.** Thay bởi `DESIGN_RULES.md` và luật số chữ §9.10.
+
 > **Chuẩn:** `docs/spec/DESIGN_RULES.md` §1.5, §4.8, §9, §10 · skill `ux-microcopy` §5, §12 · `.agents/AGENTS.md` §7.2. Quy tắc badge đã chốt: DESIGN_RULES §4.11.
 > **Nối tiếp:** [22](22_UI_SLOP_AUDIT_PLAN.md) (`SLA`): plan 22 đo và chuyển lỗi, plan này là đợt sửa riêng cho badge.
 > **Song hành:**

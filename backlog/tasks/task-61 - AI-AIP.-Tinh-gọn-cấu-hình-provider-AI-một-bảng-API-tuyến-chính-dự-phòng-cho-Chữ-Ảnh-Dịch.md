@@ -3,10 +3,10 @@ id: TASK-61
 title: >-
   [AI] AIP. Tinh gọn cấu hình provider AI: một bảng API, tuyến chính + dự phòng
   cho Chữ, Ảnh, Dịch
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-08T05:41:42Z'
-updated_date: '2026-12-09T15:09:45Z'
+updated_date: '2026-12-25T07:26:39Z'
 labels:
   - be
   - fe
@@ -109,3 +109,9 @@ Còn: test chuyển dự phòng tuyến Chữ (AIP-09); chạy migration AddAiRo
 
 2026-12-09 Kiểm tra luồng cấu hình AI (lỗi 503 AI_NOT_CONFIGURED khi gợi ý dịch AI). Nguyên nhân: AddAiRoutes không điền ai_routes. Kiên chốt và đã làm: bỏ công tắc AI theo Studio; Producer chỉ chia dung lượng, token dùng chung kho của chủ (sửa D12); bỏ ép vừa bóng (sửa Q6, AC #8); cài đặt AI Producer gom vào mục AI và dịch ở Cài đặt Series, khoá lựa chọn AI khi tuyến Dịch chưa đặt/tắt; câu lỗi song ngữ dùng 'Admin'; tách sinh ảnh AI sang nhánh feature/ai-image (cách A). Migration SplitAiImageAndShareTokenPool: thêm studio_resource_pools.used_tokens, sao lưu mức AI ảnh vào series_ai_image_backup rồi đưa Series về Off, dồn token về kho, Studio trong kho thành trả trước quota 0, điền ai_routes từ cấu hình cũ (ON CONFLICT DO NOTHING). Thử trên DB cục bộ rồi rollback: 8 Series sao lưu, 10 về Off, Text và Translation được điền OpenAI, Ảnh trống. BE fbc03f23, 43c7b268 (merge abd5ffe3); FE 0343ce26, 6efb8605 (merge 31c569ca). feature/ai-image BE a464dfcc (RestoreSeriesAiImageLevels), FE fcb051ab: chưa merge, chờ Kiên. Chưa push. Còn: deploy cần credential mặc định Chữ/Dịch để migration điền tuyến, không có thì Admin đặt tay ở tab Tuyến; 4 chương InProduction của Series AI chưa có phân công, cần giao Artist.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Cấu hình AI còn một bảng API và tuyến chính cộng dự phòng, đã vào trungkien. 10/10 tiêu chí đạt từ 2026-12-09. Tuyến Dịch sau đó gộp vào tuyến Chữ ở TASK-81. Việc Admin đặt tuyến AI trên máy chủ đã deploy nằm ở TASK-67. Đóng khi rà plan 2026-12-25, không chạy lại test.
+<!-- SECTION:FINAL_SUMMARY:END -->

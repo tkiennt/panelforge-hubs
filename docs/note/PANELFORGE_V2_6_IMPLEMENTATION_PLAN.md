@@ -187,7 +187,7 @@
 | P5 | P5-04 | Web Worker hash + Presigned PUT | ART-07 | ❌ |
 | P6 | P6-01 | PostgreSQL `box` + GiST | REV-08 | ❌ tuỳ chọn |
 | — | — | Series Bible frontend | [02_BIBLE](plans/02_BIBLE_PLAN.md) → BIB-04..08 | ❌ BIB-04..08 còn mở |
-| — | — | Chống AI-slop, i18n, mobile | [08_UI_QUALITY](plans/08_UI_QUALITY_PLAN.md) → UIQ-01..08 | 🟡 |
+| — | — | Chống AI-slop, i18n, mobile | [08_UI_QUALITY](plans/archive/08_UI_QUALITY_PLAN.md) → UIQ-01..08 | 🟡 |
 
 **Làm ngay, độc lập:** SCR-01..03 (sửa lỗi + dọn code chết), BIB-03 (FE theo kịp backend Bible), UIQ-01 (gỡ số liệu giả).
 

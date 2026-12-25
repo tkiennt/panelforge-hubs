@@ -1,7 +1,7 @@
 # SLA · Báo cáo Kiểm tra Giao diện & Chống AI-Slop (2026-12-08)
 
 > **Phạm vi:** `panelforge-fe` (`trungkien`, `479923fa` + `ui:check` + `e2e/audit/ui-audit.spec.ts`)
-> **Chuẩn đối chiếu:** `docs/spec/DESIGN_RULES.md` (§1–§10, bảng ghi đè Q1–Q8), `docs/note/plans/22_UI_SLOP_AUDIT_PLAN.md`
+> **Chuẩn đối chiếu:** `docs/spec/DESIGN_RULES.md` (§1–§10, bảng ghi đè Q1–Q8), `docs/note/plans/archive/22_UI_SLOP_AUDIT_PLAN.md`
 > **Dữ liệu nguồn:**
 > - Máy quét mã: `npm run ui:check` (`403` vi phạm luật cứng trong `ui-baseline.json`, `0` vi phạm mới) + `npm run copy:check` (`4` vi phạm mới ở `notifications`)
 > - Đo màn thật Playwright: [audit-table.md](audit-table.md) (`47` màn ở `1440×900` và `390×844`) & [audit-results.json](audit-results.json)

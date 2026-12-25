@@ -1,7 +1,13 @@
 # 04 · BÀN VẼ & ĐẶT CHỮ: LAYOUT, PENCIL, INK, LETTERING (`ART`)
 
+> **Rà ngày 2026-12-25** (đọc mã `trungkien`: BE `8efd29c1`, FE `f88a1d10`; không chạy test). Khối này đúng hơn các ô trạng thái cũ bên dưới.
+> - **Đã xong:** ART-04, 14, 15. Dịch mở theo trang sau khi Phác thảo được duyệt, thay cho luật cũ "chỉ dịch sau ChapterApproved".
+> - **Bỏ:** ART-05 (chương tối đa 100 trang, đánh số lại đủ nhanh), ART-07 (BE đã tự băm lại), ART-08 (ảnh ghép dựng khi cần), ART-11 (`LetteringWorkspace` đã thay bằng `LettererDeskView`).
+> - **Còn làm (PLR-1):** ART-17 tải song song cùng một ảnh trả 409 thay vì dùng lại asset; ART-13 chưa ai kiểm tách khung OpenCV trong Docker.
+> - **Tuỳ chọn, chưa xếp lịch:** ART-03 thanh phủ lời thoại, ART-09 lớp phủ Phác thảo/Lên mực, ART-10 hít khung, ART-12 tách `ArtistDeskView.tsx` (4.704 dòng).
+
 > **Spec:** Module 2, §1.3 (thuật toán thứ tự đọc), §6.1 mục 3 (composite nền), §6.1 mục 6 (ngôn ngữ bóng thoại), §6.2 (Ghost Pencil, Snapping, Web Worker + Presigned PUT), BR-04/13, BR-05, BR-19, BR-20, BR-27, BR-31, BR-34, Q45.
-> **Cập nhật Q45 (2026-12-06):** Tính năng sinh ảnh AI (`AiImageDraft`, `RunThumbnail`, `ImagePrompt`, `PanelAiTools`) được gỡ khỏi luồng **Artist** và chuyển sang **Editor** tại [19_EDITOR_AI_IMAGE_STUDIO_PLAN.md](19_EDITOR_AI_IMAGE_STUDIO_PLAN.md). Artist chỉ giữ vẽ tay, tách khung (OpenCV/XY-cut) và tự kiểm Vision.
+> **Cập nhật Q45 (2026-12-06):** Tính năng sinh ảnh AI (`AiImageDraft`, `RunThumbnail`, `ImagePrompt`, `PanelAiTools`) được gỡ khỏi luồng **Artist** và chuyển sang **Editor** tại [19_EDITOR_AI_IMAGE_STUDIO_PLAN.md](archive/19_EDITOR_AI_IMAGE_STUDIO_PLAN.md). Artist chỉ giữ vẽ tay, tách khung (OpenCV/XY-cut) và tự kiểm Vision.
 > **Thay cho:** plan tổng P1-04..P1-07, P2-06, P4-02, P5-02..P5-04; UI GĐ6 + nợ ArtistDesk của `ANTI_SLOP_REFACTOR_PLAN.md`; `UI_REFACTOR_CHECKLIST` B2/B3. Các plan UI Artist/Visual Panel Uploader cũ đã xong.
 > **Repo:** `PanelForge_FA26SE251`, `panelforge-fe`.
 
@@ -81,7 +87,7 @@
 #### ART-10 · Magnetic Snapping & Safe Margin — FE · ❌ · cũ P5-03
 - [ ] Konva: hút cạnh Panel vào margin 3% và cạnh Panel lân cận khi < 8px; hiện guide line.
 
-### Tách file & dọn UI (theo checklist [UIQ §5](08_UI_QUALITY_PLAN.md))
+### Tách file & dọn UI (theo checklist [UIQ §5](archive/08_UI_QUALITY_PLAN.md))
 
 #### ART-11 · Tách `LetteringWorkspace.tsx` (~4.760 dòng) — FE · ❌ · cũ UI GĐ6
 - [ ] Tái dùng `useLetteringBalloons`; nếu dùng chung hai role thì chuyển vào `shared/features/lettering/` (không import chéo role).

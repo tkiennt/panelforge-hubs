@@ -3,10 +3,10 @@ id: TASK-80.2
 title: >-
   ULP2-P. [FE] Producer: gắn phân trang, giảm thẻ 3 màn, sửa route series
   settings
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-10T18:53:52Z'
-updated_date: '2026-12-11T08:42:28Z'
+updated_date: '2026-12-25T07:27:59Z'
 labels:
   - ui-loop
   - producer
@@ -58,3 +58,9 @@ Việc nhỏ còn lại cho phiên sau (Kiên chuyển ưu tiên sang chuẩn b�
 
 2026-12-11 (gom nhánh): phần Reader đọc từng chương + mục lục phân trang (eb131b61, nhánh ui-workbench-fe) đã vào trungkien FE ở `3f506d54` (chưa push). Test SeriesReaderView xanh.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Màn Producer có phân trang và giảm thẻ, merge FE 9ab51997 (2026-12-11), 108/108 test lúc merge. Đóng khi rà plan 2026-12-25.
+<!-- SECTION:FINAL_SUMMARY:END -->

@@ -1,6 +1,8 @@
 # 19 · KẾ HOẠCH LUỒNG SERIES SẢN XUẤT BẰNG AI SINH ẢNH — EDITOR AI STUDIO, BIBLE AI & GỠ AI KHỎI ARTIST (`AIIMG`)
 
-> **Nguồn đặc tả:** [`PANELFORGE_MASTER_SPECIFICATION_V2_6.md`](../../V2.6/PANELFORGE_MASTER_SPECIFICATION_V2_6.md) (**Q45**, BR-02, BR-06, BR-10, BR-15, §5.1, §5.3), [`DESIGN_RULES.md`](../../spec/DESIGN_RULES.md) (§1.5, §3.4, §4.9, §8, §9), [`17_CONTRIBUTOR_SCREENS_PLAN.md`](17_CONTRIBUTOR_SCREENS_PLAN.md) (§3.7), [`SIDEBAR_CONVENTION.md`](../SIDEBAR_CONVENTION.md).
+> **Đã lưu trữ 2026-12-25.** Đã làm xong, giữ để tra cứu.
+
+> **Nguồn đặc tả:** [`PANELFORGE_MASTER_SPECIFICATION_V2_6.md`](../../../V2.6/PANELFORGE_MASTER_SPECIFICATION_V2_6.md) (**Q45**, BR-02, BR-06, BR-10, BR-15, §5.1, §5.3), [`DESIGN_RULES.md`](../../../spec/DESIGN_RULES.md) (§1.5, §3.4, §4.9, §8, §9), [`17_CONTRIBUTOR_SCREENS_PLAN.md`](17_CONTRIBUTOR_SCREENS_PLAN.md) (§3.7), [`SIDEBAR_CONVENTION.md`](../../SIDEBAR_CONVENTION.md).
 > **Repo:** `PanelForge_FA26SE251`, `panelforge-fe` (Mobile không can thiệp studio authoring).
 > **Trạng thái:** 🚧 Gần xong. AIIMG-01, 02, 04, 06 xong; 05, 07 xong phần chính (2026-12-06). AIIMG-09, 03 và 10 xong ngày 2026-12-07 (TASK-55.1–55.6, §6.8). Còn AIIMG-08: nghiệm thu đầu-cuối trên Postgres (TASK-55.7). Lập và chốt ngày 2026-12-06.
 

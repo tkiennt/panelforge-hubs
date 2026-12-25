@@ -1,5 +1,7 @@
 # 21 · REFACTOR GIAO DIỆN THEO SKILL: CHỮ, CẤU TRÚC, NGƯỜI DÙNG (`UXC`)
 
+> **Đã lưu trữ 2026-12-25.** Phần đã làm giữ nguyên; lô chữ còn lại chuyển sang plan 36.
+
 > **Chuẩn:** `.agents/skills/ux-microcopy/SKILL.md` (bản mở rộng 2026-12-08, hub `ab4b358`) · `docs/spec/DESIGN_RULES.md` §9 · `.agents/AGENTS.md` §7 · thuật ngữ `docs/standards/PanelForge_Ubiquitous_Language_and_State_Glossary.md` và [08_UI_QUALITY_PLAN.md](08_UI_QUALITY_PLAN.md) §6.
 > **Song hành:** [20_VISUAL_HIERARCHY_CONTRAST_PLAN.md](20_VISUAL_HIERARCHY_CONTRAST_PLAN.md) (`VHC`, TASK-57).
 > - VHC sửa **màu, tầng nền, primitive**.

@@ -1,5 +1,7 @@
 # Rà các quyết định bản sắc giao diện
 
+> **Đã lưu trữ 2026-12-25.** Các câu hỏi bản sắc đã được quyết định trực tiếp trên code; §4 không cần trả lời nữa.
+
 > Ngày: 2026-12-23 · Chỉ đọc, chưa sửa code hay tài liệu nào · Người làm: phiên phân tích bản sắc (Claude)
 > Code đối chiếu: `panelforge-fe` nhánh `trungkien` @ `1d76b86e`, **tính cả thay đổi chưa commit** của Kiên trong thư mục làm việc (bỏ bóng, đổi sang Inter). `panelforge-mobile` nhánh `trungkien`, cũng có thay đổi font chưa commit.
 > Tài liệu đối chiếu: `DESIGN_RULES.md` (có sửa chưa commit hôm nay: bỏ bóng, Inter), `.agents/AGENTS.md` (sửa chưa commit dòng font), `CODEBASE_MAP.md`, `AI_READING_AND_EDITING_GUIDE.md`, `SYSTEM_DEFINITIONS_AND_COMPONENT_IMMUTABILITY.md`, `panelforge-fe/CLAUDE.md`, `panelforge-fe/PRODUCT.md`, `FEEDBACK_UI_AUDIT.md`, `BADGE_UI_AUDIT.md`, Master Spec V2.6.

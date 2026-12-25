@@ -1,7 +1,7 @@
 # 36 · CHỮ TRÊN GIAO DIỆN: ĐÚNG VIỆC, RÕ HÀNH ĐỘNG, MỘT GIỌNG (`MIC`)
 
 > **Chuẩn:** `docs/spec/DESIGN_RULES.md` §9 (kể cả §9.10) · skill `ux-microcopy` · `panelforge-fe/scripts/check-copy.mjs`, `copy-labels.json`.
-> **Nối tiếp:** [21](21_UI_COPY_SKILL_REFACTOR_PLAN.md) (`UXC`), [25](25_UI_COPY_ANTISLOP_FLOW_PLAN.md) (`UCA`) và hai đợt cắt chữ thừa (`d5f6c3b8`, `0e9fdb78`). Không làm lại phần đã xong ở đó.
+> **Nối tiếp:** [21](archive/21_UI_COPY_SKILL_REFACTOR_PLAN.md) (`UXC`), [25](archive/25_UI_COPY_ANTISLOP_FLOW_PLAN.md) (`UCA`) và hai đợt cắt chữ thừa (`d5f6c3b8`, `0e9fdb78`). Không làm lại phần đã xong ở đó.
 > **Lập ngày:** 2026-12-24 · **Đo trên:** `panelforge-fe` `trungkien` `0e9fdb78`, 17.752 khoá mỗi ngôn ngữ. **Sau MIC-01** (HEAD `07997172`): 11.721 khoá.
 > **Trạng thái:** MIC-01 (`7ddace5b`) và MIC-02 (`5933235a`) đã xong. MIC-10 đợt một nằm trong `5933235a`, đợt hai ở `a92de117`. MIC-05 xong phần tên vai (`de3004d8`) và Series (`ad20fcdb`). Tất cả đã push lên `trungkien`. Các đợt còn lại chờ Kiên duyệt; chưa tạo task Backlog.
 
@@ -17,7 +17,7 @@ Hai đợt trước đã xử lý chữ đệm, chữ sáo và số chữ mỗi 
 4. **Tên vai và thuật ngữ lệch giữa các màn.** Letterer có 7 cách ghi tiếng Việt.
 5. **6.141 khoá không nơi nào gọi.** Đã xoá ở MIC-01. Cảnh báo "/" của `copy:check` (sau khi trừ allowlist) giảm từ 155 xuống 76 ở bản vi.
 
-Đề xuất 9 đợt nhỏ (§5). MIC-01 và MIC-02 đã xong; tiếp theo nên làm MIC-03.
+Đề xuất 9 đợt nhỏ (§5). MIC-01, 02, 03 đã xong; tiếp theo là MIC-04, 06, 07, 08.
 
 ## 2. Hai bài tham khảo
 
@@ -364,7 +364,7 @@ Mỗi đợt độc lập, một commit cho mỗi namespace hoặc màn. Kiểm 
 |---|---|---|---|---|
 | **MIC-01** ✅ | Xoá khoá không dùng ở 20 namespace: 6.141 khoá mỗi ngôn ngữ. Giữ khoá nghi gọi động, nhãn chuẩn trong `copy-labels.json` và khoá mà nhánh `feature/ai-image` còn dùng | `src/locales/{vi,en}/*.json`, `scripts/dead-keys.mjs` (mới) | Giá trị khoá còn lại không đổi; typecheck và `i18n:check` đạt; 69 file test (695 test) đạt; 23 địa chỉ trang × vi, en không lộ khoá | Claude |
 | **MIC-02** ✅ | Màn duyệt của Editor: đưa trạng thái và công đoạn qua `common.status.*`, `workStageLabel` (§4.1) | `ChapterReviewView.tsx`, `ArtistDeskView.tsx`, `ChapterProvenanceModal.tsx`, `InviteResultModal.tsx`, `review.json`, `workspace.json` | Mở `/chapters/:id/review` bằng Editor, cả vi và en | Claude |
-| **MIC-03** | Hộp xác nhận (§4.3): đọc handler backend cho từng hậu quả rồi mới sửa câu | `workspace.json`, `bible.json`, `production.json`, `admin.json`, `artist.json`, `StudioMembersView.tsx`, `AiProvidersPanel.tsx`, `StoryFacts.tsx`, `StoryActivity.tsx` | Mở từng hộp, không bấm xác nhận | Claude |
+| **MIC-03** ✅ `f88a1d10` | Hộp xác nhận (§4.3): đọc handler backend cho từng hậu quả rồi mới sửa câu | `workspace.json`, `bible.json`, `production.json`, `admin.json`, `artist.json`, `StudioMembersView.tsx`, `AiProvidersPanel.tsx`, `StoryFacts.tsx`, `StoryActivity.tsx` | Mở từng hộp, không bấm xác nhận | Claude |
 | **MIC-04** | Một việc một nhãn (§4.2) | `workspace.json`, `publisher.json`, `MyTodoList.tsx`, `useLettererTodos.ts` | Tổng quan của Writer, Letterer, Publisher | Claude phần chọn khoá theo loại việc. agy phần đổi chuỗi |
 | **MIC-05** | **Đang làm:** tên vai và Series xong. Còn các dòng chưa có ✅ ở §4.4 (Workspace/Studio, Tiền sản xuất/Tiền kỳ, đóng băng/khoá, xuất bản/phát hành, bản thảo/bản nháp, panel/khung) và ba chỗ luật tự mâu thuẫn | `members`, `profile`, `workspace`, `production`, `bible`, `common`; hub: skill §5, plan 08 §6 | `--variants` (luật mới) trước và sau | agy theo bảng thay thế, một namespace mỗi lượt. Claude duyệt diff |
 | **MIC-06** | Lỗi có bước tiếp theo (§4.5). Bắt đầu ở mã lỗi chung, rồi các dịch vụ `chapter`, `assignment`, `bible` | `errors.json`, `common.json` | Test của `api-error.ts`; giả lập 403, 409, mất mạng trên một màn | Claude mã chung. agy đổi "Không thể…" theo mẫu |
@@ -373,7 +373,7 @@ Mỗi đợt độc lập, một commit cho mỗi namespace hoặc màn. Kiểm 
 | **MIC-09** | Luật mới cho `check-copy.mjs` (§6) và phép thử 5 giây: đưa 5 màn cho 3 người, hỏi "bấm nút này thì chuyện gì xảy ra?" | `scripts/check-copy.mjs`, `copy-labels.json`, skill `ux-microcopy` | Mỗi luật có một chuỗi mẫu phải bị bắt | Codex viết luật. Claude duyệt. Kiên chọn người thử |
 | **MIC-10** | **Phần bố cục xong, commit `5933235a` và `a92de117`** (số đo ở Changelog). Còn: `/my-work` của Artist 102 và Email của Admin 104, câu dài và nhãn dài ở §4.9. Giảm chữ (§4.9): hàng lặp ở Tổng quan series, Sản xuất chương, Bảng việc, Việc của tôi; rồi câu dài và nhãn dài | Màn `series-overview`, `chapter-production`, `task-board`, `my-todos`; locale liên quan | `copy:budget` của Producer, Artist, Letterer, Admin, Publisher không còn màn vượt 100; test của màn bị sửa | Claude phần bố cục. agy đổi chuỗi theo bảng |
 
-**Thứ tự:** MIC-01 và MIC-02 đã xong. MIC-03 và 04 chạy tiếp. MIC-05 đã đủ quyết định, còn phần thuật ngữ. MIC-09 làm cuối, riêng luật `rawEnum` nên vào cùng MIC-02.
+**Thứ tự:** MIC-01, 02, 03 đã xong. MIC-04, 06, 07, 08 chạy tiếp. MIC-05 đã đủ quyết định, còn phần thuật ngữ. MIC-09 làm cuối, riêng luật `rawEnum` nên vào cùng MIC-02.
 
 **Rủi ro**
 - Test tìm theo chữ sẽ vỡ khi đổi nhãn: sửa trong cùng commit.

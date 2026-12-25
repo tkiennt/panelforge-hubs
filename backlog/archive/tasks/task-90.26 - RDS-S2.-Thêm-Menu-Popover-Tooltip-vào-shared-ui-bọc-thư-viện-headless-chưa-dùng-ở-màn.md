@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-14T07:22:24Z'
-updated_date: '2026-12-14T07:34:46Z'
+updated_date: '2026-12-25T07:28:25Z'
 labels:
   - v3
   - RDS
@@ -39,3 +39,9 @@ Cần Kiên chốt trước khi làm: RDS-Q6 đã chọn bọc thư viện headl
 - [ ] #5 Không màn nào đổi import trong task này
 - [ ] #6 Test hành vi Vitest cho cả ba
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-25 (rà plan): trùng với TASK-90.36. Menu, SelectMenu, Combobox, Popover, Tooltip trên Base UI đã có trong shared/ui (FE 508b8b55, 7a09fe3f, merge d1db235e). Lưu trữ vì trùng.
+<!-- SECTION:NOTES:END -->

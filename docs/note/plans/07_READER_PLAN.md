@@ -1,5 +1,10 @@
 # 07 · ĐỘC GIẢ: THỐNG KÊ ĐỌC, DOANH THU & KIẾM TIỀN CHƯƠNG (`RDR`)
 
+> **Rà ngày 2026-12-25** (đọc mã `trungkien`: BE `8efd29c1`, FE `f88a1d10`; không chạy test). Khối này đúng hơn các ô trạng thái cũ bên dưới.
+> - **Đã xong:** RDR-01..04, 06, 07, 09, 10, 13.
+> - **Bỏ khỏi V3:** RDR-05, RDR-14.
+> - **Tạm giữ theo SCP-1** (đóng băng Reader và tiền): RDR-11 đồng bộ ngôn ngữ đọc theo tài khoản trên web, RDR-12 Admin từ chối lệnh nạp (`RejectPaymentCommand` chưa có API), RDR-15 nút xem bản gốc, dọn cột VIP của RDR-08. Chỉ mở khi Kiên đồng ý.
+
 > **Spec:** Module 5 mục 3–5, §6.1 mục 4–6 (schema `chapter_readership_metrics`, `chapter_revenue_reports`, `chapter_editions`, `edition_entitlements`, Ví VNĐ, beacon read-heartbeat, ngôn ngữ đọc), BR-32, BR-33, BR-34 (phần độc giả).
 > **Thay cho:** plan tổng P3-01..P3-06, P4-05; UI GĐ11.5 (giá/xu trên mobile phải lấy từ API); `UI_REFACTOR_CHECKLIST` C2 (catalog).
 > **Repo:** `PanelForge_FA26SE251`, `panelforge-fe`, `panelforge-mobile`.

@@ -1,5 +1,7 @@
 # 20 · TẦNG NỀN, PHÂN CẤP VÀ TƯƠNG PHẢN DÙNG CHUNG FRONTEND (`VHC`)
 
+> **Đã lưu trữ 2026-12-25.** Thay bởi quyết định nền trắng, không khung thẻ (2026-12-24) và plan 33.
+
 > **Chuẩn:** `docs/spec/DESIGN_RULES.md` §1.2–1.5, §2.2, §3, §4.8, §6 · `.agents/AGENTS.md` §7–8 · `docs/standards/SYSTEM_DEFINITIONS_AND_COMPONENT_IMMUTABILITY.md`.
 > **Nối tiếp:** [13_SHARED_UI_CONSOLIDATION_PLAN.md](13_SHARED_UI_CONSOLIDATION_PLAN.md) (SUI, đã đóng 2026-12-07: gom primitive, dark mode qua token) và UIQ-09 trong [08_UI_QUALITY_PLAN.md](08_UI_QUALITY_PLAN.md) (dải header `head-wash`, 09d còn mở). Plan này không gom thêm primitive; nó sửa **giá trị token và cách primitive thể hiện tầng/ưu tiên** để mọi màn đổi theo.
 > **Lập ngày:** 2026-12-08 · **Đo trên:** `panelforge-fe` nhánh `trungkien` (app local chạy được, có dữ liệu mẫu), không tính `*.test.tsx`. Chỉ đọc code và chụp màn hình, **chưa sửa FE**.
@@ -23,13 +25,13 @@ Nguyên tắc chung cho mọi đợt:
 
 | # | Màn | Vai | Ảnh | Primitive đang dùng | Lỗi thấy được |
 |---|---|---|---|---|---|
-| 1 | Tổng quan series | Writer | [01](../screenshots/vhc/before/01-writer-series-overview-light.png) | `PageHeader` + 7 `Panel` (`ContributorSeriesOverview.tsx`), bảng `<table>` tự dựng | Bốn khối trắng ngang hàng; cùng một việc (Ch.1 viết kịch bản) xuất hiện 3 lần (bảng chương, Việc của tôi, Kịch bản cần viết); "Tới lượt bạn" chỉ in đậm; hành động chính là link gạch chân; khối "Việc của người khác" (chỉ xem) to bằng khối việc chính |
-| 2 | Tổng quan series | Artist | [03](../screenshots/vhc/before/03-artist-series-overview-light.png) · [04 tối](../screenshots/vhc/before/04-artist-series-overview-dark.jpg) | như trên | 10 hàng chương cùng trọng lượng, 6 hàng "Tới lượt bạn" không khác hàng chờ người khác; ở tối nền trang và thẻ gần như một màu |
-| 3 | Tổng quan studio | Artist | [02](../screenshots/vhc/before/02-artist-studio-overview-light.jpg) | `PageHeader` + 3 `Panel` (`ContributorStudioOverview.tsx`), có `emphasis='attention'` | Màn **đúng hướng nhất**: thẻ "Việc cần làm" có viền trái cam. Vẫn thiếu tầng nền; 4 ô số liệu trắng trên trắng |
-| 4 | Việc của tôi | mọi vai | [05](../screenshots/vhc/before/05-my-work-hub-light.jpg) | `PageHeader` + `Card` + panel `my-todos/*` | Danh sách là các thẻ trắng xếp chồng trên nền gần trắng; cột phải (hạn, thông báo) cùng độ nổi với việc chính |
-| 5 | Bảng việc | mọi vai | [06](../screenshots/vhc/before/06-series-work-board-light.jpg) | `PageHeader` + markup tự dựng (`TaskBoard*.tsx`) | Bộ lọc, chip trạng thái và cột kanban cùng một mặt trắng; khó thấy ranh giới thanh lọc / bảng |
-| 6 | Sản xuất chương | Artist | [07](../screenshots/vhc/before/07-artist-chapter-production-light.jpg) | `PageHeader` ×2, thẻ tự dựng | Thẻ trắng lồng thẻ trắng (vi phạm §3.1); việc "Chưa làm" và "Xong" cùng nền |
-| 7 | Series Bible | mọi vai | [08](../screenshots/vhc/before/08-series-bible-light.jpg) | `PageHeader` + 22 chỗ nền trắng tự dựng (`SeriesBibleView.tsx`, 2813 dòng) | Ô số liệu và thẻ mục Bible cùng tầng; ô đang chọn chỉ khác viền |
+| 1 | Tổng quan series | Writer | [01](../../screenshots/vhc/before/01-writer-series-overview-light.png) | `PageHeader` + 7 `Panel` (`ContributorSeriesOverview.tsx`), bảng `<table>` tự dựng | Bốn khối trắng ngang hàng; cùng một việc (Ch.1 viết kịch bản) xuất hiện 3 lần (bảng chương, Việc của tôi, Kịch bản cần viết); "Tới lượt bạn" chỉ in đậm; hành động chính là link gạch chân; khối "Việc của người khác" (chỉ xem) to bằng khối việc chính |
+| 2 | Tổng quan series | Artist | [03](../../screenshots/vhc/before/03-artist-series-overview-light.png) · [04 tối](../../screenshots/vhc/before/04-artist-series-overview-dark.jpg) | như trên | 10 hàng chương cùng trọng lượng, 6 hàng "Tới lượt bạn" không khác hàng chờ người khác; ở tối nền trang và thẻ gần như một màu |
+| 3 | Tổng quan studio | Artist | [02](../../screenshots/vhc/before/02-artist-studio-overview-light.jpg) | `PageHeader` + 3 `Panel` (`ContributorStudioOverview.tsx`), có `emphasis='attention'` | Màn **đúng hướng nhất**: thẻ "Việc cần làm" có viền trái cam. Vẫn thiếu tầng nền; 4 ô số liệu trắng trên trắng |
+| 4 | Việc của tôi | mọi vai | [05](../../screenshots/vhc/before/05-my-work-hub-light.jpg) | `PageHeader` + `Card` + panel `my-todos/*` | Danh sách là các thẻ trắng xếp chồng trên nền gần trắng; cột phải (hạn, thông báo) cùng độ nổi với việc chính |
+| 5 | Bảng việc | mọi vai | [06](../../screenshots/vhc/before/06-series-work-board-light.jpg) | `PageHeader` + markup tự dựng (`TaskBoard*.tsx`) | Bộ lọc, chip trạng thái và cột kanban cùng một mặt trắng; khó thấy ranh giới thanh lọc / bảng |
+| 6 | Sản xuất chương | Artist | [07](../../screenshots/vhc/before/07-artist-chapter-production-light.jpg) | `PageHeader` ×2, thẻ tự dựng | Thẻ trắng lồng thẻ trắng (vi phạm §3.1); việc "Chưa làm" và "Xong" cùng nền |
+| 7 | Series Bible | mọi vai | [08](../../screenshots/vhc/before/08-series-bible-light.jpg) | `PageHeader` + 22 chỗ nền trắng tự dựng (`SeriesBibleView.tsx`, 2813 dòng) | Ô số liệu và thẻ mục Bible cùng tầng; ô đang chọn chỉ khác viền |
 | 8 | Duyệt (Editor) | Editor | — (tài khoản mẫu không có vai Editor; đọc code) | `ChapterReviewView.tsx` 1 `PageHeader`, 19 nền trắng + 15 khung `rounded border` tự dựng; `ReviewView.tsx` 10/10; `ScriptReviewView.tsx` 7/5; không dùng `Card`/`Panel` | Cùng kiểu lỗi; phải chụp khi làm VHC-07 |
 | 9 | Tổng quan studio/series | Producer, Editor | — (đọc code) | `ProducerStudioOverview` (2 Card, 4 KpiCard, NeedsYouPanel, 2 Panel), `SeriesOverviewView` (9 Panel, 6 KpiCard), `EditorStudioOverview` (3 Panel, 4 KpiCard) | Dùng `Panel` nên cùng lỗi header phẳng |
 
@@ -142,8 +144,8 @@ PageHeader
 
 ### 2.8. Mock trước/sau
 
-- HTML tĩnh: [`screenshots/vhc/mock-writer-series-overview.html`](../screenshots/vhc/mock-writer-series-overview.html) (mở trực tiếp, có nút Sáng/Tối; dùng token đề xuất ở §2.1–2.5).
-- Ảnh: [sáng](../screenshots/vhc/mock-writer-series-overview-light.jpg) · [tối](../screenshots/vhc/mock-writer-series-overview-dark.jpg).
+- HTML tĩnh: [`screenshots/vhc/mock-writer-series-overview.html`](../../screenshots/vhc/mock-writer-series-overview.html) (mở trực tiếp, có nút Sáng/Tối; dùng token đề xuất ở §2.1–2.5).
+- Ảnh: [sáng](../../screenshots/vhc/mock-writer-series-overview-light.jpg) · [tối](../../screenshots/vhc/mock-writer-series-overview-dark.jpg).
 
 Thay đổi trong mock so với màn hiện tại:
 1. Nền trang `canvas`, thẻ trắng có viền `line-card` và bóng hai lớp.

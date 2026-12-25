@@ -5,7 +5,7 @@
 > **Plan con:** [31](31_V3_UNHAPPY_CASE_PLAN.md) (`UHC`, tình huống hỏng) · [32](32_V3_STORYLINE_PLAN.md) (`STY`, cốt truyện) · [33](33_V3_UI_REDESIGN_PLAN.md) (`RDS`, thiết kế lại UI) · [34](34_V3_MIGRATION_PLAN.md) (`MIG`, thứ tự chuyển sang V3 theo luồng, P0–P3; đề xuất cho Q64).
 > **Lập ngày:** 2026-12-14.
 > **Đo trên:** BE `PanelForge_FA26SE251` `trungkien` `e733808c` (= tag `v2.0.0` trên `main` `3887362f`) · FE `panelforge-fe` `trungkien` `b2a0fc5b` (= tag `v2.0.0` trên `main` `6b0a252b`).
-> **Trạng thái:** Kế hoạch. Chưa chốt thứ tự làm và mốc thời gian (Kiên chọn "chỉ lập kế hoạch", duyệt sau). Chưa có code.
+> **Trạng thái:** Cập nhật 2026-12-25: P0, P1-COL, P1 và khu riêng của Writer đã có trong `trungkien`. Còn phần tạm giữ của plan 31 (S1–S10, P1–P8, C4), STY-07/08 chờ Q62, và giai đoạn B của plan 33.
 
 ---
 

@@ -1,10 +1,10 @@
 # 32 · V3 — QUẢN LÝ CỐT TRUYỆN (`STY`)
 
 > **Nguồn:** Master Spec V2.6 BR-01 (Canon bất biến), BR-02/BR-10 (AI chỉ đề xuất), BR-07/BR-37 (Writer sở hữu kịch bản), BR-11, BR-12 (Gate 3 chặn finding Blocking), BR-15, BR-18; Q16–Q24, Q32, Q33, Q40, Q53, Q56(6). Plan tổng [30](30_V3_MASTER_PLAN.md) V3-D3, V3-D4, Q61, Q62. Writer viết trước và Kho kịch bản: [Master Spec V3](../../V3/PANELFORGE_MASTER_SPECIFICATION_V3.md) §5, §6 (§8 ở đây).
-> **Liên quan:** [01](01_SCRIPT_PLAN.md) (kịch bản), [02](02_BIBLE_PLAN.md) (Bible), [28](28_AI_UNIFY_PLAN.md) (AI), [15](15_CHARACTER_ERA_PLAN.md) (thời kỳ nhân vật), [18](18_BIBLE_WORK_CELLS_PLAN.md).
+> **Liên quan:** [01](01_SCRIPT_PLAN.md) (kịch bản), [02](02_BIBLE_PLAN.md) (Bible), [28](archive/28_AI_UNIFY_PLAN.md) (AI), [15](archive/15_CHARACTER_ERA_PLAN.md) (thời kỳ nhân vật), [18](archive/18_BIBLE_WORK_CELLS_PLAN.md).
 > **Lập ngày:** 2026-12-14.
 > **Đo trên:** BE `trungkien` `e733808c` · FE `trungkien` `b2a0fc5b`.
-> **Trạng thái:** Kế hoạch, chưa code. Q61 đã chốt, Q62 còn chờ. Backlog: TASK-89 và 89.1–89.8; STY-11..17 nằm trong task con của TASK-93 (plan 34 §11).
+> **Trạng thái (2026-12-25):** STY-00..06 và STY-10..17 đã có trong `trungkien`. STY-07, STY-08 hoãn tới khi chốt Q62. Còn sai: khôi phục lịch sử cốt truyện trả về bản trước bản được chọn (PLR-1). Backlog: TASK-89 và 89.1–89.8; STY-11..17 nằm trong task con của TASK-93 (plan 34 §11).
 
 ---
 

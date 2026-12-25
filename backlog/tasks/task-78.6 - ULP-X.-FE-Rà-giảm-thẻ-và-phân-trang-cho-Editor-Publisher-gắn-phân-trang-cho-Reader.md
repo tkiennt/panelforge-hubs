@@ -3,10 +3,10 @@ id: TASK-78.6
 title: >-
   ULP-X. [FE] Rà giảm thẻ và phân trang cho Editor/Publisher, gắn phân trang cho
   Reader
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-10T18:21:43Z'
-updated_date: '2026-12-11T08:42:27Z'
+updated_date: '2026-12-25T07:27:31Z'
 labels:
   - ui-loop
   - reader
@@ -57,3 +57,9 @@ Ngoài làn, giao cho Main:
 
 2026-12-11 (gom nhánh): `feature/ui-workbench-fe` (f1662b3a thu gọn inspector Artist + phân trang lịch sử trang/chương/kịch bản; eb131b61 Reader đọc từng chương, mục lục phân trang 20) đã merge trungkien vào nhánh (859e4c49). typecheck, i18n:check xanh; 95/96 test liên quan xanh, 1 lỗi ArtistCanvaSidebar 'Script tab' cũng hỏng trên trungkien (có sẵn, không do nhánh). Đã vào trungkien FE ở `3f506d54` (chưa push). Nhánh và worktree đã xoá.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Phân trang và giảm thẻ cho Editor, Publisher, Reader đã merge FE 3f506d54 và fafa555d (2026-12-11). Đóng khi rà plan 2026-12-25, không chạy lại test.
+<!-- SECTION:FINAL_SUMMARY:END -->

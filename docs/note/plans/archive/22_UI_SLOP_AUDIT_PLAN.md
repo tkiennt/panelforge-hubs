@@ -1,5 +1,7 @@
 # 22 · KIỂM TRA GIAO DIỆN THEO SKILL CHỐNG AI-SLOP (`SLA`)
 
+> **Đã lưu trữ 2026-12-25.** Đã làm xong, giữ để tra cứu.
+
 > **Chuẩn:** `docs/spec/DESIGN_RULES.md` · `.agents/AGENTS.md` §7.2 · skill trong `.agents/skills/`: `antislop`, `antislop-ui`, `antislop-human`, `antislop-layoutmobile`, `antislop-code`, `antislop-copywriting`, `checklist-design`, `impeccable`, `ux-microcopy`.
 > **Nối tiếp:** [08_UI_QUALITY_PLAN.md](08_UI_QUALITY_PLAN.md) (`UIQ`). Plan này làm phần **đo và kiểm tra** mà UIQ-07 (chốt chặn, `slop_scan.ps1`) và UIQ-08 (kiểm định cuối) còn bỏ ngỏ.
 > **Song hành:** [20](20_VISUAL_HIERARCHY_CONTRAST_PLAN.md) (`VHC`, tầng nền và tương phản) và [21](21_UI_COPY_SKILL_REFACTOR_PLAN.md) (`UXC`, chữ). Lỗi badge chuyển sang [23](23_UI_BADGE_DIET_PLAN.md) (`BDG`).
@@ -7,7 +9,7 @@
 > - Ngoại lệ duy nhất: tài liệu và script kiểm tra.
 >
 > **Lập ngày:** 2026-12-08 · **Đo trên:** `panelforge-fe` `trungkien` `da0c3dc2`, không tính `*.test.*`.
-> **Trạng thái:** SLA-01..05 hoàn thành (2026-12-08). Xem báo cáo [docs/audit/ui-slop-2026-12/REPORT.md](../../audit/ui-slop-2026-12/REPORT.md).
+> **Trạng thái:** SLA-01..05 hoàn thành (2026-12-08). Xem báo cáo [docs/audit/ui-slop-2026-12/REPORT.md](../../../audit/ui-slop-2026-12/REPORT.md).
 
 ---
 

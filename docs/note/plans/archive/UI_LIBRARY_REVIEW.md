@@ -1,7 +1,9 @@
 # Chọn thư viện UI cho PanelForge FE
 
+> **Đã lưu trữ 2026-12-25.** Đã làm xong, giữ để tra cứu.
+
 > **Yêu cầu:** Kiên, 2026-12-23: tìm thư viện UI hợp với giao diện hiện có, làm song song với việc gỡ Lucian (plan [35](35_LUCIAN_REMOVAL_PLAN.md)).
-> **Liên quan:** plan [33](33_V3_UI_REDESIGN_PLAN.md) RDS-Q6 (dùng Radix hay React Aria cho phần lõi của Menu/Popover/Tooltip/Select), RDS-S2, RDS-05; plan 35 LQ-2.
+> **Liên quan:** plan [33](../33_V3_UI_REDESIGN_PLAN.md) RDS-Q6 (dùng Radix hay React Aria cho phần lõi của Menu/Popover/Tooltip/Select), RDS-S2, RDS-05; plan 35 LQ-2.
 > **Trạng thái:** Kiên chốt 2026-12-23: Base UI, UL-1..4 theo khuyến nghị (§5). Chưa cài gói nào; đưa vào sau LUC-4.
 
 ## 1. FE cần gì

@@ -3,11 +3,11 @@ id: TASK-80.1
 title: >-
   ULP2-A. [FE] Admin: chụp ảnh sau, giảm thẻ Dashboard, Gói Studio, Sức khỏe,
   chi tiết User
-status: In Progress
+status: Done
 assignee:
   - lane-admin
 created_date: '2026-12-10T18:53:51Z'
-updated_date: '2026-12-11T07:28:26Z'
+updated_date: '2026-12-25T07:27:53Z'
 labels:
   - ui-loop
   - admin
@@ -49,3 +49,9 @@ SAU DEPLOY (việc nhỏ, để phiên sau):
 
 SAU DEPLOY (bổ sung theo audit của Orchestrator): 6. `AdminStorageUsageView` dòng 86 gọi `toLocaleString('vi-VN')` với ngày viết cứng (có từ trước, nay chỉ được truyền vào tham số i18n). Cần định dạng ngày theo ngôn ngữ đang chọn qua `Intl`. Phần rủi ro BE của nút Hoàn vào Ví đã chuyển sang task BE riêng do Orchestrator mở.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Màn Admin giảm thẻ, phân trang và chuyển chữ sang i18n, merge FE 33be2a40 (2026-12-11). Phần rủi ro của nút Hoàn vào Ví đã tách thành task BE riêng. Ngày viết cứng 'vi-VN' chuyển sang TASK-83. Đóng khi rà plan 2026-12-25.
+<!-- SECTION:FINAL_SUMMARY:END -->

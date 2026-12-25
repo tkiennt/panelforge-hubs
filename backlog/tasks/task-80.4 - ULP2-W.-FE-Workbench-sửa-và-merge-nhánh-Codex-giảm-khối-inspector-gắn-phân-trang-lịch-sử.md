@@ -3,10 +3,10 @@ id: TASK-80.4
 title: >-
   ULP2-W. [FE] Workbench: sửa và merge nhánh Codex, giảm khối inspector, gắn
   phân trang lịch sử
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-10T18:53:55Z'
-updated_date: '2026-12-11T08:42:30Z'
+updated_date: '2026-12-25T07:28:10Z'
 labels:
   - ui-loop
   - workbench
@@ -68,3 +68,9 @@ Ngày 2026-12-11 đã dọn worktree `panelforge-agent-ui-workbench-cx` và xoá
 
 2026-12-11 (gom nhánh): phần Artist (inspector gọn, phân trang lịch sử trang, ẩn nút Tự kiểm thiết kế) từ f1662b3a đã vào trungkien FE ở `3f506d54` (chưa push). Lỗi có sẵn trên trungkien, chưa sửa: ArtistCanvaSidebar.test 'switches to Script tab…' và ArtistChapterSelectionView.test 'renders one compact row per chapter…'.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Inspector bàn vẽ gọn lại và lịch sử có phân trang, merge FE 3f506d54 (2026-12-11). Hai test hỏng có sẵn của Artist đã sửa ở c40e4c47. Đóng khi rà plan 2026-12-25.
+<!-- SECTION:FINAL_SUMMARY:END -->

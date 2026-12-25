@@ -1,10 +1,10 @@
 # 33 · V3 — THIẾT KẾ LẠI TOÀN BỘ GIAO DIỆN (`RDS`)
 
 > **Nguồn:** Plan tổng [30](30_V3_MASTER_PLAN.md) V3-D5 (bản sắc mới hoàn toàn), Q66. AGENTS §3.8, §7.2, §8.
-> **Thay thế:** phần còn mở của [08](08_UI_QUALITY_PLAN.md) (UIQ-02/03/06/08/09d/10), [20](20_VISUAL_HIERARCHY_CONTRAST_PLAN.md) (phần token và giá trị màu), [23](23_UI_BADGE_DIET_PLAN.md) (phần đổi viên tự viết sang primitive), [27](27_UI_HIERARCHY_PLAN.md) (toàn bộ). Giữ làm yêu cầu: UIQ-01 (trung thực dữ liệu, nhãn AI), UIQ-04 (i18n theo vai), quy tắc badge của DESIGN_RULES §4.11, phần copy của [21](21_UI_COPY_SKILL_REFACTOR_PLAN.md) UXC-04..06, ràng buộc kỹ thuật của [09](09_MODERN_WEB_PLAN.md) (`<dialog>`, Popover, IME).
+> **Thay thế:** phần còn mở của [08](archive/08_UI_QUALITY_PLAN.md) (UIQ-02/03/06/08/09d/10), [20](archive/20_VISUAL_HIERARCHY_CONTRAST_PLAN.md) (phần token và giá trị màu), [23](archive/23_UI_BADGE_DIET_PLAN.md) (phần đổi viên tự viết sang primitive), [27](archive/27_UI_HIERARCHY_PLAN.md) (toàn bộ). Giữ làm yêu cầu: UIQ-01 (trung thực dữ liệu, nhãn AI), UIQ-04 (i18n theo vai), quy tắc badge của DESIGN_RULES §4.11, phần copy của [21](archive/21_UI_COPY_SKILL_REFACTOR_PLAN.md) UXC-04..06, ràng buộc kỹ thuật của [09](09_MODERN_WEB_PLAN.md) (`<dialog>`, Popover, IME).
 > **Lập ngày:** 2026-12-14.
 > **Đo trên:** FE `panelforge-fe` `trungkien` `b2a0fc5b`. Có 466 file `.tsx` không phải test, tổng 169.455 dòng.
-> **Trạng thái:** Kế hoạch, chưa code. Kiến trúc đổi bộ UI (§2A) chốt 2026-12-14. Kiên đang vẽ bản sắc trên Figma (RDS-01, RDS-Q5). Backlog: TASK-90 và 90.1–90.24; RDS-00 là TASK-87.7.
+> **Trạng thái (2026-12-25):** Giai đoạn B0 xong. Bản sắc đã chốt thẳng trên code: nền trắng, không khung thẻ, nút phẳng cam, font Inter, Base UI làm lõi (plan 35, TASK-96), luật số chữ ở `DESIGN_RULES` §9.10. Vì vậy RDS-01, 01a, 02, 03 (vẽ và nối Figma) đề xuất bỏ, chờ Kiên xác nhận. Kiến trúc đổi bộ UI (§2A) chốt 2026-12-14 vẫn giữ. Backlog: TASK-90 và 90.1–90.24; RDS-00 là TASK-87.7.
 
 ---
 
@@ -268,7 +268,7 @@ Còn chờ:
 
 > **Lập ngày:** 2026-12-16. **Đo trên:** FE `panelforge-fe` `trungkien` `2c4f1c3d`.
 > **Nguồn:** [Master Spec V3](../../V3/PANELFORGE_MASTER_SPECIFICATION_V3.md) §3, §5, §6.3, §7, §12, §13, §14; plan [31](31_V3_UNHAPPY_CASE_PLAN.md) UHC-07, UHC-08; plan [32](32_V3_STORYLINE_PLAN.md) STY-10, STY-11, STY-14, STY-15, STY-16.
-> **Trạng thái:** Kế hoạch, chưa code, chưa có task backlog.
+> **Trạng thái (2026-12-25):** Xong: V01–V03, V10–V12, V16, V20–V23, V43. Còn: V15 (PLR-2). Tạm giữ theo UHC-07/08: V04, V13, V14, V40. Có phần trong mã nhưng chưa nghiệm thu theo vai: V30–V32, V41, V42, V50 (PLR-5). `/story` đang mở cho mọi vai Studio.
 
 ### 6.1. Phạm vi và quan hệ với §3
 

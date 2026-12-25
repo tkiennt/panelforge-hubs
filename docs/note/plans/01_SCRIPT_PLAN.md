@@ -1,5 +1,12 @@
 # 01 · KỊCH BẢN — SOẠN → DUYỆT → KHOÁ → SỬA MUỘN (`SCR`)
 
+> **Rà ngày 2026-12-25** (đọc mã `trungkien`: BE `8efd29c1`, FE `f88a1d10`; không chạy test). Khối này đúng hơn các ô trạng thái cũ bên dưới.
+> - **Đã xong:** SCR-02, 08, 10, 13, 15, 16, 17, 20, 21, 22, 29, 36, 41, 43. SCR-13 dùng `script-lines`, `storyboard`, `working-copy` thay cho một API cây.
+> - **Bỏ:** SCR-01, 06, 09, 24, 40 (Q32 bỏ mở lại kịch bản; D6; Q29). Kéo thả ở SCR-30 bỏ vì MIG-Q1..Q3 để bảng theo khung chỉ đọc.
+> - **Còn làm (PLR-3):** SCR-31 lọc và tìm-thay, SCR-32 thống kê và cảnh báo mật độ, phần sót của SCR-28 (số chữ thoại mỗi trang, cảnh báo quá 7 khung), SCR-33 xuất kịch bản.
+> - **Dọn mã (PLR-6):** `chapterScriptMachine` (SCR-03), `ScriptLineRules.RecordRevisionAsync` (SCR-23), `CreateDefaultMangaPipeline` (SCR-12, test còn dùng), hai comment sai ở `FreezeScriptCommands.cs` và `ScriptStatus.cs` (SCR-39). Không bỏ cột `ContentRevision`: `ReviewSuggestionCommand` còn ghi.
+> - **Chờ Kiên:** SCR-34 ảnh tham chiếu theo khung (chỉ được ở Studio, COL-01 cấm ở không gian cá nhân), SCR-35 ghi chú riêng.
+
 > **Q32 (chốt 2026-11-28):** kịch bản khoá cứng vĩnh viễn ở Gate 1. Mọi mục trong plan này nói về mở lại (`unfreeze`, `ScriptReopen`), chốt lại (`refreeze`) hay cờ ảnh hưởng do sửa kịch bản là lịch sử và đã huỷ; không triển khai tiếp.
 
 > **Spec:** Module 1 (soạn kịch bản, Gate 1), Module 4 (mở lại / sửa muộn), §1.2 (Trang → Panel → Nội dung), §5.2.

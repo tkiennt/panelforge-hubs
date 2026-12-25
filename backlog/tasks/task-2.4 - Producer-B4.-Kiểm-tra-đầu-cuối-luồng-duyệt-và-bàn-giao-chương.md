@@ -4,7 +4,7 @@ title: '[Producer] B4. Kiểm tra đầu-cuối luồng duyệt và bàn giao ch
 status: To Do
 assignee: []
 created_date: '2026-11-29T06:47:31Z'
-updated_date: '2026-12-07T05:16:19Z'
+updated_date: '2026-12-25T07:34:03Z'
 labels:
   - producer
   - publisher
@@ -46,4 +46,6 @@ Tuỳ chọn: thử trả về (`editions/{lang}/send-back`) từ Publisher. TAS
 Chưa làm: báo cáo agy không có kết quả chạy tay luồng duyệt → bàn giao → Publisher phát hành.
 
 29/11: Kiên tự chạy tay luồng này, không giao agy. Chờ kết quả từng bước đạt/lỗi để ghi vào .agy-out/producer-artist.md rồi mới đóng task.
+
+2026-12-25 (rà plan): gộp thêm REL-10 (danh sách kiểm tay của plan 06). Kiên tự chạy.
 <!-- SECTION:NOTES:END -->

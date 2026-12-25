@@ -1,5 +1,11 @@
 # 03 · GIAO VIỆC, PIPELINE & KANBAN (`ASG`)
 
+> **Rà ngày 2026-12-25** (đọc mã `trungkien`: BE `8efd29c1`, FE `f88a1d10`; không chạy test). Khối này đúng hơn các ô trạng thái cũ bên dưới.
+> - **Đã xong:** ASG-01, 02, 05, 06, 12. Giao theo khoảng trang ở Gate 1 đã thay bằng lưới việc (ASG-09..11).
+> - **Bỏ:** ASG-03. `CarvedOut` không còn, ô việc tính theo trang.
+> - **Còn làm (PLR-1):** ASG-04. Sau khi Phác thảo được duyệt, dời khung (`UpdatePanelCoordinatesCommand`) không đánh dấu ô Lên mực và Đặt chữ là cũ.
+> - Thay người, trả sửa khi người nộp đã rời: xem [31](31_V3_UNHAPPY_CASE_PLAN.md) (UHC-07, UHC-08).
+
 > **Spec:** Phần II (2.1 giao việc theo giai đoạn, 2.2 1..N Artist), Module 2 mục 2, BR-07/23 (ghi theo Page/Panel được giao), BR-19 (phụ thuộc công đoạn), BR-30 (chuyển phạm vi giữa chừng).
 > **Thay cho:** plan tổng P1-02 (phần giao Page), P1-03, P5-01; `archive/IMPLEMENTATION_PLAN_V2_5.md` Phase 3.
 > **Repo:** `PanelForge_FA26SE251`, `panelforge-fe`.

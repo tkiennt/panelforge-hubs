@@ -1,5 +1,7 @@
 # KẾ HOẠCH Ô VIỆC SERIES BIBLE SUY RA TỪ TRẠNG THÁI (BIBLE WORK CELLS)
 
+> **Đã lưu trữ 2026-12-25.** Đã làm xong, giữ để tra cứu.
+
 > **Prefix:** `BWC` · **Lập ngày:** 2026-12-05 · **Trạng thái (2026-12-07):** **xong.** TASK-44 và mọi subtask 44.1–44.9 Done; BWC-QA (TASK-44.5) chạy tay đủ vòng với 4 vai, hai lỗi tìm ra (44.5.1, 44.5.2) đã sửa. TASK-44.10 (BWC-FIN) hoàn thiện luồng mở hồ sơ và tự làm mới. Code merge cục bộ vào trungkien (BE `d3e8a7ca`, FE `6f0cb704`), chưa push. §8: Kiên đã chốt Q-a…Q-e, tất cả đã có code.
 > **Yêu cầu (Kiên, qua phiên Main):** đưa Series Bible vào "ô việc" của từng vai. Chỉ lên kế hoạch, không code.
 > **Hướng đã duyệt:** không thêm entity phân công, không đổi máy trạng thái. *(Ban đầu: không phân công Bible chính thức. Q-a 2026-12-05 đổi: Editor được giao người vẽ cho mục/thời kỳ, lưu bằng cột nullable trên bảng Bible có sẵn.)* Lưới V3 chỉ dành cho sản xuất sau Gate 1. Ô việc Bible **suy ra** từ trạng thái mục Bible, áp dụng cho **mọi mục Bible** (Nhân vật, Bối cảnh, Đạo cụ), không chỉ thời kỳ.

@@ -1,5 +1,7 @@
 # 15 · THỜI KỲ NHÂN VẬT XUYÊN VAI (`ERA`)
 
+> **Đã lưu trữ 2026-12-25.** Đã làm xong, giữ để tra cứu.
+
 > **Spec:** Module 1 (Bible), BR-15, Q18–Q24, Q32, **Q40** (decision log). **Nối tiếp:** `02_BIBLE_PLAN.md` (BIB-09..BIB-19), TASK-28 (Writer chọn bản theo chương/Panel).
 > **Backlog:** TASK-41 (cha), TASK-41.1..41.5. **Repo:** `PanelForge_FA26SE251`, `panelforge-fe`. Không có Mobile.
 > **Lập ngày:** 2026-12-04 · đọc code nhánh `trungkien` của BE và FE.

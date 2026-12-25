@@ -1,5 +1,11 @@
 # 06 · VÒNG ĐỜI CHƯƠNG, GATE 3 & BÀN GIAO PUBLISHER (`REL`)
 
+> **Rà ngày 2026-12-25** (đọc mã `trungkien`: BE `8efd29c1`, FE `f88a1d10`; không chạy test). Khối này đúng hơn các ô trạng thái cũ bên dưới.
+> - **Đã xong:** REL-01, 03, 04, 06, 07, 09, 12. "Một Publisher cho toàn hệ thống" đã bỏ theo Q44.
+> - **Còn làm (PLR-2):** REL-11, chưa màn nào cho Producer lưu trữ và khôi phục chương dù API đã có; cảnh báo số trang ở Gate 3 (RDS-V15).
+> - **Còn làm (PLR-1):** REL-02, chương không có lưới việc chỉ bị cảnh báo ở Gate 3; REL-05 và REL-08, xuất file và link xem thử chưa chọn được ngôn ngữ, `ExportJob` chưa lưu snapshot.
+> - **Kiểm tay:** REL-10 gộp vào TASK-2.4.
+
 > **Spec:** Module 5 mục 1–2, §5.2 máy trạng thái 4, BR-09/16/17 (PreviewLink ≤72h, watermark, signed URL 10 phút), BR-12/28 (ChapterLockGate).
 > **Thay cho:** plan tổng P1-01, phần còn lại của P0-02, P4-03, P4-04, M1-12; `UI_REFACTOR_CHECKLIST` C1, C4; Lucian #189.
 > **Repo:** `PanelForge_FA26SE251`, `panelforge-fe`, `panelforge-mobile` (enum trạng thái).
@@ -38,7 +44,7 @@
 #### REL-02 · Gate 3 hoàn chỉnh — BE · 🟡 · phần còn lại P0-02
 - [ ] Sau [ASG-01](03_ASSIGNMENT_PLAN.md): `PAGES_WITHOUT_WORK` chuyển từ cảnh báo thành **chặn**; cập nhật test `LockGate_PageWithoutProductionWork_IsWarningOnly`.
 - [ ] Item gate trả kèm danh sách `PageId/PageNumber` vướng (thêm trường tuỳ chọn, không phá DTO).
-- [ ] **(Rà soát 2026-11-13, xác nhận lỗi)** `ChapterLockGate` không kiểm "100% Trang `Approved`" (BR-12): chỉ đếm `ASSIGNMENTS_NOT_APPROVED`. Chương **không có việc nào** → 0 việc chưa duyệt, `PAGES_WITHOUT_WORK` chỉ cảnh báo → `ApproveChapter` thành công và tạo Snapshot từ trang chưa vẽ. Không chờ ASG-01: chặn ngay khi chương không có việc Artist/Letterer nào; sau ASG-01 chặn theo từng trang. *(Cập nhật Q45, 2026-12-06: với Series bật AI `Series.AiImageLevel != Off`, AI xuất ảnh thuần — không ép phải có việc Artist hay Letterer; `ChapterLockGate` kiểm tra mọi trang/panel AI đã được Editor chốt và Producer duyệt theo 4-mắt BR-06; xem [19_EDITOR_AI_IMAGE_STUDIO_PLAN.md](19_EDITOR_AI_IMAGE_STUDIO_PLAN.md)).*
+- [ ] **(Rà soát 2026-11-13, xác nhận lỗi)** `ChapterLockGate` không kiểm "100% Trang `Approved`" (BR-12): chỉ đếm `ASSIGNMENTS_NOT_APPROVED`. Chương **không có việc nào** → 0 việc chưa duyệt, `PAGES_WITHOUT_WORK` chỉ cảnh báo → `ApproveChapter` thành công và tạo Snapshot từ trang chưa vẽ. Không chờ ASG-01: chặn ngay khi chương không có việc Artist/Letterer nào; sau ASG-01 chặn theo từng trang. *(Cập nhật Q45, 2026-12-06: với Series bật AI `Series.AiImageLevel != Off`, AI xuất ảnh thuần — không ép phải có việc Artist hay Letterer; `ChapterLockGate` kiểm tra mọi trang/panel AI đã được Editor chốt và Producer duyệt theo 4-mắt BR-06; xem [19_EDITOR_AI_IMAGE_STUDIO_PLAN.md](archive/19_EDITOR_AI_IMAGE_STUDIO_PLAN.md)).*
 - [ ] Tính điều kiện theo trang: mọi Page phải có lượt duyệt Gate 2 `Approved` (StageProgress/Assignment Review của trang), không suy ra từ tổng số việc.
 - [ ] `SCRIPT_NOT_FROZEN` (`ChapterLockGate.cs:59`): kịch bản bắt buộc phải `Frozen` (Q32: khoá cứng tại Gate 1, không mở lại).
 - [ ] **Ảnh cuối = bản đã duyệt (Q27):** `FinalArtwork.cs` (khoảng dòng 43–55) đang lấy `AssetReference` mới nhất theo `StageOrder`/`VersionNumber`, kể cả bản upload chưa duyệt. Đổi thành bản ảnh của **lần duyệt Gate 2 gần nhất** của từng trang; chương cũ chưa có lần duyệt nào giữ cách cũ làm dự phòng để Preview không trống.

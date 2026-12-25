@@ -1,8 +1,10 @@
 # Plan 27 — Giao diện có thứ bậc (bắt đầu từ Admin) · mã `UIH`
 
+> **Đã lưu trữ 2026-12-25.** Dải nền mực và nền theo vùng đã bỏ; thay bởi quyết định nền trắng, không khung thẻ.
+
 > Trạng thái: đề xuất 2026-12-10, chờ Kiên duyệt hướng. Chưa có code FE. Mọi API dashboard đã có ở BE `df81472b`.
 > Minh hoạ: [27_UI_HIERARCHY_MOCKUP.html](27_UI_HIERARCHY_MOCKUP.html) (dữ liệu giả, đủ 18 màn Admin, bấm menu để chuyển).
-> Minh hoạ `/my-work` (người đóng góp): [27_MY_WORK_MOCKUP.html](27_MY_WORK_MOCKUP.html). Báo cáo kiểm màn người đóng góp: [AUDIT_CREATOR_SCREENS_2026-12-10.md](../../tracking/AUDIT_CREATOR_SCREENS_2026-12-10.md).
+> Minh hoạ `/my-work` (người đóng góp): [27_MY_WORK_MOCKUP.html](27_MY_WORK_MOCKUP.html). Báo cáo kiểm màn người đóng góp: [AUDIT_CREATOR_SCREENS_2026-12-10.md](../../../tracking/AUDIT_CREATOR_SCREENS_2026-12-10.md).
 > Liên quan: plan 26 (Admin, §4 Hallmark, §9a chống AI slop), `docs/spec/DESIGN_RULES.md`, `.agents/AGENTS.md` §7.2.
 > Backlog: DRAFT-9 (chuyển thành task và tạo subtask UIH-01..05 khi Kiên duyệt mockup).
 

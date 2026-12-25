@@ -1,10 +1,10 @@
 # 31 · V3 — QUẢN LÝ TÌNH HUỐNG HỎNG (`UHC`)
 
 > **Nguồn:** Master Spec V2.6 BR-06 (luật 4 mắt), BR-11 (optimistic concurrency), BR-18 (audit), BR-36 (duyệt đúng bản, thông báo cùng transaction), Q57/Q58 (Ví). Plan tổng [30](30_V3_MASTER_PLAN.md) V3-D1, V3-D2, Q63. Quyết định đổi người giữa chừng: [Master Spec V3](../../V3/PANELFORGE_MASTER_SPECIFICATION_V3.md) §12.
-> **Liên quan:** [03](03_ASSIGNMENT_PLAN.md) (giao việc), [06](06_RELEASE_PLAN.md), [10](10_PLATFORM_OPS_PLAN.md), [26](26_ADMIN_CONSOLE_PLAN.md) (`ADM`, ngoại lệ tiền vào).
+> **Liên quan:** [03](03_ASSIGNMENT_PLAN.md) (giao việc), [06](06_RELEASE_PLAN.md), [10](10_PLATFORM_OPS_PLAN.md), [26](archive/26_ADMIN_CONSOLE_PLAN.md) (`ADM`, ngoại lệ tiền vào).
 > **Lập ngày:** 2026-12-14.
 > **Đo trên:** BE `trungkien` `e733808c` · FE `trungkien` `b2a0fc5b`.
-> **Trạng thái:** Kế hoạch, chưa code. Backlog: TASK-88 và 88.1–88.6.
+> **Trạng thái (2026-12-25):** UHC-00 xong (TASK-88.1). UHC-03: C1, C2, C3, C5 xong ở BE và FE; C4 làm cuối (UHC-Q2). UHC-04: M3, M6, M7, M8, M10 xong; M2, M4, M9 tạm giữ. UHC-01: 8 bộ phát hiện đã ở `trungkien` (`cc65f784`), còn thiếu API đọc danh sách và màn hiển thị. UHC-02, 05, 07, 08 tạm giữ theo Kiên; nhánh `feature/uhc-02-be` có sẵn mã, đánh giá ở [38](38_ASSIGNMENT_UNHAPPY_CASE_RESEARCH.md). Backlog: TASK-88 và 88.1–88.6.
 
 ---
 

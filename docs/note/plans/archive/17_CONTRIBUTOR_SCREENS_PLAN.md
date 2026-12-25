@@ -1,5 +1,7 @@
 # KẾ HOẠCH MÀN 4 CẤP CHO WRITER, ARTIST, LETTERER (CONTRIBUTOR SCREENS)
 
+> **Đã lưu trữ 2026-12-25.** Đã làm xong, giữ để tra cứu.
+
 > **Prefix:** `CTR` · **Lập ngày:** 2026-12-05 · **Trạng thái:** K1–K4 (§3.7) và Q1–Q8 (§8) đã chốt. · **Backlog:** TASK-42 (CTR-01..12 = TASK-42.1..42.12)
 > **Yêu cầu (Kiên):** lên kế hoạch xây dựng màn hình cấp Đa studio → Đa series → Series → Chapter cho Writer, Artist, Letterer; có sơ đồ; không code.
 > **Nguồn:** Master Spec V2.6 (D10 vai theo Series, Gate 1, lưới V3, BR-31/34), `DESIGN_RULES.md`, `SIDEBAR_CONVENTION.md`, Producer UI v2 (TASK-18, mô hình 2 cấp Studio → Series), TASK-21 (sửa màn 3 vai), TASK-21.10 (bảng việc vai sáng tác), TASK-11.x (Letterer), plan Bible của phiên `bible-audit-41-5` (chỉ tham chiếu).

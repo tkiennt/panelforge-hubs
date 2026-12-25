@@ -1,7 +1,12 @@
 # 29 · SEED DỮ LIỆU DEMO CHO CÁC DASHBOARD (`DSD`)
 
+> **Rà ngày 2026-12-25** (đọc mã `trungkien`: BE `8efd29c1`, FE `f88a1d10`; không chạy test). Khối này đúng hơn các ô trạng thái cũ bên dưới.
+> - **Đã xong:** DSD-01, 06. Công cụ là `tools/PanelForge.DemoSeed`, thay cho `DemoDashboardSeeder`.
+> - **Bỏ:** DSD-09, 10, 11.
+> - **Còn làm (PLR-5):** xem từng dashboard theo vai (DSD-13), chỉ bù chỗ trống nhìn thấy: lượt dùng AI (DSD-08), lịch phát hành và ấn bản tiếng Anh (DSD-05), ảnh trang (DSD-04), Bible có thời kỳ và Canon (DSD-03), thành viên thứ hai mỗi vai (DSD-02); một test chạy lại hai lần không đổi sổ Ví (DSD-12).
+
 > **Nguồn:** Master Spec V2.6 BR-01 (append-only), BR-06 (luật 4 mắt), BR-22 (chủ Studio, gói), BR-32/33 (doanh thu, giá ấn bản), Q44 (Publisher là vai cấp Studio), Q57/Q58 (chỉ còn tài khoản nền tảng, mở khoá chương trừ Ví).
-> **Liên quan:** [06](06_RELEASE_PLAN.md) (`REL`), [07](07_READER_PLAN.md) (`RDR`), [10](10_PLATFORM_OPS_PLAN.md) (`OPS`), [17](17_CONTRIBUTOR_SCREENS_PLAN.md) (màn contributor), [26](26_ADMIN_CONSOLE_PLAN.md) (`ADM`).
+> **Liên quan:** [06](06_RELEASE_PLAN.md) (`REL`), [07](07_READER_PLAN.md) (`RDR`), [10](10_PLATFORM_OPS_PLAN.md) (`OPS`), [17](archive/17_CONTRIBUTOR_SCREENS_PLAN.md) (màn contributor), [26](archive/26_ADMIN_CONSOLE_PLAN.md) (`ADM`).
 >
 > **Lập ngày:** 2026-12-12.
 > **Đo trên:** BE `PanelForge_FA26SE251` `trungkien` `4a48a9c2` (còn `Program.cs` sửa tạm chưa commit của phiên khác) · FE `panelforge-fe` `trungkien` `7c5bf999` · công cụ nhập truyện ở nhánh `trungkien-seed-import` `a056d996` (chưa merge).

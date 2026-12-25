@@ -1,10 +1,10 @@
 ---
 id: TASK-80
 title: '[UI chung] ULP-2. Việc còn lại của 4 làn UI sau khi dừng 2026-12-11'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-10T18:53:11Z'
-updated_date: '2026-12-11T08:39:50Z'
+updated_date: '2026-12-25T07:28:15Z'
 labels:
   - ui-loop
   - frontend
@@ -31,3 +31,9 @@ Gộp nhánh/worktree 2026-12-11 (phiên merge-worktrees, không push):
 - Đã xoá worktree + nhánh local: ui-editor-publisher, ui-workbench (rmdir junction trước, node_modules/react còn). aiu, sync-remote, fe-release-gate, .worktrees/panelforge-fe-cux-p1 và .worktrees/panelforge-fe-uca đã bị phiên khác xoá trước khi tới lượt.
 - Để lại: `feature/ai-image` (BE+FE, ngoài phạm vi TASK-55); `panelforge-agent-sepay` (BE 12 file chưa commit của làn SePay); thư mục rỗng `panelforge-agent-ui-workbench/panelforge-fe` đang bị process khác giữ khoá; các thư mục lạ không phải worktree: panelforge-agent-69, -ai-config (rỗng), -task-55-7 (log QA), -uxc-01 (.agents, note).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Cả 4 làn UI đã vào trungkien. Việc sót chuyển sang TASK-62 (mobile) và TASK-83 (định dạng ngày). Đóng khi rà plan 2026-12-25.
+<!-- SECTION:FINAL_SUMMARY:END -->

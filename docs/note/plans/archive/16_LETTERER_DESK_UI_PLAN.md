@@ -1,5 +1,7 @@
 # 16 · GIAO DIỆN MÀN LETTERER (`LTD`)
 
+> **Đã lưu trữ 2026-12-25.** Đã làm xong, giữ để tra cứu.
+
 > **Phạm vi:** mọi màn của Letterer: bàn **Đặt chữ**, chế độ **Dịch**, **Việc của tôi**, **Bảng việc**, **Lịch**. **Repo:** chủ yếu `panelforge-fe`; BE chỉ khi ghi rõ. Không đổi state machine hay quyền.
 > **Cập nhật 2026-12-05:** thêm §7–§9 sau khi đi lại các màn bằng tài khoản Letterer seed (1366×768) và dịch thử trọn trang 1 Ch.10 sang EN.
 > **Lập ngày:** 2026-12-04 · đọc code nhánh `trungkien` + ảnh chụp Ch.10 Dragonball (Trang 1, 8/14 bóng).

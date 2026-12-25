@@ -3,10 +3,10 @@ id: TASK-80.3
 title: >-
   ULP2-C. [FE] Contributor: phân trang mục lục chương (client, nhảy tới trang
   chứa chương)
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-10T18:53:53Z'
-updated_date: '2026-12-11T07:35:28Z'
+updated_date: '2026-12-25T07:28:05Z'
 labels:
   - ui-loop
   - contributor
@@ -41,3 +41,9 @@ Còn lại:
 - Đã xong: mục lục 20 chương/trang, tự nhảy tới trang chứa chương đang mở; đọc mỗi lần một chương với nút chương trước/sau (Kiên yêu cầu). Test SeriesReaderView 20/20.
 - Còn thiếu: ở 375 px mục lục mở sẵn chiếm gần hết màn, nên thu mặc định dưới `md`. BE `GET /api/me/work` chưa phân trang (chỉ cần khi >200 việc).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Mục lục chương phân trang 20 và nhảy tới chương đang mở, merge FE 3f506d54 (2026-12-11). Phần thu gọn mục lục ở 375 px chuyển sang TASK-62. Đóng khi rà plan 2026-12-25.
+<!-- SECTION:FINAL_SUMMARY:END -->

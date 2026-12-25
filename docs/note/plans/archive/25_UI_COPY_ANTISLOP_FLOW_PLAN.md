@@ -1,5 +1,7 @@
 # 25 · LUỒNG KIỂM TRA CHỮ & GIAO DIỆN CHỐNG "AI-SLOP" THEO VAI (`UCA`)
 
+> **Đã lưu trữ 2026-12-25.** Đã làm xong, giữ để tra cứu.
+
 > **Chuẩn:** `docs/spec/DESIGN_RULES.md` §10 (bảng ghi đè skill) · skill `ux-microcopy` · `.agents/AGENTS.md` §7.2.
 > **Song hành:** [21](21_UI_COPY_SKILL_REFACTOR_PLAN.md) (`UXC`, chữ), [22](22_UI_SLOP_AUDIT_PLAN.md) (`SLA`, đo), [23](23_UI_BADGE_DIET_PLAN.md) (`BDG`, badge), [20](20_VISUAL_HIERARCHY_CONTRAST_PLAN.md) (`VHC`, màu).
 > Plan này không thay các plan trên. Nó gom thành **một luồng chạy lại được** cho mọi vai, thêm luật mới vào `copy:check` và ghi kết quả đợt quét 2026-12-08.

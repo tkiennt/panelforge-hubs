@@ -1,7 +1,9 @@
 # 26 · XÂY LẠI CỔNG ADMIN: MÀN, BIỂU ĐỒ VÀ DASHBOARD (`ADM`)
 
+> **Đã lưu trữ 2026-12-25.** Đã làm xong, giữ để tra cứu.
+
 > **Nguồn:** Master Spec V2.6 BR-07, BR-22, BR-32, BR-33, D11–D13, Q43, Q44, Q50, Q51, Q56, Q57; core-flows §7, lệch L12, L16.
-> **Liên quan:** [10](10_PLATFORM_OPS_PLAN.md) (`OPS`, hạn mức, System Health), [24](24_AI_PROVIDER_CONFIG_PLAN.md) (`AIP`, tuyến AI), [22](22_UI_SLOP_AUDIT_PLAN.md)/[23](23_UI_BADGE_DIET_PLAN.md) (kiểm tra giao diện, badge).
+> **Liên quan:** [10](../10_PLATFORM_OPS_PLAN.md) (`OPS`, hạn mức, System Health), [24](24_AI_PROVIDER_CONFIG_PLAN.md) (`AIP`, tuyến AI), [22](22_UI_SLOP_AUDIT_PLAN.md)/[23](23_UI_BADGE_DIET_PLAN.md) (kiểm tra giao diện, badge).
 > **Giao diện:** `docs/spec/DESIGN_RULES.md` (§1.6 token Admin, §4, §10 bảng ghi đè). Biểu đồ theo skill **Hallmark** `references/data-viz.md` (§4 dưới đây). Phần tử tương tác dùng primitive `src/shared/ui` (Lucian UX/UI đã gỡ 2026-12-23, plan 35; không port thêm). Chuỗi song ngữ vi/en (`locales/*/admin.json`).
 >
 > **Minh hoạ:** [26_ADMIN_CONSOLE_MOCKUP.html](26_ADMIN_CONSOLE_MOCKUP.html) (HTML tĩnh, dữ liệu giả).
