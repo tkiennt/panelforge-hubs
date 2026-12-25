@@ -381,6 +381,8 @@ await page.route('**/api/Auth/refresh', r => r.fulfill({ status: 429, body: '' }
 
 Web chạy trên `localhost:3000` và API `localhost:5044` có sẵn, tài khoản Writer mẫu, chương demo "Sương mù trên hồ" (5 trang, 15 khung, 25 dòng lời). Lỗi được giả bằng Playwright ở trình duyệt; mọi lệnh ghi bị chặn trước khi tới server nên dữ liệu không đổi.
 
+> **Cập nhật 2026-12-25:** đã sửa ở TASK-98.7 (FE `c5bca0e4`, đã gộp vào `trungkien`, chưa push). Chạy lại phép thử dưới đây: cả ba lỗi đều hiện "Chưa tải được kịch bản", không có lệnh ghi nào; bấm Thử lại rồi lưu thì gửi đủ 5 trang, 15 khung có id, 25 lời. Số liệu bên dưới là trước khi sửa.
+
 **N1, soạn kịch bản khi tải lỗi.** Gõ một chữ rồi Ctrl+S, đọc nội dung FE định gửi ở `PUT /chapters/{id}/script`:
 
 | Lời gọi bị lỗi 500 | Trang gửi đi | Khung | Khung còn id | Dòng lời | Báo lỗi tải |
@@ -468,7 +470,7 @@ Việc xoá dữ liệu trên máy sau khi kết thúc phiên là đọc từ m�
 | Mã | Ưu tiên | Việc | Gồm | Phụ thuộc |
 |---|---|---|---|---|
 | FIX-FE1<br>TASK-98.6 | Cao | Refresh chỉ kết thúc phiên khi 401 hoặc 403; báo hết phiên ngay trong hộp đăng nhập | F2, F8 | |
-| FIX-FE2<br>TASK-98.7 | **Làm đầu tiên** | Màn soạn kịch bản: tải lỗi thì báo lỗi, khoá soạn, khoá lưu và tự lưu | N1 | |
+| FIX-FE2<br>TASK-98.7 | **Đã sửa 2026-12-25** (FE `c5bca0e4`) | Màn soạn kịch bản: tải lỗi thì báo lỗi, khoá soạn, khoá lưu và tự lưu | N1 | |
 | FIX-FE3<br>TASK-98.8 | Cao | Màn duyệt và hộp bắt đầu sản xuất: tải lỗi thì khoá nút quyết định | N2, N4 | |
 | FIX-FE4<br>TASK-98.9 | Cao | Một hàm rút lỗi cho mọi service, đọc lỗi Blob, thứ tự ưu tiên câu | F1, F3, F4 | |
 | FIX-FE5<br>TASK-98.10 | Cao | Timeout theo nhóm và câu riêng khi hết giờ | T1, T7 | FIX-FE4; mức số theo FIX-BE4 |
