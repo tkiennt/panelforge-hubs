@@ -4,7 +4,7 @@
 > **Liên quan:** [03](03_ASSIGNMENT_PLAN.md) (giao việc), [06](06_RELEASE_PLAN.md), [10](10_PLATFORM_OPS_PLAN.md), [26](archive/26_ADMIN_CONSOLE_PLAN.md) (`ADM`, ngoại lệ tiền vào).
 > **Lập ngày:** 2026-12-14.
 > **Đo trên:** BE `trungkien` `e733808c` · FE `trungkien` `b2a0fc5b`.
-> **Trạng thái (2026-12-25):** UHC-00 xong (TASK-88.1). UHC-03: C1, C2, C3, C5 xong ở BE và FE; C4 làm cuối (UHC-Q2). UHC-04: M3, M6, M7, M8, M10 xong; M2, M4, M9 tạm giữ. UHC-01: 8 bộ phát hiện đã ở `trungkien` (`cc65f784`), còn thiếu API đọc danh sách và màn hiển thị. UHC-02, 05, 07, 08 tạm giữ theo Kiên; nhánh `feature/uhc-02-be` có sẵn mã, đánh giá ở [38](38_ASSIGNMENT_UNHAPPY_CASE_RESEARCH.md). Backlog: TASK-88 và 88.1–88.6.
+> **Trạng thái (2026-12-25):** UHC-00 xong (TASK-88.1). UHC-03: C1, C2, C3, C5 xong ở BE và FE; C4 làm cuối (UHC-Q2). UHC-04: M3, M6, M7, M8, M10 xong; M2, M4, M9 tạm giữ. UHC-01: 8 bộ phát hiện đã ở `trungkien` (`cc65f784`), còn thiếu API đọc danh sách và màn hiển thị. UHC-02, 07, 08: BE đã gộp vào `trungkien` (`c2706c3f`, 2026-12-25, test 515/515), FE chưa làm; cách gộp ở [38](38_ASSIGNMENT_UNHAPPY_CASE_RESEARCH.md) §4. UHC-05 tạm giữ. Backlog: TASK-88 và 88.1–88.6.
 
 ---
 
@@ -101,14 +101,14 @@
 
 | ID | Việc | Repo | Phụ thuộc | Trạng thái |
 |---|---|---|---|---|
-| UHC-00 | Bảng `attention_items`, `AttentionScanWorker`, chuyển reminder cũ sang | BE + DB | Q63 | ❌ |
-| UHC-01 | Nhóm 1 (S1–S10) | BE + FE | UHC-00 | ❌ |
-| UHC-02 | Nhóm 2 (P1–P8) | BE + FE | UHC-00 | ❌ |
-| UHC-03 | Nhóm 3 (C1–C5) | BE + FE | UHC-Q1, UHC-Q2 | ❌ |
+| UHC-00 | Bảng `attention_items`, `AttentionScanWorker`, chuyển reminder cũ sang | BE + DB | Q63 | ✅ BE `4326d7fa` |
+| UHC-01 | Nhóm 1 (S1–S10) | BE + FE | UHC-00 | 🟡 BE S1–S9 `cc65f784`; FE chưa (cần UHC-05) |
+| UHC-02 | Nhóm 2 (P1–P8) | BE + FE | UHC-00 | 🟡 BE xong `c2706c3f` (2026-12-25, test 515/515); FE chưa |
+| UHC-03 | Nhóm 3 (C1–C5) | BE + FE | UHC-Q1, UHC-Q2 | 🟡 BE C1–C3, C5 `1611a5da`, `29457dc8`; C4 sau cùng |
 | UHC-04 | Nhóm 4 (M1–M10) | BE + FE + Mobile (M8) | UHC-00 | ❌ |
 | UHC-05 | Màn "Cần xử lý" cho Producer, Admin, người liên quan | FE | UHC-00, plan 33 primitive | ❌ |
-| UHC-07 | Hộp thoại gỡ thành viên có xem trước và giao tại chỗ; API trả danh sách việc dở 4 nhóm; giao và gỡ trong một transaction; thẻ "Việc chưa giao" trên dashboard Producer (spec V3 §12.1). Chuỗi vi/en theo bảng §12.1, §12.3 | BE + FE | UHC-P5, UHC-P6, UHC-P7 | ❌ |
-| UHC-08 | Trả sửa khi người nộp đã rời: gợi ý người nhận, giao và trả sửa trong một lệnh, lựa chọn "Để Producer giao"; sửa `HolderOf`; hàng đợi Chưa giao hiện badge Cần sửa và số phiếu sửa (spec V3 §12.2) | BE + FE | — | ❌ |
+| UHC-07 | Hộp thoại gỡ thành viên có xem trước và giao tại chỗ; API trả danh sách việc dở 4 nhóm; giao và gỡ trong một transaction; thẻ "Việc chưa giao" trên dashboard Producer (spec V3 §12.1). Chuỗi vi/en theo bảng §12.1, §12.3 | BE + FE | UHC-P5, UHC-P6, UHC-P7 | 🟡 BE xong `c2706c3f`; FE chưa (RDS-V04, V13) |
+| UHC-08 | Trả sửa khi người nộp đã rời: gợi ý người nhận, giao và trả sửa trong một lệnh, lựa chọn "Để Producer giao"; sửa `HolderOf`; hàng đợi Chưa giao hiện badge Cần sửa và số phiếu sửa (spec V3 §12.2) | BE + FE | — | 🟡 BE xong `c2706c3f`; FE chưa (RDS-V14) |
 | UHC-06 | Test theo module: assignment, review, release, reader | QA | Từng nhóm | ❌ |
 
 M1, M2, M5 và S1 (phần FE chết) có thể làm ngay ở v2.x (plan 30 §4, F1–F3, F6).
