@@ -1,9 +1,10 @@
 ---
 id: TASK-92.7
 title: ERR-07. Tổng hợp báo cáo ERR và đề xuất task sửa để Kiên duyệt
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-14T08:12:23Z'
+updated_date: '2026-12-25T07:59:12Z'
 labels:
   - v3
   - ERR
@@ -16,6 +17,8 @@ dependencies:
   - TASK-92.4
   - TASK-92.5
   - TASK-92.6
+documentation:
+  - docs/audit/err-2026-12/REPORT.md
 parent_task_id: TASK-92
 priority: medium
 type: docs
@@ -31,8 +34,20 @@ Gom kết quả ERR-01..06 vào một báo cáo trong hub và tách thành task 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 Có docs/spec/ERR_AUDIT_REPORT.md: hiện trạng, bằng chứng, mức độ cho từng vấn đề
-- [ ] #2 Đề xuất khuôn lỗi chung BE, mức timeout FE/BE, quy tắc hiển thị lỗi FE
+- [x] #2 Đề xuất khuôn lỗi chung BE, mức timeout FE/BE, quy tắc hiển thị lỗi FE
 - [ ] #3 Danh sách task sửa dạng Draft, ghi rõ BE/FE/mobile và phụ thuộc
 - [ ] #4 Kiên duyệt trước khi các task sửa chuyển sang To Do
-- [ ] #5 Chỗ đụng tới giao diện được đối chiếu với quyết định RDS (đợt hiện tại không đổi hình)
+- [x] #5 Chỗ đụng tới giao diện được đối chiếu với quyết định RDS (đợt hiện tại không đổi hình)
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Tổng hợp thành docs/audit/err-2026-12/REPORT.md, đề xuất task sửa theo BE, FE, mobile, QA để Kiên duyệt.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-25: báo cáo đã viết, nhưng nằm ở docs/audit/err-2026-12/REPORT.md theo đường dẫn được giao, không phải docs/spec/ERR_AUDIT_REPORT.md như #1 ghi; để #1 trống cho tới khi chốt đường dẫn. #3: 20 task đề xuất nằm trong §10 của báo cáo, chưa tạo Draft trong backlog vì được yêu cầu không tự tạo task sửa. #4 chờ Kiên duyệt. Đối chiếu RDS ở §9.
+<!-- SECTION:NOTES:END -->
