@@ -100,6 +100,7 @@ Phần sau Gate 1 (giao việc, vẽ, chèn chữ, Gate 2, Gate 3, ấn bản ng
 | UHC-Q1 | 2026-12-18 | Trang đang chờ duyệt (ô Submitted hoặc UnderReview) chặn ghi canvas và panel với mọi vai, kể cả Producer, Writer, Editor. Muốn sửa thì trả trang về trước (plan 31 UHC-C1) | [Mới]. Mở rộng `WorkScopeGuard` |
 | UHC-Q2 | 2026-12-18 | Mở luồng đề xuất sửa kịch bản sau Gate 1: Writer đề xuất, Producer duyệt, ô bị ảnh hưởng gắn đầu vào đã cũ (plan 31 UHC-C4). Làm sau cùng của TASK-88 | [Đổi] Q32 khi làm |
 | Q62-hoãn | 2026-12-18 | Chưa làm phần AI kiểm nhất quán đọc chương trước (TASK-89.7). Q62 vẫn chờ chốt, luật Q56(6) giữ nguyên | Không đổi |
+| COL-Q4 | 2026-12-26 | Kiên chốt A+ ([plan 40](../note/plans/40_WRITER_SOLO_VS_CONTRIBUTOR_FLOW.md) §6): vai vẫn theo workspace, không lưu nghề trên tài khoản. *Viết riêng* có ở màn chọn khởi đầu sau đăng ký, ở thanh đầu trang khu Độc giả (*Bàn viết*) và ở danh sách workspace; không chặn theo vai (COL-20). Artist, Letterer vào Studio qua lời mời. Chủ không gian viết riêng không còn là Độc giả | [Đổi] D11 |
 
 **Chưa chốt:** Q62 (hoãn, chưa làm), Q63 (trừ phần gỡ thành viên, đã chốt qua UHC-P3) và UHC-Q3 (ghi lại, hỏi sau, chưa làm), UHC-Q4 (dùng ngưỡng gợi ý cố định của plan 31 tới khi chốt), WQ7, WF3 và các mục ở §10.
 
@@ -126,7 +127,7 @@ Ma trận dưới đây chỉ ghi các hành động V3 thêm hoặc đổi. Hà
 | Góp ý theo dòng kịch bản, khi kịch bản `Draft` hoặc `InReview`; `Frozen` thì không (MK-6). Khi `Draft` góp ý trên bản gửi gần nhất (GY-1, §5.7) | ✅ | ❌ (đóng góp ý) | ✅ | ❌ | ❌ | ❌ |
 | Đọc lớp cốt truyện | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Triage finding cốt truyện (Writer đánh dấu "cố ý") | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
-| *Viết riêng*: tạo một không gian cá nhân và Series dạng chữ trong đó (COL-01, COL-Q1) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| *Viết riêng*: tạo một không gian cá nhân và Series dạng chữ trong đó; người tạo vào với vai Writer. Artist, Letterer không có màn soạn kịch bản trong Studio (COL-01, COL-Q1, COL-20) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Đề nghị hợp tác; rút khi còn `Pending` (COL-15) | ❌ | ✅ (chủ nguyên tác) | ❌ | ❌ | ❌ | ❌ |
 | Đọc chương mẫu; Chấp nhận, Từ chối đề nghị (COL-02) | ✅ (Studio được đề nghị) | ❌ | ❌ | ❌ | ❌ | ❌ |
 | *Gửi sang Studio* chương viết sau (COL-12) | ❌ | ✅ (chủ nguyên tác, hợp tác `Active`) | ❌ | ❌ | ❌ | ❌ |
@@ -708,6 +709,7 @@ V2.6 Q56(6) chỉ đối chiếu Bible. Q62 đề xuất đối chiếu thêm ch
 | Trả sửa khi người nộp đã rời | Không nói; code gắn phiếu cho người đã rời | Chọn người nhận hoặc để Producer phân công (§12.2) |
 | Số trang chương | Chỉ kiểm có ít nhất 1 trang (BR-28) | Thêm trần 100, mục tiêu, cảnh báo lệch (§14) |
 | Q21(1) | Gửi duyệt chặn khi còn mục Bible nháp chưa định nghĩa | Gửi duyệt chỉ cảnh báo, Gate 1 chặn (Q21-V3) |
+| Định nghĩa Độc giả (D11) | User không thuộc Studio nào và chưa có quyền tạo Studio | Chủ không gian viết riêng là thành viên workspace với vai Writer, không còn là Độc giả (COL-Q4). Không sửa file V2.6 |
 | Tạo Series | Chỉ Producer, trong Studio | Thêm không gian cá nhân: chủ không gian tạo Series dạng chữ rồi đề nghị hợp tác (§15, COL-Q1) |
 | Sở hữu Series | Series thuộc Studio | Thêm `OwnershipMode = CoProduced`: bản sao nhập từ nguyên tác, ghi "Nguyên tác: <Writer>" (COL-07) |
 | Sửa thông tin Series | Chỉ Producer | Thêm Writer là tác giả gốc (COL-16) |
@@ -971,7 +973,7 @@ Chốt 2026-12-17 (COL-Q1, COL-Q2). Writer viết sẵn trong không gian cá nh
 
 | Bước | Ai | Việc | Hệ thống |
 |---|---|---|---|
-| 1 | Writer | *Viết riêng* ở màn danh sách workspace | Tạo `StudioWorkspace` `Kind = Personal`, Writer là chủ. Không cần `CanCreateStudio`. Mỗi người tối đa 1 |
+| 1 | Writer | *Viết riêng* ở màn chọn khởi đầu sau đăng ký, ở thanh đầu trang khu Độc giả (mục *Bàn viết*) và ở danh sách workspace (COL-Q4) | Tạo `StudioWorkspace` `Kind = Personal`, người tạo là chủ với vai Writer. Không cần `CanCreateStudio`. Mỗi người tối đa 1; đã có thì mở không gian đó (`409`). Từ đây tài khoản không còn là Độc giả (§9, V2.6 D11) |
 | 2 | Writer | Tạo Series, arc, tuyến, Bible dạng chữ, kịch bản; sửa tên, mô tả Series (COL-16) | Màn P0 giữ nguyên. Ẩn Ê-kíp, Bảng việc, Kho, Doanh thu, Gate 1, tải ảnh, cài đặt chỉ của Studio |
 | 3 | Writer | *Đề nghị hợp tác*: email Producer, chọn chương mẫu, lời nhắn, tick xác nhận điều khoản (COL-09) | `SeriesCollaboration` `Pending`, chụp phiên bản hiện tại của chương mẫu, lưu `TermsAcceptedAt`, báo Producer |
 | 4 | Producer | Đọc chương mẫu, chỉ đọc | Không thấy chương khác, không góp ý (COL-02) |
@@ -999,6 +1001,7 @@ Chốt 2026-12-17 (COL-Q1, COL-Q2). Writer viết sẵn trong không gian cá nh
 | COL-16 | Sửa tên, mô tả Series: Writer sửa được Series trong không gian cá nhân của mình và Series `CoProduced` có `OriginAuthorUserId` là mình. Bìa chỉ tải được ở Series `CoProduced`, vì không gian cá nhân không tải ảnh (COL-01). Series `OwnershipMode = Studio` do Producer tạo thì Writer không sửa, giữ luật cũ (trả `403`). Cài đặt chỉ của Studio (pipeline, ê-kíp, chế độ sản xuất) vẫn chỉ Producer. API trả cờ `canEditBasics` để FE ẩn, hiện |
 | COL-17 | Mục Bible nhập vào ở trạng thái Nháp. Canon chỉ khoá trong Studio theo BR-06: Artist nộp concept, Editor khác người khoá. Gate 1 chỉ đòi Canon cho mục gắn vào chương, bỏ qua vai quần chúng, nên chương mẫu nên giữ ít nhân vật có tên |
 | COL-19 | Kiên chốt 2026-12-22: ở không gian cá nhân, hộp tạo Series hỏi tên và tóm tắt; tóm tắt không bắt buộc, để trống thì lưu `null`. Thể loại để trống; định dạng, kiểu hiển thị, màu dùng mặc định và Producer đặt khi Series đã sang Studio. Hướng đọc không cần ở giai đoạn kịch bản: Producer bắt buộc chọn khi *Chấp nhận* hợp tác để vẽ, không lấy từ nguyên tác. Series `CoProduced` đổi được hướng đọc tới khi có chương qua Gate 1; Series do Studio tạo vẫn khoá khi đã có chương |
+| COL-20 | Màn chọn khởi đầu (*Viết truyện ngay* / *Đọc truyện* / *Mở Studio*) chỉ điều hướng, không lưu nghề trên tài khoản; không chặn *Viết riêng* theo vai (COL-Q4) |
 
 ### 15.3. Phiên bản kịch bản
 
@@ -1021,4 +1024,8 @@ Khôi phục ra bản trùng nội dung bản đã gửi thì không có gì m�
 - *Đề xuất gộp*: sửa ở bản gốc đưa vào bản nháp chương phía Studio, Writer gửi duyệt như thường, chặn khi Frozen. Không demo.
 - Nhập lại chương đã nhập, chép ngược bản sản xuất về bản gốc, chuyển giao ảnh nhân vật, điều khoản doanh thu.
 - Chép biến thể nhân vật theo khung và lựa chọn cast của chương khi nhập.
+- Tự nhận lời mời khi đặt mật khẩu qua link mời. Hiện người được mời đặt mật khẩu, đăng nhập rồi bấm nhận (plan 40 T6).
+- Lời mời ngược chiều: Producer mời Writer mang truyện cá nhân vào hợp tác. Hiện Writer gửi đề nghị (plan 40 T17).
+- Nhắn trao đổi trong đề nghị hợp tác (plan 40 T18).
+- Portfolio cho Artist, Letterer (plan 40 phương án C).
 
