@@ -1,0 +1,150 @@
+# 42 — Kiểm đề xuất "Bible lớn không chặn sản xuất" so với code và spec
+
+> Trạng thái: **Báo cáo kiểm, chưa code, chưa tạo task.** Lập 2026-12-26.
+> Phạm vi đọc: BE `PanelForge_FA26SE251`, FE `panelforge-fe` (nhánh `trungkien`), spec `docs/V3/PANELFORGE_MASTER_SPECIFICATION_V3.md`, plan `02_BIBLE_PLAN.md`, plan `41_SERIES_WORK_SLOTS_PLAN.md`. Dữ liệu đọc bằng `SELECT` (phiên chỉ đọc) trên DB `panelforge`.
+> Đường dẫn BE viết gọn: `App/` = `src/PanelForge.Application/Features/`, `Dom/` = `src/PanelForge.Domain/Entities/`. FE: `src/`.
+
+---
+
+## 1. Kết luận ngắn
+
+- **Cơ chế 1, 2 và 3 đã có ở BE.** Gate 1 chỉ xét các mục chương N dùng. Có cờ Quần chúng ở cấp Series. Mục chữ (Thuật ngữ, Quy tắc, Sự kiện) tự miễn khoá Canon. Kế thừa bản từ chương trước đã chạy. Thứ còn thiếu chủ yếu là **dòng tóm tắt** trên màn Gate 1.
+- **Cơ chế 4 có một phần.** Hàng đợi vẽ đã biết mục nào đang chờ chương nào (`WaitingChapterNumbers`) nhưng chưa xếp theo đó, và chưa lọc theo Arc hay Chương.
+- **Cơ chế 5 chưa có và trái spec.** Gate 1 là cổng cấp chương: đóng băng cả kịch bản, khoá binding và sinh lưới cho mọi trang.
+- **Phần "khi hợp tác" có một phần, và một ý trái spec.** Hệ thống không tự giao việc vẽ cho Artist. Nhưng khi Producer nhận hợp tác, mọi chương được nhập ở trạng thái `InReview` (spec §15.1 bước 6, COL-12). Vì vậy hàng đợi vẽ hiện cả kho mục có hình ngay lúc nhận.
+- **Kịch bản demo chạy được gần như bằng code hiện có**, nếu có seed đúng và thêm dòng tóm tắt. Có 2 chỗ phải đổi lời kịch bản: nút *Bắt đầu sản xuất* bị tắt chứ không trả 409, và chỉ **Writer** gắn được Quần chúng.
+- **Dữ liệu seed hiện tại không dựng được demo.** Hai truyện cá nhân `b5000000-…-0001` và `-0002` có 12 và 10 mục, tất cả ở Draft, 0 binding, 0 trang (§5).
+
+---
+
+## 2. Bảng đối chiếu từng cơ chế
+
+| # | Cơ chế | Trạng thái | Bằng chứng | Còn thiếu |
+|---|---|---|---|---|
+| 1 | Gate 1 theo chương: chỉ đòi `CanonLocked` cho mục chương N dùng | **Đã có** | `App/Chapters/Services/ChapterCastGate.cs:87-264` `EvaluateStartAsync` chỉ duyệt `ChapterBibleBindings` của `chapterId` (dòng 99-105). `StartChapterProductionCommand.cs:101-106` gọi gate rồi trả `409` kèm danh sách blocker. Binding sinh từ người nói, dòng bôi đen và biến thể theo Panel: `ChapterCastService.cs:58-185` | Không thiếu ở BE |
+| 2a | `IsCrowd` miễn Gate 1, lưu cấp Series, gỡ được | **Đã có** | Cờ ở `Dom/Bible/BibleEntry.cs:24`, đổi qua `SetCrowd` (dòng 131). Lệnh `App/Bible/Commands/SetBibleEntryCrowd/SetBibleEntryCrowdCommand.cs:34-84`: bật hoặc tắt, cập nhật `is_crowd_at_bind` cho mọi chương chưa Frozen, chương đã Frozen giữ nguyên. API `POST api/series/{id}/bible/entries/{entryId}/crowd` (`BibleController.cs:515`). Gate bỏ qua dòng crowd (`ChapterCastGate.cs:155`). Hàng đợi vẽ bỏ mục crowd (`BibleDesignItems.cs:48`). FE: Writer bật hoặc tắt ở `SeriesBibleView.tsx:2493` → `BibleEntityDetailModal.tsx:1981`, và ở bước gửi duyệt `SubmitDraftEntries.tsx:58`. Khi nhập sang Studio, cờ đi theo bản sao (`BibleEntry.CopyTextTo`, dòng 122) | Chỉ **Writer** bật được (Q19, chốt 2026-12-03). Producer đứng ở màn Gate 1 không tự gắn được |
+| 2b | Mục Lore, Quy tắc, Thuật ngữ chỉ duyệt chữ | **Đã có, theo thể loại** | `BibleEntry.IsVisualDesign` (`BibleEntry.cs:219`) = Nhân vật, Bối cảnh, Đạo cụ. Mục `Terminology`, `StyleRule`, `PlotFact` không vào hàng đợi vẽ, không cần khoá, Gate không chặn (`ChapterCastGate.cs:205`). `GetChapterCastQuery.cs:253` trả `CanonLocked` cho chúng. `ConfirmBibleEntryRevisionCommand.cs:73` từ chối khoá mục chữ | **Đạo cụ phụ** luôn là mục có hình. Muốn miễn thì hiện chỉ có `IsCrowd` (xem §4) |
+| 3 | Kế thừa: chương sau tự gắn bản của chương trước | **Đã có** | `Infrastructure/Services/ChapterCastInheritanceResolver.cs:25-…`: binding `chosen_by_writer = false` lấy bản của chương gần nhất phía trước, tính lại tới khi chương Frozen (Q23, Q24, Q53). Gate ghi nguồn "kế thừa từ chương N" (`ChapterCastGate.cs:185-195`). DTO có `InheritedFromChapterNumber` (`GetChapterCastQuery.cs:81`). FE `chapterEraRows.ts:32-38` hiện nguồn kế thừa trong `ChapterEraTable` | Không thiếu |
+| 4 | Hàng đợi ưu tiên cho Artist, tách Kho Series Bible | **Có một phần** | Hàng đợi `App/Bible/Queries/GetBibleDesignQueue/GetBibleDesignQueueQuery.cs` trả `WaitingChapterNumbers` cho từng thời kỳ (chương chưa Frozen đang gắn bản đó, `BibleDesignItems.cs:57-…`). FE hiện "chờ chương N": `ArtistBibleOverview.tsx:245`, `BibleOverviewEntryCard.tsx:48`, thông báo `BibleOverviewToolbar.tsx:122` (có nút "Xem các mục này") | BE xếp theo Rework → Draft → ngày sửa (`GetBibleDesignQueueQuery.cs:107-111`), FE chỉ đưa Rework lên đầu (`ArtistBibleOverview.tsx:99`). **Chưa xếp mục đang chặn chương lên đầu**. Chưa lọc theo Saga, Arc, Chương. Hàng đợi liệt kê **mọi** mục có hình chưa khoá, kể cả mục không chương nào dùng |
+| 5 | Mở sản xuất cuốn chiếu theo trang (Layout, Pencil mở; Ink khoá) | **Chưa có, trái spec** | Gate 1 xét cả chương rồi đóng băng kịch bản (`StartChapterProductionCommand.cs:148`), sinh lưới cho mọi trang (dòng 161). `TaskGrid/` không có luật nào đọc Bible theo trang | Xem §3, mục T3 |
+
+### 2.1. Phần "khi hợp tác"
+
+| Ý trong đề xuất | Trạng thái | Bằng chứng | Còn thiếu hoặc lệch |
+|---|---|---|---|
+| Writer chỉ viết mô tả chữ, không tự khoá Canon | **Đã có** | Không gian cá nhân chỉ chữ (COL-01). Gate 1 chặn Series cá nhân: `StartChapterProductionCommand.cs:71`. Khoá Canon chỉ Editor (Q20, `ConfirmBibleEntryRevisionCommand`) | Không thiếu |
+| Hợp tác không đổ cả kho Bible vào việc của Artist | **Có một phần** | Nhận hợp tác chép mọi mục dạng chữ về Nháp (`SeriesImportCommands.cs:175-184`, COL-17). Không ai được giao vẽ tự động: giao là việc của Editor (`AssignBibleDesignCommand`). Nhắc hạn chỉ chạy cho mục **đã giao** (`BibleDesignDueDetector.cs:20`) | Hàng đợi chung vẫn hiện cả kho mục có hình (xem cơ chế 4) |
+| Chỉ khi chương N vào Kho (InReview) hoặc vào chuẩn bị sản xuất mới tạo hàng đợi theo binding chương N | **Lệch spec** | Spec §15.1 bước 6 và COL-12: nhận hợp tác thì nhập **mọi chương đã có kịch bản**, mỗi chương v1 `Import` ở `InReview` (`SeriesImportCommands.cs:286-291` `SubmitImportAsync`). Nên lúc nhận, mọi chương đã ở Kho và mọi mục chương dùng đều "đang chờ" | Muốn đúng ý đề xuất mà không đổi COL-12: **lọc hàng đợi** chỉ còn mục có `WaitingChapterNumbers`, hoặc chỉ mục của chương Producer đã chọn. Không cần đổi luồng nhập |
+
+### 2.2. Từng bước demo
+
+| Bước | Trạng thái | Bằng chứng | Còn thiếu |
+|---|---|---|---|
+| Seed 12–15 mục, chương 1 đã khoá 2–3 nhân vật và 1 bối cảnh | **Chưa có dữ liệu** | DB không có Series nào khớp (§5) | Seed mới, §6 |
+| Chương 2 dài 1–2 trang, 4 thực thể: 2 kế thừa, 1 "Lính gác A", 1 "Kuro" chờ Model Sheet | **Code đủ, chưa có dữ liệu** | Kế thừa: cơ chế 3. "Lính gác A" có thể để `SpeakerResolver` tự tạo mục nháp từ người nói (`ChapterCastService.cs:92-103`) | Seed. Chương 2 phải có trang (spec §5.4 điều 6, `CHAPTER_PAGES_READY`) |
+| Bấm *Bắt đầu sản xuất* thì bị 409, chỉ hiện 2 mục vướng | **Khác cách hiện** | Spec §5.3 O3: chương trượt `BIBLE_CANON_LOCKED` nằm tầng **Chờ Bible**, nút Gate 1 **tắt**. FE `PreProductionTab.tsx` tắt nút khi `!canStartProduction` và liệt kê `readiness.blockers` (khoảng dòng 273-283 và 295). 409 chỉ xảy ra khi gọi thẳng API | Đổi lời demo: "chương ở tầng Chờ Bible, nút tắt, hiện 2 mục vướng". Số mục vướng đúng bằng 2 nhờ gate chỉ xét chương 2 |
+| Gắn Quần chúng cho Lính gác A | **Đã có** | `SetBibleEntryCrowd`. Chương 2 ở `InReview`, chưa Frozen, nên `is_crowd_at_bind` được cập nhật. Gắn crowd không đổi `BoundRevisionId`, nên kiểm manifest D2 (`SubmittedScriptManifestBuilder.cs:80`, so theo `RevisionId`) không trượt, Writer không phải gửi lại | Phải đổi sang tài khoản **Writer** (Q19). Producer chỉ đọc |
+| Artist tải Model Sheet cho Kuro, Editor khoá Canon | **Đã có** | Nộp concept, `ConfirmBibleEntryRevisionCommand`. Khoá đổi trạng thái của **cùng** revision, không sinh revision mới, nên manifest D2 vẫn khớp | Artist và Editor phải là hai người (BR-06). Sau plan 41 còn phải ở hai khe khác nhau (§7) |
+| Gate 1 xanh, bắt đầu sản xuất | **Đã có** | `StartChapterProductionCommand` | Không thiếu |
+| Dòng tóm tắt "Thực thể Chương 2: 4 mục (2 kế thừa · 1 quần chúng · 1 chờ khoá) — 11 mục ở chương khác không chặn" | **Có một phần** | `GetChapterReadinessQuery.cs:75-85, 218-237` trả `RequiredTotal`, `ReadyCount`, `CrowdOptionalCount`, `NonVisualReadyCount`, số chờ vẽ, chờ duyệt, vẽ lại. FE hiện danh sách crowd (`PreProductionTab.tsx:285-288`, key `production.preTab.crowdCanonExempt`) và bảng thời kỳ có nguồn kế thừa | Thiếu số **kế thừa**, thiếu số **mục ở chương khác**, thiếu chính dòng tóm tắt |
+
+---
+
+## 3. Chỗ trái spec hoặc trái quyết định đã chốt
+
+| Mã | Ý trong đề xuất | Trái với | Ghi chú |
+|---|---|---|---|
+| T1 | Producer bấm Quần chúng ngay trên màn Gate 1 (cách kịch bản demo ngầm hiểu) | **Q19** (plan 02): Writer quản lý cờ Quần chúng, Producer chỉ đọc. Chốt lại 2026-12-03 trong `SetBibleEntryCrowdCommand.cs:13` | Demo đổi tài khoản Writer. Nếu muốn Producer bấm được thì cần Kiên chốt lại Q19 |
+| T2 | "Bấm Bắt đầu sản xuất thì bị 409" | **O3** (spec §5.3): tầng Chờ Bible tắt nút Gate 1 | Không phải trái về nghiệp vụ, chỉ khác cách hiện. Giữ O3 |
+| T3 | Cơ chế 5: mở Layout/Pencil cho trang có nhân vật chưa khoá | **BR-21, BR-35, Q23**: Gate 1 kiểm mọi bản chương dùng. **Q32, X7**: kịch bản Frozen tại Gate 1, không mở lại. **§5.4**: Gate 1 sinh lưới cho cả chương. **Q41**: Layout, Pencil → Duyệt Pencil → Ink. AI chỉ dùng bản đã khoá (`BibleEntry.IsVisualDesign` ghi chú dòng 215-218) | Làm cơ chế 5 thì phải tách Gate 1 thành hai mức (vào sản xuất, rồi mở Ink theo trang), thêm luật chặn ô Ink theo trang, sửa máy trạng thái chương. Đây là đổi định nghĩa hệ thống (AGENTS.md §8). Đề nghị để Future Work |
+| T4 | Chỉ tạo hàng đợi khi chương N vào Kho | **§15.1 bước 6, COL-12**: nhận hợp tác thì nhập mọi chương ở `InReview` | Không cần đổi COL-12, chỉ lọc hàng đợi (§2.1) |
+| T5 | Đạo cụ phụ "chỉ duyệt chữ" | Spec và code coi Đạo cụ là mục có hình (§4 mục 2 bảng vòng đời, `IsVisualDesign`) | Dùng `IsCrowd` cho đạo cụ phụ, xem §4 |
+
+Không thấy chỗ nào đề xuất cho Writer tự khoá Canon hay cho Producer khoá. Phần đó khớp Q20. Era (thời kỳ, Q53) không bị đụng: kế thừa đi theo bản của chương trước, đúng Q23.
+
+---
+
+## 4. `RequiresVisualRef` hay chỉ `IsCrowd`
+
+**Khuyến nghị: không thêm `RequiresVisualRef`. Dùng thể loại như hiện có, cộng `IsCrowd` cho mục có hình mà không cần vẽ (lính gác, đạo cụ phụ).**
+
+Lý do:
+1. **Phần "chỉ duyệt chữ" đã có theo thể loại.** Thuật ngữ, Quy tắc, Sự kiện tự miễn qua `IsVisualDesign`. Cờ mới sẽ lặp lại luật này.
+2. **`IsCrowd` đã phủ đủ chỗ cần miễn:** Gate 1 (`ChapterCastGate.cs:57, 155`), hàng đợi vẽ (`BibleDesignItems.cs:48`), giao vẽ (`BibleEntry.cs:141`), nhắc hạn (`BibleDesignDueDetector.cs:20`), ảnh AI (`AiImageDraftRules.cs:305`). Nó lưu cấp Series, chụp lại ở binding lúc Frozen (`FreezeScriptCommands.cs:91`) và đi theo bản sao khi hợp tác.
+3. **Cờ mới tốn hơn nó lợi:** migration, thêm vào `ChapterCastGate`, `GetChapterCast`, `GetChapterReadiness`, `BibleDesignItems`, `AiSnapshotBuilder`, FE `chapterEraRows.ts`. Thêm một tổ hợp cờ phải giải thích ở buổi bảo vệ.
+
+**Giới hạn của `IsCrowd`, cần Kiên biết:** mục crowd bị bỏ khỏi bảng thuật ngữ (`GetBibleGlossaryQuery.cs:41`), bảng thuật ngữ dịch (`TranslationGlossaryRules.cs:30`), Bible theo Panel (`GetPanelBibleQuery.cs:103-106`) và một luật nhất quán (`ConsistencyChecker.cs:289`). Một đạo cụ có tên riêng, cần hiện trong bảng thuật ngữ nhưng không cần vẽ (ví dụ một thanh kiếm có tên), sẽ mất khỏi các chỗ đó nếu gắn crowd. Khi gặp trường hợp này mới tính cờ riêng. Với demo và với lính gác, `IsCrowd` là đủ.
+
+---
+
+## 5. Dữ liệu thật (đọc ngày 2026-12-26, DB `panelforge`, chỉ `SELECT`)
+
+**Hai truyện cá nhân của seed Writer mới:**
+
+| Series | Workspace | Mục Bible | Chương | Binding | Trang |
+|---|---|---|---|---|---|
+| `b5000000-…-0001` *Mạch Nước Phố Vạn Thủy* | Personal | 12 (6 Nhân vật, 3 Bối cảnh, 1 Sự kiện, 1 Quy tắc, 1 Thuật ngữ) | 10, đều `PreProduction` / `Draft`, 4–8 dòng | **0** | **0** |
+| `b5000000-…-0002` *Tiệm May Gió Bắc* | Personal | 10 (6 Nhân vật, 2 Bối cảnh, 1 Quy tắc, 1 Thuật ngữ) | 8, đều `PreProduction` / `Draft`, 3–7 dòng | **0** | **0** |
+
+- Mọi revision ở `Draft`, không mục nào `is_crowd`, không có mục "Kuro" hay "Lính gác".
+- 0 binding vì binding chỉ sinh khi lưu hoặc gửi kịch bản qua `ChapterCastService.RecomputeAsync`. Seed ghi thẳng `script_lines`, không đi qua bước đó.
+- Không có trang nào, nên dù nhập sang Studio thì Gate 1 vẫn trượt `CHAPTER_PAGES_READY`.
+- Số mục (12 và 10) vừa đủ cho phần "11 mục ở chương khác", nhưng thiếu toàn bộ trạng thái khoá và binding.
+
+**Các Series Studio có sẵn:** nhiều nhất là *Dragonball* với 7 mục, 4 đã khoá, 3 crowd, 27 binding. Các Series test khác (`COL2 Bến Sông …`, `P0 Đèn Lồng Gió …`) chỉ có 1–4 mục. Không Series nào có đủ 12–15 mục cùng tỉ lệ khoá như kịch bản demo.
+
+**Kết luận:** cần một seed riêng cho demo. Không dùng lại được hai truyện cá nhân mà không qua luồng hợp tác, khoá Canon chương 1 và Gate 1 chương 1.
+
+---
+
+## 6. Việc tối thiểu để chạy đúng kịch bản demo
+
+Chưa tạo task. Ước lượng tính theo ngày công của một người.
+
+| Mã | Repo | Việc | Ước lượng |
+|---|---|---|---|
+| D1 | [SEED] | Seed Series Studio "Bible lớn": 13–15 mục (≥ 3 mục chữ), chương 1 `InProduction` với 3 nhân vật và 1 bối cảnh `CanonLocked` cùng binding. Chương 2 `InReview` có 1–2 trang, Panel, dòng thoại: 2 nhân vật chương 1, "Lính gác A" (người nói, để thành mục nháp hoặc mục chưa vẽ), "Kuro" có revision `Draft` và đã giao Artist. Các mục còn lại không chương nào dùng. Tài khoản: Producer, Writer, Artist, Editor là 4 người (BR-06). **Phải đi qua lệnh thật** (lưu, gửi kịch bản; nộp concept; `ConfirmCanon`; Gate 1 chương 1). Như vậy binding, kế thừa và `SubmittedScriptManifest` khớp nhau, và D2 không trả 409 | 1 ngày |
+| D2 | [BE] | Thêm vào `ChapterBibleSummaryDto` (`GetChapterReadinessQuery.cs:75`): `InheritedCount` (binding có `InheritedFromChapterNumber`), `OtherChapterEntryCount` (số mục của Series không có binding ở chương này, bỏ crowd). Thêm test cho handler | 0,5 ngày |
+| D3 | [FE] | Dòng tóm tắt trên `PreProductionTab.tsx`, đọc D2: "Thực thể Chương N: X mục (a kế thừa · b quần chúng · c chờ khoá) — Y mục ở chương khác không chặn chương này". Song ngữ vi/en | 0,5 ngày |
+| D4 | [BE] tuỳ chọn | Xếp hàng đợi vẽ: mục có `WaitingChapterNumbers` lên trước, theo số chương nhỏ nhất (`GetBibleDesignQueueQuery.cs:107`). Nên làm để màn Artist mở ra là thấy Kuro đầu tiên | 0,25 ngày |
+| D5 | [FE] tuỳ chọn | `ArtistBibleOverview.tsx:99` xếp theo cùng luật D4, nhãn "Đang chặn Chương N" | 0,25 ngày |
+
+**Tổng tối thiểu:** D1 + D2 + D3, khoảng 2 ngày. Thêm D4, D5 thì khoảng 2,5 ngày.
+
+**Không cần cho demo:** cơ chế 5, cờ `RequiresVisualRef`, lọc Saga/Arc, đổi luồng nhập hợp tác.
+
+**Kịch bản demo nên sửa lời như sau:**
+1. Producer mở chương 2 ở Kho: tầng *Chờ Bible*, nút *Bắt đầu sản xuất* tắt, 2 mục vướng, dòng tóm tắt "4 mục … 11 mục ở chương khác không chặn".
+2. Đổi sang Writer: gắn Quần chúng cho Lính gác A ở Series Bible.
+3. Đổi sang Artist: Kuro ở đầu hàng đợi (nếu làm D4), tải Model Sheet.
+4. Đổi sang Editor: khoá Canon Kuro.
+5. Producer tải lại: tầng *Sẵn sàng*, bấm *Bắt đầu sản xuất*.
+
+Bốn lần đổi tài khoản là khó tránh với luật vai hiện tại. Có thể rút ngắn bằng cách mở 4 cửa sổ đã đăng nhập sẵn.
+
+---
+
+## 7. Ảnh hưởng từ plan 41 (khe việc thay `series_members`)
+
+| Chỗ của đề xuất | Code hiện tại | Sau plan 41 |
+|---|---|---|
+| Gắn Quần chúng | `SetBibleEntryCrowdCommand.cs:36` gọi `HasSeriesRoleAsync([Writer])` | Thành khe `Script` (SWS-D2, bước chuyển §3.1 giữ chữ ký). Luật Q19 không đổi |
+| Khoá Canon | `ConfirmBibleEntryRevisionCommand` kiểm Editor | Thành khe `Review` (SWS-D10). Luật dính Duyệt (SWS-D5): Editor đã khoá Canon ở Series thì **không nhận Vẽ/Chữ ở Series đó nữa** |
+| Giao vẽ Kuro | `AssignBibleDesignCommand.cs:59` đọc Artist từ `SeriesMembers` | Thành khe `Artwork`, gọi `EnsureCanTakeAsync`. `BibleEntry.AssignedArtistUserId` tính là đang giữ `Artwork` (plan 41 §3.2), nên Artist đó **không được nhận `Review`** (SWS-D4) |
+| Hàng đợi "của tôi" | `GetBibleDesignQueueQuery.cs:30-32` đọc thẳng `SeriesMembers` với `Role == Artist` | Phải chuyển sang `HasWorkAsync(Artwork)`. Plan 41 đã liệt kê (§2.1, nhóm `Bible/`) |
+| Màn Gate 1 | `GetChapterReadinessQuery.cs:171` gọi `GetSeriesMemberRoleAsync` | Plan 41 bước 2 thêm `GetSeriesWorkTypesAsync`. D2 nên chờ hoặc viết theo chữ ký mới |
+| Hợp tác | `SeriesImportCommands.cs:223-226` thêm Writer làm `SeriesMember(Writer)` | Thành `Member` cộng khe `Script` (plan 41 §2.1.4) |
+| Seed D1 | Seed hiện ghi `series_members` | Seed phải ghi `series_work_slots`. **Nên làm D1 sau M1 của plan 41**, hoặc viết seed qua lệnh giao việc để tự theo mô hình mới |
+
+Không có xung đột về nghiệp vụ: cả 4 người trong demo giữ 4 việc khác nhau, đúng luật SWS-D4.
+
+---
+
+## 8. Câu hỏi cần Kiên chốt
+
+1. **Q19:** giữ "chỉ Writer gắn Quần chúng", demo đổi tài khoản? Hay cho Producer gắn ngay ở màn Gate 1? Đề nghị giữ Q19.
+2. **Cơ chế 5:** đồng ý để Future Work? Làm thì phải đổi BR-21/BR-35, Q32 và cách Gate 1 sinh lưới.
+3. **Hàng đợi vẽ sau hợp tác:** chỉ hiện mục đang chặn một chương chưa Frozen (lọc theo `WaitingChapterNumbers`)? Hay giữ cả kho, chỉ xếp ưu tiên (D4)?
+4. **Đạo cụ có tên mà không cần vẽ:** chấp nhận dùng `IsCrowd` (mất khỏi bảng thuật ngữ và Bible theo Panel)? Hay sẽ cần cờ riêng sau này?
+5. **Lời demo:** chấp nhận thay "bị 409" bằng "tầng Chờ Bible, nút tắt, hiện 2 mục vướng"?
+6. **Thứ tự với plan 41:** seed demo (D1) làm sau migration M1 của plan 41, hay làm ngay trên `series_members` rồi sửa lại?
