@@ -192,7 +192,7 @@ Không có xung đột về nghiệp vụ: cả 4 người trong demo giữ 4 vi
 
 | Mã | Repo | Việc | Khi nào | Ước lượng |
 |---|---|---|---|---|
-| D1a | [SEED] | Nội dung kịch bản demo cho Ch.01–Ch.03, 14 mục Bible theo §6.1, `demo-assets/` | Ngay | 0,5 ngày |
+| D1a | [SEED] | Nội dung kịch bản demo cho Ch.01–Ch.03, 14 mục Bible theo §6.1, `demo-assets/`. **Nội dung xong:** [42A_BIBLE_SCALE_DEMO_CONTENT.md](42A_BIBLE_SCALE_DEMO_CONTENT.md). Còn thiếu ảnh `kuro.png` | Ngay | 0,5 ngày |
 | D1b | [SEED] | Seeder 4 tài khoản và Series demo 3 chương, chạy qua lệnh thật. Lính gác A, Kuro, Mục X, Mục Y định nghĩa bằng `DefineBibleEntry` | Sau M1 plan 41, hoặc qua mốc cắt thì theo B | 0,75–1 ngày |
 | D2 | [BE] | `InheritedCount`, `OtherChapterEntryCount` trong `ChapterBibleSummaryDto` | Theo chữ ký quyền mới của plan 41 nếu đã có | 0,5 ngày |
 | D3 | [FE] | Dòng tóm tắt Gate 1 trên `PreProductionTab.tsx` ("Y mục khác trong Bible không chặn chương này"), song ngữ | Sau D2 | 0,5 ngày |
