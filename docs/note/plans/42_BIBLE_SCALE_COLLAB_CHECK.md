@@ -1,6 +1,6 @@
 # 42 — Kiểm đề xuất "Bible lớn không chặn sản xuất" so với code và spec
 
-> Trạng thái: **Báo cáo kiểm, chưa code, chưa tạo task.** Lập 2026-12-26.
+> Trạng thái: **Báo cáo kiểm, Kiên đã chốt hướng (§8), chưa code, chưa tạo task.** Lập 2026-12-26.
 > Phạm vi đọc: BE `PanelForge_FA26SE251`, FE `panelforge-fe` (nhánh `trungkien`), spec `docs/V3/PANELFORGE_MASTER_SPECIFICATION_V3.md`, plan `02_BIBLE_PLAN.md`, plan `41_SERIES_WORK_SLOTS_PLAN.md`. Dữ liệu đọc bằng `SELECT` (phiên chỉ đọc) trên DB `panelforge`.
 > Đường dẫn BE viết gọn: `App/` = `src/PanelForge.Application/Features/`, `Dom/` = `src/PanelForge.Domain/Entities/`. FE: `src/`.
 
@@ -106,17 +106,17 @@ Chưa tạo task. Ước lượng tính theo ngày công của một người.
 | D1 | [SEED] | Seed Series Studio "Bible lớn": 13–15 mục (≥ 3 mục chữ), chương 1 `InProduction` với 3 nhân vật và 1 bối cảnh `CanonLocked` cùng binding. Chương 2 `InReview` có 1–2 trang, Panel, dòng thoại: 2 nhân vật chương 1, "Lính gác A" (người nói, để thành mục nháp hoặc mục chưa vẽ), "Kuro" có revision `Draft` và đã giao Artist. Các mục còn lại không chương nào dùng. Tài khoản: Producer, Writer, Artist, Editor là 4 người (BR-06). **Phải đi qua lệnh thật** (lưu, gửi kịch bản; nộp concept; `ConfirmCanon`; Gate 1 chương 1). Như vậy binding, kế thừa và `SubmittedScriptManifest` khớp nhau, và D2 không trả 409 | 1 ngày |
 | D2 | [BE] | Thêm vào `ChapterBibleSummaryDto` (`GetChapterReadinessQuery.cs:75`): `InheritedCount` (binding có `InheritedFromChapterNumber`), `OtherChapterEntryCount` (số mục của Series không có binding ở chương này, bỏ crowd). Thêm test cho handler | 0,5 ngày |
 | D3 | [FE] | Dòng tóm tắt trên `PreProductionTab.tsx`, đọc D2: "Thực thể Chương N: X mục (a kế thừa · b quần chúng · c chờ khoá) — Y mục ở chương khác không chặn chương này". Song ngữ vi/en | 0,5 ngày |
-| D4 | [BE] tuỳ chọn | Xếp hàng đợi vẽ: mục có `WaitingChapterNumbers` lên trước, theo số chương nhỏ nhất (`GetBibleDesignQueueQuery.cs:107`). Nên làm để màn Artist mở ra là thấy Kuro đầu tiên | 0,25 ngày |
-| D5 | [FE] tuỳ chọn | `ArtistBibleOverview.tsx:99` xếp theo cùng luật D4, nhãn "Đang chặn Chương N" | 0,25 ngày |
+| D4 | [BE] | Xếp hàng đợi vẽ: mục có `WaitingChapterNumbers` lên trước, theo số chương nhỏ nhất (`GetBibleDesignQueueQuery.cs:107`). Nên làm để màn Artist mở ra là thấy Kuro đầu tiên | 0,25 ngày |
+| D5 | [FE] | `ArtistBibleOverview.tsx:99` xếp theo cùng luật D4, nhãn "Đang chặn Chương N" | 0,25 ngày |
 
-**Tổng tối thiểu:** D1 + D2 + D3, khoảng 2 ngày. Thêm D4, D5 thì khoảng 2,5 ngày.
+**Tổng:** D1–D5, khoảng 2,5 ngày. Từ BSC-3, D4 và D5 là bắt buộc; D1 tách theo BSC-6 (§8.2).
 
 **Không cần cho demo:** cơ chế 5, cờ `RequiresVisualRef`, lọc Saga/Arc, đổi luồng nhập hợp tác.
 
 **Kịch bản demo nên sửa lời như sau:**
 1. Producer mở chương 2 ở Kho: tầng *Chờ Bible*, nút *Bắt đầu sản xuất* tắt, 2 mục vướng, dòng tóm tắt "4 mục … 11 mục ở chương khác không chặn".
 2. Đổi sang Writer: gắn Quần chúng cho Lính gác A ở Series Bible.
-3. Đổi sang Artist: Kuro ở đầu hàng đợi (nếu làm D4), tải Model Sheet.
+3. Đổi sang Artist: Kuro ở đầu hàng đợi với nhãn `Chặn Ch.02` (D4, D5), tải Model Sheet.
 4. Đổi sang Editor: khoá Canon Kuro.
 5. Producer tải lại: tầng *Sẵn sàng*, bấm *Bắt đầu sản xuất*.
 
@@ -140,11 +140,32 @@ Không có xung đột về nghiệp vụ: cả 4 người trong demo giữ 4 vi
 
 ---
 
-## 8. Câu hỏi cần Kiên chốt
+## 8. Quyết định của Kiên (chốt 2026-12-26)
 
-1. **Q19:** giữ "chỉ Writer gắn Quần chúng", demo đổi tài khoản? Hay cho Producer gắn ngay ở màn Gate 1? Đề nghị giữ Q19.
-2. **Cơ chế 5:** đồng ý để Future Work? Làm thì phải đổi BR-21/BR-35, Q32 và cách Gate 1 sinh lưới.
-3. **Hàng đợi vẽ sau hợp tác:** chỉ hiện mục đang chặn một chương chưa Frozen (lọc theo `WaitingChapterNumbers`)? Hay giữ cả kho, chỉ xếp ưu tiên (D4)?
-4. **Đạo cụ có tên mà không cần vẽ:** chấp nhận dùng `IsCrowd` (mất khỏi bảng thuật ngữ và Bible theo Panel)? Hay sẽ cần cờ riêng sau này?
-5. **Lời demo:** chấp nhận thay "bị 409" bằng "tầng Chờ Bible, nút tắt, hiện 2 mục vướng"?
-6. **Thứ tự với plan 41:** seed demo (D1) làm sau migration M1 của plan 41, hay làm ngay trên `series_members` rồi sửa lại?
+| Mã | Chọn | Nội dung chốt | Việc kéo theo |
+|---|---|---|---|
+| BSC-1 | 1A | **Giữ Q19:** chỉ Writer bật hoặc tắt cờ Quần chúng. Ở demo, đổi sang tab Writer để gắn cho Lính gác A, và nói rõ đây là tách quyền để bảo vệ nội dung của tác giả. | Không sửa code |
+| BSC-2 | 2A | **Mở sản xuất cuốn chiếu theo trang** (cơ chế 5) đưa vào Future Work. Không sửa spec hay code cho demo. | Ghi vào danh sách Future Work của spec V3 khi cập nhật spec |
+| BSC-3 | 3B, xếp tối ưu | Hàng đợi vẽ của Artist **vẫn hiện cả kho**, nhưng xếp theo `ChapterNumber` nhỏ nhất đang bị chặn, tăng dần. Mỗi mục có nhãn `Chặn Ch.XX`. Mục không chặn chương nào xếp sau cùng. Lý do: COL-12 đưa mọi chương nhập vào `InReview` cùng lúc, nên nếu không xếp thì mục của Ch.02 trôi lẫn với mục của Ch.03–05. | D4 và D5 ở §6 thành **bắt buộc** |
+| BSC-4 | 4A | **Chỉ dùng cờ Quần chúng**, không thêm `RequiresVisualRef`. Đạo cụ có tên riêng mà không cần vẽ, nhưng phải giữ trong bảng thuật ngữ, thì tạo ở nhóm **Thuật ngữ**. Nhóm này đã nằm trong bảng thuật ngữ (`GetBibleGlossaryQuery.cs:21-22`) và không cần khoá Canon. | Ghi hướng dẫn này vào hướng dẫn tạo mục Bible cho Writer |
+| BSC-5 | 5A | **Lời demo theo O3:** "Chương ở tầng Chờ Bible, nút *Bắt đầu sản xuất* tắt, liệt kê đúng 2 mục vướng. Backend vẫn chặn bằng `409` nếu gọi thẳng API." | Sửa kịch bản demo ở §6 (đã theo lời này) |
+| BSC-6 | 6A, tách bước | **Bước 1, làm ngay:** soạn toàn bộ nội dung kịch bản demo, danh sách 12–15 mục Bible (tên, thể loại, mô tả, chương dùng, trạng thái cần có) và thư mục `demo-assets/` (Model Sheet cho các mục đã khoá và cho Kuro). **Bước 2, sau migration đầu tiên của plan 41 (M1 `AddSeriesWorkSlots`):** code seeder 4 tài khoản Producer, Writer, Artist, Editor, với Artist ≠ Editor (BR-06), ghi khe việc thay `series_members`. | D1 ở §6 tách thành D1a và D1b, xem dưới |
+
+### 8.1. Mốc cắt cho BSC-6
+
+- **Mốc cắt đề xuất:** M1 của plan 41 phải merge vào `trungkien` của BE **trước hết ngày 2026-12-30**. Kiên sửa ngày này theo lịch bảo vệ.
+- **Qua mốc mà M1 chưa merge:** chuyển sang phương án B. Viết seeder ngay trên `series_members`, đi qua lệnh giao việc thật (không ghi thẳng bảng), để khi plan 41 chạy migration chép dữ liệu thì seed tự theo mô hình mới.
+- **Kiểm sau seed (cả A lẫn B):** Artist không giữ `Review`, Editor không giữ `Artwork` ở Series demo, đúng SWS-D4 và BR-06.
+
+### 8.2. Danh sách việc sau khi chốt
+
+| Mã | Repo | Việc | Khi nào | Ước lượng |
+|---|---|---|---|---|
+| D1a | [SEED] | Nội dung kịch bản demo, 12–15 mục Bible, `demo-assets/` | Ngay | 0,5 ngày |
+| D1b | [SEED] | Seeder 4 tài khoản và Series demo, chạy qua lệnh thật | Sau M1 plan 41, hoặc qua mốc cắt thì theo B | 0,5–1 ngày |
+| D2 | [BE] | `InheritedCount`, `OtherChapterEntryCount` trong `ChapterBibleSummaryDto` | Theo chữ ký quyền mới của plan 41 nếu đã có | 0,5 ngày |
+| D3 | [FE] | Dòng tóm tắt Gate 1 trên `PreProductionTab.tsx`, song ngữ | Sau D2 | 0,5 ngày |
+| D4 | [BE] | Xếp hàng đợi vẽ theo chương nhỏ nhất đang bị chặn (BSC-3) | Ngay | 0,25 ngày |
+| D5 | [FE] | Xếp cùng luật D4, nhãn `Chặn Ch.XX` ở `ArtistBibleOverview.tsx` | Sau D4 | 0,25 ngày |
+
+Tổng: khoảng 2,5–3 ngày. Chưa tạo task backlog.
