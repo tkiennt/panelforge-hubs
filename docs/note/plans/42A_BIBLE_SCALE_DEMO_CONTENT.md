@@ -126,17 +126,21 @@ Mỗi bước gọi lệnh thật của Application, không ghi thẳng bảng. 
 
 Đặt ở `_data/demo-assets/bible-scale/` (thư mục local, giống `_data/comics/`, không commit).
 
-| File | Dùng cho | Khi nào cần | Ghi chú |
+**Luật chung cho mọi ảnh:**
+- Ảnh gốc, vẽ riêng cho demo. Không dùng hay phỏng theo nhân vật, bối cảnh có bản quyền. Không tải ảnh từ mạng.
+- PNG hoặc JPEG, tối đa 25 MB và 100 megapixel (`AssetRules.cs:9, 42`). Đề nghị 2048 × 1448 px, nền trắng hoặc xám nhạt.
+- Mỗi ảnh ghi tên mục ở góc trên trái, để khán giả đọc được khi chiếu.
+- **Chưa có file nào.** Bảng dưới là yêu cầu cho người vẽ.
+
+| File | Mục | Ai dùng, khi nào | Yêu cầu nội dung |
 |---|---|---|---|
-| `ha-van.png` | #1 Hạ Vân | Seeder, bước 4 | Có thể để seeder tự vẽ ảnh giả như `DemoComicSeeder.RenderPng` |
-| `ong-tu-ben.png` | #2 Ông Tư Bến | Seeder, bước 4 | Như trên |
-| `luc-tram.png` | #3 Lục Trầm | Seeder, bước 4 | Như trên |
-| `ben-muoi.png` | #4 Bến Muối | Seeder, bước 4 | Như trên |
-| `kuro.png` | #6 Kuro | **Artist tải lên lúc demo** | Cần một Model Sheet trông thật: chính diện, nghiêng, sau lưng, ghi chú màu. **Chưa có file; cần người vẽ hoặc chọn ảnh có quyền dùng** |
+| `ha-van.png` | #1 Hạ Vân | Seeder bước 4 (nộp concept để khoá) | Model Sheet 3 góc: chính diện, nghiêng, sau lưng. Tóc buộc thấp, áo khoác vải bạt màu cát, túi thư da đeo chéo. Ô màu: cát, nâu da, chàm. Nếu chưa có người vẽ, seeder tự vẽ ảnh giả như `DemoComicSeeder.RenderPng` |
+| `ong-tu-ben.png` | #2 Ông Tư Bến | Seeder bước 4 | 2 góc: chính diện, nghiêng. Lưng còng, râu bạc, nón lá rách vành, cầm sổ. Được dùng ảnh giả |
+| `luc-tram.png` | #3 Lục Trầm | Seeder bước 4 | 2 góc: chính diện, nghiêng. Giáp da sẫm, sẹo ngang cằm. Được dùng ảnh giả |
+| `ben-muoi.png` | #4 Bến Muối | Seeder bước 4 | Một tranh bối cảnh ngang: cầu tàu gỗ, đống muối trắng, đèn lồng trên cột buồm, sương lúc chạng vạng. Được dùng ảnh giả |
+| `kuro.png` | #6 Kuro | **Artist tải lên lúc demo** (bước 3 của lời dẫn) | **Bắt buộc là ảnh vẽ thật, không dùng ảnh giả.** Model Sheet đủ: chính diện, nghiêng, sau lưng, 2 biểu cảm (im lặng, hơi cười). Tóc đen rối, áo choàng kết lông quạ, chân trần, dáng gầy 15 tuổi. Ô màu: đen, xám tro, da nâu nhạt. Ghi chú chiều cao so với Hạ Vân (thấp hơn nửa đầu) |
 
-Bốn ảnh đầu chỉ cần cho đủ điều kiện khoá. Ảnh Kuro là ảnh duy nhất khán giả nhìn rõ, nên phải đẹp.
-
----
+Bốn ảnh đầu chỉ cần để đủ điều kiện khoá. Ảnh Kuro là ảnh duy nhất khán giả nhìn rõ.
 
 ## 7. Trạng thái phải kiểm sau khi seed
 

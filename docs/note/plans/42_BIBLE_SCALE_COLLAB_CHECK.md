@@ -184,7 +184,7 @@ Không có xung đột về nghiệp vụ: cả 4 người trong demo giữ 4 vi
 
 ### 8.1. Mốc cắt cho BSC-6
 
-- **Mốc cắt đề xuất:** M1 của plan 41 phải merge vào `trungkien` của BE **trước hết ngày 2026-12-30**. **Ngày này chưa được Kiên xác nhận**; Kiên sửa theo lịch bảo vệ.
+- **Mốc cắt:** M1 của plan 41 phải merge vào `trungkien` của BE **trước hết ngày 2026-12-30**. Kiên xác nhận 2026-12-26.
 - **Qua mốc mà M1 chưa merge:** chuyển sang phương án B. Viết seeder ngay trên `series_members`, đi qua lệnh giao việc thật (không ghi thẳng bảng), để khi plan 41 chạy migration chép dữ liệu thì seed tự theo mô hình mới.
 - **Kiểm sau seed (cả A lẫn B):** Artist không giữ `Review`, Editor không giữ `Artwork` ở Series demo, đúng SWS-D4 và BR-06.
 
