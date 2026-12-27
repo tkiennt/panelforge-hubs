@@ -13,7 +13,7 @@
 | SWS-D2 | **Bỏ hẳn bảng `series_members`** (entity `SeriesMember`). Ai được giao việc ở một Series thì tự vào Series đó. Quyền trong Series tính động từ các việc người đó đang giữ: (a) bảng mới `series_work_slots(series_id, user_id, work_type)` cho việc mặc định cấp Series (tiền kỳ, tự điền khi tạo chương); (b) các việc đã giao ở cấp chương, trang, panel. |
 | SWS-D3 | `work_type` gồm `Script`, `Artwork`, `Lettering`, `Review` (Duyệt, gồm cả việc của Editor). `Publish` chỉ thêm khi cần. |
 | SWS-D4 | **Chặn xung đột theo cả Series.** Người đã nhận Vẽ/Chữ ở bất kỳ đâu trong Series thì không được nhận Duyệt ở Series đó, và ngược lại. API trả `409`. UI làm mờ người đó trong dropdown. |
-| SWS-D5 | **Duyệt "dính" vĩnh viễn trong Series.** Ai đã nhận việc Duyệt ở một Series thì từ đó chỉ được nhận việc Duyệt ở Series đó, kể cả khi đã hết việc Duyệt đang mở. |
+| SWS-D5 | ~~**Duyệt "dính" vĩnh viễn trong Series.** Ai đã nhận việc Duyệt ở một Series thì từ đó chỉ được nhận việc Duyệt ở Series đó, kể cả khi đã hết việc Duyệt đang mở. ~~ Thay bởi SWS-D14, SWS-D15 (2026-12-27). |
 | SWS-D6 | Kịch bản kiêm Vẽ/Chữ được. Kịch bản kiêm Duyệt mặc định được. |
 | SWS-D7 | Khác Series thì kiêm thoải mái. |
 | SWS-D8 | Giữ chốt runtime `403` (BR-06): không duyệt bài mình đã nộp. Luật SWS-D4 là lớp chặn *lúc giao việc*. BR-06 là lớp chặn *lúc bấm duyệt*. Hai lớp cùng tồn tại. |
@@ -25,8 +25,12 @@ Kiên chốt thêm ngày 2026-12-26 (trả lời Q-1, Q-2, Q-4, Q-5):
 | SWS-D9 | **Kịch bản chỉ do Producer duyệt** (Gate 1). Khe `Review` không gồm duyệt kịch bản. Vì vậy luật dính Duyệt (SWS-D5) chỉ chặn các việc sản xuất: `Artwork`, `Lettering`, `Translation`. Người giữ `Review` vẫn nhận được `Script`. |
 | SWS-D10 | **Thêm `work_type = Translation`** cho người dịch (`ChapterEdition.AssigneeUserId`). `Translation` thuộc nhóm sản xuất, loại trừ với `Review` như `Artwork` và `Lettering`. Duyệt bản dịch và khoá Canon Bible tính là `Review`. |
 | SWS-D11 | Người đã làm Vẽ/Chữ/Dịch, khi **không còn việc nào đang mở** ở Series đó, được chuyển sang `Review` nếu Producer phân công. Từ lúc nhận `Review` thì luật dính SWS-D5 áp dụng. Chốt 403 (SWS-D8) vẫn chặn họ duyệt bài chính mình đã nộp. |
-| SWS-D12 | Hết việc ở Series thì **vẫn xem Series, xem lịch sử và góp ý** được (mọi người từng giữ việc ở Series). Thao tác ghi đòi việc đang giữ. |
+| SWS-D12 | ~~Hết việc ở Series thì **vẫn xem Series, xem lịch sử và góp ý** được (mọi người từng giữ việc ở Series).~~ Thao tác ghi đòi việc đang giữ. Phần xem và góp ý thay bởi SWS-D16 (2026-12-27). |
 | SWS-D13 | Series AI: người giữ Duyệt (Editor) **không dịch** nữa, vì Dịch thuộc nhóm sản xuất (SWS-D10). Producer giao bản dịch cho người khác, thường là Letterer. Thay `archive/19_EDITOR_AI_IMAGE_STUDIO_PLAN.md` §6.7. Kiên chốt 2026-12-27. |
+| SWS-D14 | **Khoá Duyệt tính theo việc duyệt thật.** Người chỉ được gán khe `Review` rồi gỡ, chưa duyệt gì, không bị `REVIEWER_LOCKED`. "Đã duyệt" là có ít nhất một trong: `StageTaskSubmission.DecidedByUserId`, `ChangeRequest.CreatedByUserId`, `BibleEntryRevision.LockedById`, `PageTranslationReview.ReviewedByUserId`. Đang giữ khe `Review` vẫn chặn việc sản xuất như cũ. Thay SWS-D5. Kiên chốt 2026-12-27. |
+| SWS-D15 | **Phạm vi khoá Duyệt chọn theo Series** (`Series.ReviewerLockPolicy`): `SeriesScoped` (mặc định, như cũ) hoặc `ChapterScoped` (chỉ khoá việc sản xuất ở chương người đó đã duyệt; khe sản xuất mặc định cấp Series vẫn bị khoá vì phủ mọi chương). Cần migration. Kiên chốt 2026-12-27. |
+| SWS-D16 | **Thành viên Active vai `Member` hoặc `Producer` của Studio xem và góp ý được mọi Series của Studio**, kể cả chưa từng giữ việc. `Publisher` giữ quyền như cũ. Ghi vẫn đòi việc đang giữ (SWS-D12). Thay phần xem/góp ý của SWS-D12. Kiên chốt 2026-12-27. |
+| SWS-D17 | **Ngưỡng nhắc việc theo nhịp ra chương** (`Series.SlaPreset`): `Weekly`, `BiWeekly`, `Monthly` (mặc định, đúng ngưỡng hiện tại). Trả lời UHC-Q4: chỉnh theo Series bằng preset, không cho nhập tự do. Cần migration. Kiên chốt 2026-12-27. |
 
 Thay cho SWS-D3: `work_type` gồm `Script`, `Artwork`, `Lettering`, `Translation`, `Review`.
 

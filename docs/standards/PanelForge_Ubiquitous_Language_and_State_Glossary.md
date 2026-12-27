@@ -26,8 +26,8 @@ Theo hướng dẫn chuyên đề Workflow của Trường (*slide W03, W07, W13
 ### 2.1. Phân vai & Người dùng (Roles & Actors)
 
 > 💡 **Quy Chuẩn Phân Tầng Vai Trò Hai Cấp (Two-tier Role Scoping - Spec D10 / UIQ-11i):**  
-> 1. **Cấp Studio (`StudioWorkspace`):** Chỉ gồm **`Producer`** (quản lý Studio) và **`Member`** (thành viên thông thường, enum `WorkspaceRole.Member`). Lời mời tham gia Studio và đổi vai trò Studio chỉ chấp nhận `Producer` hoặc `Member`.  
-> 2. **Cấp Bộ Truyện (`Series`):** Thành viên studio được phân vai chuyên môn độc lập theo từng bộ truyện (`SeriesRole` trong `series_members`): **`Writer`**, **`Artist`**, **`Letterer`**, **`Editor`**, **`Producer`**. Khi người dùng vào một bộ truyện, toàn bộ quyền nghiệp vụ (kịch bản, vẽ, chèn chữ, duyệt, AI) được kiểm tra theo vai trò tại Series (`series.currentUserRole`) thay vì vai trò ở Studio. Một người có thể là `Writer` ở Series A nhưng là `Artist` hoặc `Editor` ở Series B trong cùng Studio.
+> 1. **Cấp Studio (`StudioWorkspace`):** Chỉ gồm **`Producer`**, **`Publisher`** và **`Member`** (plan 41 SWS-D1). Mời vào Studio chỉ cần email, không chọn vai nghề.  
+> 2. **Cấp Bộ Truyện (`Series`):** Quyền nghề tính từ **khe việc** (`SeriesWorkSlot`, bảng `series_work_slots`) và các việc đang mở. Có 5 loại khe (`WorkType`): `Script` (Kịch bản), `Artwork` (Vẽ), `Lettering` (Chữ), `Translation` (Dịch), `Review` (Duyệt). Bảng `series_members` và `SeriesRole` không còn dùng (SWS-D2). Tên vai Writer, Artist, Letterer, Editor vẫn dùng trong giao diện để gọi người đang giữ khe tương ứng.
 
 | Thuật ngữ Tiếng Anh | Tiếng Việt chuẩn | Phạm vi | Mô tả trách nhiệm |
 |---|---|---|---|
@@ -50,6 +50,11 @@ Theo hướng dẫn chuyên đề Workflow của Trường (*slide W03, W07, W13
 |---|---|---|
 | **StudioWorkspace** | Toàn cục | Không gian làm việc khép kín của một Studio, độc lập về dữ liệu, thành viên và quota. |
 | **Series** | Workspace | Một bộ truyện tranh, có cấu trúc pipeline công đoạn, hướng đọc (RTL/LTR), Bible riêng. |
+| **SeriesWorkSlot** (khe việc) | Series | Người giữ một loại việc ở Series. `IsDefault` = khe mặc định cấp Series do Producer giao; khe không mặc định sinh khi nhận việc cấp chương. Kết thúc khe ghi `EndedAt`, không xoá dòng. |
+| **StageTaskLot** (lô việc) | Chapter | Một lần giao cho một người: một công đoạn trên một dải trang, bắt buộc có hạn `DueDate` (ASG-09). |
+| **StageTask** (ô việc) | StageTaskLot | Một trang ở một công đoạn. `ReadyAt` = lúc mọi tiền đề đã duyệt, ô được bắt đầu. Trong tài liệu cũ gọi là `Assignment`. |
+| **ReviewerLockPolicy** | Series | Phạm vi khoá Duyệt: `SeriesScoped` hoặc `ChapterScoped` (SWS-D15). |
+| **SlaPreset** | Series | Bộ ngưỡng nhắc việc theo nhịp ra chương: `Weekly`, `BiWeekly`, `Monthly` (SWS-D17). |
 | **Không gian cá nhân** (`StudioWorkspace.Kind = Personal`) | Toàn cục | Workspace riêng của một người, tạo bằng *Viết riêng*, tối đa 1. Chỉ có chữ: không ê-kíp, không Gate 1, không tải ảnh (Spec V3 §15, COL-01). |
 | **SeriesCollaboration** | Series nguyên tác | Đề nghị hợp tác từ Series cá nhân tới một Studio: `Pending`, `Active`, `Declined`, `Withdrawn`; lưu chương mẫu và `TermsAcceptedAt` (COL-03, COL-09). |
 | **Series `CoProduced`** (Nguyên tác) | Workspace | Bản sao nhập vào Studio khi Chấp nhận hợp tác; giữ `SourceSeriesId`, `OriginAuthorUserId`; hiện "Nguyên tác: <Writer>". Thuộc Studio, không rút về (COL-07, COL-10). |
@@ -210,7 +215,7 @@ Cờ **Quần chúng** (`is_crowd`) trên mục (chỉ Writer bật/tắt, Q19):
 ---
 
 ### 3.4. AssignmentStatus (Trạng thái Nhiệm vụ phân công)
-*Thực thể: `Assignment` — Quyết định: `Artist`, `Letterer`, `Editor`*
+*Thực thể trong code: `StageTask` (ô việc) gộp trong `StageTaskLot` (lô việc). Tên `Assignment` chỉ còn trong tài liệu cũ.*
 
 ```mermaid
 stateDiagram-v2
