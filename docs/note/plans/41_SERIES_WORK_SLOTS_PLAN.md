@@ -26,6 +26,7 @@ Kiên chốt thêm ngày 2026-12-26 (trả lời Q-1, Q-2, Q-4, Q-5):
 | SWS-D10 | **Thêm `work_type = Translation`** cho người dịch (`ChapterEdition.AssigneeUserId`). `Translation` thuộc nhóm sản xuất, loại trừ với `Review` như `Artwork` và `Lettering`. Duyệt bản dịch và khoá Canon Bible tính là `Review`. |
 | SWS-D11 | Người đã làm Vẽ/Chữ/Dịch, khi **không còn việc nào đang mở** ở Series đó, được chuyển sang `Review` nếu Producer phân công. Từ lúc nhận `Review` thì luật dính SWS-D5 áp dụng. Chốt 403 (SWS-D8) vẫn chặn họ duyệt bài chính mình đã nộp. |
 | SWS-D12 | Hết việc ở Series thì **vẫn xem Series, xem lịch sử và góp ý** được (mọi người từng giữ việc ở Series). Thao tác ghi đòi việc đang giữ. |
+| SWS-D13 | Series AI: người giữ Duyệt (Editor) **không dịch** nữa, vì Dịch thuộc nhóm sản xuất (SWS-D10). Producer giao bản dịch cho người khác, thường là Letterer. Thay `archive/19_EDITOR_AI_IMAGE_STUDIO_PLAN.md` §6.7. Kiên chốt 2026-12-27. |
 
 Thay cho SWS-D3: `work_type` gồm `Script`, `Artwork`, `Lettering`, `Translation`, `Review`.
 

@@ -340,6 +340,8 @@ Còn để ý: luồng chưa chạy đầu-cuối trên Postgres/app thật (AII
 
 ### 6.7. Dịch trong series ảnh AI (2026-12-06, BE `db034944`, `6229ae25`; FE `00e9e749`)
 
+> **Đã thay (2026-12-27, plan 41 SWS-D13):** Editor giữ việc Duyệt nên không dịch nữa; Producer giao bản dịch cho người khác.
+
 Quyết định của người dùng: series bật ảnh AI không có Letterer, nên **Editor dịch trước khi nộp chương**, chỉ các ngôn ngữ Producer đã mở (BR-34). Producer duyệt bản gốc và bản dịch cùng lúc.
 
 - Producer mở ấn bản như cũ (tab Ngôn ngữ của chương) và giao người dịch; series AI cho chọn Editor (`isTranslationAssigneeRole(role, aiSeries)`, BE `EditionWorkGuard.AssigneeErrorAsync` / `IsTranslatorRole`).
