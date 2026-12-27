@@ -16,7 +16,7 @@
 - BR-06 (`403` khi tự duyệt bài mình nộp), BR-11 (`xmin` → `409`), BR-40 (vòng sửa 3 báo Producer), ASG-09 (lô việc luôn có hạn) giữ nguyên.
 - Migration mới: báo Kiên và chờ duyệt trước khi chạy. API tự áp migration lúc khởi động.
 - UI: theo `docs/spec/DESIGN_RULES.md`. Màu chỉ qua token `studio-*` (`studio-mint`, `studio-amber`, `studio-danger`, tone info của `Badge`/`Alert`). Không mã hex, không class `stone-*`. Icon Lucide, không emoji. Chữ nhỏ nhất `text-xs`. Dùng primitive `shared/ui` (`Alert`, `Drawer`, `ConfirmDialog`, `Field`, `MemberSelect`, `Tabs`).
-- Chữ hiển thị: song ngữ `locales/vi` và `locales/en`. Không hiện mã lỗi thô. Không "vui lòng". Ngày định dạng qua `Intl.DateTimeFormat`.
+- Chữ hiển thị: song ngữ `locales/vi` và `locales/en`, lấy đúng câu ở mục *Chữ giao diện*. Không hiện mã lỗi thô. Không "vui lòng". Ngày định dạng qua `Intl.DateTimeFormat`.
 - Test: chỉ `dotnet test --filter`, chỉ thư mục vitest cụ thể. Không chạy cả bộ test.
 - Git: worktree riêng theo task, gộp `--no-ff` vào `trungkien` ở máy, không push. Commit theo Conventional Commits, tối đa 72 ký tự.
 
@@ -32,11 +32,61 @@
 | `AiGenerationJob` | `AiImageDraft` | Bản AI |
 | `pipeline_stages.estimated_days` | `PipelineStage.EstimatedDurationDays` (đã có) | — |
 | `/assignment-eligibility` | `GET .../assignable-members?workType=` (đã có, trả `IsEligible`, `BlockedReason`) | — |
-| `POST /review-sessions/{id}/release-lock` | `POST .../tasks/{taskId}/release-review` (đã có) | Thu hồi khoá |
+| `POST /review-sessions/{id}/release-lock` | `POST .../tasks/{taskId}/release-review` (đã có) | Thu hồi khoá duyệt |
 | `series_sla_policies` | cột `series.sla_preset` (SWS-D17) | Nhịp nhắc việc |
 | `IWorkWriteGuard` | `HasSeriesRoleAsync` (ghi) + kiểm "ô thuộc lô của mình" sẵn trong từng handler | — |
 
 Bảng thuật ngữ chung đã cập nhật ở `docs/standards/PanelForge_Ubiquitous_Language_and_State_Glossary.md` §2.1, §2.2, §3.4.
+
+## Chữ giao diện
+
+Luật: `panelforge-hub/.agents/skills/ux-microcopy/SKILL.md` (sổ nhãn §12, công thức lỗi §7, xác nhận §7, badge §5). Thêm vài luật tiếng Việt tham khảo từ [longhang2004/vietnamese-humanizer](https://github.com/longhang2004/vietnamese-humanizer) (MIT) và [hungv47/marketing-skills `vn-tone`](https://github.com/hungv47/marketing-skills/blob/main/skills/vn-tone/SKILL.md) (MIT), chỉ lấy phần hợp với chữ giao diện:
+
+- **Câu chủ động, có người làm.** Viết "Lan đã thu hồi khoá", không "Khoá đã được thu hồi bởi Lan".
+- **Động từ thật đứng đầu.** Bỏ "thực hiện việc", "tiến hành", "sự", "việc" mở câu. Viết "Dời hạn", không "Thực hiện việc dời hạn".
+- **Bỏ chữ thừa kiểu dịch máy:** "một cách", "rằng" sau "cho thấy", "của … của …" lồng nhau.
+- **Một kiểu xưng hô:** "bạn" xuyên suốt. Không "quý khách", không trộn "người dùng".
+- **Không trợ từ** (nhé, nha, ạ) trên màn làm việc. Nút giữ mệnh lệnh ngắn.
+- **Không gạch dài "—"** trong câu tiếng Việt. Ngày qua `Intl.DateTimeFormat` (vi ra `20/01/2027`).
+- **Thuật ngữ sản xuất giữ như studio đang gọi:** Pencil, Inking, Canon, Series Bible. Không dịch gượng.
+- **Tên người và khâu cụ thể thay cho chữ chung chung:** "Inking của Hà", không "công đoạn tiếp theo của thành viên".
+
+| Mã | Chỗ hiện | vi | en |
+|---|---|---|---|
+| C-01 | Lỗi 409 `REVIEWER_LOCKED` (`errors.json`) | Người này đã duyệt bài ở Series này nên không nhận Vẽ, Chữ hoặc Dịch được nữa. | This person has reviewed work in this series, so they can't take art, lettering or translation here. |
+| C-02 | Dòng lý do dưới tên trong ô chọn người | Đã duyệt bài ở Series này | Has reviewed in this series |
+| C-02b | Lỗi `REVIEWER_LOCKED_CHAPTER` (B2) | Người này đã duyệt chương {chapter} nên không nhận Vẽ, Chữ hoặc Dịch ở chương này. Chương khác vẫn nhận được. | This person reviewed {chapter}, so they can't take art, lettering or translation there. Other chapters are fine. |
+| C-02c | Dòng lý do, B2 | Đã duyệt chương này | Reviewed this chapter |
+| C-03 | Tiêu đề hộp thu hồi (A6) | Thu hồi khoá duyệt của {name}? | Release {name}'s review lock? |
+| C-04 | Thân hộp | Trang {page} về lại hàng chờ duyệt. {name} nhận thông báo kèm lý do. | Page {page} goes back to the review queue. {name} gets a notice with your reason. |
+| C-05 | Nhãn ô lý do | Lý do | Reason |
+| C-05b | Placeholder | vd: Lan nghỉ ốm từ hôm qua | e.g. Lan has been off sick since yesterday |
+| C-06 | Lỗi dưới ô | Lý do cần ít nhất 10 ký tự | Reason needs at least 10 characters |
+| C-07 | Hai nút | Thu hồi khoá · Để nguyên | Release lock · Keep it |
+| C-08 | Lỗi 400 từ BE | Cần ghi lý do khi thu hồi khoá duyệt của người khác. | Add a reason to release someone else's review lock. |
+| C-09 | Thông báo cho người bị thu hồi | {actor} đã thu hồi khoá duyệt trang {page}, {chapter}. Lý do: {reason} | {actor} released your review lock on page {page}, {chapter}. Reason: {reason} |
+| C-10 | Banner chỉ xem, không có việc (A7) | Bạn chỉ xem và góp ý được. Chương này không có việc nào của bạn. | You can view and comment here. You have no work in this chapter. |
+| C-11 | Banner chỉ xem, lô đã chuyển người | Lô này đã chuyển cho {name}. Bạn vẫn xem và góp ý được. | This lot now belongs to {name}. You can still view and comment. |
+| C-12 | Nhãn chọn nhịp (B4) | Nhịp nhắc việc | Reminder cadence |
+| C-13 | Lựa chọn | Hằng tuần · Hai tuần · Hằng tháng | Weekly · Every two weeks · Monthly |
+| C-14 | Mô tả Hằng tuần | Bài chờ 12 giờ chưa ai mở duyệt thì nhắc Editor. | Remind the editor when a submission waits 12 hours unopened. |
+| C-15 | Mô tả Hai tuần | Bài chờ 24 giờ chưa ai mở duyệt thì nhắc Editor. | Remind the editor when a submission waits 24 hours unopened. |
+| C-16 | Mô tả Hằng tháng | Bài chờ 48 giờ chưa ai mở duyệt thì nhắc Editor. | Remind the editor when a submission waits 48 hours unopened. |
+| C-17 | Nhãn chọn phạm vi khoá | Người đã duyệt | After someone reviews |
+| C-18 | Lựa chọn | Không nhận việc sản xuất ở cả bộ · Chỉ không nhận ở chương đã duyệt | No production work in the series · No production work in chapters they reviewed |
+| C-19 | Mô tả lựa chọn 1 | Ai đã duyệt một chương thì không vẽ, làm chữ hay dịch ở bộ này nữa. | Anyone who reviews a chapter stops doing art, lettering or translation in this series. |
+| C-20 | Mô tả lựa chọn 2 | Hợp với studio ít người: duyệt Ch.01 xong vẫn vẽ được Ch.02. | Suits small studios: review chapter 1, still draw chapter 2. |
+| C-21 | Badge ô việc (C2) | Trễ do khâu trước | Late upstream |
+| C-22 | Tooltip badge | {stage} nộp muộn {days} ngày. | {stage} came in {days} days late. |
+| C-23 | Thông báo Producer, bị nén (C1) | {name} nộp {stage} muộn {late} ngày. {nextStage} của {nextName} chỉ còn {left}/{need} ngày. | {name} delivered {stage} {late} days late. {nextName}'s {nextStage} now has {left} of {need} days. |
+| C-24 | Thông báo Producer, đã quá hạn | {nextStage} của {nextName} đã quá hạn dù chưa bắt đầu được. | {nextName}'s {nextStage} is overdue before it could start. |
+| C-25 | Thông báo người làm sau (C2) | {stage} trang {pages} đang trễ. {nextStage} của bạn có thể bắt đầu muộn hơn dự kiến. | {stage} for pages {pages} is running late. Your {nextStage} may start later than planned. |
+| C-26 | Tiêu đề khối xem trước (C3) | Khâu sau bị ảnh hưởng | Later stages affected |
+| C-27 | Một dòng | {stage} · Trang {pages} · còn {left}/{need} ngày | {stage} · Pages {pages} · {left} of {need} days left |
+| C-28 | Ô tick | Dời hạn các khâu sau thêm {days} ngày | Move later stages by {days} days too |
+| C-29 | Alert quá ngày phát hành | Chương sẽ xong sau ngày phát hành {date}. | The chapter will finish after its release date, {date}. |
+
+Số nhiều tiếng Anh dùng `_one`/`_other` (`1 day`, `2 days`). Thêm key thì chạy `npm run i18n:check` (gồm `copy:check`).
 
 ## Phần bản nháp không làm (lý do)
 
@@ -124,7 +174,8 @@ Bảng thuật ngữ chung đã cập nhật ở `docs/standards/PanelForge_Ubiq
 - [ ] **Step 2: Chạy** `--filter "FullyQualifiedName~SeriesWorkSlot|FullyQualifiedName~WorkConflict"`, mong đợi test mới FAIL.
 - [ ] **Step 3: Viết lại `HasEverReviewedAsync`** bằng 4 truy vấn `AnyAsync` lọc theo `SeriesId` của chương hoặc Bible.
 - [ ] **Step 4: Chạy lại**, mong đợi PASS.
-- [ ] **Step 5: Commit** `feat(assignment): lock reviewers only after a real review action`
+- [ ] **Step 5: Sửa chữ FE** cho khớp nghĩa mới, theo bảng *Chữ giao diện* (C-01, C-02): `errors.json` `WORK_CONFLICT_REVIEWER_LOCKED` và `production.json` `REVIEWER_LOCKED`. Chữ cũ "Đã nhận Duyệt" sai nghĩa sau SWS-D14.
+- [ ] **Step 6: Commit** `feat(assignment): lock reviewers only after a real review action`
 
 ### Task A5: Thành viên Studio xem và góp ý mọi Series (SWS-D16)
 
@@ -150,13 +201,13 @@ Bảng thuật ngữ chung đã cập nhật ở `docs/standards/PanelForge_Ubiq
 - Test BE: `PanelForge_FA26SE251/test/PanelForge.UnitTests/TaskGrid/ClaimStageTaskReviewTests.cs`. Test FE: file `.test.tsx` cạnh component nút gỡ khoá.
 
 **Interfaces:**
-- Produces: `record ReleaseReviewRequest(string? Reason)`. `ClaimStageTaskReviewCommand(Guid ChapterId, Guid TaskId, Guid ActorId, bool Open, string? Reason = null)`. Người gỡ khác người đang giữ khoá mà `Reason` rỗng hoặc ngắn hơn 10 ký tự → `Result.Failure(..., ResultErrorCodes.Validation)` (400). Có lý do thì ghi `AuditLog` (action `REVIEW_LOCK_RELEASED`, kèm lý do) và gửi thông báo cho người giữ khoá cũ.
+- Produces: `record ReleaseReviewRequest(string? Reason)`. `ClaimStageTaskReviewCommand(Guid ChapterId, Guid TaskId, Guid ActorId, bool Open, string? Reason = null)`. Người gỡ khác người đang giữ khoá mà `Reason` rỗng hoặc ngắn hơn 10 ký tự → `Result.Failure(..., ResultErrorCodes.Validation)` (400), câu lỗi C-08. Có lý do thì ghi `AuditLog` (action `REVIEW_LOCK_RELEASED`, kèm lý do) và gửi thông báo C-09 cho người giữ khoá cũ.
 
 - [ ] **Step 1: Viết test hỏng BE**: `ProducerReleasesOthersLock_WithoutReason_Is400`, `ProducerReleasesOthersLock_WithReason_NotifiesHolder`, `HolderReleasesOwnLock_NoReasonNeeded`.
 - [ ] **Step 2: Chạy** `--filter "FullyQualifiedName~ClaimStageTaskReview"`, mong đợi FAIL.
 - [ ] **Step 3: Sửa command và controller** như Interfaces.
 - [ ] **Step 4: Chạy lại**, mong đợi PASS.
-- [ ] **Step 5: FE**: khi người bấm không phải người giữ khoá, mở `ConfirmDialog` có `Field` lý do (bắt buộc, tối thiểu 10 ký tự), gửi `{ reason }`. Thêm key i18n vi/en: tiêu đề "Thu hồi khoá duyệt", nhãn "Lý do", nút "Thu hồi khoá". Test: không cho gửi khi lý do dưới 10 ký tự.
+- [ ] **Step 5: FE**: khi người bấm không phải người giữ khoá, mở `ConfirmDialog` có `Field` lý do (bắt buộc, tối thiểu 10 ký tự), gửi `{ reason }`. Chữ lấy từ C-03 đến C-07. Test: không cho gửi khi lý do dưới 10 ký tự, nút huỷ ghi "Để nguyên".
 - [ ] **Step 6: Chạy** `npx vitest run <thư mục component>` và `npm run typecheck`, mong đợi PASS.
 - [ ] **Step 7: Commit** `feat(assignment): require a reason to release another review lock`
 
@@ -172,7 +223,7 @@ Bảng thuật ngữ chung đã cập nhật ở `docs/standards/PanelForge_Ubiq
 
 - [ ] **Step 1: Viết test hỏng**: `readOnly` false mặc định; gọi `markForbidden` → true.
 - [ ] **Step 2: Chạy** `npx vitest run src/shared/features/production/useWriteAccess.test.ts`, mong đợi FAIL.
-- [ ] **Step 3: Viết hook**. Trong frame, khi `readOnly`, đặt `Alert` tone info ngay dưới thanh đầu của `Workbench`, icon Lucide `Lock`. Câu: "Chỉ xem và góp ý. Bạn không giữ việc ở chương này." (en: "View and comment only. You hold no work in this chapter."). Khung góp ý và lịch sử vẫn mở.
+- [ ] **Step 3: Viết hook**. Trong frame, khi `readOnly`, đặt `Alert` tone info ngay dưới thanh đầu của `Workbench`, icon Lucide `Lock`. Câu C-10 khi người dùng không có việc ở chương, C-11 khi lô vừa chuyển sang người khác (nhận `{name}` từ dữ liệu lô). Khung góp ý và lịch sử vẫn mở.
 - [ ] **Step 4: Nối `markForbidden`** vào `onError` (status 403) của các mutation lưu canvas, tải ảnh, nộp bài trên 3 bàn. Không văng trang lỗi.
 - [ ] **Step 5: Chạy** `npx vitest run src/shared/features/production`, `npm run typecheck`, `npm run i18n:check`, `npm run ui:debt`, mong đợi PASS.
 - [ ] **Step 6: Commit** `feat(ui): show read-only banner when user holds no work`
@@ -204,7 +255,7 @@ Bảng thuật ngữ chung đã cập nhật ở `docs/standards/PanelForge_Ubiq
 
 **Interfaces:**
 - Consumes: `Series.ReviewerLockPolicy` (B1), `HasEverReviewedAsync` (A4).
-- Produces: `SeriesCapabilities.ReviewedChapterIdsAsync(db, seriesId, userId, ct) -> Task<HashSet<Guid>>`. `WorkConflictValidator.EnsureCanTakeAsync` nhận thêm `Guid? chapterId`. Mã lỗi mới `REVIEWER_LOCKED_CHAPTER` (409, `errorDetails.chapterId`). `GetAssignableMembersQuery` nhận `chapterId` tuỳ chọn.
+- Produces: `SeriesCapabilities.ReviewedChapterIdsAsync(db, seriesId, userId, ct) -> Task<HashSet<Guid>>`. `WorkConflictValidator.EnsureCanTakeAsync` nhận thêm `Guid? chapterId`. Mã lỗi mới `REVIEWER_LOCKED_CHAPTER` (409, `errorDetails.chapterId`), chữ FE C-02b và C-02c. `GetAssignableMembersQuery` nhận `chapterId` tuỳ chọn.
 
 - [ ] **Step 1: Viết test hỏng**: `ChapterScoped_ReviewedCh1_CanTakeArtworkOnCh2`; `ChapterScoped_ReviewedCh1_CannotTakeArtworkOnCh1` (409 `REVIEWER_LOCKED_CHAPTER`); `ChapterScoped_ReviewedAny_CannotTakeDefaultArtworkSlot` (409 `REVIEWER_LOCKED`); `SeriesScoped_BehavesAsBefore`.
 - [ ] **Step 2: Chạy** `--filter "FullyQualifiedName~ReviewerLockPolicy|FullyQualifiedName~SeriesWork"`, mong đợi FAIL.
@@ -235,7 +286,7 @@ Bảng thuật ngữ chung đã cập nhật ở `docs/standards/PanelForge_Ubiq
 - Modify BE: lệnh cập nhật cài đặt Series nhận `reviewerLockPolicy`, `slaPreset` (Producer/Owner)
 - Test: test có sẵn cạnh `SeriesSettingsView`
 
-- [ ] **Step 1:** hai `SelectMenu`: "Nhịp nhắc việc" (Hằng tuần / Hai tuần / Hằng tháng) và "Khoá người đã duyệt" (Cả bộ truyện / Chỉ chương đã duyệt), mỗi lựa chọn có một dòng mô tả `text-xs`. i18n vi/en.
+- [ ] **Step 1:** hai `SelectMenu` theo C-12 đến C-20. Mỗi lựa chọn có một dòng mô tả `text-xs` nêu con số thật, không nêu tên preset lần nữa.
 - [ ] **Step 2:** test lưu gửi đúng 2 giá trị enum; chạy vitest thư mục producer views, `typecheck`, `i18n:check`.
 - [ ] **Step 3: Commit** `feat(producer): add reviewer lock and reminder cadence settings`
 
@@ -250,7 +301,7 @@ Bảng thuật ngữ chung đã cập nhật ở `docs/standards/PanelForge_Ubiq
 - Test: `test/PanelForge.UnitTests/Attention/DownstreamSqueezeDetectorTests.cs`
 
 **Interfaces:**
-- Produces: với mỗi lô việc có ô chờ khâu trước, `AvailableDays = (lô.DueDate - max(now, hạn lô khâu trước)).Days`. `<= 0` → `DownstreamOverdue`; `0 < AvailableDays < EstimatedDurationDays` → `DownstreamSqueezed`. Gửi Producer (Warning), không đổi hạn.
+- Produces: với mỗi lô việc có ô chờ khâu trước, `AvailableDays = (lô.DueDate - max(now, hạn lô khâu trước)).Days`. `<= 0` → `DownstreamOverdue`; `0 < AvailableDays < EstimatedDurationDays` → `DownstreamSqueezed`. Gửi Producer (Warning) câu C-23 hoặc C-24, không đổi hạn.
 
 - [ ] **Step 1:** kiểm `AttentionItem.Kind` lưu dạng chuỗi hay số. Lưu số thì chỉ thêm giá trị vào cuối enum. Không cần migration.
 - [ ] **Step 2: Viết test hỏng**: Pencil hạn ngày 10 quá hạn, hôm nay ngày 12, Ink hạn ngày 13, ước tính 3 ngày → 1 mục `DownstreamSqueezed`. Hôm nay ngày 14 → `DownstreamOverdue`. Khâu trước chưa quá hạn → không có gì.
@@ -260,8 +311,8 @@ Bảng thuật ngữ chung đã cập nhật ở `docs/standards/PanelForge_Ubiq
 ### Task C2: Nhãn "Trễ từ khâu trước" và báo người sau
 
 **Files:**
-- Modify: DTO ô việc trong `Features/TaskGrid` (thêm `int? UpstreamDelayDays`), `LotDetector` (thông báo thông tin cho người giữ lô phía sau khi lô khâu trước quá hạn)
-- Modify FE: thẻ ô việc trên lưới tiến độ hiện `Badge` amber "Trễ từ khâu trước (+2 ngày)"
+- Modify: DTO ô việc trong `Features/TaskGrid` (thêm `int? UpstreamDelayDays`), `LotDetector` (thông báo C-25 cho người giữ lô phía sau khi lô khâu trước quá hạn)
+- Modify FE: thẻ ô việc trên lưới tiến độ hiện `Badge` amber C-21, số ngày nằm trong `Tooltip` C-22 (badge tối đa 3 từ)
 - Test: BE test DTO; FE test thẻ ô
 
 **Interfaces:**
@@ -284,7 +335,7 @@ Bảng thuật ngữ chung đã cập nhật ở `docs/standards/PanelForge_Ubiq
 
 - [ ] **Step 1:** test hỏng: dời Pencil +2 ngày → preview liệt kê lô Ink với `Squeezed = true`; `ShiftDownstream = true` → hạn Ink +2; `false` → hạn Ink giữ nguyên.
 - [ ] **Step 2:** chạy, FAIL; viết; chạy lại, PASS.
-- [ ] **Step 3:** FE: dưới ô ngày, danh sách lô phía sau bị ảnh hưởng, checkbox không tích sẵn "Dời theo các công đoạn sau". Khi `PassesRelease = false`, hiện `Alert` tone danger "Ngày hoàn thành dự kiến qua ngày phát hành." i18n; test; typecheck.
+- [ ] **Step 3:** FE: dưới ô ngày, khối C-26 liệt kê lô phía sau bị ảnh hưởng (mỗi dòng C-27), checkbox không tích sẵn C-28. Khi `PassesRelease = false`, hiện `Alert` tone danger C-29. i18n; test; typecheck.
 - [ ] **Step 4: Commit** `feat(assignment): preview and opt-in cascade when moving a lot due date`
 
 ---
