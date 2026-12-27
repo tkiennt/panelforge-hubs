@@ -49,42 +49,43 @@ Luật: `panelforge-hub/.agents/skills/ux-microcopy/SKILL.md` (sổ nhãn §12, 
 - **Không trợ từ** (nhé, nha, ạ) trên màn làm việc. Nút giữ mệnh lệnh ngắn.
 - **Không gạch dài "—"** trong câu tiếng Việt. Ngày qua `Intl.DateTimeFormat` (vi ra `20/01/2027`).
 - **Thuật ngữ sản xuất giữ như studio đang gọi:** Pencil, Inking, Canon, Series Bible. Không dịch gượng.
+- **Ngắn trước hết** (ux-microcopy §7, §9): banner và thông báo một câu, cố gắng dưới 8 từ; lỗi là "việc gì + làm gì tiếp", không giải thích luật. Lý do dài để trong tooltip `?` hoặc tài liệu, không đặt lên màn.
 - **Tên người và khâu cụ thể thay cho chữ chung chung:** "Inking của Hà", không "công đoạn tiếp theo của thành viên".
 
 | Mã | Chỗ hiện | vi | en |
 |---|---|---|---|
-| C-01 | Lỗi 409 `REVIEWER_LOCKED` (`errors.json`) | Người này đã duyệt bài ở Series này nên không nhận Vẽ, Chữ hoặc Dịch được nữa. | This person has reviewed work in this series, so they can't take art, lettering or translation here. |
-| C-02 | Dòng lý do dưới tên trong ô chọn người | Đã duyệt bài ở Series này | Has reviewed in this series |
-| C-02b | Lỗi `REVIEWER_LOCKED_CHAPTER` (B2) | Người này đã duyệt chương {chapter} nên không nhận Vẽ, Chữ hoặc Dịch ở chương này. Chương khác vẫn nhận được. | This person reviewed {chapter}, so they can't take art, lettering or translation there. Other chapters are fine. |
-| C-02c | Dòng lý do, B2 | Đã duyệt chương này | Reviewed this chapter |
-| C-03 | Tiêu đề hộp thu hồi (A6) | Thu hồi khoá duyệt của {name}? | Release {name}'s review lock? |
-| C-04 | Thân hộp | Trang {page} về lại hàng chờ duyệt. {name} nhận thông báo kèm lý do. | Page {page} goes back to the review queue. {name} gets a notice with your reason. |
-| C-05 | Nhãn ô lý do | Lý do | Reason |
-| C-05b | Placeholder | vd: Lan nghỉ ốm từ hôm qua | e.g. Lan has been off sick since yesterday |
-| C-06 | Lỗi dưới ô | Lý do cần ít nhất 10 ký tự | Reason needs at least 10 characters |
-| C-07 | Hai nút | Thu hồi khoá · Để nguyên | Release lock · Keep it |
-| C-08 | Lỗi 400 từ BE | Cần ghi lý do khi thu hồi khoá duyệt của người khác. | Add a reason to release someone else's review lock. |
-| C-09 | Thông báo cho người bị thu hồi | {actor} đã thu hồi khoá duyệt trang {page}, {chapter}. Lý do: {reason} | {actor} released your review lock on page {page}, {chapter}. Reason: {reason} |
-| C-10 | Banner chỉ xem, không có việc (A7) | Bạn chỉ xem và góp ý được. Chương này không có việc nào của bạn. | You can view and comment here. You have no work in this chapter. |
-| C-11 | Banner chỉ xem, lô đã chuyển người | Lô này đã chuyển cho {name}. Bạn vẫn xem và góp ý được. | This lot now belongs to {name}. You can still view and comment. |
-| C-12 | Nhãn chọn nhịp (B4) | Nhịp nhắc việc | Reminder cadence |
+| C-01 | Lỗi 409 `REVIEWER_LOCKED` (`errors.json`) | Người này đã duyệt ở Series này. Chọn người khác. | Already reviewed in this series. Pick someone else. |
+| C-02 | Lý do dưới tên trong ô chọn người | Đã duyệt ở Series này | Reviewed in this series |
+| C-02b | Lỗi `REVIEWER_LOCKED_CHAPTER` (B2) | Người này đã duyệt chương này. Chọn chương khác. | Already reviewed this chapter. Pick another chapter. |
+| C-02c | Lý do dưới tên, B2 | Đã duyệt chương này | Reviewed this chapter |
+| C-03 | Tiêu đề hộp thu hồi (A6) | Thu hồi khoá của {name}? | Release {name}'s lock? |
+| C-04 | Thân hộp | Trang {page} về hàng chờ duyệt. | Page {page} goes back to the queue. |
+| C-05 | Nhãn ô | Lý do | Reason |
+| C-05b | Placeholder | vd: Lan nghỉ ốm | e.g. Lan is off sick |
+| C-06 | Lỗi dưới ô | Cần ít nhất 10 ký tự | At least 10 characters |
+| C-07 | Hai nút | Thu hồi khoá · Để nguyên | Release lock · Keep |
+| C-08 | Lỗi 400 từ BE | Ghi lý do để thu hồi khoá. | Add a reason to release the lock. |
+| C-09 | Thông báo người bị thu hồi | {actor} thu hồi khoá trang {page}: {reason} | {actor} released your lock on page {page}: {reason} |
+| C-10 | Banner, không có việc (A7) | Chỉ xem và góp ý | View and comment only |
+| C-11 | Banner, lô đã chuyển | Lô đã chuyển cho {name}. Bạn chỉ xem và góp ý. | Now with {name}. View and comment only. |
+| C-12 | Nhãn (B4) | Nhịp nhắc việc | Reminder cadence |
 | C-13 | Lựa chọn | Hằng tuần · Hai tuần · Hằng tháng | Weekly · Every two weeks · Monthly |
-| C-14 | Mô tả Hằng tuần | Bài chờ 12 giờ chưa ai mở duyệt thì nhắc Editor. | Remind the editor when a submission waits 12 hours unopened. |
-| C-15 | Mô tả Hai tuần | Bài chờ 24 giờ chưa ai mở duyệt thì nhắc Editor. | Remind the editor when a submission waits 24 hours unopened. |
-| C-16 | Mô tả Hằng tháng | Bài chờ 48 giờ chưa ai mở duyệt thì nhắc Editor. | Remind the editor when a submission waits 48 hours unopened. |
-| C-17 | Nhãn chọn phạm vi khoá | Người đã duyệt | After someone reviews |
-| C-18 | Lựa chọn | Không nhận việc sản xuất ở cả bộ · Chỉ không nhận ở chương đã duyệt | No production work in the series · No production work in chapters they reviewed |
-| C-19 | Mô tả lựa chọn 1 | Ai đã duyệt một chương thì không vẽ, làm chữ hay dịch ở bộ này nữa. | Anyone who reviews a chapter stops doing art, lettering or translation in this series. |
-| C-20 | Mô tả lựa chọn 2 | Hợp với studio ít người: duyệt Ch.01 xong vẫn vẽ được Ch.02. | Suits small studios: review chapter 1, still draw chapter 2. |
+| C-14 | Mô tả Hằng tuần | Nhắc khi bài chờ duyệt 12 giờ | Remind after 12 hours in queue |
+| C-15 | Mô tả Hai tuần | Nhắc khi bài chờ duyệt 24 giờ | Remind after 24 hours in queue |
+| C-16 | Mô tả Hằng tháng | Nhắc khi bài chờ duyệt 48 giờ | Remind after 48 hours in queue |
+| C-17 | Nhãn | Khoá người đã duyệt | Reviewer lock |
+| C-18 | Lựa chọn | Cả bộ · Theo chương | Whole series · Per chapter |
+| C-19 | Mô tả Cả bộ | Không nhận Vẽ, Chữ, Dịch ở bộ này | No art, lettering or translation in this series |
+| C-20 | Mô tả Theo chương | Chỉ chặn ở chương đã duyệt | Only chapters they reviewed |
 | C-21 | Badge ô việc (C2) | Trễ do khâu trước | Late upstream |
-| C-22 | Tooltip badge | {stage} nộp muộn {days} ngày. | {stage} came in {days} days late. |
-| C-23 | Thông báo Producer, bị nén (C1) | {name} nộp {stage} muộn {late} ngày. {nextStage} của {nextName} chỉ còn {left}/{need} ngày. | {name} delivered {stage} {late} days late. {nextName}'s {nextStage} now has {left} of {need} days. |
-| C-24 | Thông báo Producer, đã quá hạn | {nextStage} của {nextName} đã quá hạn dù chưa bắt đầu được. | {nextName}'s {nextStage} is overdue before it could start. |
-| C-25 | Thông báo người làm sau (C2) | {stage} trang {pages} đang trễ. {nextStage} của bạn có thể bắt đầu muộn hơn dự kiến. | {stage} for pages {pages} is running late. Your {nextStage} may start later than planned. |
-| C-26 | Tiêu đề khối xem trước (C3) | Khâu sau bị ảnh hưởng | Later stages affected |
-| C-27 | Một dòng | {stage} · Trang {pages} · còn {left}/{need} ngày | {stage} · Pages {pages} · {left} of {need} days left |
-| C-28 | Ô tick | Dời hạn các khâu sau thêm {days} ngày | Move later stages by {days} days too |
-| C-29 | Alert quá ngày phát hành | Chương sẽ xong sau ngày phát hành {date}. | The chapter will finish after its release date, {date}. |
+| C-22 | Tooltip badge | {stage} trễ {days} ngày | {stage} {days} days late |
+| C-23 | Thông báo Producer, bị nén (C1) | {stage} trễ {late} ngày. {nextStage} của {nextName} còn {left}/{need} ngày. | {stage} is {late} days late. {nextName}'s {nextStage} has {left} of {need} days. |
+| C-24 | Thông báo Producer, quá hạn | {nextStage} của {nextName} quá hạn khi chưa bắt đầu. | {nextName}'s {nextStage} is overdue before it starts. |
+| C-25 | Thông báo người làm sau (C2) | {stage} trang {pages} đang trễ. | {stage} for pages {pages} is late. |
+| C-26 | Tiêu đề khối (C3) | Khâu sau bị ảnh hưởng | Affected stages |
+| C-27 | Một dòng | {stage} · Trang {pages} · còn {left}/{need} ngày | {stage} · Pages {pages} · {left}/{need} days left |
+| C-28 | Ô tick | Dời cả khâu sau {days} ngày | Shift later stages {days} days |
+| C-29 | Alert | Xong sau ngày phát hành {date}. | Finishes after release on {date}. |
 
 Số nhiều tiếng Anh dùng `_one`/`_other` (`1 day`, `2 days`). Thêm key thì chạy `npm run i18n:check` (gồm `copy:check`).
 
