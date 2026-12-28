@@ -31,6 +31,8 @@ Kiên chốt thêm ngày 2026-12-26 (trả lời Q-1, Q-2, Q-4, Q-5):
 | SWS-D15 | **Phạm vi khoá Duyệt chọn theo Series** (`Series.ReviewerLockPolicy`): `SeriesScoped` (mặc định, như cũ) hoặc `ChapterScoped` (chỉ khoá việc sản xuất ở chương người đó đã duyệt; khe sản xuất mặc định cấp Series vẫn bị khoá vì phủ mọi chương). Cần migration. Kiên chốt 2026-12-27. |
 | SWS-D16 | **Thành viên Active vai `Member` hoặc `Producer` của Studio xem và góp ý được mọi Series của Studio**, kể cả chưa từng giữ việc. `Publisher` giữ quyền như cũ. Ghi vẫn đòi việc đang giữ (SWS-D12). Thay phần xem/góp ý của SWS-D12. Kiên chốt 2026-12-27. |
 | SWS-D17 | **Ngưỡng nhắc việc theo nhịp ra chương** (`Series.SlaPreset`): `Weekly`, `BiWeekly`, `Monthly` (mặc định, đúng ngưỡng hiện tại). Trả lời UHC-Q4: chỉnh theo Series bằng preset, không cho nhập tự do. Cần migration. Kiên chốt 2026-12-27. |
+| SWS-D18 | **Hạn và nhắc việc tính theo ngày làm việc của Studio** (`StudioWorkspace.TimeZone`, `SkipWeekends`, `StudioHoliday`): hạn mặc định, ngưỡng giờ và cảnh báo dồn hạn bỏ cuối tuần và ngày nghỉ; hạn rơi vào ngày nghỉ lùi về ngày làm việc trước. Trả lời Q43-1. Cần migration. Kiên chốt 2026-12-28. |
+| SWS-D19 | **Bản tin đầu ngày** (`StudioWorkspace.DigestHour`, `AttentionDigestEntry`): nhắc việc mức Warning và Info gom thành một thông báo mỗi sáng theo giờ Studio (mặc định 8 giờ); mức Critical vẫn báo ngay; ngày nghỉ không gửi. Trả lời Q43-2. Cần migration. Kiên chốt 2026-12-28. |
 
 Thay cho SWS-D3: `work_type` gồm `Script`, `Artwork`, `Lettering`, `Translation`, `Review`.
 

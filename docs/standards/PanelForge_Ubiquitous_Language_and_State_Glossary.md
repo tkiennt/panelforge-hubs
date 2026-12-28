@@ -55,6 +55,8 @@ Theo hướng dẫn chuyên đề Workflow của Trường (*slide W03, W07, W13
 | **StageTask** (ô việc) | StageTaskLot | Một trang ở một công đoạn. `ReadyAt` = lúc mọi tiền đề đã duyệt, ô được bắt đầu. Trong tài liệu cũ gọi là `Assignment`. |
 | **ReviewerLockPolicy** | Series | Phạm vi khoá Duyệt: `SeriesScoped` hoặc `ChapterScoped` (SWS-D15). |
 | **SlaPreset** | Series | Bộ ngưỡng nhắc việc theo nhịp ra chương: `Weekly`, `BiWeekly`, `Monthly` (SWS-D17). |
+| **StudioCalendar** | Studio | Lịch làm việc của Studio: múi giờ, bỏ cuối tuần, ngày nghỉ (`StudioHoliday`). Dùng để tính hạn và ngưỡng nhắc việc (SWS-D18). |
+| **AttentionDigest** | Studio | Bản tin đầu ngày gom các nhắc việc không gấp của một người thành một thông báo (SWS-D19). |
 | **Không gian cá nhân** (`StudioWorkspace.Kind = Personal`) | Toàn cục | Workspace riêng của một người, tạo bằng *Viết riêng*, tối đa 1. Chỉ có chữ: không ê-kíp, không Gate 1, không tải ảnh (Spec V3 §15, COL-01). |
 | **SeriesCollaboration** | Series nguyên tác | Đề nghị hợp tác từ Series cá nhân tới một Studio: `Pending`, `Active`, `Declined`, `Withdrawn`; lưu chương mẫu và `TermsAcceptedAt` (COL-03, COL-09). |
 | **Series `CoProduced`** (Nguyên tác) | Workspace | Bản sao nhập vào Studio khi Chấp nhận hợp tác; giữ `SourceSeriesId`, `OriginAuthorUserId`; hiện "Nguyên tác: <Writer>". Thuộc Studio, không rút về (COL-07, COL-10). |

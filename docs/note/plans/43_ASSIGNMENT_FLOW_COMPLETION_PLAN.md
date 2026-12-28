@@ -86,6 +86,17 @@ Luật: `panelforge-hub/.agents/skills/ux-microcopy/SKILL.md` (sổ nhãn §12, 
 | C-27 | Một dòng | {stage} · Trang {pages} · còn {left}/{need} ngày | {stage} · Pages {pages} · {left}/{need} days left |
 | C-28 | Ô tick | Dời cả khâu sau {days} ngày | Shift later stages {days} days |
 | C-29 | Alert | Xong sau ngày phát hành {date}. | Finishes after release on {date}. |
+| C-30 | Tiêu đề mục (D4) | Lịch làm việc | Work calendar |
+| C-31 | Nhãn | Múi giờ | Time zone |
+| C-32 | Nhãn · mô tả | Giờ gửi bản tin · Gom việc không gấp vào một thông báo mỗi sáng | Digest time · Non-urgent reminders arrive in one morning notice |
+| C-33 | Công tắc | Bỏ thứ 7, chủ nhật khi tính hạn | Skip weekends when counting due dates |
+| C-34 | Nhãn | Ngày nghỉ | Holidays |
+| C-35 | Nút | Thêm ngày nghỉ | Add holiday |
+| C-36 | Nút | Điền ngày lễ {year} | Fill {year} public holidays |
+| C-37 | Trống | Chưa có ngày nghỉ | No holidays yet |
+| C-38 | Tiêu đề bản tin (D3) | Việc cần xem hôm nay: {count} mục | Today's reminders: {count} items |
+| C-39 | Một dòng | {title} | {title} |
+| C-40 | Dòng cuối | Và {count} mục khác | And {count} more |
 
 Số nhiều tiếng Anh dùng `_one`/`_other` (`1 day`, `2 days`). Thêm key thì chạy `npm run i18n:check` (gồm `copy:check`).
 
@@ -341,15 +352,85 @@ Số nhiều tiếng Anh dùng `_one`/`_other` (`1 day`, `2 days`). Thêm key th
 
 ---
 
+## Sóng D — lịch làm việc và bản tin đầu ngày (SWS-D18, SWS-D19), trước demo 11/1/2027
+
+Kiên chốt 2026-12-28: làm Q43-1 và Q43-2 trước demo, duyệt migration D1 với mặc định 8 giờ sáng, bỏ thứ 7 và chủ nhật.
+
+### Task D1: Migration `AddStudioSchedule`
+
+**Files:**
+- Modify: `Domain/Entities/Workspaces/StudioWorkspace.cs`; Create: `Domain/Entities/Workspaces/StudioHoliday.cs`, `Domain/Entities/Workflow/AttentionDigestEntry.cs`
+- Modify: cấu hình EF, `IPanelForgeDbContext`; tạo migration bằng `dotnet ef migrations add AddStudioSchedule`
+
+**Interfaces:**
+- Produces: `StudioWorkspace.TimeZone` (varchar(64), mặc định `Asia/Ho_Chi_Minh`), `DigestHour` (int, mặc định 8, 0..23), `SkipWeekends` (bool, mặc định true), `SetSchedule(string timeZone, int digestHour, bool skipWeekends)` (múi giờ không hợp lệ hoặc giờ ngoài 0..23 → `DomainException`).
+- `StudioHoliday(Id, WorkspaceId, DateOnly Date, string Name)`, bảng `studio_holidays`, unique `(workspace_id, date)`.
+- `AttentionDigestEntry(Id, WorkspaceId, UserId, AttentionKind Kind, string Title, string Message, Guid? ChapterId, Guid? SeriesId, DateTime CreatedAt, DateTime? SentAt)`, bảng `attention_digest_entries`, index `(user_id, sent_at)`.
+- `NotificationType.AttentionDigest` (lưu dạng chuỗi, thêm giá trị không cần migration).
+
+- [ ] **Step 1:** thêm entity, cấu hình, migration. `Up` chỉ có 3 `AddColumn` và 2 `CreateTable` cùng index, `Down` ngược lại.
+- [ ] **Step 2:** `dotnet build`, `has-pending-model-changes` báo không còn thay đổi.
+- [ ] **Step 3: Commit** `feat(assignment): add studio schedule, holidays and digest queue`
+
+### Task D2: Ngày làm việc (SWS-D18)
+
+**Files:**
+- Create: `Features/Workspaces/Common/StudioCalendar.cs`
+- Modify: `GetAutoAssignPlanQuery` (hạn mặc định), `AttentionScanContext` và các detector dùng ngưỡng giờ, `DownstreamSqueezeDetector`, `PreviewLotDueChangeQuery`, `UpdateStageTaskLotCommand` (`ShiftDownstream`)
+- Test: `test/PanelForge.UnitTests/Workspaces/StudioCalendarTests.cs`
+
+**Interfaces:**
+- Produces: `sealed class StudioCalendar(TimeZoneInfo zone, bool skipWeekends, IReadOnlySet<DateOnly> holidays)`; `static Task<StudioCalendar> LoadAsync(IPanelForgeDbContext db, Guid workspaceId, CancellationToken ct)`; `bool IsWorkday(DateOnly day)`; `DateTime AddWorkdays(DateTime utc, int days)`; `int WorkdaysBetween(DateTime fromUtc, DateTime toUtc)`; `double WorkingHoursBetween(DateTime fromUtc, DateTime toUtc)` (bỏ trọn các ngày nghỉ); `DateTime PreviousWorkdayEnd(DateTime utc)` (hạn rơi vào ngày nghỉ lùi về 23:59 giờ Studio của ngày làm việc trước).
+- Luật: hạn mặc định ASG-09 và `DaysAfter` đếm ngày làm việc. Ngưỡng giờ (khoá duyệt, hàng chờ duyệt) tính bằng `WorkingHoursBetween`, nên cuối tuần và ngày nghỉ không cộng giờ. `AvailableDays` ở C1 và C3 dùng `WorkdaysBetween`. `ShiftDownstream` dời theo số ngày làm việc. Quá hạn vẫn so với hạn thật, không đổi.
+
+- [ ] **Step 1: Viết test hỏng**: thứ 6 cộng 1 ngày làm việc ra thứ 2; `WorkingHoursBetween(thứ 6 18:00, thứ 2 09:00)` giờ Studio = 15; ngày nghỉ 1/5 bị bỏ; `SkipWeekends = false` đếm cả thứ 7; hạn mặc định rơi vào chủ nhật lùi về thứ 6 23:59 giờ Studio.
+- [ ] **Step 2:** chạy `--filter "FullyQualifiedName~StudioCalendar|FullyQualifiedName~Attention|FullyQualifiedName~AutoAssign|FullyQualifiedName~PreviewLotDueChange|FullyQualifiedName~UpdateStageTaskLot"`, FAIL; sửa; PASS. Test cũ có ngày cố định phải đặt `SkipWeekends = false` hoặc chọn ngày giữa tuần, không đổi kỳ vọng nghiệp vụ.
+- [ ] **Step 3: Commit** `feat(assignment): count due dates and reminders in studio workdays`
+
+### Task D3: Bản tin đầu ngày (SWS-D19)
+
+**Files:**
+- Modify: `Features/Attention/ScanAttentionItemsCommand.cs` (và `TrySaveAttentionAsync`)
+- Create: `Features/Attention/AttentionDigestSender.cs`
+- Test: `test/PanelForge.UnitTests/Attention/AttentionDigestTests.cs`
+
+**Interfaces:**
+- Luật: mục `Critical` vẫn tạo `Notification` ngay. Mục `Warning` và `Info` chỉ ghi `AttentionDigestEntry` cho từng người nhận (cùng luật chống trùng và nhắc lại 24 giờ như hiện nay).
+- `AttentionDigestSender.SendDueAsync(now, ct)`: chạy cuối mỗi lần quét. Với mỗi Studio có giờ địa phương `>= DigestHour`, mỗi người có entry chưa gửi tạo trước mốc `DigestHour` hôm nay và chưa nhận bản tin hôm nay → 1 `Notification` `AttentionDigest`, title C-38, message gồm tối đa 8 dòng C-39 (mỗi dòng một entry, mới nhất trước) cộng C-40 nếu còn. Đặt `SentAt` cho mọi entry đã gộp. Ngày nghỉ của Studio không gửi, entry dồn sang ngày làm việc sau.
+
+- [ ] **Step 1: Viết test hỏng**: 3 entry Warning lúc 07:00 → 08:00 giờ Studio có đúng 1 thông báo cho người đó, 3 entry có `SentAt`; 07:59 chưa gửi; quét lại 08:15 không gửi lần 2; mục Critical có thông báo ngay; chủ nhật không gửi, thứ 2 08:00 gửi.
+- [ ] **Step 2:** chạy `--filter "FullyQualifiedName~AttentionDigest|FullyQualifiedName~Attention"`, FAIL; sửa; PASS.
+- [ ] **Step 3: Commit** `feat(assignment): send non-urgent reminders as a morning digest`
+
+### Task D4: Cài đặt lịch Studio
+
+**Files:**
+- BE: `PUT api/workspaces/{workspaceId}/schedule` body `{ timeZone, digestHour, skipWeekends }`; `GET/POST api/workspaces/{workspaceId}/holidays`, `DELETE .../holidays/{holidayId}`; `POST .../holidays/fill-vietnam?year=` (lễ cố định 1/1, 30/4, 1/5, 2/9 và bảng Tết, Giỗ Tổ 2026–2028 viết sẵn trong code, không tính âm lịch). Chỉ Producer/Owner. Workspace DTO thêm 3 trường.
+- FE: mục mới trong `roles/producer/views/StudioSettingsView.tsx`, `services/workspace.service.ts`
+- Test: BE handler test; FE test cạnh `StudioSettingsView`
+
+- [ ] **Step 1:** BE endpoint và test (lưu đủ 3 trường, ngày trùng → 409, không phải Producer → 403).
+- [ ] **Step 2:** FE theo C-30 đến C-37: `SelectMenu` múi giờ (danh sách ngắn: `Asia/Ho_Chi_Minh`, `Asia/Bangkok`, `Asia/Tokyo`, `Europe/London`, `America/Los_Angeles`), `SelectMenu` giờ 0..23, công tắc C-33, danh sách ngày nghỉ có xoá, ô thêm ngày, nút C-36.
+- [ ] **Step 3:** vitest file test của view, `typecheck`, `i18n:check`.
+- [ ] **Step 4: Commit** `feat(producer): add studio work calendar and digest settings`
+
+### Task D5: Dọn `ScriptPoolDays`
+
+- Kho kịch bản giữ `ScriptPoolReminderDays` riêng từng Series, SWS-D17 không áp cho kho. Bỏ `AttentionOptions.ScriptPoolDays` và tham số `ScriptPoolDays` của `AttentionThresholds`, sửa test.
+- Commit `refactor(assignment): drop unused script pool sla threshold`
+
+---
+
 ## Câu hỏi mở
 
 | Mã | Câu hỏi |
 |---|---|
-| Q43-1 | Có tính hạn theo ngày làm việc (bỏ thứ 7, chủ nhật, Tết) không? Cần thêm múi giờ và lịch nghỉ cho Studio. |
-| Q43-2 | Có gom thông báo không gấp thành bản tin đầu ngày không? Cần múi giờ Studio. |
+| Q43-1 | ~~Có tính hạn theo ngày làm việc không?~~ Có, SWS-D18, sóng D (Kiên chốt 2026-12-28). |
+| Q43-2 | ~~Có gom thông báo không gấp thành bản tin đầu ngày không?~~ Có, SWS-D19, sóng D (Kiên chốt 2026-12-28). |
 
 ## Thứ tự và người làm
 
 - Sóng A: A1, A2, A3, A4, A5 là BE, độc lập, mỗi task một worktree. A6, A7 có phần FE. A7 làm sau A5 để test đúng luật đọc.
 - Sóng B: B1 trước, B2 và B3 song song, B4 cuối.
 - Sóng C: C1 trước, C2 và C3 sau.
+- Sóng D: D1 trước (migration đã duyệt), D2 rồi D3, D4 cuối, D5 lúc nào cũng được.
