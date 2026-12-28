@@ -1,5 +1,7 @@
 # 29 · SEED DỮ LIỆU DEMO CHO CÁC DASHBOARD (`DSD`)
 
+> **Thay bởi [plan 41](41_SERIES_WORK_SLOTS_PLAN.md) (2026-12-26):** Chỗ nói Series theo `SeriesMember` vai Editor nay đọc là người giữ khe `Review`; seed ghi `series_work_slots`.
+
 > **Rà ngày 2026-12-25** (đọc mã `trungkien`: BE `8efd29c1`, FE `f88a1d10`; không chạy test). Khối này đúng hơn các ô trạng thái cũ bên dưới.
 > - **Đã xong:** DSD-01, 06. Công cụ là `tools/PanelForge.DemoSeed`, thay cho `DemoDashboardSeeder`.
 > - **Bỏ:** DSD-09, 10, 11.

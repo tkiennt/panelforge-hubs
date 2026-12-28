@@ -56,7 +56,7 @@
 |---|---|:-:|---|
 | M1-01 | Producer tạo Workspace, mời thành viên 5 vai trò | ✅ | `Features/Workspaces/*` (Create/AddMember/Accept/RejectInvitation, UpdateMemberRole) |
 | M1-02 | Series với hướng đọc RTL/LTR/Vertical | ✅ | `Domain/Enums/ReadingDirection.cs`, `Features/Series/Commands/CreateSeries` |
-| M1-03 | Thành viên Series | ✅ | `Features/SeriesMembers/*`, FE `roles/producer/views/ProjectMembersView.tsx` |
+| M1-03 | ~~Thành viên Series~~ → Phân việc theo khe (plan 41) | ✅ | ~~`Features/SeriesMembers/*`~~ → `Features/SeriesWork/*`, FE `shared/features/series-work/SeriesWorkSlotsDialog.tsx` |
 | M1-04 | Writer độc quyền soạn kịch bản (BR-07/23) | ✅ 🔍 | `Features/ScriptLines/*` (Batch save, Restore revision), FE `roles/writer/views/ScriptEditorView.tsx`. Cần xác minh 403 khi Producer sửa thoại |
 | M1-05 | Nội dung Panel: ACTION_DIRECTION / DIALOGUE / THOUGHT / NARRATION / SFX | ✅ 🔍 | `ScriptLine` có `DialogueText`, `StageDirection`, `NarrationMode`, `SpeakerCharacterId` nullable (quần chúng) |
 | M1-06 | ~~Gõ `@Tên` liên kết Bible, tự tạo `@Stub`~~ → người nói tự khớp/tự tạo nháp, lời dẫn bôi đen tham chiếu (Q16) | ✅ | BIB-09..BIB-16: `BibleNameNormalizer`, `chapter_bible_bindings`, `refs[]` |
@@ -187,7 +187,7 @@
 | P5 | P5-04 | Web Worker hash + Presigned PUT | ART-07 | ❌ |
 | P6 | P6-01 | PostgreSQL `box` + GiST | REV-08 | ❌ tuỳ chọn |
 | — | — | Series Bible frontend | [02_BIBLE](plans/02_BIBLE_PLAN.md) → BIB-04..08 | ❌ BIB-04..08 còn mở |
-| — | — | Chống AI-slop, i18n, mobile | [08_UI_QUALITY](plans/08_UI_QUALITY_PLAN.md) → UIQ-01..08 | 🟡 |
+| — | — | Chống AI-slop, i18n, mobile | [08_UI_QUALITY](plans/archive/08_UI_QUALITY_PLAN.md) → UIQ-01..08 | 🟡 |
 
 **Làm ngay, độc lập:** SCR-01..03 (sửa lỗi + dọn code chết), BIB-03 (FE theo kịp backend Bible), UIQ-01 (gỡ số liệu giả).
 

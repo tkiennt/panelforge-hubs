@@ -1,5 +1,7 @@
 # 38 · NGHIÊN CỨU LUỒNG CHIA VIỆC VÀ TÌNH HUỐNG HỎNG (assignment × UHC)
 
+> **Thay bởi [plan 41](41_SERIES_WORK_SLOTS_PLAN.md) (2026-12-26):** Các dòng nói về `RemoveSeriesMemberCommand`, `SeriesMembershipRulesTests` và đổi vai Series là hiện trạng trước plan 41; bảng `series_members` đã thay bằng khe việc `WorkType`.
+
 > **Loại:** Báo cáo nghiên cứu, chỉ đề xuất. Không đổi state machine, không thêm vai trò, không tạo task Backlog.
 > **Lập ngày:** 2026-12-25.
 > **Đo trên:** BE `trungkien` `8efd29c1` · FE `trungkien` · nhánh `feature/uhc-02-be` `00456cd6` (worktree `panelforge-agent-uhc-02`).

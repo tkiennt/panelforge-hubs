@@ -26,18 +26,18 @@ Theo hướng dẫn chuyên đề Workflow của Trường (*slide W03, W07, W13
 ### 2.1. Phân vai & Người dùng (Roles & Actors)
 
 > 💡 **Quy Chuẩn Phân Tầng Vai Trò Hai Cấp (Two-tier Role Scoping - Spec D10 / UIQ-11i):**  
-> 1. **Cấp Studio (`StudioWorkspace`):** Chỉ gồm **`Producer`** (quản lý Studio) và **`Member`** (thành viên thông thường, enum `WorkspaceRole.Member`). Lời mời tham gia Studio và đổi vai trò Studio chỉ chấp nhận `Producer` hoặc `Member`.  
-> 2. **Cấp Bộ Truyện (`Series`):** Thành viên studio được phân vai chuyên môn độc lập theo từng bộ truyện (`SeriesRole` trong `series_members`): **`Writer`**, **`Artist`**, **`Letterer`**, **`Editor`**, **`Producer`**. Khi người dùng vào một bộ truyện, toàn bộ quyền nghiệp vụ (kịch bản, vẽ, chèn chữ, duyệt, AI) được kiểm tra theo vai trò tại Series (`series.currentUserRole`) thay vì vai trò ở Studio. Một người có thể là `Writer` ở Series A nhưng là `Artist` hoặc `Editor` ở Series B trong cùng Studio.
+> 1. **Cấp Studio (`StudioWorkspace`):** Chỉ gồm **`Producer`**, **`Publisher`** và **`Member`** (plan 41 SWS-D1). Mời vào Studio chỉ cần email, không chọn vai nghề.  
+> 2. **Cấp Bộ Truyện (`Series`):** Quyền nghề tính từ **khe việc** (`SeriesWorkSlot`, bảng `series_work_slots`) và các việc đang mở. Có 5 loại khe (`WorkType`): `Script` (Kịch bản), `Artwork` (Vẽ), `Lettering` (Chữ), `Translation` (Dịch), `Review` (Duyệt). Bảng `series_members` và `SeriesRole` không còn dùng (SWS-D2). Tên vai Writer, Artist, Letterer, Editor vẫn dùng trong giao diện để gọi người đang giữ khe tương ứng.
 
 | Thuật ngữ Tiếng Anh | Tiếng Việt chuẩn | Phạm vi | Mô tả trách nhiệm |
 |---|---|---|---|
 | **Administrator** | Quản trị viên hệ thống | Toàn hệ thống | Quản lý tài khoản, tài khoản ngân hàng nền tảng, đối soát VietQR, quyền tạo Studio và quota AI (Q44). Không can thiệp nội dung. |
 | **Producer** | Giám đốc sản xuất / Chủ Studio | Workspace / Series | Quản lý workspace, tạo Series, bật/tắt công tắc cho phép dùng AI sinh ảnh ở **cấp Series** (`Series.AiImageLevel`, Q45), tạo chương, đóng băng kịch bản (Gate 1, *Bắt đầu sản xuất*); chỉ đọc Series Bible ngoài quyền yêu cầu vẽ lại concept (Q20, Q22), giao việc Page/Panel, **duyệt ảnh AI thuần của Editor (tuân thủ 4-mắt BR-06, Q45)**, nghiệm thu chương (Gate 3) và bàn giao cho Publisher (Quyết định 2026-11-15: Producer bàn giao, Publisher phát hành; mở lại InProduction vẫn do Producer). Có quyền chuyển đổi bình luận trang (Pinned Page Comments) thành yêu cầu làm lại (Rework). Kịch bản khoá cứng sau Gate 1, không mở lại kịch bản (Q32). |
-| **Member** | Thành viên Studio | Workspace | Thành viên nội bộ của Studio chưa phân công chuyên môn cụ thể hoặc tham gia chung; khi vào từng Series sẽ được gán vai trò chuyên môn (`SeriesRole`). |
-| **Writer** | Tác giả kịch bản | Series (gán qua `series_members`) | Độc quyền sáng tác kịch bản (`Page -> Panel -> Content`), bôi đen tham chiếu Bible, gắn cờ Quần chúng, viết định nghĩa mục nháp, đổi biến thể theo chương khi cần (mặc định tự đề xuất, Q22), góp ý / yêu cầu vẽ lại concept Bible (Q19, Q20). |
-| **Artist** | Họa sĩ (Chì / Mực) | Series (gán qua `series_members`) | Vẽ Concept Art Bible, dựng khung Frame Template, tách khung tranh (OpenCV/XY-cut), thực hiện Pencil & Ink vẽ tay trên Page được giao (mặc định có cả `graphic:write` và `letter:write` theo BR-31) và tự kiểm thiết kế bằng Vision. **Đã gỡ hoàn toàn tính năng sinh ảnh AI khỏi Artist (Q45).** Khi kiêm nhiệm công đoạn Lettering, được miễn gate tải ảnh và kiểm tra bóng thoại vector (BR-19, BR-31). Bàn vẽ tự động kích hoạt `InProgress` khi mở (UIQ-11). |
-| **Letterer** | Người đặt thoại & SFX | Series (gán qua `series_members`) | Vai trò phụ việc tùy chọn (`letter:write` only): bố trí Position Record bóng thoại `{x,y,w,h}`, nội dung đa ngôn ngữ và SFX. |
-| **Editor** | Biên tập viên | Series (gán qua `series_members`) | Xác nhận concept Series Bible = khoá Canon (Q20); duyệt Gate 2 (`CompositeUnderReview`), chọn Panel đích tạo Change Request (sinh nhiều CR chung `group_id` nếu nhiều Panel; bỏ ngưỡng 15% theo Q35), duyệt bản dịch `ChapterEdition`. Trên các Series được Producer bật AI (Q45): **độc quyền dùng AI sinh ảnh Model Sheet Series Bible dựa vào mô tả của Editor và dùng Editor AI Studio để sinh ảnh thuần cho chương từ Script + Series Bible, đối chiếu và chỉnh prompt sửa lại** rồi gửi Producer duyệt. Hỗ trợ chế độ đọc truyện tranh liên tục (Series Continuous Reader) và Comic Review Mode (UIQ-11o). |
+| **Member** | Thành viên Studio | Workspace | Thành viên nội bộ của Studio. Không mang vai nghề; quyền trong từng Series tính từ việc đang giữ (`WorkType`, SWS-D2). |
+| **Writer** | Tác giả kịch bản | Series (giữ việc `Script`) | Độc quyền sáng tác kịch bản (`Page -> Panel -> Content`), bôi đen tham chiếu Bible, gắn cờ Quần chúng, viết định nghĩa mục nháp, đổi biến thể theo chương khi cần (mặc định tự đề xuất, Q22), góp ý / yêu cầu vẽ lại concept Bible (Q19, Q20). |
+| **Artist** | Họa sĩ (Chì / Mực) | Series (giữ việc `Artwork`) | Vẽ Concept Art Bible, dựng khung Frame Template, tách khung tranh (OpenCV/XY-cut), thực hiện Pencil & Ink vẽ tay trên Page được giao (mặc định có cả `graphic:write` và `letter:write` theo BR-31) và tự kiểm thiết kế bằng Vision. **Đã gỡ hoàn toàn tính năng sinh ảnh AI khỏi Artist (Q45).** Khi kiêm nhiệm công đoạn Lettering, được miễn gate tải ảnh và kiểm tra bóng thoại vector (BR-19, BR-31). Bàn vẽ tự động kích hoạt `InProgress` khi mở (UIQ-11). |
+| **Letterer** | Người đặt thoại & SFX | Series (giữ việc `Lettering`; người dịch giữ `Translation`) | Vai trò phụ việc tùy chọn (`letter:write` only): bố trí Position Record bóng thoại `{x,y,w,h}`, nội dung đa ngôn ngữ và SFX. |
+| **Editor** | Biên tập viên | Series (giữ việc `Review`; không kiêm Vẽ, Chữ, Dịch ở cùng Series, SWS-D4) | Xác nhận concept Series Bible = khoá Canon (Q20); duyệt Gate 2 (`CompositeUnderReview`), chọn Panel đích tạo Change Request (sinh nhiều CR chung `group_id` nếu nhiều Panel; bỏ ngưỡng 15% theo Q35), duyệt bản dịch `ChapterEdition`. Trên các Series được Producer bật AI (Q45): **độc quyền dùng AI sinh ảnh Model Sheet Series Bible dựa vào mô tả của Editor và dùng Editor AI Studio để sinh ảnh thuần cho chương từ Script + Series Bible, đối chiếu và chỉnh prompt sửa lại** rồi gửi Producer duyệt. Hỗ trợ chế độ đọc truyện tranh liên tục (Series Continuous Reader) và Comic Review Mode (UIQ-11o). |
 | **Publisher** | Thành viên phụ trách phát hành | Studio được mời (Q44) | Xem gói bàn giao, trả ấn bản về Producer kèm lý do, đặt giá và số trang xem thử, rồi phát hành hoặc hẹn giờ theo `editionId`. Quyền áp dụng cho các Series thuộc Studio đã cấp vai. |
 | **External Reviewer** | Người đánh giá bên ngoài | Ngoài nền tảng | Nhận link xem thử có watermark (`PreviewLink`), gửi nhận xét trước ngày xuất bản. Không có tài khoản WS. |
 | **Reader** | Độc giả | Web Catalog / Mobile Reader | Đăng ký tài khoản `User`, chọn ngôn ngữ đọc, nạp Ví VNĐ (`wallets`) và mở khóa từng ấn bản ngôn ngữ (`edition_entitlements`). |
@@ -50,6 +50,11 @@ Theo hướng dẫn chuyên đề Workflow của Trường (*slide W03, W07, W13
 |---|---|---|
 | **StudioWorkspace** | Toàn cục | Không gian làm việc khép kín của một Studio, độc lập về dữ liệu, thành viên và quota. |
 | **Series** | Workspace | Một bộ truyện tranh, có cấu trúc pipeline công đoạn, hướng đọc (RTL/LTR), Bible riêng. |
+| **SeriesWorkSlot** (khe việc) | Series | Người giữ một loại việc ở Series. `IsDefault` = khe mặc định cấp Series do Producer giao; khe không mặc định sinh khi nhận việc cấp chương. Kết thúc khe ghi `EndedAt`, không xoá dòng. |
+| **StageTaskLot** (lô việc) | Chapter | Một lần giao cho một người: một công đoạn trên một dải trang, bắt buộc có hạn `DueDate` (ASG-09). |
+| **StageTask** (ô việc) | StageTaskLot | Một trang ở một công đoạn. `ReadyAt` = lúc mọi tiền đề đã duyệt, ô được bắt đầu. Trong tài liệu cũ gọi là `Assignment`. |
+| **ReviewerLockPolicy** | Series | Phạm vi khoá Duyệt: `SeriesScoped` hoặc `ChapterScoped` (SWS-D15). |
+| **SlaPreset** | Series | Bộ ngưỡng nhắc việc theo nhịp ra chương: `Weekly`, `BiWeekly`, `Monthly` (SWS-D17). |
 | **Không gian cá nhân** (`StudioWorkspace.Kind = Personal`) | Toàn cục | Workspace riêng của một người, tạo bằng *Viết riêng*, tối đa 1. Chỉ có chữ: không ê-kíp, không Gate 1, không tải ảnh (Spec V3 §15, COL-01). |
 | **SeriesCollaboration** | Series nguyên tác | Đề nghị hợp tác từ Series cá nhân tới một Studio: `Pending`, `Active`, `Declined`, `Withdrawn`; lưu chương mẫu và `TermsAcceptedAt` (COL-03, COL-09). |
 | **Series `CoProduced`** (Nguyên tác) | Workspace | Bản sao nhập vào Studio khi Chấp nhận hợp tác; giữ `SourceSeriesId`, `OriginAuthorUserId`; hiện "Nguyên tác: <Writer>". Thuộc Studio, không rút về (COL-07, COL-10). |
@@ -210,7 +215,7 @@ Cờ **Quần chúng** (`is_crowd`) trên mục (chỉ Writer bật/tắt, Q19):
 ---
 
 ### 3.4. AssignmentStatus (Trạng thái Nhiệm vụ phân công)
-*Thực thể: `Assignment` — Quyết định: `Artist`, `Letterer`, `Editor`*
+*Thực thể trong code: `StageTask` (ô việc) gộp trong `StageTaskLot` (lô việc). Tên `Assignment` chỉ còn trong tài liệu cũ.*
 
 ```mermaid
 stateDiagram-v2

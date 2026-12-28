@@ -1,5 +1,7 @@
 # 10 · VẬN HÀNH NỀN TẢNG (ADMIN): HẠN MỨC, VÍ/VIETQR, PHÂN QUYỀN (`OPS`)
 
+> **Thay bởi [plan 41](41_SERIES_WORK_SLOTS_PLAN.md) (2026-12-26):** Chặn Publisher ở `AddSeriesMember`/`UpdateSeriesMemberRole` nay nằm ở `assignable-members` và `SetWorkSlotCommand` (Publisher không nhận khe).
+
 > **Nguồn:** `VAN_HANH_PHAT_HANH_DOC_TRUYEN.html` (27/11/2026, brainstorm team + báo cáo agy + Claude kiểm code), Master Spec V2.6 (Q12, Q13, BR-07, BR-22, BR-32, BR-33, D1, D4).
 > **Nhánh:** `feature/admin-b2b` (hub: plan này; BE `PanelForge_FA26SE251` tách từ `dev` @ `35fb6f6`). FE/MO tạo nhánh cùng tên khi tới task có `[FE]`/`[MO]`.
 > **Repo:** `PanelForge_FA26SE251`, `panelforge-fe`, `panelforge-mobile`.

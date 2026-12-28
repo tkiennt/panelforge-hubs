@@ -1,5 +1,7 @@
 # 33 · V3 — THIẾT KẾ LẠI TOÀN BỘ GIAO DIỆN (`RDS`)
 
+> **Thay bởi [plan 41](41_SERIES_WORK_SLOTS_PLAN.md) (2026-12-26):** RDS-V02 (popup Ê-kíp, `SeriesCrewView`, `SeriesCrewList`) đã thay bằng hộp *Phân việc* `SeriesWorkSlotsDialog`.
+
 > **Nguồn:** Plan tổng [30](30_V3_MASTER_PLAN.md) V3-D5 (bản sắc mới hoàn toàn), Q66. AGENTS §3.8, §7.2, §8.
 > **Thay thế:** phần còn mở của [08](archive/08_UI_QUALITY_PLAN.md) (UIQ-02/03/06/08/09d/10), [20](archive/20_VISUAL_HIERARCHY_CONTRAST_PLAN.md) (phần token và giá trị màu), [23](archive/23_UI_BADGE_DIET_PLAN.md) (phần đổi viên tự viết sang primitive), [27](archive/27_UI_HIERARCHY_PLAN.md) (toàn bộ). Giữ làm yêu cầu: UIQ-01 (trung thực dữ liệu, nhãn AI), UIQ-04 (i18n theo vai), quy tắc badge của DESIGN_RULES §4.11, phần copy của [21](archive/21_UI_COPY_SKILL_REFACTOR_PLAN.md) UXC-04..06, ràng buộc kỹ thuật của [09](09_MODERN_WEB_PLAN.md) (`<dialog>`, Popover, IME).
 > **Lập ngày:** 2026-12-14.

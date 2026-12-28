@@ -55,16 +55,16 @@
       "mobile": null
     },
     "series": {
-      "description": "Series metadata, project setup, members and collaborator assignments",
-      "endpoints": ["/api/series", "/api/series/{id}/members"],
+      "description": "Series metadata, project setup and work slots (plan 41: WorkType, conflict rule Review vs production)",
+      "endpoints": ["/api/series", "/api/series/{id}/assignable-members", "/api/series/{id}/work-slots"],
       "backend": {
         "controller": "PanelForge_FA26SE251/src/PanelForge.API/Controllers/SeriesController.cs",
         "cqrs_folder": "PanelForge_FA26SE251/src/PanelForge.Application/Features/Series",
-        "entities": ["PanelForge_FA26SE251/src/PanelForge.Domain/Entities/Content/Series.cs", "PanelForge_FA26SE251/src/PanelForge.Domain/Entities/Content/SeriesMember.cs"]
+        "entities": ["PanelForge_FA26SE251/src/PanelForge.Domain/Entities/Content/Series.cs", "PanelForge_FA26SE251/src/PanelForge.Domain/Entities/Content/SeriesWorkSlot.cs", "PanelForge_FA26SE251/src/PanelForge.Domain/Enums/WorkType.cs", "PanelForge_FA26SE251/src/PanelForge.Domain/Rules/WorkConflictRules.cs"]
       },
       "frontend": {
-        "services": ["panelforge-fe/src/services/series.service.ts"],
-        "views": ["panelforge-fe/src/roles/producer/views/SeriesOverviewView.tsx", "panelforge-fe/src/roles/producer/views/SeriesCrewView.tsx", "panelforge-fe/src/roles/producer/views/SeriesSettingsView.tsx"]
+        "services": ["panelforge-fe/src/services/series.service.ts", "panelforge-fe/src/services/seriesWork.service.ts"],
+        "views": ["panelforge-fe/src/roles/producer/views/SeriesOverviewView.tsx", "panelforge-fe/src/shared/features/series-work/SeriesWorkSlotsDialog.tsx"]
       },
       "mobile": {
         "services": ["panelforge-mobile/lib/services/catalog_service.dart"],

@@ -610,9 +610,9 @@ sequenceDiagram
 
 ---
 
-## Workflow 10: Phân Vai Series Độc Lập (Spec D10) & Không Gian Làm Việc Xuyên Studio (Cross-Studio My Work Hub - UIQ-11q)
+## Workflow 10: Phân Việc Theo Khe Trong Series (plan 41, thay Spec D10) & Không Gian Làm Việc Xuyên Studio (Cross-Studio My Work Hub - UIQ-11q)
 
-> **Mục tiêu:** Mô tả luồng phân tầng vai trò 2 cấp chuẩn hóa: Cấp Studio chỉ có `Producer` và `Member` (mời qua `InviteMemberModal`). Cấp Series phân quyền độc lập theo bảng `series_members` (`SeriesMembersModal`). Đồng thời cung cấp luồng tập hợp công việc đa studio (`/my-work`, `GET /api/me/work`) cho nghệ sĩ và biên tập viên.
+> **Mục tiêu:** Mô tả luồng phân tầng 2 cấp: Cấp Studio chỉ có `Producer`, `Publisher`, `Member` (mời qua `InviteMemberModal`, SWS-D1). Cấp Series tính quyền từ việc người đó giữ: khe mặc định `series_work_slots` theo `WorkType` (`SeriesWorkSlotsDialog`) và việc đã giao, kèm luật xung đột Vẽ/Chữ/Dịch ↔ Duyệt (SWS-D2, SWS-D4). Đồng thời cung cấp luồng tập hợp công việc đa studio (`/my-work`, `GET /api/me/work`) cho nghệ sĩ và biên tập viên.
 
 ```mermaid
 sequenceDiagram
@@ -624,22 +624,30 @@ sequenceDiagram
     participant MediatR as 📬 Application (CQRS)
     participant DB as 🗄️ PostgreSQL
 
-    %% 1. Mời thành viên cấp Studio (Chỉ Producer hoặc Member)
-    Note over Producer,DB: 1. Mời thành viên vào Studio (Spec D10: Producer / Member)
+    %% 1. Mời thành viên cấp Studio (Member hoặc Publisher, không chọn vai nghề)
+    Note over Producer,DB: 1. Mời thành viên vào Studio (SWS-D1: Member / Publisher)
     Producer->>FE: Mở InviteMemberModal tại Studio Workspace
-    Producer->>FE: Nhập email, chọn vai trò Studio (Producer / Member)
+    Producer->>FE: Nhập email, chọn Member hoặc Publisher
     FE->>API: POST /api/workspaces/{wId}/invitations { email, role: "Member" }
     API->>DB: Lưu bản ghi workspace_members với WorkspaceRole = Member
 
-    %% 2. Thiết lập Ê-kíp chuyên môn theo từng Series
-    Note over Producer,DB: 2. Thiết lập ê-kíp chuyên môn độc lập cho Series
-    Producer->>FE: Mở SeriesMembersModal tại Series A
-    Producer->>FE: Chọn Member và gán vai trò chuyên môn (Writer, Artist, Letterer, Editor)
-    FE->>API: POST /api/series/{sId}/members { userId, role: "Artist" }
-    API->>MediatR: Send(new AssignSeriesMemberCommand(seriesId, userId, "Artist"))
-    MediatR->>DB: Lưu bản ghi series_members (Series-scoped ABAC)
-    MediatR-->>API: Result.Success()
-    API-->>FE: HTTP 200 { userId, seriesRole: "Artist" }
+    %% 2. Phân việc theo khe trong từng Series
+    Note over Producer,DB: 2. Đặt khe việc mặc định cho Series (SeriesWorkSlotsDialog)
+    Producer->>FE: Bấm Phân việc trên đầu Series A
+    FE->>API: GET /api/series/{sId}/assignable-members?workType=Artwork
+    API-->>FE: [{ userId, heldWorkTypes, openTaskCount, isEligible, blockedReason }]
+    Note over FE: Người bị chặn hiện mờ kèm lý do (HOLDS_PRODUCTION_WORK, REVIEWER_LOCKED)
+    Producer->>FE: Thêm Member vào khe Vẽ
+    FE->>API: PUT /api/series/{sId}/work-slots/Artwork { userIds: [...] }
+    API->>MediatR: Send(new SetWorkSlotCommand(userId, seriesId, Artwork, userIds))
+    MediatR->>MediatR: WorkConflictValidator.EnsureCanTakeAsync (WorkConflictRules)
+    alt Người đã nhận Duyệt ở Series A
+        MediatR-->>API: Result.Failure(WORK_CONFLICT)
+        API-->>FE: HTTP 409 { code: WORK_CONFLICT, errorDetails.blockedReason }
+    else Nhận được
+        MediatR->>DB: Thêm dòng series_work_slots (gỡ người = đặt ended_at, không xoá)
+        API-->>FE: HTTP 200 WorkSlotDto[]
+    end
 
     %% 3. Thành viên kiểm tra việc xuyên Studio (Cross-Studio My Work Hub)
     Note over Member,FE: 3. Thành viên xem danh sách nhiệm vụ trên toàn bộ Studio
@@ -714,7 +722,7 @@ sequenceDiagram
 | **Workflow 7: Kịch bản AI** | Writer, AI Orchestrator | Human-in-the-loop (Commit) | `ScriptVersion` (AiProposal), `AiWorkflowRun` | BR-02, BR-07, Quyết định Q25 |
 | **Workflow 8: Kịch bản Khoá cứng** | Producer, Writer | Gate 1 Pre-Production | `ScriptVersion` Frozen vĩnh viễn | BR-07, BR-12, BR-37 (Q32; không mở lại kịch bản) |
 | **Workflow 9: Direct Upload CAS** | Artist, Client, Storage Worker | Hash Check Deduplication | Content-Addressed Storage (`SHA-256`) | Pre-signed URL, SixLabors Image Processing |
-| **Workflow 10: Phân vai & My Work Hub** | Producer, Member, Artist, Editor | Phân quyền Series-Scoped ABAC | `series_members`, `workspace_members` | Spec D10, UIQ-11q, `/my-work`, `GET /api/me/work` |
+| **Workflow 10: Phân vai & My Work Hub** | Producer, Member, Artist, Editor | Quyền theo việc đang giữ, luật xung đột Duyệt | `series_work_slots`, `workspace_members` | SWS-D1..D4 (thay Spec D10), UIQ-11q, `/my-work`, `GET /api/me/work` |
 | **Workflow 11: Continuous Reader & Pinned Comments** | Editor, Producer, Artist | Review Gate / Pin Coordinates | `{pinX, pinY}`, `ChangeRequest` | UIQ-11r, `ConvertCommentToRework`, `/series/:id/read` |
 
 ---

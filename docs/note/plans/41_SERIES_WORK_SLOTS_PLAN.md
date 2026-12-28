@@ -1,6 +1,6 @@
 # Plan 41 — Bỏ `series_members`, phân việc theo khe (`series_work_slots`) và chặn xung đột Vẽ/Chữ ↔ Duyệt
 
-> Trạng thái: **Kế hoạch, chưa code.** Lập 2026-12-26. Phạm vi: BE `PanelForge_FA26SE251`, FE `panelforge-fe`, hub docs. Mobile không bị ảnh hưởng.
+> Trạng thái (2026-12-28): **BE, FE đã merge vào `trungkien`** (BE `8eb11590`, FE `d5947112`), migration M1 `AddSeriesWorkSlots` đã chạy, E2E spec 11 xanh 14/14, tài liệu hub đã sửa theo §6 (bước 1, 19). **Còn lại:** bước 18, migration M2 `DropSeriesMembers` (entity `SeriesMember` và `DbSet` vẫn còn), chờ Kiên duyệt và E2E xanh. SWS-D14..D17 đã chốt nhưng chưa code (plan 43 đợt B). Lập 2026-12-26. Phạm vi: BE `PanelForge_FA26SE251`, FE `panelforge-fe`, hub docs. Mobile không bị ảnh hưởng.
 > Kiểm kê chạy trên nhánh `trungkien` của BE và FE, ngày 2026-12-26.
 
 ---
@@ -251,7 +251,7 @@ Dữ liệu dev cũ: theo quy ước, không sửa tay dòng trong DB local. Ch�
 
 ## 6. Spec cần sửa (hub)
 
-Nhật ký quyết định: thêm dòng SWS-D1..D8 vào **V3 §2 "Nhật ký quyết định V3"** (`docs/V3/PANELFORGE_MASTER_SPECIFICATION_V3.md`, dòng 54). Đánh dấu thay thế ở **bảng Nhật ký quyết định V2.6** (khối `>` từ dòng 15 của `docs/V2.6/PANELFORGE_MASTER_SPECIFICATION_V2_6.md`).
+Nhật ký quyết định (đã làm 2026-12-28, gồm SWS-D1..D17): thêm dòng SWS-D1..D8 vào **V3 §2 "Nhật ký quyết định V3"** (`docs/V3/PANELFORGE_MASTER_SPECIFICATION_V3.md`, dòng 54). Đánh dấu thay thế ở **bảng Nhật ký quyết định V2.6** (khối `>` từ dòng 15 của `docs/V2.6/PANELFORGE_MASTER_SPECIFICATION_V2_6.md`).
 
 | Tài liệu | Mục | Sửa |
 |---|---|---|

@@ -45,10 +45,12 @@ flowchart TD
 ## 2. BỐN ĐIỀU KHOẢN BẤT BIẾN TUYỆT ĐỐI (THE 4 ABSOLUTE INVARIANTS)
 
 ### 🔹 Điều 1: Bất biến Định nghĩa Hệ thống & Nghiệp vụ (System Definitions & Ubiquitous Language)
-1. **Vai trò Hệ thống (Roles - Phân tầng Spec D10):**
-   - Phân tầng 2 cấp rõ rệt theo Spec D10:
-     - **Cấp Studio (`WorkspaceRole`):** Chỉ gồm `PRODUCER` (Owner/Quản trị Studio) và `MEMBER` (Thành viên chung). Khi mời thành viên vào Studio qua `InviteMemberModal`, chỉ chọn giữa Producer và Member.
-     - **Cấp Series (`series_members` / `SeriesRole`):** Phân vai chuyên môn sản xuất độc lập cho từng bộ truyện: `PRODUCER`, `WRITER`, `ARTIST`, `LETTERER`, `EDITOR`. Một người dùng có thể là Artist ở Series A nhưng là Writer hoặc Editor ở Series B.
+1. **Vai trò Hệ thống (Roles, plan 41 SWS-D1, SWS-D2 thay Spec D10):**
+   - Phân tầng 2 cấp:
+     - **Cấp Studio (`WorkspaceRole`):** Chỉ gồm `PRODUCER` (Owner/Quản trị Studio), `PUBLISHER` (phát hành, Q44) và `MEMBER` (Thành viên chung). Mời vào Studio qua `InviteMemberModal` chỉ cần email, không chọn vai nghề.
+     - **Cấp Series (khe việc, `WorkType`):** Quyền nghề tính từ việc người đó giữ trong Series: khe mặc định `series_work_slots` và việc đã giao ở chương, trang, panel. 5 loại việc: `Script`, `Artwork`, `Lettering`, `Translation`, `Review`. Một người giữ được nhiều việc ở một Series. Bảng `series_members` và `SeriesRole` không còn dùng.
+     - **Luật xung đột (SWS-D4):** trong cùng Series, người giữ `Artwork`, `Lettering` hoặc `Translation` không nhận `Review`, và người đã nhận `Review` không nhận việc sản xuất. API trả `409 WORK_CONFLICT`. Luật thuần ở `Domain/Rules/WorkConflictRules.cs`, kiểm lúc giao ở `WorkConflictValidator`. Khác Series thì không chặn.
+     - Tên vai `WRITER`, `ARTIST`, `LETTERER`, `EDITOR` vẫn dùng trong giao diện, trên `PipelineStage.AllowedRole` và `[RequireWorkspaceRole]` để gọi người giữ loại việc tương ứng.
      - **Toàn hệ thống:** `ADMIN` (quản trị nền tảng), `PUBLISHER` (quản lý xuất bản/phát hành) và `READER` (độc giả trên Web/Mobile).
    - ❌ **CẤM** tự chế ra các vai trò mới, đổi tên vai trò hoặc thay đổi đường dẫn mặc định (`getRoleDefaultPath`) mà không có yêu cầu từ Master Spec V2.6.
 2. **Quy trình & Máy trạng thái (State Machines & Gates):**
@@ -157,7 +159,7 @@ Trước khi thực hiện `git commit`, AI Agent **BẮT BUỘC** tự trả l�
 - [ ] **1. Tái sử dụng:** Tôi đã sử dụng các component có sẵn tại `src/shared/ui/` thay vì tự tạo thẻ HTML/style riêng lẻ chưa?
 - [ ] **2. Không phá vỡ:** Props của các component dùng chung mà tôi sửa có giữ nguyên kiểu dữ liệu và tính tương thích ngược (optional props + default values) không?
 - [ ] **3. Bảo toàn Theme:** Tôi có tránh việc hardcode `bg-white`, `border-stone-200` làm đè lên các scoped theme (`data-sb-theme`) của Sidebar và Shell không?
-- [ ] **4. Vai trò chuẩn:** Các logic phân quyền có dựa trên đúng phân tầng vai trò 2 cấp (Studio Scope: Producer/Member; Series Scope: Producer/Writer/Artist/Letterer/Editor) theo Master Spec V2.6 và Spec D10 không?
+- [ ] **4. Vai trò chuẩn:** Các logic phân quyền có dựa trên đúng phân tầng vai trò 2 cấp (Studio Scope: Producer/Publisher/Member; Series Scope: việc đang giữ theo `WorkType`, kèm luật xung đột Duyệt) theo plan 41 SWS-D1, SWS-D2 không?
 - [ ] **5. Kiểm thử module:** Tôi đã chạy và vượt qua các test suite liên quan trực tiếp đến module đang sửa chưa?
 - [ ] **6. i18n Parity:** Nếu có bổ sung text giao diện, tôi đã thêm đầy đủ cả hai file `vi` và `en` với key khớp 100% chưa?
 - [ ] **7. Quy tắc Push:** Tôi có ghi nhớ chỉ commit cục bộ trên `{work-branch}` và KHÔNG tự ý push trừ khi có yêu cầu trực tiếp từ Người dùng?

@@ -1,5 +1,7 @@
 # 31 · V3 — QUẢN LÝ TÌNH HUỐNG HỎNG (`UHC`)
 
+> **Thay bởi [plan 41](41_SERIES_WORK_SLOTS_PLAN.md) (2026-12-26):** Các lệnh `RemoveSeriesMember`, `UpdateSeriesMemberRole` (UHC-P1) không còn; gỡ người khỏi Series nay là kết thúc khe việc.
+
 > **Nguồn:** Master Spec V2.6 BR-06 (luật 4 mắt), BR-11 (optimistic concurrency), BR-18 (audit), BR-36 (duyệt đúng bản, thông báo cùng transaction), Q57/Q58 (Ví). Plan tổng [30](30_V3_MASTER_PLAN.md) V3-D1, V3-D2, Q63. Quyết định đổi người giữa chừng: [Master Spec V3](../../V3/PANELFORGE_MASTER_SPECIFICATION_V3.md) §12.
 > **Liên quan:** [03](03_ASSIGNMENT_PLAN.md) (giao việc), [06](06_RELEASE_PLAN.md), [10](10_PLATFORM_OPS_PLAN.md), [26](archive/26_ADMIN_CONSOLE_PLAN.md) (`ADM`, ngoại lệ tiền vào).
 > **Lập ngày:** 2026-12-14.

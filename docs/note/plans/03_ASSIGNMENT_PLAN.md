@@ -1,5 +1,7 @@
 # 03 · GIAO VIỆC, PIPELINE & KANBAN (`ASG`)
 
+> **Thay bởi [plan 41](41_SERIES_WORK_SLOTS_PLAN.md) (2026-12-26):** Phần phân vai theo Series (`series_members`, `SeriesMembersModal`, `GetSeriesMemberRoleAsync`, Spec D10) đã thay bằng khe việc `WorkType` và luật xung đột Duyệt.
+
 > **Rà ngày 2026-12-25** (đọc mã `trungkien`: BE `8efd29c1`, FE `f88a1d10`; không chạy test). Khối này đúng hơn các ô trạng thái cũ bên dưới.
 > - **Đã xong:** ASG-01, 02, 05, 06, 12. Giao theo khoảng trang ở Gate 1 đã thay bằng lưới việc (ASG-09..11).
 > - **Bỏ:** ASG-03. `CarvedOut` không còn, ô việc tính theo trang.

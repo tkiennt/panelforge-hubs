@@ -386,8 +386,8 @@ Nội dung nằm thẳng trên nền trang. Các mục tách nhau bằng **tiêu
 
 ## 5. ROLE-AWARE UI & NAVIGATION FLOW RULES
 
-### 5.1. Dynamic Role Copywriting (Spec D10 Role Hierarchy)
-Shared screens (such as the Studio Overview / Series Selection screen) must inspect the user's role hierarchy (cấp Studio là `WorkspaceRole` Producer/Member; cấp Series là `series.currentUserRole` thuộc `series_members` gồm Producer, Editor, Writer, Artist, Letterer) and render appropriate descriptions and primary CTA labels:
+### 5.1. Dynamic Role Copywriting (plan 41 work slots)
+Shared screens (such as the Studio Overview / Series Selection screen) must inspect the user's role hierarchy (cấp Studio là `WorkspaceRole` Producer/Publisher/Member; cấp Series là `series.currentUserWorkTypes`, các việc người đó đang giữ: `Script`, `Artwork`, `Lettering`, `Translation`, `Review`. Người giữ nhiều việc có bộ chuyển bàn làm việc. Producer đặt khe ở `SeriesWorkSlotsDialog`) and render appropriate descriptions and primary CTA labels:
 - **PRODUCER:** "Producer Desk: Manage series, production pipelines, assignments, and studio quotas." → Primary Series CTA: "Manage Series" (Quản Lý Bộ Truyện)
 - **EDITOR:** "Editor Desk: Quality control, stage gate reviews, version comparison, consistency checks, and AI image generation studio on AI-enabled chapters." → Primary Series CTA: "Manage Chapters (Review)" (Quản Lý Chương (Duyệt))
 - **WRITER:** "Writer Desk: Author structured scripts, story arcs, chapter outlines, and Series Bible links." → Primary Series CTA: "Open Script Workspace" (Soạn Thảo Kịch Bản)
