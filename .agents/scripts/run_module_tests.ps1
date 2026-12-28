@@ -114,7 +114,7 @@ $ModuleMatrix = @{
         Description = "Pipeline stages, assignments, TaskGrid, member workload, start production"
         RelatedModules = @("script", "artwork")
         Backend = @{
-            DirectFilter = "FullyQualifiedName~Application.Assignments|FullyQualifiedName~Application.SeriesPipeline|FullyQualifiedName~Application.TaskGrid|FullyQualifiedName~Application.Progress|FullyQualifiedName~Application.SeriesMembers"
+            DirectFilter = "FullyQualifiedName~Application.Assignments|FullyQualifiedName~Application.SeriesPipeline|FullyQualifiedName~Application.TaskGrid|FullyQualifiedName~Application.Progress|FullyQualifiedName~Application.SeriesWork"
             RelatedFilter = "FullyQualifiedName~Application.ScriptLines|FullyQualifiedName~Application.Panels"
         }
         Frontend = @{
