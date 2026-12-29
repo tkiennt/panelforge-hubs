@@ -1,6 +1,6 @@
 # Plan 41 — Bỏ `series_members`, phân việc theo khe (`series_work_slots`) và chặn xung đột Vẽ/Chữ ↔ Duyệt
 
-> Trạng thái (2026-12-28): **BE, FE đã merge vào `trungkien`** (BE `8eb11590`, FE `d5947112`), migration M1 `AddSeriesWorkSlots` đã chạy, E2E spec 11 xanh 14/14, tài liệu hub đã sửa theo §6 (bước 1, 19). **Còn lại:** bước 18, migration M2 `DropSeriesMembers` (entity `SeriesMember` và `DbSet` vẫn còn), chờ Kiên duyệt và E2E xanh. SWS-D14..D17 đã chốt nhưng chưa code (plan 43 đợt B). Lập 2026-12-26. Phạm vi: BE `PanelForge_FA26SE251`, FE `panelforge-fe`, hub docs. Mobile không bị ảnh hưởng.
+> Trạng thái (2026-12-28): **BE, FE đã merge vào `trungkien`** (BE `8eb11590`, FE `d5947112`), migration M1 `AddSeriesWorkSlots` đã chạy, E2E spec 11 xanh 14/14, tài liệu hub đã sửa theo §6 (bước 1, 19). E2E spec 11–16 xanh (2026-12-29). Bước 18 M2 `DropSeriesMembers` xong 2026-12-29 (BE `83b3e438`, merge `85f7f9c3`), Kiên duyệt, đã chạy trên DB dev; bản sao bảng cũ ở `_scratch/backups/series_members_dev_20261229.sql`. SWS-D14..D17 đã chốt nhưng chưa code (plan 43 đợt B). Lập 2026-12-26. Phạm vi: BE `PanelForge_FA26SE251`, FE `panelforge-fe`, hub docs. Mobile không bị ảnh hưởng.
 > Kiểm kê chạy trên nhánh `trungkien` của BE và FE, ngày 2026-12-26.
 
 ---
@@ -295,7 +295,7 @@ Nhật ký quyết định (đã làm 2026-12-28, gồm SWS-D1..D17): thêm dòn
 | 15 | [FE] Điều hướng theo `currentUserWorkTypes` | `App.tsx`, `routes.tsx`, `ContributorChapterFrame.tsx`, `memberLanding.ts`, `AppShell.tsx`, `SeriesSwitcher.tsx`, 10 view Editor/Writer | 1,5 ngày |
 | 16 | [FE] Soát `StudioMembersView` bỏ vai nghề; sửa 16 file test FE | | 0,5 ngày |
 | 17 | [QA] E2E §8.2; chạy lại 11–14 | `e2e/specs/*` | 1 ngày |
-| 18 | [DB] M2 `DropSeriesMembers`, bỏ entity | migration, `SeriesMember.cs`, config | 0,25 ngày |
+| 18 | [DB] M2 `DropSeriesMembers`, bỏ entity ✅ `83b3e438` | migration, `SeriesMember.cs`, config | 0,25 ngày |
 | 19 | [HUB] Sửa các tài liệu ở §6, `CODEBASE_MAP` | §6 | 0,5 ngày |
 
 Tổng ước lượng: khoảng **17 ngày công**, gồm BE và DB khoảng 8,5, QA khoảng 3, FE khoảng 5,5, HUB khoảng 1. Các bước 2–7 làm tuần tự. Các bước 8, 10, 12–14 chạy song song được, mỗi agent một worktree.
